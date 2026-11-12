@@ -1,0 +1,104 @@
+{
+  "kind": "pinned-source independent process tests",
+  "created_at_utc": "2026-11-12T14:33:32.657402+00:00",
+  "execution_manifest_sha256": "b262f112751e879a66c5162d6fcca3e950d8af9dba46f07194687d0d97c76b50",
+  "execution_root": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project",
+  "python": "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+  "source_files": 718,
+  "source_before_matches_manifest": true,
+  "commands": [
+    {
+      "name": "orbit",
+      "command": [
+        "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\orbit",
+      "returncode": 0,
+      "elapsed_s": 10.439158599998336,
+      "test_count": 27,
+      "unittest_elapsed_s": 8.065,
+      "stdout_file": "orbit.stdout.log",
+      "stderr_file": "orbit.stderr.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "214ce46974f3bd6aa73b6b5edbb8296c96c940f4263821f1f7d56b4254fff01b"
+    },
+    {
+      "name": "adcs",
+      "command": [
+        "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\adcs",
+      "returncode": 0,
+      "elapsed_s": 24.311478499999794,
+      "test_count": 45,
+      "unittest_elapsed_s": 21.949,
+      "stdout_file": "adcs.stdout.log",
+      "stderr_file": "adcs.stderr.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4e377f825cee5be93f4c9b68ee633220534752ec70b70d03b94f8b4454e78951"
+    },
+    {
+      "name": "root",
+      "command": [
+        "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project",
+      "returncode": 0,
+      "elapsed_s": 30.906264999997802,
+      "test_count": 71,
+      "unittest_elapsed_s": 30.631,
+      "stdout_file": "root.stdout.log",
+      "stderr_file": "root.stderr.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c154f34066dd14abea562b3a4fd01e71766893a30f1577e63180e4d96a696738"
+    },
+    {
+      "name": "interface_sync",
+      "command": [
+        "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "tools/sync_interfaces.py",
+        "--check"
+      ],
+      "cwd": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project",
+      "returncode": 0,
+      "elapsed_s": 0.2603361000001314,
+      "test_count": null,
+      "unittest_elapsed_s": null,
+      "stdout_file": "interface_sync.stdout.log",
+      "stderr_file": "interface_sync.stderr.log",
+      "stdout_sha256": "92523c9169beeec14994633ead221d230d17e79608d9945d179449be1edf7a3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_after_matches_manifest": true,
+  "source_unchanged_before_after": true,
+  "changed_source_files": [],
+  "elapsed_s": 66.03532380000252,
+  "status": "passed"
+}

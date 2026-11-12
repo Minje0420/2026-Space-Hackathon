@@ -1,0 +1,46 @@
+{
+  "scene_id": "new_weak_tapered",
+  "crs": "EPSG:32756",
+  "coordinate_convention": "centres from upper-left outer corner; row south / column east",
+  "candidates": [],
+  "valid_pixel_count": 3869,
+  "nodata_pixel_count": 0,
+  "enhancement_display_limits_ppm_m": [
+    -44.134814060456684,
+    120.10050035730615
+  ],
+  "source_kind": "synthetic",
+  "source_crs": "EPSG:32756",
+  "resampling_method": "not_applicable",
+  "native_resolution": "Not applicable for synthetic scenes; target pixel size is not sensor resolution.",
+  "model_diagnostics": {
+    "parameters": {
+      "threshold_method": "robust_plane_mad",
+      "threshold_sigma": 2.5,
+      "min_enhancement_ppm_m": 0.0,
+      "min_pixels": 1,
+      "min_area_m2": 14400.0,
+      "connectivity": 8,
+      "background_clip_sigma": 3.0,
+      "background_iterations": 8,
+      "noise_floor_ppm_m": 1e-06,
+      "background_regions": null
+    },
+    "valid_pixel_count": 3869,
+    "nodata_pixel_count": 0,
+    "background_coefficients_ppm_m": [
+      36.180231048448846,
+      8.403491814774855,
+      32.96616992752882
+    ],
+    "noise_sigma_ppm_m": 28.876575386719647,
+    "residual_threshold_ppm_m": 72.19143846679911,
+    "background_pixel_count": 3860,
+    "iterations": 2,
+    "projected_centroids": [],
+    "background_selection_mode": "all_valid_pixels",
+    "background_available_pixel_count": 3869,
+    "effective_min_pixels": 4,
+    "background_model_assumptions": "Affine background and representative noise; all-grid fitting assumes a predominantly clean ROI. Explicit regions require externally justified uncontaminated samples; no clean-background certification. Broad plumes may be absorbed into background and nonlinear artifacts may be false positives. No candidates does not establish absence of a plume."
+  }
+}

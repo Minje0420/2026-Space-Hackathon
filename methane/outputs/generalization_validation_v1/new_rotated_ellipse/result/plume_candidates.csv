@@ -1,0 +1,2 @@
+scene_id,plume_id,centroid_row,centroid_column,pixel_count,area_m2,max_enhancement_ppm_m,mean_enhancement_ppm_m
+new_rotated_ellipse,new_rotated_ellipse_plume_001,18.0,49.0,163,586800.0,236.59918450011892,182.3908579831595

@@ -1,0 +1,62 @@
+{
+  "scene_id": "new_rotated_ellipse",
+  "crs": "EPSG:32631",
+  "coordinate_convention": "centres from upper-left outer corner; row south / column east",
+  "candidates": [
+    {
+      "plume_id": "new_rotated_ellipse_plume_001",
+      "centroid_row": 18.0,
+      "centroid_column": 49.0,
+      "centroid_x_m": 452970.0,
+      "centroid_y_m": 998890.0,
+      "area_m2": 586800.0
+    }
+  ],
+  "valid_pixel_count": 4032,
+  "nodata_pixel_count": 0,
+  "enhancement_display_limits_ppm_m": [
+    -29.201186990730477,
+    199.36906115402735
+  ],
+  "source_kind": "synthetic",
+  "source_crs": "EPSG:32631",
+  "resampling_method": "not_applicable",
+  "native_resolution": "Not applicable for synthetic scenes; target pixel size is not sensor resolution.",
+  "model_diagnostics": {
+    "parameters": {
+      "threshold_method": "robust_plane_mad",
+      "threshold_sigma": 2.5,
+      "min_enhancement_ppm_m": 0.0,
+      "min_pixels": 1,
+      "min_area_m2": 14400.0,
+      "connectivity": 8,
+      "background_clip_sigma": 3.0,
+      "background_iterations": 8,
+      "noise_floor_ppm_m": 1e-06,
+      "background_regions": null
+    },
+    "valid_pixel_count": 4032,
+    "nodata_pixel_count": 0,
+    "background_coefficients_ppm_m": [
+      34.38974965539965,
+      9.197525669613245,
+      42.4808701872207
+    ],
+    "noise_sigma_ppm_m": 16.105891412840606,
+    "residual_threshold_ppm_m": 40.264728532101515,
+    "background_pixel_count": 3860,
+    "iterations": 3,
+    "projected_centroids": [
+      {
+        "plume_id": "new_rotated_ellipse_plume_001",
+        "easting_m": 452970.0,
+        "northing_m": 998890.0,
+        "crs": "EPSG:32631"
+      }
+    ],
+    "background_selection_mode": "all_valid_pixels",
+    "background_available_pixel_count": 4032,
+    "effective_min_pixels": 4,
+    "background_model_assumptions": "Affine background and representative noise; all-grid fitting assumes a predominantly clean ROI. Explicit regions require externally justified uncontaminated samples; no clean-background certification. Broad plumes may be absorbed into background and nonlinear artifacts may be false positives. No candidates does not establish absence of a plume."
+  }
+}

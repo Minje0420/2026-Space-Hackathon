@@ -1,0 +1,3257 @@
+{
+  "generated_utc": "2026-11-12T13:58:14.285450+00:00",
+  "python": "3.13.9",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.6",
+  "scope": "Reduced rigid gyrostat, perfect state knowledge, synthetic physical orbit; not navigation/jitter certification",
+  "cost_bound": "Sampled numerical engineering envelopes with safety padding; no mathematical continuum guarantee",
+  "cases": {
+    "high_inertia_weak_wheels": {
+      "request_file": "examples/model_cases/request_high_inertia_weak_wheels.json",
+      "request_sha256": "bfd800dda7d3849558dd1801d6839e652fe2bcbdb40fe0189eb8d97532f5c5f7",
+      "run_id": "adcs-physical-high_inertia_weak_wheels-v3",
+      "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+      "parameters": {
+        "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+        "earth_rotation_model": "iau2006_2000a",
+        "frame_interpolation_step_s": 60.0,
+        "inertia_diagonal_kg_m2": [
+          8,
+          10,
+          12
+        ],
+        "wheel_axes_body": [
+          [
+            0.5773502691896258,
+            0.5773502691896258,
+            0.5773502691896258
+          ],
+          [
+            0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ]
+        ],
+        "wheel_inertia_kg_m2": 0.0001,
+        "wheel_torque_limit_nm": 0.01,
+        "wheel_momentum_limit_nms": 0.08,
+        "wheel_speed_limit_rad_s": 6000,
+        "initial_quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "initial_body_rate_rad_s": [
+          0,
+          0,
+          0
+        ],
+        "initial_wheel_momentum_nms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "kp_nm_rad": [
+          0.5,
+          0.625,
+          0.75
+        ],
+        "kd_nms_rad": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "controller_mode": "full_ff",
+        "integration_step_s": 0.1,
+        "motor_efficiency": 0.8,
+        "torque_loss_w_per_nm2": 50.0,
+        "speed_loss_w_per_rad_s2": 1e-07,
+        "pointing_tolerance_rad": 0.001,
+        "rate_tolerance_rad_s": 0.0005,
+        "settling_hold_s": 2.0,
+        "transition_max_s": 60.0,
+        "transition_sample_step_s": 20.0,
+        "cost_safety_factor": 1.15,
+        "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+      },
+      "provenance": [
+        {
+          "name": "ephemeris",
+          "artifact_type": "ephemeris",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+          "sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+          "source_kind": "synthetic"
+        },
+        {
+          "name": "observation_windows",
+          "artifact_type": "observation_windows",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_high_inertia_weak_wheels.csv",
+          "sha256": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+          "source_kind": "synthetic"
+        }
+      ],
+      "outputs": {
+        "maneuver_estimates": [],
+        "tracking_capability": [
+          {
+            "window_id": "window-A",
+            "max_tracking_s": 80.0,
+            "pointing_error_rad": 8.554562387126074e-08,
+            "peak_rate_rad_s": 0.011564377870950647,
+            "peak_torque_nm": 0.00022661161466220163,
+            "peak_momentum_nms": 0.006945285006019931
+          },
+          {
+            "window_id": "window-B",
+            "max_tracking_s": 80.0,
+            "pointing_error_rad": 9.342062473296624e-08,
+            "peak_rate_rad_s": 0.01156437597004177,
+            "peak_torque_nm": 0.0002152598839727335,
+            "peak_momentum_nms": 0.005444743234304304
+          }
+        ]
+      },
+      "diagnostics": {
+        "tracking": [
+          {
+            "window_id": "window-A",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 7.43874990184876e-08,
+              "attitude_error_rad": 7.438751845029113e-08,
+              "peak_rate_rad_s": 0.01005598075734839,
+              "peak_torque_nm": 0.00019705357796713188,
+              "peak_momentum_nms": 0.0060393782661042885,
+              "peak_power_w": 0.029096460104929705,
+              "energy_wh": 0.00027151377663251803,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 130.0,
+                "metrics": {
+                  "pointing_error_rad": 7.102702864773848e-08,
+                  "attitude_error_rad": 7.102704527254392e-08,
+                  "peak_rate_rad_s": 0.010055980454631703,
+                  "peak_torque_nm": 0.00019705357796713188,
+                  "peak_momentum_nms": 0.0060393782661042885,
+                  "peak_power_w": 0.029096460104929705,
+                  "energy_wh": 0.00027151377663251803,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 150.0,
+                "metrics": {
+                  "pointing_error_rad": 7.105477539684799e-08,
+                  "attitude_error_rad": 7.105479158621913e-08,
+                  "peak_rate_rad_s": 0.010055980534830837,
+                  "peak_torque_nm": 0.00015170340759099253,
+                  "peak_momentum_nms": 0.00246504385716204,
+                  "peak_power_w": 0.007904096882182621,
+                  "energy_wh": 4.408874209923739e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 170.0,
+                "metrics": {
+                  "pointing_error_rad": 7.107321931494735e-08,
+                  "attitude_error_rad": 7.10732352066645e-08,
+                  "peak_rate_rad_s": 0.01005598075734839,
+                  "peak_torque_nm": 0.00015168487459489403,
+                  "peak_momentum_nms": 0.0021769710090768254,
+                  "peak_power_w": 0.016587762512569194,
+                  "energy_wh": 3.3463772100301284e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 190.0,
+                "metrics": {
+                  "pointing_error_rad": 7.43874990184876e-08,
+                  "attitude_error_rad": 7.438751845029113e-08,
+                  "peak_rate_rad_s": 0.00997151774930165,
+                  "peak_torque_nm": 0.0001517205336476317,
+                  "peak_momentum_nms": 0.0021717788043531406,
+                  "peak_power_w": 0.016587733959872973,
+                  "energy_wh": 3.285737081350715e-05,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          },
+          {
+            "window_id": "window-B",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 8.123532585475326e-08,
+              "attitude_error_rad": 8.123532780328121e-08,
+              "peak_rate_rad_s": 0.010055979104384149,
+              "peak_torque_nm": 0.00018718250780237698,
+              "peak_momentum_nms": 0.004734559334177656,
+              "peak_power_w": 0.03086504023275352,
+              "energy_wh": 0.00016627503096778966,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 150.0,
+                "metrics": {
+                  "pointing_error_rad": 7.472438532896927e-08,
+                  "attitude_error_rad": 7.472438638651946e-08,
+                  "peak_rate_rad_s": 0.010055979104384149,
+                  "peak_torque_nm": 0.00018718250780237698,
+                  "peak_momentum_nms": 0.004734559334177656,
+                  "peak_power_w": 0.02053116220482782,
+                  "energy_wh": 0.00016627503096778966,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 170.0,
+                "metrics": {
+                  "pointing_error_rad": 7.474378201670027e-08,
+                  "attitude_error_rad": 7.474378305640294e-08,
+                  "peak_rate_rad_s": 0.010055978658645347,
+                  "peak_torque_nm": 0.00017244687213330024,
+                  "peak_momentum_nms": 0.0020380419867616836,
+                  "peak_power_w": 0.017676998541612032,
+                  "energy_wh": 4.560467324967194e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 190.0,
+                "metrics": {
+                  "pointing_error_rad": 7.481000112723268e-08,
+                  "attitude_error_rad": 7.481000218508432e-08,
+                  "peak_rate_rad_s": 0.010055976220612646,
+                  "peak_torque_nm": 0.00017246933208265228,
+                  "peak_momentum_nms": 0.0035267729764966193,
+                  "peak_power_w": 0.03086504023275352,
+                  "energy_wh": 8.727163260271895e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 210.0,
+                "metrics": {
+                  "pointing_error_rad": 8.123532585475326e-08,
+                  "attitude_error_rad": 8.123532780328121e-08,
+                  "peak_rate_rad_s": 0.009822995672928022,
+                  "peak_torque_nm": 0.00017249505779980416,
+                  "peak_momentum_nms": 0.0027490544744882875,
+                  "peak_power_w": 0.023983894457158397,
+                  "energy_wh": 5.2903161673639806e-05,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          }
+        ],
+        "transitions": [
+          {
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "samples": [
+              {
+                "departure_s": 130.0,
+                "duration_s": 37.900000000000006,
+                "metrics": {
+                  "pointing_error_rad": 0.09123177966416174,
+                  "attitude_error_rad": 0.09123178302771358,
+                  "peak_rate_rad_s": 0.010699802563848646,
+                  "peak_torque_nm": 0.01,
+                  "peak_momentum_nms": 0.043547916339600215,
+                  "peak_power_w": 15.45913830452931,
+                  "energy_wh": 0.013758369855268088,
+                  "saturation_samples": 31
+                },
+                "evaluated_end_s": 190.0
+              },
+              {
+                "departure_s": 150.0,
+                "duration_s": 38.69999999999999,
+                "metrics": {
+                  "pointing_error_rad": 0.10573986080914484,
+                  "attitude_error_rad": 0.105739864341915,
+                  "peak_rate_rad_s": 0.011892758719642214,
+                  "peak_torque_nm": 0.01,
+                  "peak_momentum_nms": 0.04895907398949095,
+                  "peak_power_w": 18.62835408980309,
+                  "energy_wh": 0.01731160981613113,
+                  "saturation_samples": 37
+                },
+                "evaluated_end_s": 210.0
+              },
+              {
+                "departure_s": 170.0,
+                "duration_s": 39.099999999999994,
+                "metrics": {
+                  "pointing_error_rad": 0.11610102892551431,
+                  "attitude_error_rad": 0.11610103216129784,
+                  "peak_rate_rad_s": 0.01247637773597504,
+                  "peak_torque_nm": 0.01,
+                  "peak_momentum_nms": 0.05219845511570802,
+                  "peak_power_w": 20.587239999999973,
+                  "energy_wh": 0.01960321291592667,
+                  "saturation_samples": 41
+                },
+                "evaluated_end_s": 230.0
+              },
+              {
+                "departure_s": 190.0,
+                "duration_s": 39.099999999999994,
+                "metrics": {
+                  "pointing_error_rad": 0.1189785092941099,
+                  "attitude_error_rad": 0.11897851177828879,
+                  "peak_rate_rad_s": 0.012267588618655241,
+                  "peak_torque_nm": 0.01,
+                  "peak_momentum_nms": 0.05237905416330745,
+                  "peak_power_w": 20.776256061009242,
+                  "energy_wh": 0.019755677383432188,
+                  "saturation_samples": 41
+                },
+                "evaluated_end_s": 230.0
+              },
+              {
+                "departure_s": 210.0,
+                "duration_s": null,
+                "metrics": {
+                  "pointing_error_rad": 0.11326622894892394,
+                  "attitude_error_rad": 0.11326623050822889,
+                  "peak_rate_rad_s": 0.011354921695071617,
+                  "peak_torque_nm": 0.01,
+                  "peak_momentum_nms": 0.04948047108976556,
+                  "peak_power_w": 19.07776000000006,
+                  "energy_wh": 0.01746328463967594,
+                  "saturation_samples": 38
+                },
+                "evaluated_end_s": 230.0,
+                "reason": "did not settle before horizon/destination end"
+              }
+            ],
+            "departure_step_s": 20.0,
+            "scope_departure_s": [
+              130.0,
+              210.0
+            ],
+            "omitted_reason": "At least one departure sample infeasible"
+          },
+          {
+            "from_window_id": "window-B",
+            "to_window_id": "window-A",
+            "samples": [],
+            "omitted_reason": "Full departure interval contains no future destination availability"
+          }
+        ],
+        "assumptions": {
+          "entry": "acquired reference attitude/rate, configured wheel momentum reset per independent trial",
+          "cost_scope": "full source-window departure interval; immediate pursuit; acquisition before destination end",
+          "cost_bound": "padded sampled engineering envelope; no continuous-time proof",
+          "tracking": "full-window pass or zero; acquired entry; no hidden partial-start interval",
+          "initial_acquisition": "separate local experiment, uncharged by contract 1.1.0",
+          "baseline": "incremental motor/driver/loss power above initial spin maintenance; electronics excluded",
+          "reference_frames": "IAU 2006/2000A GCRS/ITRS; offline IERS-A; ground vector cubic interpolation <=60s; no orbit-module imports"
+        },
+        "frames": {
+          "sat-validation/target-A": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          },
+          "sat-validation/target-B": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          }
+        }
+      },
+      "goals": {
+        "stare_80s": [
+          {
+            "window_id": "window-A",
+            "passed": true,
+            "exported_tracking_s": 80.0,
+            "tracking_rate_target_pass": true
+          },
+          {
+            "window_id": "window-B",
+            "passed": true,
+            "exported_tracking_s": 80.0,
+            "tracking_rate_target_pass": true
+          }
+        ],
+        "transitions": []
+      }
+    },
+    "nominal": {
+      "request_file": "examples/model_cases/request_nominal.json",
+      "request_sha256": "b3623d4026b1beac7d56812681b1327011b4f3d60714b768bd20dd2f1f95e2da",
+      "run_id": "adcs-physical-nominal-v3",
+      "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+      "parameters": {
+        "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+        "earth_rotation_model": "iau2006_2000a",
+        "frame_interpolation_step_s": 60.0,
+        "inertia_diagonal_kg_m2": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "wheel_axes_body": [
+          [
+            0.5773502691896258,
+            0.5773502691896258,
+            0.5773502691896258
+          ],
+          [
+            0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ]
+        ],
+        "wheel_inertia_kg_m2": 0.0001,
+        "wheel_torque_limit_nm": 0.05,
+        "wheel_momentum_limit_nms": 0.4,
+        "wheel_speed_limit_rad_s": 6000,
+        "initial_quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "initial_body_rate_rad_s": [
+          0,
+          0,
+          0
+        ],
+        "initial_wheel_momentum_nms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "kp_nm_rad": [
+          0.5,
+          0.625,
+          0.75
+        ],
+        "kd_nms_rad": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "controller_mode": "full_ff",
+        "integration_step_s": 0.1,
+        "motor_efficiency": 0.8,
+        "torque_loss_w_per_nm2": 50.0,
+        "speed_loss_w_per_rad_s2": 1e-07,
+        "pointing_tolerance_rad": 0.001,
+        "rate_tolerance_rad_s": 0.0005,
+        "settling_hold_s": 2.0,
+        "transition_max_s": 60.0,
+        "transition_sample_step_s": 20.0,
+        "cost_safety_factor": 1.15,
+        "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+      },
+      "provenance": [
+        {
+          "name": "ephemeris",
+          "artifact_type": "ephemeris",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+          "sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+          "source_kind": "synthetic"
+        },
+        {
+          "name": "observation_windows",
+          "artifact_type": "observation_windows",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_nominal.csv",
+          "sha256": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+          "source_kind": "synthetic"
+        }
+      ],
+      "outputs": {
+        "maneuver_estimates": [
+          {
+            "transition_id": "sat-validation:window-A->window-B",
+            "satellite_id": "sat-validation",
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "reference_time_s": 170.0,
+            "duration_s": 18.154999999999987,
+            "energy_wh": 0.04693671976484658,
+            "peak_torque_nm": 0.02813355543109959,
+            "peak_momentum_nms": 0.02177004910963423
+          }
+        ],
+        "tracking_capability": [
+          {
+            "window_id": "window-A",
+            "max_tracking_s": 80.0,
+            "pointing_error_rad": 8.618486275791824e-08,
+            "peak_rate_rad_s": 0.011564377393437818,
+            "peak_torque_nm": 5.6665616865634e-05,
+            "peak_momentum_nms": 0.001736321125517429
+          },
+          {
+            "window_id": "window-B",
+            "max_tracking_s": 80.0,
+            "pointing_error_rad": 9.094551026570049e-08,
+            "peak_rate_rad_s": 0.011564375778857175,
+            "peak_torque_nm": 5.382659955748621e-05,
+            "peak_momentum_nms": 0.0013611856413954238
+          }
+        ]
+      },
+      "diagnostics": {
+        "tracking": [
+          {
+            "window_id": "window-A",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 7.494335891992891e-08,
+              "attitude_error_rad": 7.494337624651132e-08,
+              "peak_rate_rad_s": 0.010055980342119842,
+              "peak_torque_nm": 4.9274449448377397e-05,
+              "peak_momentum_nms": 0.0015098444569716775,
+              "peak_power_w": 0.0018185200088758615,
+              "energy_wh": 1.696960855811441e-05,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 130.0,
+                "metrics": {
+                  "pointing_error_rad": 7.494335729886673e-08,
+                  "attitude_error_rad": 7.494337542597215e-08,
+                  "peak_rate_rad_s": 0.010055980328337513,
+                  "peak_torque_nm": 4.9274449448377397e-05,
+                  "peak_momentum_nms": 0.0015098444569716775,
+                  "peak_power_w": 0.0018185200088758615,
+                  "energy_wh": 1.696960855811441e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 150.0,
+                "metrics": {
+                  "pointing_error_rad": 7.494335785612727e-08,
+                  "attitude_error_rad": 7.494337554018934e-08,
+                  "peak_rate_rad_s": 0.010055980328438647,
+                  "peak_torque_nm": 3.7933086571813294e-05,
+                  "peak_momentum_nms": 0.000616260785246371,
+                  "peak_power_w": 0.0004940137719411934,
+                  "energy_wh": 2.7555447851770873e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 170.0,
+                "metrics": {
+                  "pointing_error_rad": 7.494335891992891e-08,
+                  "attitude_error_rad": 7.494337624651132e-08,
+                  "peak_rate_rad_s": 0.010055980342119842,
+                  "peak_torque_nm": 3.792121477474581e-05,
+                  "peak_momentum_nms": 0.0005442428314340443,
+                  "peak_power_w": 0.0010367352049160546,
+                  "energy_wh": 2.0914859930860917e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 190.0,
+                "metrics": {
+                  "pointing_error_rad": 7.492174234297484e-08,
+                  "attitude_error_rad": 7.492175955552128e-08,
+                  "peak_rate_rad_s": 0.00997151774930165,
+                  "peak_torque_nm": 3.7930056814508337e-05,
+                  "peak_momentum_nms": 0.0005429456343860195,
+                  "peak_power_w": 0.0010367331043830553,
+                  "energy_wh": 2.0535926970899322e-06,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          },
+          {
+            "window_id": "window-B",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 7.908305240495696e-08,
+              "attitude_error_rad": 7.908305357822212e-08,
+              "peak_rate_rad_s": 0.010055978938136674,
+              "peak_torque_nm": 4.6805738745640185e-05,
+              "peak_momentum_nms": 0.0011836396881699338,
+              "peak_power_w": 0.0019290651946262912,
+              "energy_wh": 1.0392186890397304e-05,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 150.0,
+                "metrics": {
+                  "pointing_error_rad": 7.908305240495696e-08,
+                  "attitude_error_rad": 7.908305357822212e-08,
+                  "peak_rate_rad_s": 0.010055978936549357,
+                  "peak_torque_nm": 4.6805738745640185e-05,
+                  "peak_momentum_nms": 0.0011836396881699338,
+                  "peak_power_w": 0.0012831948605765292,
+                  "energy_wh": 1.0392186890397304e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 170.0,
+                "metrics": {
+                  "pointing_error_rad": 7.908305216082613e-08,
+                  "attitude_error_rad": 7.9083053318158e-08,
+                  "peak_rate_rad_s": 0.010055978938136674,
+                  "peak_torque_nm": 4.3111714273159954e-05,
+                  "peak_momentum_nms": 0.0005095105393148829,
+                  "peak_power_w": 0.0011048124070547503,
+                  "energy_wh": 2.8502936306589247e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 190.0,
+                "metrics": {
+                  "pointing_error_rad": 7.908305174029453e-08,
+                  "attitude_error_rad": 7.908305290559844e-08,
+                  "peak_rate_rad_s": 0.01005597628409611,
+                  "peak_torque_nm": 4.311733548449964e-05,
+                  "peak_momentum_nms": 0.0008816932763663682,
+                  "peak_power_w": 0.0019290651946262912,
+                  "energy_wh": 5.454477461691749e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 210.0,
+                "metrics": {
+                  "pointing_error_rad": 7.905553540858046e-08,
+                  "attitude_error_rad": 7.905553660615397e-08,
+                  "peak_rate_rad_s": 0.009822995672928022,
+                  "peak_torque_nm": 4.312368031270052e-05,
+                  "peak_momentum_nms": 0.0006872647287522401,
+                  "peak_power_w": 0.0014989929663558371,
+                  "energy_wh": 3.306458193350154e-06,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          }
+        ],
+        "transitions": [
+          {
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "samples": [
+              {
+                "departure_s": 130.0,
+                "duration_s": 15.099999999999994,
+                "metrics": {
+                  "pointing_error_rad": 0.09113376500000724,
+                  "attitude_error_rad": 0.09113376834871124,
+                  "peak_rate_rad_s": 0.009087932718926776,
+                  "peak_torque_nm": 0.019400876432114262,
+                  "peak_momentum_nms": 0.015134366734314748,
+                  "peak_power_w": 5.113924153553636,
+                  "energy_wh": 0.0015986514020112745,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 190.0
+              },
+              {
+                "departure_s": 150.0,
+                "duration_s": 15.5,
+                "metrics": {
+                  "pointing_error_rad": 0.10566757051476898,
+                  "attitude_error_rad": 0.10566757404379828,
+                  "peak_rate_rad_s": 0.010625087042896292,
+                  "peak_torque_nm": 0.02229933061007376,
+                  "peak_momentum_nms": 0.01736072691270569,
+                  "peak_power_w": 6.7505075449122165,
+                  "energy_wh": 0.002105024292887597,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 210.0
+              },
+              {
+                "departure_s": 170.0,
+                "duration_s": 15.699999999999989,
+                "metrics": {
+                  "pointing_error_rad": 0.11608012633239757,
+                  "attitude_error_rad": 0.11608012957001586,
+                  "peak_rate_rad_s": 0.011649884626601605,
+                  "peak_torque_nm": 0.024203537745332012,
+                  "peak_momentum_nms": 0.018790426437846605,
+                  "peak_power_w": 7.939560861750529,
+                  "energy_wh": 0.0024671739744650456,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 230.0
+              },
+              {
+                "departure_s": 190.0,
+                "duration_s": 15.699999999999989,
+                "metrics": {
+                  "pointing_error_rad": 0.1189785092941099,
+                  "attitude_error_rad": 0.11897851177828879,
+                  "peak_rate_rad_s": 0.0118136827010871,
+                  "peak_torque_nm": 0.02446396124443443,
+                  "peak_momentum_nms": 0.01893047748663846,
+                  "peak_power_w": 8.09321620123563,
+                  "energy_wh": 0.002504672762076274,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 230.0
+              },
+              {
+                "departure_s": 210.0,
+                "duration_s": 15.599999999999994,
+                "metrics": {
+                  "pointing_error_rad": 0.11326622894892394,
+                  "attitude_error_rad": 0.11326623050822889,
+                  "peak_rate_rad_s": 0.011053431921172368,
+                  "peak_torque_nm": 0.022980589305359157,
+                  "peak_momentum_nms": 0.01772682324026648,
+                  "peak_power_w": 7.124429298958012,
+                  "energy_wh": 0.0021962297956006167,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 230.0
+              }
+            ],
+            "departure_step_s": 20.0,
+            "scope_departure_s": [
+              130.0,
+              210.0
+            ],
+            "exported": true
+          },
+          {
+            "from_window_id": "window-B",
+            "to_window_id": "window-A",
+            "samples": [],
+            "omitted_reason": "Full departure interval contains no future destination availability"
+          }
+        ],
+        "assumptions": {
+          "entry": "acquired reference attitude/rate, configured wheel momentum reset per independent trial",
+          "cost_scope": "full source-window departure interval; immediate pursuit; acquisition before destination end",
+          "cost_bound": "padded sampled engineering envelope; no continuous-time proof",
+          "tracking": "full-window pass or zero; acquired entry; no hidden partial-start interval",
+          "initial_acquisition": "separate local experiment, uncharged by contract 1.1.0",
+          "baseline": "incremental motor/driver/loss power above initial spin maintenance; electronics excluded",
+          "reference_frames": "IAU 2006/2000A GCRS/ITRS; offline IERS-A; ground vector cubic interpolation <=60s; no orbit-module imports"
+        },
+        "frames": {
+          "sat-validation/target-A": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          },
+          "sat-validation/target-B": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          }
+        }
+      },
+      "goals": {
+        "stare_80s": [
+          {
+            "window_id": "window-A",
+            "passed": true,
+            "exported_tracking_s": 80.0,
+            "tracking_rate_target_pass": true
+          },
+          {
+            "window_id": "window-B",
+            "passed": true,
+            "exported_tracking_s": 80.0,
+            "tracking_rate_target_pass": true
+          }
+        ],
+        "transitions": [
+          {
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "duration_s": 18.154999999999987,
+            "within_20s": true,
+            "within_15_to_20s": true
+          }
+        ]
+      }
+    },
+    "saturated": {
+      "request_file": "examples/model_cases/request_saturated.json",
+      "request_sha256": "b27ac4edd2017bf09057b67ec334216f7816f4b2f596bfb1425c3f58060678dd",
+      "run_id": "adcs-physical-saturated-v3",
+      "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+      "parameters": {
+        "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+        "earth_rotation_model": "iau2006_2000a",
+        "frame_interpolation_step_s": 60.0,
+        "inertia_diagonal_kg_m2": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "wheel_axes_body": [
+          [
+            0.5773502691896258,
+            0.5773502691896258,
+            0.5773502691896258
+          ],
+          [
+            0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ]
+        ],
+        "wheel_inertia_kg_m2": 0.0001,
+        "wheel_torque_limit_nm": 0.05,
+        "wheel_momentum_limit_nms": 2e-05,
+        "wheel_speed_limit_rad_s": 0.2,
+        "initial_quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "initial_body_rate_rad_s": [
+          0,
+          0,
+          0
+        ],
+        "initial_wheel_momentum_nms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "kp_nm_rad": [
+          0.5,
+          0.625,
+          0.75
+        ],
+        "kd_nms_rad": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "controller_mode": "full_ff",
+        "integration_step_s": 0.1,
+        "motor_efficiency": 0.8,
+        "torque_loss_w_per_nm2": 50.0,
+        "speed_loss_w_per_rad_s2": 1e-07,
+        "pointing_tolerance_rad": 0.001,
+        "rate_tolerance_rad_s": 0.0005,
+        "settling_hold_s": 2.0,
+        "transition_max_s": 60.0,
+        "transition_sample_step_s": 20.0,
+        "cost_safety_factor": 1.15,
+        "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+      },
+      "provenance": [
+        {
+          "name": "ephemeris",
+          "artifact_type": "ephemeris",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+          "sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+          "source_kind": "synthetic"
+        },
+        {
+          "name": "observation_windows",
+          "artifact_type": "observation_windows",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_saturated.csv",
+          "sha256": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+          "source_kind": "synthetic"
+        }
+      ],
+      "outputs": {
+        "maneuver_estimates": [],
+        "tracking_capability": [
+          {
+            "window_id": "window-A",
+            "max_tracking_s": 0.0,
+            "pointing_error_rad": 0.11342610031345325,
+            "peak_rate_rad_s": 0.011493803371011748,
+            "peak_torque_nm": 5.6665616865634e-05,
+            "peak_momentum_nms": 2.3e-05
+          },
+          {
+            "window_id": "window-B",
+            "max_tracking_s": 0.0,
+            "pointing_error_rad": 0.08429540556342273,
+            "peak_rate_rad_s": 0.011564372726710527,
+            "peak_torque_nm": 5.382659955748621e-05,
+            "peak_momentum_nms": 2.3e-05
+          }
+        ]
+      },
+      "diagnostics": {
+        "tracking": [
+          {
+            "window_id": "window-A",
+            "full_window_pass": false,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 0.09863139157691587,
+              "attitude_error_rad": 0.09863140289866232,
+              "peak_rate_rad_s": 0.009994611626966738,
+              "peak_torque_nm": 4.9274449448377397e-05,
+              "peak_momentum_nms": 2e-05,
+              "peak_power_w": 3.674780981005836e-05,
+              "energy_wh": 5.796092945078009e-09,
+              "saturation_samples": 798
+            },
+            "entry_samples": [
+              {
+                "start_s": 130.0,
+                "metrics": {
+                  "pointing_error_rad": 0.09863139157691587,
+                  "attitude_error_rad": 0.09863140289866232,
+                  "peak_rate_rad_s": 0.008339487169114979,
+                  "peak_torque_nm": 4.9274449448377397e-05,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 3.674780981005836e-05,
+                  "energy_wh": 3.17768069299869e-09,
+                  "saturation_samples": 798
+                }
+              },
+              {
+                "start_s": 150.0,
+                "metrics": {
+                  "pointing_error_rad": 0.026566263175443812,
+                  "attitude_error_rad": 0.026566263523697668,
+                  "peak_rate_rad_s": 0.00936949622288656,
+                  "peak_torque_nm": 3.7933086571813294e-05,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 2.8663395797210558e-05,
+                  "energy_wh": 3.080137449669588e-09,
+                  "saturation_samples": 597
+                }
+              },
+              {
+                "start_s": 170.0,
+                "metrics": {
+                  "pointing_error_rad": 0.004424862426111217,
+                  "attitude_error_rad": 0.0044248748665419784,
+                  "peak_rate_rad_s": 0.009994611626966738,
+                  "peak_torque_nm": 3.55210478170849e-05,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 2.1765181594575375e-05,
+                  "energy_wh": 5.796092945078009e-09,
+                  "saturation_samples": 373
+                }
+              },
+              {
+                "start_s": 190.0,
+                "metrics": {
+                  "pointing_error_rad": 0.0048995358927679915,
+                  "attitude_error_rad": 0.004899539513766977,
+                  "peak_rate_rad_s": 0.00997151774930165,
+                  "peak_torque_nm": 1.6180018103998773e-05,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 1.4880485373738507e-05,
+                  "energy_wh": 2.87887399546927e-09,
+                  "saturation_samples": 189
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": "geometry, attitude tolerance or wheel headroom failure"
+          },
+          {
+            "window_id": "window-B",
+            "full_window_pass": false,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 0.07330035266384585,
+              "attitude_error_rad": 0.07330035938242853,
+              "peak_rate_rad_s": 0.01005597628409611,
+              "peak_torque_nm": 4.6805738745640185e-05,
+              "peak_momentum_nms": 2e-05,
+              "peak_power_w": 3.316714318119419e-05,
+              "energy_wh": 3.355727550385353e-09,
+              "saturation_samples": 798
+            },
+            "entry_samples": [
+              {
+                "start_s": 150.0,
+                "metrics": {
+                  "pointing_error_rad": 0.07330035266384585,
+                  "attitude_error_rad": 0.07330035938242853,
+                  "peak_rate_rad_s": 0.00871396989143314,
+                  "peak_torque_nm": 4.6805738745640185e-05,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 3.316714318119419e-05,
+                  "energy_wh": 3.176702275181758e-09,
+                  "saturation_samples": 798
+                }
+              },
+              {
+                "start_s": 170.0,
+                "metrics": {
+                  "pointing_error_rad": 0.012444513892797182,
+                  "attitude_error_rad": 0.012444523879344235,
+                  "peak_rate_rad_s": 0.009639445308949281,
+                  "peak_torque_nm": 3.1207243992250796e-05,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 2.780614438922167e-05,
+                  "energy_wh": 3.07446069863912e-09,
+                  "saturation_samples": 596
+                }
+              },
+              {
+                "start_s": 190.0,
+                "metrics": {
+                  "pointing_error_rad": 0.012095849916964463,
+                  "attitude_error_rad": 0.012095857903539235,
+                  "peak_rate_rad_s": 0.01005597628409611,
+                  "peak_torque_nm": 8.818178038995726e-06,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 8.386210415649188e-06,
+                  "energy_wh": 3.355727550385353e-09,
+                  "saturation_samples": 308
+                }
+              },
+              {
+                "start_s": 210.0,
+                "metrics": {
+                  "pointing_error_rad": 0.006720029903534688,
+                  "attitude_error_rad": 0.006720030930562215,
+                  "peak_rate_rad_s": 0.009822995672928022,
+                  "peak_torque_nm": 2.4362746648173534e-05,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 2.0537606100280767e-05,
+                  "energy_wh": 2.888950619282421e-09,
+                  "saturation_samples": 194
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": "geometry, attitude tolerance or wheel headroom failure"
+          }
+        ],
+        "transitions": [
+          {
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "samples": [
+              {
+                "departure_s": 130.0,
+                "duration_s": null,
+                "metrics": {
+                  "pointing_error_rad": 0.09590851158705792,
+                  "attitude_error_rad": 0.09590851498780734,
+                  "peak_rate_rad_s": 0.0083163931602681,
+                  "peak_torque_nm": 0.0001000000000000057,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 5.2004000000003075e-05,
+                  "energy_wh": 3.117530864197503e-09,
+                  "saturation_samples": 601
+                },
+                "evaluated_end_s": 190.0,
+                "reason": "wheel momentum/speed boundary reached"
+              },
+              {
+                "departure_s": 150.0,
+                "duration_s": null,
+                "metrics": {
+                  "pointing_error_rad": 0.1095662818005111,
+                  "attitude_error_rad": 0.10956628529841668,
+                  "peak_rate_rad_s": 0.009346402213289695,
+                  "peak_torque_nm": 0.0001000000000000057,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 5.2004000000003075e-05,
+                  "energy_wh": 3.117530864197503e-09,
+                  "saturation_samples": 601
+                },
+                "evaluated_end_s": 210.0,
+                "reason": "wheel momentum/speed boundary reached"
+              },
+              {
+                "departure_s": 170.0,
+                "duration_s": null,
+                "metrics": {
+                  "pointing_error_rad": 0.12624838796009927,
+                  "attitude_error_rad": 0.12624839473138663,
+                  "peak_rate_rad_s": 0.00997151761623656,
+                  "peak_torque_nm": 0.0001000000000000057,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 5.2004000000003075e-05,
+                  "energy_wh": 3.117530864197503e-09,
+                  "saturation_samples": 601
+                },
+                "evaluated_end_s": 230.0,
+                "reason": "wheel momentum/speed boundary reached"
+              },
+              {
+                "departure_s": 190.0,
+                "duration_s": null,
+                "metrics": {
+                  "pointing_error_rad": 0.1278343180152246,
+                  "attitude_error_rad": 0.12783432260752173,
+                  "peak_rate_rad_s": 0.00997151774930165,
+                  "peak_torque_nm": 0.0001000000000000057,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 5.2004000000003075e-05,
+                  "energy_wh": 3.0286419753086254e-09,
+                  "saturation_samples": 401
+                },
+                "evaluated_end_s": 230.0,
+                "reason": "wheel momentum/speed boundary reached"
+              },
+              {
+                "departure_s": 210.0,
+                "duration_s": null,
+                "metrics": {
+                  "pointing_error_rad": 0.11326622894892394,
+                  "attitude_error_rad": 0.11326623050822889,
+                  "peak_rate_rad_s": 0.009346402559997368,
+                  "peak_torque_nm": 0.0001000000000000057,
+                  "peak_momentum_nms": 2e-05,
+                  "peak_power_w": 5.2004000000003075e-05,
+                  "energy_wh": 2.939753086419748e-09,
+                  "saturation_samples": 201
+                },
+                "evaluated_end_s": 230.0,
+                "reason": "wheel momentum/speed boundary reached"
+              }
+            ],
+            "departure_step_s": 20.0,
+            "scope_departure_s": [
+              130.0,
+              210.0
+            ],
+            "omitted_reason": "At least one departure sample infeasible"
+          },
+          {
+            "from_window_id": "window-B",
+            "to_window_id": "window-A",
+            "samples": [],
+            "omitted_reason": "Full departure interval contains no future destination availability"
+          }
+        ],
+        "assumptions": {
+          "entry": "acquired reference attitude/rate, configured wheel momentum reset per independent trial",
+          "cost_scope": "full source-window departure interval; immediate pursuit; acquisition before destination end",
+          "cost_bound": "padded sampled engineering envelope; no continuous-time proof",
+          "tracking": "full-window pass or zero; acquired entry; no hidden partial-start interval",
+          "initial_acquisition": "separate local experiment, uncharged by contract 1.1.0",
+          "baseline": "incremental motor/driver/loss power above initial spin maintenance; electronics excluded",
+          "reference_frames": "IAU 2006/2000A GCRS/ITRS; offline IERS-A; ground vector cubic interpolation <=60s; no orbit-module imports"
+        },
+        "frames": {
+          "sat-validation/target-A": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          },
+          "sat-validation/target-B": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          }
+        }
+      },
+      "goals": {
+        "stare_80s": [
+          {
+            "window_id": "window-A",
+            "passed": false,
+            "exported_tracking_s": 0.0,
+            "tracking_rate_target_pass": true
+          },
+          {
+            "window_id": "window-B",
+            "passed": false,
+            "exported_tracking_s": 0.0,
+            "tracking_rate_target_pass": true
+          }
+        ],
+        "transitions": []
+      }
+    },
+    "sequential": {
+      "request_file": "examples/model_cases/request_sequential.json",
+      "request_sha256": "2c614e4546347e489c5cfaf024fb79e0189a4f4103ff7d2d1151c86fdc88166d",
+      "run_id": "adcs-physical-sequential-v3",
+      "mission_sha256": "44552f79ee550d8ce9a5661ae5a34466c93c3a255232ab60c40b8c6ff1ad76b6",
+      "parameters": {
+        "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+        "earth_rotation_model": "iau2006_2000a",
+        "frame_interpolation_step_s": 60.0,
+        "inertia_diagonal_kg_m2": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "wheel_axes_body": [
+          [
+            0.5773502691896258,
+            0.5773502691896258,
+            0.5773502691896258
+          ],
+          [
+            0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ]
+        ],
+        "wheel_inertia_kg_m2": 0.0001,
+        "wheel_torque_limit_nm": 0.05,
+        "wheel_momentum_limit_nms": 0.4,
+        "wheel_speed_limit_rad_s": 6000,
+        "initial_quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "initial_body_rate_rad_s": [
+          0,
+          0,
+          0
+        ],
+        "initial_wheel_momentum_nms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "kp_nm_rad": [
+          0.5,
+          0.625,
+          0.75
+        ],
+        "kd_nms_rad": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "controller_mode": "full_ff",
+        "integration_step_s": 0.1,
+        "motor_efficiency": 0.8,
+        "torque_loss_w_per_nm2": 50.0,
+        "speed_loss_w_per_rad_s2": 1e-07,
+        "pointing_tolerance_rad": 0.001,
+        "rate_tolerance_rad_s": 0.0005,
+        "settling_hold_s": 2.0,
+        "transition_max_s": 60.0,
+        "transition_sample_step_s": 20.0,
+        "cost_safety_factor": 1.15,
+        "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+      },
+      "provenance": [
+        {
+          "name": "ephemeris",
+          "artifact_type": "ephemeris",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+          "sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+          "source_kind": "synthetic"
+        },
+        {
+          "name": "observation_windows",
+          "artifact_type": "observation_windows",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_sequential.csv",
+          "sha256": "61fb398a0b55d0f7abe205146a765dc7b245433cf88b58d50c84421f89f3573b",
+          "source_kind": "synthetic"
+        }
+      ],
+      "outputs": {
+        "maneuver_estimates": [
+          {
+            "transition_id": "sat-validation:window-A->window-B",
+            "satellite_id": "sat-validation",
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "reference_time_s": 140.0,
+            "duration_s": 18.154999999999987,
+            "energy_wh": 0.047370442781907295,
+            "peak_torque_nm": 0.02824674735638352,
+            "peak_momentum_nms": 0.02189400261757417
+          }
+        ],
+        "tracking_capability": [
+          {
+            "window_id": "window-A",
+            "max_tracking_s": 80.0,
+            "pointing_error_rad": 9.02526862102612e-08,
+            "peak_rate_rad_s": 0.011564377383602796,
+            "peak_torque_nm": 5.822705361921547e-05,
+            "peak_momentum_nms": 0.0034541087003607334
+          },
+          {
+            "window_id": "window-B",
+            "max_tracking_s": 80.0,
+            "pointing_error_rad": 9.333295690234422e-08,
+            "peak_rate_rad_s": 0.011520016332897754,
+            "peak_torque_nm": 5.8173574673069365e-05,
+            "peak_momentum_nms": 0.0037728120772778937
+          }
+        ]
+      },
+      "diagnostics": {
+        "tracking": [
+          {
+            "window_id": "window-A",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 7.848059670457497e-08,
+              "attitude_error_rad": 7.848060402149164e-08,
+              "peak_rate_rad_s": 0.01005598033356765,
+              "peak_torque_nm": 5.063222053844824e-05,
+              "peak_momentum_nms": 0.003003572782922377,
+              "peak_power_w": 0.004789624983869385,
+              "energy_wh": 6.615479310889399e-05,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 100.0,
+                "metrics": {
+                  "pointing_error_rad": 7.848059670457497e-08,
+                  "attitude_error_rad": 7.848060402149164e-08,
+                  "peak_rate_rad_s": 0.010055980328052924,
+                  "peak_torque_nm": 5.0626549622184576e-05,
+                  "peak_momentum_nms": 0.003003572782922377,
+                  "peak_power_w": 0.004789624983869385,
+                  "energy_wh": 6.615479310889399e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 120.0,
+                "metrics": {
+                  "pointing_error_rad": 6.861441916852644e-08,
+                  "attitude_error_rad": 6.861442374438729e-08,
+                  "peak_rate_rad_s": 0.01005598032805286,
+                  "peak_torque_nm": 5.063222053844824e-05,
+                  "peak_momentum_nms": 0.0020113603387348264,
+                  "peak_power_w": 0.0027349887848505533,
+                  "energy_wh": 2.9304781846252236e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 140.0,
+                "metrics": {
+                  "pointing_error_rad": 4.195839331358448e-08,
+                  "attitude_error_rad": 4.1958393724926485e-08,
+                  "peak_rate_rad_s": 0.010055980328054014,
+                  "peak_torque_nm": 4.518261508831105e-05,
+                  "peak_momentum_nms": 0.0010349134746778033,
+                  "peak_power_w": 0.0010545116438659351,
+                  "energy_wh": 7.646149194739351e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 160.0,
+                "metrics": {
+                  "pointing_error_rad": 2.5909486145476992e-08,
+                  "attitude_error_rad": 2.5909512181541946e-08,
+                  "peak_rate_rad_s": 0.01005598033356765,
+                  "peak_torque_nm": 2.7511804636868624e-05,
+                  "peak_momentum_nms": 0.0002862062096214077,
+                  "peak_power_w": 0.0001585495255213682,
+                  "energy_wh": 5.737619879249515e-07,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          },
+          {
+            "window_id": "window-B",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 8.11590929585602e-08,
+              "attitude_error_rad": 8.115909354192105e-08,
+              "peak_rate_rad_s": 0.010017405506867612,
+              "peak_torque_nm": 5.0585717107016845e-05,
+              "peak_momentum_nms": 0.0032807061541546903,
+              "peak_power_w": 0.007903807135279502,
+              "energy_wh": 7.738802838300776e-05,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 200.0,
+                "metrics": {
+                  "pointing_error_rad": 8.11590929585602e-08,
+                  "attitude_error_rad": 8.115909354192105e-08,
+                  "peak_rate_rad_s": 0.010017405506867612,
+                  "peak_torque_nm": 5.057688082758818e-05,
+                  "peak_momentum_nms": 0.0032807061541546903,
+                  "peak_power_w": 0.007903807135279502,
+                  "energy_wh": 7.738802838300776e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 220.0,
+                "metrics": {
+                  "pointing_error_rad": 8.112749889850788e-08,
+                  "attitude_error_rad": 8.112749948975132e-08,
+                  "peak_rate_rad_s": 0.009483370781839027,
+                  "peak_torque_nm": 5.058224098264264e-05,
+                  "peak_momentum_nms": 0.002818050330411459,
+                  "peak_power_w": 0.006737032544390632,
+                  "energy_wh": 5.6812733777980256e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 240.0,
+                "metrics": {
+                  "pointing_error_rad": 7.759283689469067e-08,
+                  "attitude_error_rad": 7.759283709728577e-08,
+                  "peak_rate_rad_s": 0.008499737609423352,
+                  "peak_torque_nm": 5.0585717107016845e-05,
+                  "peak_momentum_nms": 0.0019657609830782364,
+                  "peak_power_w": 0.004632746970283749,
+                  "energy_wh": 2.7400035477278818e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 260.0,
+                "metrics": {
+                  "pointing_error_rad": 6.747608556797287e-08,
+                  "attitude_error_rad": 6.747608558464099e-08,
+                  "peak_rate_rad_s": 0.007345267778210993,
+                  "peak_torque_nm": 5.026794509355974e-05,
+                  "peak_momentum_nms": 0.0009654708905746169,
+                  "peak_power_w": 0.0022370416454237816,
+                  "energy_wh": 6.5410666322965945e-06,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          }
+        ],
+        "transitions": [
+          {
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "samples": [
+              {
+                "departure_s": 100.0,
+                "duration_s": 14.5,
+                "metrics": {
+                  "pointing_error_rad": 0.06867048071004794,
+                  "attitude_error_rad": 0.06867048333871612,
+                  "peak_rate_rad_s": 0.00662725587953024,
+                  "peak_torque_nm": 0.014724785254660892,
+                  "peak_momentum_nms": 0.01150443161925797,
+                  "peak_power_w": 2.9452962213877134,
+                  "energy_wh": 0.0009224979801109579,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 160.0
+              },
+              {
+                "departure_s": 120.0,
+                "duration_s": 14.900000000000006,
+                "metrics": {
+                  "pointing_error_rad": 0.08342901966130081,
+                  "attitude_error_rad": 0.08342902280245074,
+                  "peak_rate_rad_s": 0.008251941006491513,
+                  "peak_torque_nm": 0.017815787988601343,
+                  "peak_momentum_nms": 0.01390741552364661,
+                  "peak_power_w": 4.3128972047102865,
+                  "energy_wh": 0.0013493972332262775,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 180.0
+              },
+              {
+                "departure_s": 140.0,
+                "duration_s": 15.300000000000011,
+                "metrics": {
+                  "pointing_error_rad": 0.09868006025891815,
+                  "attitude_error_rad": 0.09868006374667602,
+                  "peak_rate_rad_s": 0.009894470317065168,
+                  "peak_torque_nm": 0.020925028195328585,
+                  "peak_momentum_nms": 0.016308807659806034,
+                  "peak_power_w": 5.947164789594042,
+                  "energy_wh": 0.0018570699166618318,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 200.0
+              },
+              {
+                "departure_s": 160.0,
+                "duration_s": 15.599999999999994,
+                "metrics": {
+                  "pointing_error_rad": 0.11162764834313749,
+                  "attitude_error_rad": 0.11162765179204813,
+                  "peak_rate_rad_s": 0.011227309272576088,
+                  "peak_torque_nm": 0.023424233631459897,
+                  "peak_momentum_nms": 0.018212558038313308,
+                  "peak_power_w": 7.443338273041621,
+                  "energy_wh": 0.0023172771560507795,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 220.0
+              },
+              {
+                "departure_s": 180.0,
+                "duration_s": 15.699999999999989,
+                "metrics": {
+                  "pointing_error_rad": 0.11861501958749929,
+                  "attitude_error_rad": 0.1186150224930715,
+                  "peak_rate_rad_s": 0.011852278337499206,
+                  "peak_torque_nm": 0.024562389005550887,
+                  "peak_momentum_nms": 0.01903826314571667,
+                  "peak_power_w": 8.168002299755315,
+                  "energy_wh": 0.002533060422821622,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 240.0
+              }
+            ],
+            "departure_step_s": 20.0,
+            "scope_departure_s": [
+              100.0,
+              180.0
+            ],
+            "exported": true
+          },
+          {
+            "from_window_id": "window-B",
+            "to_window_id": "window-A",
+            "samples": [],
+            "omitted_reason": "Full departure interval contains no future destination availability"
+          }
+        ],
+        "assumptions": {
+          "entry": "acquired reference attitude/rate, configured wheel momentum reset per independent trial",
+          "cost_scope": "full source-window departure interval; immediate pursuit; acquisition before destination end",
+          "cost_bound": "padded sampled engineering envelope; no continuous-time proof",
+          "tracking": "full-window pass or zero; acquired entry; no hidden partial-start interval",
+          "initial_acquisition": "separate local experiment, uncharged by contract 1.1.0",
+          "baseline": "incremental motor/driver/loss power above initial spin maintenance; electronics excluded",
+          "reference_frames": "IAU 2006/2000A GCRS/ITRS; offline IERS-A; ground vector cubic interpolation <=60s; no orbit-module imports"
+        },
+        "frames": {
+          "sat-validation/target-A": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          },
+          "sat-validation/target-B": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          }
+        }
+      },
+      "goals": {
+        "stare_80s": [
+          {
+            "window_id": "window-A",
+            "passed": true,
+            "exported_tracking_s": 80.0,
+            "tracking_rate_target_pass": true
+          },
+          {
+            "window_id": "window-B",
+            "passed": true,
+            "exported_tracking_s": 80.0,
+            "tracking_rate_target_pass": true
+          }
+        ],
+        "transitions": [
+          {
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "duration_s": 18.154999999999987,
+            "within_20s": true,
+            "within_15_to_20s": true
+          }
+        ]
+      }
+    },
+    "short_windows": {
+      "request_file": "examples/model_cases/request_short_windows.json",
+      "request_sha256": "debb45c48c318fb87092a81cc8528c9accec01b71b52bed1bb54271f56663863",
+      "run_id": "adcs-physical-short_windows-v3",
+      "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+      "parameters": {
+        "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+        "earth_rotation_model": "iau2006_2000a",
+        "frame_interpolation_step_s": 60.0,
+        "inertia_diagonal_kg_m2": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "wheel_axes_body": [
+          [
+            0.5773502691896258,
+            0.5773502691896258,
+            0.5773502691896258
+          ],
+          [
+            0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ]
+        ],
+        "wheel_inertia_kg_m2": 0.0001,
+        "wheel_torque_limit_nm": 0.05,
+        "wheel_momentum_limit_nms": 0.4,
+        "wheel_speed_limit_rad_s": 6000,
+        "initial_quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "initial_body_rate_rad_s": [
+          0,
+          0,
+          0
+        ],
+        "initial_wheel_momentum_nms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "kp_nm_rad": [
+          0.5,
+          0.625,
+          0.75
+        ],
+        "kd_nms_rad": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "controller_mode": "full_ff",
+        "integration_step_s": 0.1,
+        "motor_efficiency": 0.8,
+        "torque_loss_w_per_nm2": 50.0,
+        "speed_loss_w_per_rad_s2": 1e-07,
+        "pointing_tolerance_rad": 0.001,
+        "rate_tolerance_rad_s": 0.0005,
+        "settling_hold_s": 2.0,
+        "transition_max_s": 60.0,
+        "transition_sample_step_s": 20.0,
+        "cost_safety_factor": 1.15,
+        "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+      },
+      "provenance": [
+        {
+          "name": "ephemeris",
+          "artifact_type": "ephemeris",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+          "sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+          "source_kind": "synthetic"
+        },
+        {
+          "name": "observation_windows",
+          "artifact_type": "observation_windows",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_short_windows.csv",
+          "sha256": "3092bcb45c3278209ac0161027af68dd468bc66e792b60def1272393690b99bc",
+          "source_kind": "synthetic"
+        }
+      ],
+      "outputs": {
+        "maneuver_estimates": [],
+        "tracking_capability": [
+          {
+            "window_id": "window-A",
+            "max_tracking_s": 2.0,
+            "pointing_error_rad": 1.1297151709147635e-08,
+            "peak_rate_rad_s": 0.011555561165674437,
+            "peak_torque_nm": 8.447612106555847e-06,
+            "peak_momentum_nms": 1.3706295586275644e-05
+          },
+          {
+            "window_id": "window-B",
+            "max_tracking_s": 2.0,
+            "pointing_error_rad": 1.6611391323383442e-09,
+            "peak_rate_rad_s": 0.011311333280112797,
+            "peak_torque_nm": 2.919089373839977e-05,
+            "peak_momentum_nms": 5.565172609368415e-05
+          }
+        ]
+      },
+      "diagnostics": {
+        "tracking": [
+          {
+            "window_id": "window-A",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 9.82361018186751e-09,
+              "attitude_error_rad": 9.823616961102911e-09,
+              "peak_rate_rad_s": 0.010048314057108206,
+              "peak_torque_nm": 7.34574965787465e-06,
+              "peak_momentum_nms": 1.1918517901109256e-05,
+              "peak_power_w": 2.6554732406726273e-06,
+              "energy_wh": 9.675081678281736e-10,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 175.0,
+                "metrics": {
+                  "pointing_error_rad": 9.82361018186751e-09,
+                  "attitude_error_rad": 9.823616961102911e-09,
+                  "peak_rate_rad_s": 0.010048314057108206,
+                  "peak_torque_nm": 7.34574965787465e-06,
+                  "peak_momentum_nms": 1.1918517901109256e-05,
+                  "peak_power_w": 2.6554732406726273e-06,
+                  "energy_wh": 9.675081678281736e-10,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          },
+          {
+            "window_id": "window-B",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 1.444468810728995e-09,
+              "attitude_error_rad": 1.4444710011374678e-09,
+              "peak_rate_rad_s": 0.009835941982706781,
+              "peak_torque_nm": 2.538338585947806e-05,
+              "peak_momentum_nms": 4.8392805298855784e-05,
+              "peak_power_w": 5.567681710670706e-05,
+              "energy_wh": 1.6298454356023764e-08,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 175.0,
+                "metrics": {
+                  "pointing_error_rad": 1.444468810728995e-09,
+                  "attitude_error_rad": 1.4444710011374678e-09,
+                  "peak_rate_rad_s": 0.009835941982706781,
+                  "peak_torque_nm": 2.538338585947806e-05,
+                  "peak_momentum_nms": 4.8392805298855784e-05,
+                  "peak_power_w": 5.567681710670706e-05,
+                  "energy_wh": 1.6298454356023764e-08,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          }
+        ],
+        "transitions": [
+          {
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "samples": [],
+            "omitted_reason": "Full departure interval contains no future destination availability"
+          },
+          {
+            "from_window_id": "window-B",
+            "to_window_id": "window-A",
+            "samples": [],
+            "omitted_reason": "Full departure interval contains no future destination availability"
+          }
+        ],
+        "assumptions": {
+          "entry": "acquired reference attitude/rate, configured wheel momentum reset per independent trial",
+          "cost_scope": "full source-window departure interval; immediate pursuit; acquisition before destination end",
+          "cost_bound": "padded sampled engineering envelope; no continuous-time proof",
+          "tracking": "full-window pass or zero; acquired entry; no hidden partial-start interval",
+          "initial_acquisition": "separate local experiment, uncharged by contract 1.1.0",
+          "baseline": "incremental motor/driver/loss power above initial spin maintenance; electronics excluded",
+          "reference_frames": "IAU 2006/2000A GCRS/ITRS; offline IERS-A; ground vector cubic interpolation <=60s; no orbit-module imports"
+        },
+        "frames": {
+          "sat-validation/target-A": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          },
+          "sat-validation/target-B": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          }
+        }
+      },
+      "goals": {
+        "stare_80s": [
+          {
+            "window_id": "window-A",
+            "passed": false,
+            "exported_tracking_s": 2.0,
+            "tracking_rate_target_pass": true
+          },
+          {
+            "window_id": "window-B",
+            "passed": false,
+            "exported_tracking_s": 2.0,
+            "tracking_rate_target_pass": true
+          }
+        ],
+        "transitions": []
+      }
+    },
+    "slow_gains": {
+      "request_file": "examples/model_cases/request_slow_gains.json",
+      "request_sha256": "0a68b252f9ab78f9a0c39daa87c7a9b0300c28992a5a8f3f8fadac9f44bda0bd",
+      "run_id": "adcs-physical-slow_gains-v3",
+      "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+      "parameters": {
+        "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+        "earth_rotation_model": "iau2006_2000a",
+        "frame_interpolation_step_s": 60.0,
+        "inertia_diagonal_kg_m2": [
+          2.0,
+          2.5,
+          3.0
+        ],
+        "wheel_axes_body": [
+          [
+            0.5773502691896258,
+            0.5773502691896258,
+            0.5773502691896258
+          ],
+          [
+            0.5773502691896258,
+            -0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            0.5773502691896258,
+            -0.5773502691896258
+          ],
+          [
+            -0.5773502691896258,
+            -0.5773502691896258,
+            0.5773502691896258
+          ]
+        ],
+        "wheel_inertia_kg_m2": 0.0001,
+        "wheel_torque_limit_nm": 0.05,
+        "wheel_momentum_limit_nms": 0.4,
+        "wheel_speed_limit_rad_s": 6000,
+        "initial_quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "initial_body_rate_rad_s": [
+          0,
+          0,
+          0
+        ],
+        "initial_wheel_momentum_nms": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "kp_nm_rad": 0.6,
+        "kd_nms_rad": 2.8,
+        "controller_mode": "full_ff",
+        "integration_step_s": 0.1,
+        "motor_efficiency": 0.8,
+        "torque_loss_w_per_nm2": 50.0,
+        "speed_loss_w_per_rad_s2": 1e-07,
+        "pointing_tolerance_rad": 0.001,
+        "rate_tolerance_rad_s": 0.0005,
+        "settling_hold_s": 2.0,
+        "transition_max_s": 60.0,
+        "transition_sample_step_s": 20.0,
+        "cost_safety_factor": 1.15,
+        "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+      },
+      "provenance": [
+        {
+          "name": "ephemeris",
+          "artifact_type": "ephemeris",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+          "sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+          "source_kind": "synthetic"
+        },
+        {
+          "name": "observation_windows",
+          "artifact_type": "observation_windows",
+          "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_slow_gains.csv",
+          "sha256": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+          "source_kind": "synthetic"
+        }
+      ],
+      "outputs": {
+        "maneuver_estimates": [],
+        "tracking_capability": [
+          {
+            "window_id": "window-A",
+            "max_tracking_s": 80.0,
+            "pointing_error_rad": 9.173257892243437e-08,
+            "peak_rate_rad_s": 0.01156437727854507,
+            "peak_torque_nm": 5.6668850053810545e-05,
+            "peak_momentum_nms": 0.0017363210342645468
+          },
+          {
+            "window_id": "window-B",
+            "max_tracking_s": 80.0,
+            "pointing_error_rad": 9.600165774070124e-08,
+            "peak_rate_rad_s": 0.011564375696365292,
+            "peak_torque_nm": 5.382943433706716e-05,
+            "peak_momentum_nms": 0.0013611855505444765
+          }
+        ]
+      },
+      "diagnostics": {
+        "tracking": [
+          {
+            "window_id": "window-A",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 7.976745993255163e-08,
+              "attitude_error_rad": 7.976747713889306e-08,
+              "peak_rate_rad_s": 0.010055980242213105,
+              "peak_torque_nm": 4.9277260916357e-05,
+              "peak_momentum_nms": 0.0015098443776213452,
+              "peak_power_w": 0.001818519449544209,
+              "energy_wh": 1.6969606816945277e-05,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 130.0,
+                "metrics": {
+                  "pointing_error_rad": 7.976745100338733e-08,
+                  "attitude_error_rad": 7.97674687018481e-08,
+                  "peak_rate_rad_s": 0.010055980236828079,
+                  "peak_torque_nm": 4.9277260916357e-05,
+                  "peak_momentum_nms": 0.0015098443776213452,
+                  "peak_power_w": 0.001818519449544209,
+                  "energy_wh": 1.6969606816945277e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 150.0,
+                "metrics": {
+                  "pointing_error_rad": 7.976745993255163e-08,
+                  "attitude_error_rad": 7.976747713889306e-08,
+                  "peak_rate_rad_s": 0.010055980242213105,
+                  "peak_torque_nm": 3.7934569093851104e-05,
+                  "peak_momentum_nms": 0.0006162607104800926,
+                  "peak_power_w": 0.0004940132190401748,
+                  "energy_wh": 2.7555441226972994e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 170.0,
+                "metrics": {
+                  "pointing_error_rad": 7.976733074556462e-08,
+                  "attitude_error_rad": 7.976734756113012e-08,
+                  "peak_rate_rad_s": 0.010055980147685656,
+                  "peak_torque_nm": 3.7921211671415115e-05,
+                  "peak_momentum_nms": 0.0005442427856611469,
+                  "peak_power_w": 0.001036735032391556,
+                  "energy_wh": 2.091485470980272e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 190.0,
+                "metrics": {
+                  "pointing_error_rad": 7.94326761588424e-08,
+                  "attitude_error_rad": 7.943269285294966e-08,
+                  "peak_rate_rad_s": 0.00997151774930165,
+                  "peak_torque_nm": 3.793003713674636e-05,
+                  "peak_momentum_nms": 0.0005429456567022666,
+                  "peak_power_w": 0.0010367326152478594,
+                  "energy_wh": 2.0535928839469314e-06,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          },
+          {
+            "window_id": "window-B",
+            "full_window_pass": true,
+            "geometry_pass": true,
+            "metrics": {
+              "pointing_error_rad": 8.347970238321848e-08,
+              "attitude_error_rad": 8.347970337305377e-08,
+              "peak_rate_rad_s": 0.010055978866404603,
+              "peak_torque_nm": 4.6808203771362756e-05,
+              "peak_momentum_nms": 0.0011836396091691101,
+              "peak_power_w": 0.0019290649638607515,
+              "energy_wh": 1.039218554062421e-05,
+              "saturation_samples": 0
+            },
+            "entry_samples": [
+              {
+                "start_s": 150.0,
+                "metrics": {
+                  "pointing_error_rad": 8.34796970907448e-08,
+                  "attitude_error_rad": 8.347969809655266e-08,
+                  "peak_rate_rad_s": 0.010055978845413458,
+                  "peak_torque_nm": 4.6808203771362756e-05,
+                  "peak_momentum_nms": 0.0011836396091691101,
+                  "peak_power_w": 0.0012831940849857219,
+                  "energy_wh": 1.039218554062421e-05,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 170.0,
+                "metrics": {
+                  "pointing_error_rad": 8.347970238321848e-08,
+                  "attitude_error_rad": 8.347970337305377e-08,
+                  "peak_rate_rad_s": 0.010055978866404603,
+                  "peak_torque_nm": 4.311171225079413e-05,
+                  "peak_momentum_nms": 0.000509510476373495,
+                  "peak_power_w": 0.001104812217439347,
+                  "energy_wh": 2.8502928383180627e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 190.0,
+                "metrics": {
+                  "pointing_error_rad": 8.34790040060959e-08,
+                  "attitude_error_rad": 8.347900500504737e-08,
+                  "peak_rate_rad_s": 0.010055975999268149,
+                  "peak_torque_nm": 4.3117333418162295e-05,
+                  "peak_momentum_nms": 0.0008816932135830203,
+                  "peak_power_w": 0.0019290649638607515,
+                  "energy_wh": 5.454476659772766e-06,
+                  "saturation_samples": 0
+                }
+              },
+              {
+                "start_s": 210.0,
+                "metrics": {
+                  "pointing_error_rad": 8.306541154755883e-08,
+                  "attitude_error_rad": 8.306541257832078e-08,
+                  "peak_rate_rad_s": 0.009822995672928022,
+                  "peak_torque_nm": 4.312365792285535e-05,
+                  "peak_momentum_nms": 0.0006872647497092498,
+                  "peak_power_w": 0.0014989922438430178,
+                  "energy_wh": 3.3064584201080085e-06,
+                  "saturation_samples": 0
+                }
+              }
+            ],
+            "tracking_rate_target_pass": true,
+            "reason": null
+          }
+        ],
+        "transitions": [
+          {
+            "from_window_id": "window-A",
+            "to_window_id": "window-B",
+            "samples": [
+              {
+                "departure_s": 130.0,
+                "duration_s": 20.19999999999999,
+                "metrics": {
+                  "pointing_error_rad": 0.09113376500000724,
+                  "attitude_error_rad": 0.09113376834871124,
+                  "peak_rate_rad_s": 0.008549267089814478,
+                  "peak_torque_nm": 0.02290348478430433,
+                  "peak_momentum_nms": 0.01402239410831353,
+                  "peak_power_w": 5.532211024117138,
+                  "energy_wh": 0.0013752730243982744,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 190.0
+              },
+              {
+                "departure_s": 150.0,
+                "duration_s": 20.69999999999999,
+                "metrics": {
+                  "pointing_error_rad": 0.10566757051476898,
+                  "attitude_error_rad": 0.10566757404379828,
+                  "peak_rate_rad_s": 0.009486720165598757,
+                  "peak_torque_nm": 0.026288210897416384,
+                  "peak_momentum_nms": 0.016067467932408645,
+                  "peak_power_w": 7.286041018559002,
+                  "energy_wh": 0.0018065722361461055,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 210.0
+              },
+              {
+                "departure_s": 170.0,
+                "duration_s": 21.099999999999994,
+                "metrics": {
+                  "pointing_error_rad": 0.11608012633239757,
+                  "attitude_error_rad": 0.11608012957001586,
+                  "peak_rate_rad_s": 0.010010130668793436,
+                  "peak_torque_nm": 0.028473482172129413,
+                  "peak_momentum_nms": 0.01736261403239828,
+                  "peak_power_w": 8.540929144821224,
+                  "energy_wh": 0.0021103690031296263,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 230.0
+              },
+              {
+                "departure_s": 190.0,
+                "duration_s": 21.099999999999994,
+                "metrics": {
+                  "pointing_error_rad": 0.1189785092941099,
+                  "attitude_error_rad": 0.11897851177828879,
+                  "peak_rate_rad_s": 0.010121478420332479,
+                  "peak_torque_nm": 0.028705872273526636,
+                  "peak_momentum_nms": 0.017457436537899704,
+                  "peak_power_w": 8.670676160705831,
+                  "energy_wh": 0.00213393629585607,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 230.0
+              },
+              {
+                "departure_s": 210.0,
+                "duration_s": null,
+                "metrics": {
+                  "pointing_error_rad": 0.11326622894892394,
+                  "attitude_error_rad": 0.11326623050822889,
+                  "peak_rate_rad_s": 0.00943112239750716,
+                  "peak_torque_nm": 0.02689505373817236,
+                  "peak_momentum_nms": 0.016314779773073995,
+                  "peak_power_w": 7.601156037042868,
+                  "energy_wh": 0.0018636562953598477,
+                  "saturation_samples": 0
+                },
+                "evaluated_end_s": 230.0,
+                "reason": "did not settle before horizon/destination end"
+              }
+            ],
+            "departure_step_s": 20.0,
+            "scope_departure_s": [
+              130.0,
+              210.0
+            ],
+            "omitted_reason": "At least one departure sample infeasible"
+          },
+          {
+            "from_window_id": "window-B",
+            "to_window_id": "window-A",
+            "samples": [],
+            "omitted_reason": "Full departure interval contains no future destination availability"
+          }
+        ],
+        "assumptions": {
+          "entry": "acquired reference attitude/rate, configured wheel momentum reset per independent trial",
+          "cost_scope": "full source-window departure interval; immediate pursuit; acquisition before destination end",
+          "cost_bound": "padded sampled engineering envelope; no continuous-time proof",
+          "tracking": "full-window pass or zero; acquired entry; no hidden partial-start interval",
+          "initial_acquisition": "separate local experiment, uncharged by contract 1.1.0",
+          "baseline": "incremental motor/driver/loss power above initial spin maintenance; electronics excluded",
+          "reference_frames": "IAU 2006/2000A GCRS/ITRS; offline IERS-A; ground vector cubic interpolation <=60s; no orbit-module imports"
+        },
+        "frames": {
+          "sat-validation/target-A": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          },
+          "sat-validation/target-B": {
+            "earth_rotation_model": "iau2006_2000a",
+            "frame_model": "ERFA c2t06a: IAU 2006 precession/2000A nutation, UT1 rotation, xp/yp polar motion",
+            "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation",
+            "iers_table": "IERS_Auto",
+            "iers_mjd_range": [
+              41684.0,
+              61351.0
+            ],
+            "iers_status_codes_used": [
+              0
+            ],
+            "eop_endpoint_approximation_used": false,
+            "eop_policy": "Offline bundled IERS-A; outside range nearest UT1-UTC/xp/yp endpoint; not precision EOP",
+            "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+            "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+            "astropy": "7.1.1",
+            "pyerfa": "2.0.1.5",
+            "astropy_iers_data": "0.2025.11.10.0.38.31",
+            "ground": "ITRS WGS84 ellipsoidal location; no terrain or refraction; IAU model without observed dX/dY"
+          }
+        }
+      },
+      "goals": {
+        "stare_80s": [
+          {
+            "window_id": "window-A",
+            "passed": true,
+            "exported_tracking_s": 80.0,
+            "tracking_rate_target_pass": true
+          },
+          {
+            "window_id": "window-B",
+            "passed": true,
+            "exported_tracking_s": 80.0,
+            "tracking_rate_target_pass": true
+          }
+        ],
+        "transitions": []
+      }
+    }
+  },
+  "feedforward_comparison": {
+    "pd": {
+      "duration_s": 80.0,
+      "energy_wh": 0.0002134506569954071,
+      "pointing_error_rad": 0.040202864704438956,
+      "attitude_error_rad": 0.04020286744458055,
+      "peak_rate_rad_s": 0.01004918773745765,
+      "peak_torque_nm": 0.006844024405194949,
+      "peak_momentum_nms": 0.005289980040680397,
+      "peak_speed_rad_s": 52.89980040680397,
+      "peak_power_w": 0.6370075377679933,
+      "peak_rate_error_rad_s": 0.0062175619436172,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 2.0631153315334885e-18,
+      "quaternion_norm_error": 2.220446049250313e-16,
+      "full_window_attitude_tolerance_pass": false
+    },
+    "rate_ff": {
+      "duration_s": 80.0,
+      "energy_wh": 1.7100377283262004e-05,
+      "pointing_error_rad": 0.00020891554617459476,
+      "attitude_error_rad": 0.00020891556099928202,
+      "peak_rate_rad_s": 0.010062711203167821,
+      "peak_torque_nm": 5.490730276182866e-05,
+      "peak_momentum_nms": 0.0015156811163859103,
+      "peak_speed_rad_s": 15.156811163859102,
+      "peak_power_w": 0.0018318554869497074,
+      "peak_rate_error_rad_s": 4.142623239413897e-05,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 2.818087218478648e-20,
+      "quaternion_norm_error": 2.220446049250313e-16,
+      "full_window_attitude_tolerance_pass": true
+    },
+    "full_ff": {
+      "duration_s": 80.0,
+      "energy_wh": 1.6969608538193252e-05,
+      "pointing_error_rad": 7.494335735437881e-08,
+      "attitude_error_rad": 7.494337548121393e-08,
+      "peak_rate_rad_s": 0.010055980328401133,
+      "peak_torque_nm": 4.9274449362401696e-05,
+      "peak_momentum_nms": 0.0015098444561129404,
+      "peak_speed_rad_s": 15.098444561129403,
+      "peak_power_w": 0.0018185200067275347,
+      "peak_rate_error_rad_s": 1.3113583705993007e-08,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 1.8366732328504102e-20,
+      "quaternion_norm_error": 2.220446049250313e-16,
+      "full_window_attitude_tolerance_pass": true
+    }
+  },
+  "static_maneuvers": {
+    "high_inertia_weak_wheels_20s": {
+      "duration_s": 20.0,
+      "energy_wh": 0.03605188924061464,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.016409550897781636,
+      "peak_torque_nm": 0.01,
+      "peak_momentum_nms": 0.07105543971086319,
+      "peak_speed_rad_s": 710.5543971086319,
+      "peak_power_w": 31.505520616248376,
+      "peak_rate_error_rad_s": 0.016409550897781636,
+      "saturation_fraction": 0.31,
+      "saturated": true,
+      "peak_unmet_body_torque_nm": 0.063811106453283,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": null,
+      "transition_20s_goal_pass": false
+    },
+    "high_inertia_weak_wheels_40s": {
+      "duration_s": 40.0,
+      "energy_wh": 0.036500635195375955,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.016409550897781636,
+      "peak_torque_nm": 0.01,
+      "peak_momentum_nms": 0.07105543971086319,
+      "peak_speed_rad_s": 710.5543971086319,
+      "peak_power_w": 31.505520616248376,
+      "peak_rate_error_rad_s": 0.016409550897781636,
+      "saturation_fraction": 0.155,
+      "saturated": true,
+      "peak_unmet_body_torque_nm": 0.063811106453283,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": null,
+      "transition_20s_goal_pass": false
+    },
+    "nominal_20s": {
+      "duration_s": 20.0,
+      "energy_wh": 0.005429514848584108,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.025659899303073257,
+      "peak_torque_nm": 0.035857188747994935,
+      "peak_momentum_nms": 0.027777655818765064,
+      "peak_speed_rad_s": 277.7765581876506,
+      "peak_power_w": 17.518320076667614,
+      "peak_rate_error_rad_s": 0.025659899303073257,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 3.787718332305299e-17,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": 16.1,
+      "transition_20s_goal_pass": true
+    },
+    "nominal_40s": {
+      "duration_s": 40.0,
+      "energy_wh": 0.005429514877704496,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.025659899303073257,
+      "peak_torque_nm": 0.035857188747994935,
+      "peak_momentum_nms": 0.027777655818765064,
+      "peak_speed_rad_s": 277.7765581876506,
+      "peak_power_w": 17.518320076667614,
+      "peak_rate_error_rad_s": 0.025659899303073257,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 3.787718332305299e-17,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": 16.1,
+      "transition_20s_goal_pass": true
+    },
+    "saturated_20s": {
+      "duration_s": 20.0,
+      "energy_wh": 2.9397530864197334e-09,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 1.8475208614068035e-05,
+      "peak_torque_nm": 0.0001,
+      "peak_momentum_nms": 2e-05,
+      "peak_speed_rad_s": 0.2,
+      "peak_power_w": 5.2004000000000006e-05,
+      "peak_rate_error_rad_s": 1.8475208614068035e-05,
+      "saturation_fraction": 1.0,
+      "saturated": true,
+      "peak_unmet_body_torque_nm": 0.08714085890915736,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": null,
+      "transition_20s_goal_pass": false
+    },
+    "saturated_40s": {
+      "duration_s": 40.0,
+      "energy_wh": 3.0286419753085944e-09,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 1.8475208614068035e-05,
+      "peak_torque_nm": 0.0001,
+      "peak_momentum_nms": 2e-05,
+      "peak_speed_rad_s": 0.2,
+      "peak_power_w": 5.2004000000000006e-05,
+      "peak_rate_error_rad_s": 1.8475208614068035e-05,
+      "saturation_fraction": 1.0,
+      "saturated": true,
+      "peak_unmet_body_torque_nm": 0.08714085890915736,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": null,
+      "transition_20s_goal_pass": false
+    },
+    "sequential_20s": {
+      "duration_s": 20.0,
+      "energy_wh": 0.005429514848584108,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.025659899303073257,
+      "peak_torque_nm": 0.035857188747994935,
+      "peak_momentum_nms": 0.027777655818765064,
+      "peak_speed_rad_s": 277.7765581876506,
+      "peak_power_w": 17.518320076667614,
+      "peak_rate_error_rad_s": 0.025659899303073257,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 3.787718332305299e-17,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": 16.1,
+      "transition_20s_goal_pass": true
+    },
+    "sequential_40s": {
+      "duration_s": 40.0,
+      "energy_wh": 0.005429514877704496,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.025659899303073257,
+      "peak_torque_nm": 0.035857188747994935,
+      "peak_momentum_nms": 0.027777655818765064,
+      "peak_speed_rad_s": 277.7765581876506,
+      "peak_power_w": 17.518320076667614,
+      "peak_rate_error_rad_s": 0.025659899303073257,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 3.787718332305299e-17,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": 16.1,
+      "transition_20s_goal_pass": true
+    },
+    "short_windows_20s": {
+      "duration_s": 20.0,
+      "energy_wh": 0.005429514848584108,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.025659899303073257,
+      "peak_torque_nm": 0.035857188747994935,
+      "peak_momentum_nms": 0.027777655818765064,
+      "peak_speed_rad_s": 277.7765581876506,
+      "peak_power_w": 17.518320076667614,
+      "peak_rate_error_rad_s": 0.025659899303073257,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 3.787718332305299e-17,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": 16.1,
+      "transition_20s_goal_pass": true
+    },
+    "short_windows_40s": {
+      "duration_s": 40.0,
+      "energy_wh": 0.005429514877704496,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.025659899303073257,
+      "peak_torque_nm": 0.035857188747994935,
+      "peak_momentum_nms": 0.027777655818765064,
+      "peak_speed_rad_s": 277.7765581876506,
+      "peak_power_w": 17.518320076667614,
+      "peak_rate_error_rad_s": 0.025659899303073257,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 3.787718332305299e-17,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": 16.1,
+      "transition_20s_goal_pass": true
+    },
+    "slow_gains_20s": {
+      "duration_s": 20.0,
+      "energy_wh": 0.004340404419041334,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.022935118335118274,
+      "peak_torque_nm": 0.03420587401462679,
+      "peak_momentum_nms": 0.02482799389626835,
+      "peak_speed_rad_s": 248.2799389626835,
+      "peak_power_w": 14.674432740418588,
+      "peak_rate_error_rad_s": 0.022935118335118274,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 2.3682930829565077e-17,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": null,
+      "transition_20s_goal_pass": false
+    },
+    "slow_gains_40s": {
+      "duration_s": 40.0,
+      "energy_wh": 0.004340405597508519,
+      "pointing_error_rad": 0.13962634015954642,
+      "attitude_error_rad": 0.1396263401595464,
+      "peak_rate_rad_s": 0.022935118335118274,
+      "peak_torque_nm": 0.03420587401462679,
+      "peak_momentum_nms": 0.02482799389626835,
+      "peak_speed_rad_s": 248.2799389626835,
+      "peak_power_w": 14.674432740418588,
+      "peak_rate_error_rad_s": 0.022935118335118274,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 2.3682930829565077e-17,
+      "quaternion_norm_error": 1.1102230246251565e-16,
+      "angle_rad": 0.13962634015954636,
+      "settled_duration_including_hold_s": 20.6,
+      "transition_20s_goal_pass": false
+    }
+  },
+  "step_convergence": [
+    {
+      "integration_step_s": 0.2,
+      "tracking": {
+        "duration_s": 80.0,
+        "energy_wh": 1.6969725347212994e-05,
+        "pointing_error_rad": 7.265935460841783e-08,
+        "attitude_error_rad": 7.265936152483987e-08,
+        "peak_rate_rad_s": 0.010055986639861382,
+        "peak_torque_nm": 4.924526900046299e-05,
+        "peak_momentum_nms": 0.0015098499272813886,
+        "peak_speed_rad_s": 15.098499272813886,
+        "peak_power_w": 0.0018213379701192086,
+        "peak_rate_error_rad_s": 8.574500068854713e-09,
+        "saturation_fraction": 0.0,
+        "saturated": false,
+        "peak_unmet_body_torque_nm": 1.8327321583137414e-20,
+        "quaternion_norm_error": 2.220446049250313e-16
+      },
+      "transition": {
+        "duration_s": 60.0,
+        "energy_wh": 0.002464597155245127,
+        "pointing_error_rad": 0.11608012633275289,
+        "attitude_error_rad": 0.11608012957037121,
+        "peak_rate_rad_s": 0.011618389519521558,
+        "peak_torque_nm": 0.022907852768309502,
+        "peak_momentum_nms": 0.018763054400114734,
+        "peak_speed_rad_s": 187.63054400114734,
+        "peak_power_w": 8.369344382323556,
+        "peak_rate_error_rad_s": 0.02130420776232281,
+        "saturation_fraction": 0.0,
+        "saturated": false,
+        "peak_unmet_body_torque_nm": 2.617261631177116e-18,
+        "quaternion_norm_error": 2.220446049250313e-16
+      },
+      "transition_settle_s": 15.800000000000011,
+      "tracking_final_quaternion_wxyz": [
+        -0.5675324499305695,
+        0.4218426758781424,
+        0.567357768912441,
+        0.4219725549588166
+      ],
+      "transition_final_quaternion_wxyz": [
+        -0.5830660878459704,
+        0.40004055206376804,
+        0.5830709287063448,
+        0.4000372307748763
+      ],
+      "tracking_final_attitude_difference_from_finest_rad": 1.880491947925132e-09,
+      "transition_final_attitude_difference_from_finest_rad": 1.5976426401363843e-08
+    },
+    {
+      "integration_step_s": 0.1,
+      "tracking": {
+        "duration_s": 80.0,
+        "energy_wh": 1.6969608538193252e-05,
+        "pointing_error_rad": 7.494335735437881e-08,
+        "attitude_error_rad": 7.494337548121393e-08,
+        "peak_rate_rad_s": 0.010055980328401133,
+        "peak_torque_nm": 4.9274449362401696e-05,
+        "peak_momentum_nms": 0.0015098444561129404,
+        "peak_speed_rad_s": 15.098444561129403,
+        "peak_power_w": 0.0018185200067275347,
+        "peak_rate_error_rad_s": 1.3113583705993007e-08,
+        "saturation_fraction": 0.0,
+        "saturated": false,
+        "peak_unmet_body_torque_nm": 1.8366732328504102e-20,
+        "quaternion_norm_error": 2.220446049250313e-16
+      },
+      "transition": {
+        "duration_s": 60.0,
+        "energy_wh": 0.002471878305268015,
+        "pointing_error_rad": 0.11608012633275289,
+        "attitude_error_rad": 0.11608012957037121,
+        "peak_rate_rad_s": 0.011649884626784617,
+        "peak_torque_nm": 0.024203537745481025,
+        "peak_momentum_nms": 0.018790426437951667,
+        "peak_speed_rad_s": 187.90426437951666,
+        "peak_power_w": 7.939560861845725,
+        "peak_rate_error_rad_s": 0.0213357029505705,
+        "saturation_fraction": 0.0,
+        "saturated": false,
+        "peak_unmet_body_torque_nm": 8.011483893921783e-18,
+        "quaternion_norm_error": 2.220446049250313e-16
+      },
+      "transition_settle_s": 15.699999999999989,
+      "tracking_final_quaternion_wxyz": [
+        -0.5675324444929234,
+        0.42184268316287227,
+        0.5673577635138504,
+        0.4219725622483022
+      ],
+      "transition_final_quaternion_wxyz": [
+        -0.583066079759859,
+        0.4000405638349256,
+        0.5830709206283309,
+        0.40003724256340856
+      ],
+      "tracking_final_attitude_difference_from_finest_rad": 2.3804100256429965e-08,
+      "transition_final_attitude_difference_from_finest_rad": 2.4429976185132345e-08
+    },
+    {
+      "integration_step_s": 0.05,
+      "tracking": {
+        "duration_s": 80.0,
+        "energy_wh": 1.6969615092126456e-05,
+        "pointing_error_rad": 7.10133936885696e-08,
+        "attitude_error_rad": 7.101339964839344e-08,
+        "peak_rate_rad_s": 0.010055979941124334,
+        "peak_torque_nm": 4.9277494206392345e-05,
+        "peak_momentum_nms": 0.00150984458262409,
+        "peak_speed_rad_s": 15.0984458262409,
+        "peak_power_w": 0.001817107422992547,
+        "peak_rate_error_rad_s": 1.0040583677936142e-08,
+        "saturation_fraction": 0.0,
+        "saturated": false,
+        "peak_unmet_body_torque_nm": 2.0625641605860495e-20,
+        "quaternion_norm_error": 2.220446049250313e-16
+      },
+      "transition": {
+        "duration_s": 60.0,
+        "energy_wh": 0.0024734571600469085,
+        "pointing_error_rad": 0.11608012633275289,
+        "attitude_error_rad": 0.11608012957037121,
+        "peak_rate_rad_s": 0.011656693445085882,
+        "peak_torque_nm": 0.024845417896377744,
+        "peak_momentum_nms": 0.01879634392291147,
+        "peak_speed_rad_s": 187.9634392291147,
+        "peak_power_w": 7.715419396767693,
+        "peak_rate_error_rad_s": 0.021342511786347218,
+        "saturation_fraction": 0.0,
+        "saturated": false,
+        "peak_unmet_body_torque_nm": 8.33903416048656e-18,
+        "quaternion_norm_error": 2.220446049250313e-16
+      },
+      "transition_settle_s": 15.650000000000006,
+      "tracking_final_quaternion_wxyz": [
+        -0.5675324495162709,
+        0.42184267641268636,
+        0.5673577685336333,
+        0.4219725554909694
+      ],
+      "transition_final_quaternion_wxyz": [
+        -0.5830660846452089,
+        0.4000405567147755,
+        0.5830709255159213,
+        0.40003723543920944
+      ],
+      "tracking_final_attitude_difference_from_finest_rad": 5.551115123125783e-17,
+      "transition_final_attitude_difference_from_finest_rad": 0.0
+    }
+  ],
+  "reference_step_convergence": [
+    {
+      "reference_step_s": 0.1,
+      "duration_s": 80.0,
+      "energy_wh": 1.6969608538193252e-05,
+      "pointing_error_rad": 7.494335735437881e-08,
+      "attitude_error_rad": 7.494337548121393e-08,
+      "peak_rate_rad_s": 0.010055980328401133,
+      "peak_torque_nm": 4.9274449362401696e-05,
+      "peak_momentum_nms": 0.0015098444561129404,
+      "peak_speed_rad_s": 15.098444561129403,
+      "peak_power_w": 0.0018185200067275347,
+      "peak_rate_error_rad_s": 1.3113583705993007e-08,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 1.8366732328504102e-20,
+      "quaternion_norm_error": 2.220446049250313e-16
+    },
+    {
+      "reference_step_s": 0.05,
+      "duration_s": 80.0,
+      "energy_wh": 1.696964493694981e-05,
+      "pointing_error_rad": 1.7534440123020066e-08,
+      "attitude_error_rad": 1.753444180587998e-08,
+      "peak_rate_rad_s": 0.010055982589968251,
+      "peak_torque_nm": 4.925948578349793e-05,
+      "peak_momentum_nms": 0.001509846090767941,
+      "peak_speed_rad_s": 15.098460907679408,
+      "peak_power_w": 0.0018185241500875433,
+      "peak_rate_error_rad_s": 2.141339295132047e-09,
+      "saturation_fraction": 0.0,
+      "saturated": false,
+      "peak_unmet_body_torque_nm": 1.7793820835625485e-20,
+      "quaternion_norm_error": 2.220446049250313e-16
+    }
+  ],
+  "departure_step_convergence": {
+    "20.0": {
+      "outputs": [
+        {
+          "transition_id": "sat-validation:window-A->window-B",
+          "satellite_id": "sat-validation",
+          "from_window_id": "window-A",
+          "to_window_id": "window-B",
+          "reference_time_s": 170.0,
+          "duration_s": 18.154999999999987,
+          "energy_wh": 0.04693671976484658,
+          "peak_torque_nm": 0.02813355543109959,
+          "peak_momentum_nms": 0.02177004910963423
+        }
+      ],
+      "transitions": [
+        {
+          "from_window_id": "window-A",
+          "to_window_id": "window-B",
+          "samples": [
+            {
+              "departure_s": 130.0,
+              "duration_s": 15.099999999999994,
+              "metrics": {
+                "pointing_error_rad": 0.09113376500000724,
+                "attitude_error_rad": 0.09113376834871124,
+                "peak_rate_rad_s": 0.009087932718926776,
+                "peak_torque_nm": 0.019400876432114262,
+                "peak_momentum_nms": 0.015134366734314748,
+                "peak_power_w": 5.113924153553636,
+                "energy_wh": 0.0015986514020112745,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 190.0
+            },
+            {
+              "departure_s": 150.0,
+              "duration_s": 15.5,
+              "metrics": {
+                "pointing_error_rad": 0.10566757051476898,
+                "attitude_error_rad": 0.10566757404379828,
+                "peak_rate_rad_s": 0.010625087042896292,
+                "peak_torque_nm": 0.02229933061007376,
+                "peak_momentum_nms": 0.01736072691270569,
+                "peak_power_w": 6.7505075449122165,
+                "energy_wh": 0.002105024292887597,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 210.0
+            },
+            {
+              "departure_s": 170.0,
+              "duration_s": 15.699999999999989,
+              "metrics": {
+                "pointing_error_rad": 0.11608012633239757,
+                "attitude_error_rad": 0.11608012957001586,
+                "peak_rate_rad_s": 0.011649884626601605,
+                "peak_torque_nm": 0.024203537745332012,
+                "peak_momentum_nms": 0.018790426437846605,
+                "peak_power_w": 7.939560861750529,
+                "energy_wh": 0.0024671739744650456,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 230.0
+            },
+            {
+              "departure_s": 190.0,
+              "duration_s": 15.699999999999989,
+              "metrics": {
+                "pointing_error_rad": 0.1189785092941099,
+                "attitude_error_rad": 0.11897851177828879,
+                "peak_rate_rad_s": 0.0118136827010871,
+                "peak_torque_nm": 0.02446396124443443,
+                "peak_momentum_nms": 0.01893047748663846,
+                "peak_power_w": 8.09321620123563,
+                "energy_wh": 0.002504672762076274,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 230.0
+            },
+            {
+              "departure_s": 210.0,
+              "duration_s": 15.599999999999994,
+              "metrics": {
+                "pointing_error_rad": 0.11326622894892394,
+                "attitude_error_rad": 0.11326623050822889,
+                "peak_rate_rad_s": 0.011053431921172368,
+                "peak_torque_nm": 0.022980589305359157,
+                "peak_momentum_nms": 0.01772682324026648,
+                "peak_power_w": 7.124429298958012,
+                "energy_wh": 0.0021962297956006167,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 230.0
+            }
+          ],
+          "departure_step_s": 20.0,
+          "scope_departure_s": [
+            130.0,
+            210.0
+          ],
+          "exported": true
+        },
+        {
+          "from_window_id": "window-B",
+          "to_window_id": "window-A",
+          "samples": [],
+          "omitted_reason": "Full departure interval contains no future destination availability"
+        }
+      ]
+    },
+    "10.0": {
+      "outputs": [
+        {
+          "transition_id": "sat-validation:window-A->window-B",
+          "satellite_id": "sat-validation",
+          "from_window_id": "window-A",
+          "to_window_id": "window-B",
+          "reference_time_s": 170.0,
+          "duration_s": 18.154999999999987,
+          "energy_wh": 0.04737044278477836,
+          "peak_torque_nm": 0.02824674735724558,
+          "peak_momentum_nms": 0.021894002618247473
+        }
+      ],
+      "transitions": [
+        {
+          "from_window_id": "window-A",
+          "to_window_id": "window-B",
+          "samples": [
+            {
+              "departure_s": 130.0,
+              "duration_s": 15.099999999999994,
+              "metrics": {
+                "pointing_error_rad": 0.09113376500000724,
+                "attitude_error_rad": 0.09113376834871124,
+                "peak_rate_rad_s": 0.009087932718926776,
+                "peak_torque_nm": 0.019400876432114262,
+                "peak_momentum_nms": 0.015134366734314748,
+                "peak_power_w": 5.113924153553636,
+                "energy_wh": 0.0015986514020112745,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 190.0
+            },
+            {
+              "departure_s": 140.0,
+              "duration_s": 15.300000000000011,
+              "metrics": {
+                "pointing_error_rad": 0.09868006025536996,
+                "attitude_error_rad": 0.09868006374312788,
+                "peak_rate_rad_s": 0.009894470317914988,
+                "peak_torque_nm": 0.02092502819467648,
+                "peak_momentum_nms": 0.016308807659272846,
+                "peak_power_w": 5.947164789229536,
+                "energy_wh": 0.0018570699165401932,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 200.0
+            },
+            {
+              "departure_s": 150.0,
+              "duration_s": 15.5,
+              "metrics": {
+                "pointing_error_rad": 0.10566757051476898,
+                "attitude_error_rad": 0.10566757404379828,
+                "peak_rate_rad_s": 0.010625087042896292,
+                "peak_torque_nm": 0.02229933061007376,
+                "peak_momentum_nms": 0.01736072691270569,
+                "peak_power_w": 6.7505075449122165,
+                "energy_wh": 0.002105024292887597,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 210.0
+            },
+            {
+              "departure_s": 160.0,
+              "duration_s": 15.599999999999994,
+              "metrics": {
+                "pointing_error_rad": 0.11162764834349638,
+                "attitude_error_rad": 0.11162765179240702,
+                "peak_rate_rad_s": 0.01122730927303089,
+                "peak_torque_nm": 0.023424233631668068,
+                "peak_momentum_nms": 0.01821255803846599,
+                "peak_power_w": 7.443338273174455,
+                "energy_wh": 0.002317277156089749,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 220.0
+            },
+            {
+              "departure_s": 170.0,
+              "duration_s": 15.699999999999989,
+              "metrics": {
+                "pointing_error_rad": 0.11608012633239757,
+                "attitude_error_rad": 0.11608012957001586,
+                "peak_rate_rad_s": 0.011649884626601605,
+                "peak_torque_nm": 0.024203537745332012,
+                "peak_momentum_nms": 0.018790426437846605,
+                "peak_power_w": 7.939560861750529,
+                "energy_wh": 0.0024671739744650456,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 230.0
+            },
+            {
+              "departure_s": 180.0,
+              "duration_s": 15.699999999999989,
+              "metrics": {
+                "pointing_error_rad": 0.1186150195908813,
+                "attitude_error_rad": 0.11861502249645345,
+                "peak_rate_rad_s": 0.01185227833788322,
+                "peak_torque_nm": 0.024562389006300506,
+                "peak_momentum_nms": 0.01903826314630215,
+                "peak_power_w": 8.168002300250368,
+                "energy_wh": 0.00253306042297661,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 230.0
+            },
+            {
+              "departure_s": 190.0,
+              "duration_s": 15.699999999999989,
+              "metrics": {
+                "pointing_error_rad": 0.1189785092941099,
+                "attitude_error_rad": 0.11897851177828879,
+                "peak_rate_rad_s": 0.0118136827010871,
+                "peak_torque_nm": 0.02446396124443443,
+                "peak_momentum_nms": 0.01893047748663846,
+                "peak_power_w": 8.09321620123563,
+                "energy_wh": 0.002504672762076274,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 230.0
+            },
+            {
+              "departure_s": 200.0,
+              "duration_s": 15.699999999999989,
+              "metrics": {
+                "pointing_error_rad": 0.11713295818041393,
+                "attitude_error_rad": 0.11713296019966424,
+                "peak_rate_rad_s": 0.011538118646736373,
+                "peak_torque_nm": 0.023918461131719426,
+                "peak_momentum_nms": 0.01847826623483421,
+                "peak_power_w": 7.726987049651793,
+                "energy_wh": 0.0023864855288684584,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 230.0
+            },
+            {
+              "departure_s": 210.0,
+              "duration_s": 15.599999999999994,
+              "metrics": {
+                "pointing_error_rad": 0.11326622894892394,
+                "attitude_error_rad": 0.11326623050822889,
+                "peak_rate_rad_s": 0.011053431921172368,
+                "peak_torque_nm": 0.022980589305359157,
+                "peak_momentum_nms": 0.01772682324026648,
+                "peak_power_w": 7.124429298958012,
+                "energy_wh": 0.0021962297956006167,
+                "saturation_samples": 0
+              },
+              "evaluated_end_s": 230.0
+            }
+          ],
+          "departure_step_s": 10.0,
+          "scope_departure_s": [
+            130.0,
+            210.0
+          ],
+          "exported": true
+        },
+        {
+          "from_window_id": "window-B",
+          "to_window_id": "window-A",
+          "samples": [],
+          "omitted_reason": "Full departure interval contains no future destination availability"
+        }
+      ]
+    }
+  },
+  "initial_acquisition": {
+    "duration_s": 120.0,
+    "energy_wh": 0.7664819183342905,
+    "pointing_error_rad": 1.5792102241224515,
+    "attitude_error_rad": 2.8426710052247635,
+    "peak_rate_rad_s": 0.2847212590289145,
+    "peak_torque_nm": 0.05,
+    "peak_momentum_nms": 0.39999999940395353,
+    "peak_speed_rad_s": 3999.999994039535,
+    "peak_power_w": 540.6732298171356,
+    "peak_rate_error_rad_s": 0.28707914505193516,
+    "saturation_fraction": 0.14916666666666667,
+    "saturated": true,
+    "peak_unmet_body_torque_nm": 1.1552166575166338,
+    "quaternion_norm_error": 2.220446049250313e-16,
+    "initial_quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial_body_rate_rad_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial_wheel_momentum_nms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "settled_duration_including_hold_s": 33.1,
+    "charged_to_shared_maneuver_energy": false,
+    "statement": "First-target acquisition is not expressible completely by contract1.1.0; excluded from shared pair costs"
+  },
+  "artifact_counts": {
+    "csv_traces": 59,
+    "png_plots": 19
+  }
+}

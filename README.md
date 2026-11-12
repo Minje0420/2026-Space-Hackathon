@@ -4,6 +4,10 @@
 
 각 팀이 분야 폴더 하나를 받아 독립적으로 수정·실행하고, 같은 폴더 이름으로 모아 연결하는 초기 구조다. 각 분야 src/model.py에 실제 모델이 존재한다. 최신 궤도 피드백 수정과 orbit→ADCS·power budget 실제3단계 검증은 [ORBIT_HANDOFF_FEEDBACK.md](docs/ORBIT_HANDOFF_FEEDBACK.md)에 기록했다. 전체6단계 모델 통합·실측·하드웨어 인증은 별도다.
 
+## 발표용 결과와 재현 자료
+
+[분야별 결과 자료](docs/PRESENTATION_RESULTS.md) · [동결 실행본](dist/qualified_observation_v4_final.zip)
+
 ## 바로 실행
 
 Python 3.11 이상을 대상으로 한다. 인터페이스 자체는 추가 패키지 설치 없이 실행된다. 현재 검증 환경은 Windows와 Python 3.13.9이며 macOS/Linux 및 Python 3.11 실행은 아직 직접 확인하지 않았다.

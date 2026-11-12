@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "portable_csv_byte_matches": {
+    "orbit:ephemeris": true,
+    "orbit:observation_windows": true,
+    "adcs:maneuver_estimates": true,
+    "adcs:tracking_capability": true,
+    "power_budget:energy_budget": true,
+    "scheduling:observation_schedule": true,
+    "power_verify:power_timeline": true
+  },
+  "exact_scheduled_replay": "passed",
+  "final_zip": "C:\\SPACE\\methane_project\\dist\\qualified_observation_v4_final.zip",
+  "final_zip_sha256": "b18c3568d69bae627110436f1ad910c4f3af349422f6d1c2af204d6ad0ec16bd",
+  "replayed_and_final_execution_trees_identical": true
+}

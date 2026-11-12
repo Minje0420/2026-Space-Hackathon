@@ -1,0 +1,474 @@
+{
+  "scientific_results": "synthetic model evidence; no hardware or flight certification",
+  "source_files": 721,
+  "artifacts": [
+    {
+      "module": "orbit",
+      "path": "orbit/outputs/studies_20261112_final/comparison_90d.png",
+      "purpose": "500km 설계의 위도별 기회/일·최대공백·80초창과SSO 비교",
+      "caption": "합성 점표적·경도127도·맑음·2025-06-21부터90일·역사 실행",
+      "bytes": 124192,
+      "sha256": "ac0eaf7d507797e1bdd5ad922e491b676e676629a6d353e46fc1b9c6f8dcf539"
+    },
+    {
+      "module": "orbit",
+      "path": "orbit/outputs/studies_20261112_final/access_durations_7d.png",
+      "purpose": "관측창 길이와80초 목표의 관계",
+      "caption": "",
+      "bytes": 56806,
+      "sha256": "b4ec8cf770cf2bae0f51a89e43635909f6c5b3e3c7e1ff08650198989387ad46"
+    },
+    {
+      "module": "orbit",
+      "path": "orbit/outputs/studies_20261112_final/season_phase_sensitivity.png",
+      "purpose": "계절·초기위상에 따른 차이",
+      "caption": "",
+      "bytes": 179851,
+      "sha256": "ae48cae6820a5b0199f287f1913ebe8a1dae237d358bc423aefb40d5a65943fc"
+    },
+    {
+      "module": "adcs",
+      "path": "adcs/outputs/validation_frame_fix_20261112_v4/plots/feedforward_comparison.png",
+      "purpose": "동일이득에서PD/rateFF/fullFF이동표적추적오차비교",
+      "caption": "700km합성명목사례·완전자세정보·획득된진입",
+      "bytes": 108975,
+      "sha256": "9327ae0e778e008be35254fb66c449fc6f2e55ce7b1799d93f49bd2dee5d6d99"
+    },
+    {
+      "module": "adcs",
+      "path": "adcs/outputs/validation_frame_fix_20261112_v4/plots/nominal_transition.png",
+      "purpose": "명목전환의오차감쇠·body각속도·휠토크/운동량",
+      "caption": "",
+      "bytes": 127689,
+      "sha256": "6ed668842a18d2f43751a9eccd21d9580708f1a6751df00ec6fa6a441bea5c53"
+    },
+    {
+      "module": "adcs",
+      "path": "adcs/outputs/validation_frame_fix_20261112_v4/plots/saturated_tracking_window-A.png",
+      "purpose": "휠제약을초과한실패사례를함께제시",
+      "caption": "",
+      "bytes": 106067,
+      "sha256": "d70b6585841b35be4dbaae0a630e7db3f8aa870c96de9ab6ee32c072e31576fc"
+    },
+    {
+      "module": "adcs",
+      "path": "adcs/outputs/validation_frame_fix_20261112_v4/summary.json",
+      "purpose": "6개민감도사례·feedforward·수렴·초기획득숫자",
+      "caption": "",
+      "bytes": 132536,
+      "sha256": "7a4c9e66684761629e9c5d1fdfc5fb0c1ab17573287a6302f4c27ab802360419"
+    },
+    {
+      "module": "power",
+      "path": "power/outputs/proposal_feedback_validation/proposal_verify_sat-model-A.png",
+      "purpose": "제안서 표11 전기부하 검증용4단 그래프; 가시성/ADCS 검증 일정 아님",
+      "caption": "",
+      "bytes": 155654,
+      "sha256": "46e7a7527d2bbd3e0a0c5ff93a90d5021b26120cf6bf4c8d4ccb3d59e21bc290"
+    },
+    {
+      "module": "power",
+      "path": "power/outputs/proposal_feedback_validation/proposal_verify_sat-model-A_trace.csv",
+      "purpose": "위 그래프 원시trace CSV",
+      "caption": "",
+      "bytes": 1321789,
+      "sha256": "71d64f653d8f7269a87c0a756cf66a2a031408a307056259bd5af84a7b61cc01"
+    },
+    {
+      "module": "power",
+      "path": "power/docs/figures/24h_verify_shortage_sat-model-A.png",
+      "purpose": "전력부족 실패 대조",
+      "caption": "",
+      "bytes": 168413,
+      "sha256": "a5fa111c2331abae99e460c4ae3043efdaf70259b6d475a801da456d65c44534"
+    },
+    {
+      "module": "scheduling",
+      "path": "scheduling/outputs/analysis_feedback/comparison.svg",
+      "purpose": "보완 후12합성사례4방법 보상 비교",
+      "caption": "",
+      "bytes": 8391,
+      "sha256": "35f802ffe6b6b8aaddd19771ea7aac2d691827534d9b53d708c2f2f371316353"
+    },
+    {
+      "module": "scheduling",
+      "path": "scheduling/outputs/analysis_feedback/comparison.csv",
+      "purpose": "보상/관측수/지연/위반 CSV",
+      "caption": "",
+      "bytes": 4218,
+      "sha256": "3e6a6b02032b095bcb541f2bb4133cff567273a3095e54f75df443b1fec43ee2"
+    },
+    {
+      "module": "scheduling",
+      "path": "outputs/qualified_design_isolated_v4/qualified_observation_v4_final_report/qualified_schedule.png",
+      "purpose": "650km 변경설계4×105초 실제 일정 그림",
+      "caption": "",
+      "bytes": 54090,
+      "sha256": "586b06a6c2bf8422b5b04a7637aa8898dde5a110c0ff527a6510300a906489c6"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_rotated_ellipse/analysis/panels.svg",
+      "purpose": "새 회전 타원 성공: 입력/정답/예측/오류 4패널; F1=1",
+      "caption": "",
+      "bytes": 1014005,
+      "sha256": "1d6e3dcb4af6f133743ce3f722e3b0de8e93b8e7c3a6306dcf34657a272ac07f"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_rotated_ellipse/result/plume_candidates.csv",
+      "purpose": "새 회전 타원 성공: 입력/정답/예측/오류 4패널; F1=1",
+      "caption": "",
+      "bytes": 224,
+      "sha256": "cfd2f5a9bc26389bfcc4b6ecd4f3db7a4f47a61794199a91630684e4da830f56"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_rotated_ellipse/result/plume_mask.csv",
+      "purpose": "새 회전 타원 성공: 입력/정답/예측/오류 4패널; F1=1",
+      "caption": "",
+      "bytes": 50994,
+      "sha256": "62ead2a1f6a6efe7874b49afdc7efc1fa57440a2ea2c41e43169409f95f062ca"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_rotated_ellipse/result/detection_summary.json",
+      "purpose": "새 회전 타원 성공: 입력/정답/예측/오류 4패널; F1=1",
+      "caption": "",
+      "bytes": 981,
+      "sha256": "1f1deb262b3dc683567a2e433446354b13f982e54b162f4eaa617e6c538c0e64"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_rotated_ellipse/independent_metrics.json",
+      "purpose": "새 회전 타원 성공: 입력/정답/예측/오류 4패널; F1=1",
+      "caption": "",
+      "bytes": 1836,
+      "sha256": "29a2067479ae0004f06b2cbfb670b7583afa905001c83648eb328a3eae586570"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_rotated_ellipse/analysis/coordinates.json",
+      "purpose": "새 회전 타원 성공: 입력/정답/예측/오류 4패널; F1=1",
+      "caption": "",
+      "bytes": 2237,
+      "sha256": "ae5420dcaa6a8b5a0b950685295bc472649ec4f5522edd17d75057d78957436f"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_multi_lobe/analysis/panels.svg",
+      "purpose": "여러 성분의 플룸 후보 분리 성공",
+      "caption": "",
+      "bytes": 1078748,
+      "sha256": "d196f1baa0851f6db10bf9fc22f7e3d63fe1e15bb41f47902e3e842faac03d27"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_multi_lobe/result/plume_candidates.csv",
+      "purpose": "여러 성분의 플룸 후보 분리 성공",
+      "caption": "",
+      "bytes": 415,
+      "sha256": "b12aef3ee7dcc77060e748fb4c9b8ad46c3e948f41359ef67c0acbd86d40fb93"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_multi_lobe/result/plume_mask.csv",
+      "purpose": "여러 성분의 플룸 후보 분리 성공",
+      "caption": "",
+      "bytes": 54316,
+      "sha256": "8b3a7e8a735047d0ebf1eaa5311fcddf18b15171bfceecad6f904bd1916e58b6"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_multi_lobe/result/detection_summary.json",
+      "purpose": "여러 성분의 플룸 후보 분리 성공",
+      "caption": "",
+      "bytes": 976,
+      "sha256": "8e8b61accdb9a825d30594fc455cfc8d87d1aafa8d18860712ca1d0b2fda0b70"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_multi_lobe/independent_metrics.json",
+      "purpose": "여러 성분의 플룸 후보 분리 성공",
+      "caption": "",
+      "bytes": 2492,
+      "sha256": "adae141f463c1d3fdd832b86740d773c7f1236027769ec099f5709ce92682e98"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_multi_lobe/analysis/coordinates.json",
+      "purpose": "여러 성분의 플룸 후보 분리 성공",
+      "caption": "",
+      "bytes": 2985,
+      "sha256": "636dfeb8b804a5dba6043b9e3f13977699a9562321c044f1e5e816dc6f2bf74c"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_weak_tapered/analysis/panels.svg",
+      "purpose": "약한 신호316픽셀 전부 미탐",
+      "caption": "",
+      "bytes": 973373,
+      "sha256": "6dde18c603c38fa4e82d04fef3a061b184aae99cc04152a117a8ca3d6a11c9be"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_weak_tapered/result/plume_candidates.csv",
+      "purpose": "약한 신호316픽셀 전부 미탐",
+      "caption": "",
+      "bytes": 113,
+      "sha256": "1d3f98837de0c008216aef959176d63c74de1977a279c87ed2893dfa6afc9a78"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_weak_tapered/result/plume_mask.csv",
+      "purpose": "약한 신호316픽셀 전부 미탐",
+      "caption": "",
+      "bytes": 49058,
+      "sha256": "395324f772dcb349aba6471a824ce47e6b2f3d7a87a552e934fb8343e32a67cb"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_weak_tapered/result/detection_summary.json",
+      "purpose": "약한 신호316픽셀 전부 미탐",
+      "caption": "",
+      "bytes": 979,
+      "sha256": "afba44f80ff42a7795e96b126c21d1215ab7cb17e813fef6d4cd71b7587963e1"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_weak_tapered/independent_metrics.json",
+      "purpose": "약한 신호316픽셀 전부 미탐",
+      "caption": "",
+      "bytes": 1573,
+      "sha256": "b3edf5a395b1b731e02c47bcf2232e00916d955ae75a38c28ef6c771d597c4ff"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/new_weak_tapered/analysis/coordinates.json",
+      "purpose": "약한 신호316픽셀 전부 미탐",
+      "caption": "",
+      "bytes": 1839,
+      "sha256": "dd40e43f8069c3b4456c91143852905ff6d6ec56c883de4165c7220a70ae386b"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_broad_allgrid/analysis/panels.svg",
+      "purpose": "넓은 플룸2838픽셀 전부 미탐; F1=0",
+      "caption": "",
+      "bytes": 1010029,
+      "sha256": "2b2db69bf66d4d67b0d8dcfdc2e7fb3df81b948a1cb1c445bc92dcea8af56a71"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_broad_allgrid/result/plume_candidates.csv",
+      "purpose": "넓은 플룸2838픽셀 전부 미탐; F1=0",
+      "caption": "",
+      "bytes": 113,
+      "sha256": "1d3f98837de0c008216aef959176d63c74de1977a279c87ed2893dfa6afc9a78"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_broad_allgrid/result/plume_mask.csv",
+      "purpose": "넓은 플룸2838픽셀 전부 미탐; F1=0",
+      "caption": "",
+      "bytes": 51157,
+      "sha256": "f8664a108eb658f16d2ba26a324fae4fd9f2a3d7945c810cf91b79d2cf71920a"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_broad_allgrid/result/detection_summary.json",
+      "purpose": "넓은 플룸2838픽셀 전부 미탐; F1=0",
+      "caption": "",
+      "bytes": 983,
+      "sha256": "1771e080467e6eea4871c3f527ef9873c6a876b95f6a8b26ae82c8aeeba7999e"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_broad_allgrid/independent_metrics.json",
+      "purpose": "넓은 플룸2838픽셀 전부 미탐; F1=0",
+      "caption": "",
+      "bytes": 1674,
+      "sha256": "69ca78bab4dc9f609f3046f47a15fcedbd291ae5fd331e5891f9420e6b0da663"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_broad_allgrid/analysis/coordinates.json",
+      "purpose": "넓은 플룸2838픽셀 전부 미탐; F1=0",
+      "caption": "",
+      "bytes": 1841,
+      "sha256": "3cbf33263f969fad087e89840a435c1f03bb3cce5b9101aacc6845aced6a013f"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/mitigation_broad_clean_strip/analysis/panels.svg",
+      "purpose": "같은 넓은 플룸에 사전 지정 청정 배경을 사용한 조건부 완화; F1=0.9998",
+      "caption": "",
+      "bytes": 1010037,
+      "sha256": "dbc06a44a2e7451bd7c4c2342374a3ecd9be4a9ba49ee23e49098c2771d48f99"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/mitigation_broad_clean_strip/result/plume_candidates.csv",
+      "purpose": "같은 넓은 플룸에 사전 지정 청정 배경을 사용한 조건부 완화; F1=0.9998",
+      "caption": "",
+      "bytes": 272,
+      "sha256": "8999a6a90bbb046ee71cb7c5eeaa31268907c1789da5803a1cbe3e77d53fadb3"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/mitigation_broad_clean_strip/result/plume_mask.csv",
+      "purpose": "같은 넓은 플룸에 사전 지정 청정 배경을 사용한 조건부 완화; F1=0.9998",
+      "caption": "",
+      "bytes": 48318,
+      "sha256": "65f644fd54603e1cd7d9a2fac7a379d9704088407308761a15a0f8b8cd7c8acd"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/mitigation_broad_clean_strip/result/detection_summary.json",
+      "purpose": "같은 넓은 플룸에 사전 지정 청정 배경을 사용한 조건부 완화; F1=0.9998",
+      "caption": "",
+      "bytes": 1035,
+      "sha256": "f95389d2cc792d72a42a5c4d8727319d80ba382fbe1afd6aae29d97800e40eaa"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/mitigation_broad_clean_strip/independent_metrics.json",
+      "purpose": "같은 넓은 플룸에 사전 지정 청정 배경을 사용한 조건부 완화; F1=0.9998",
+      "caption": "",
+      "bytes": 1941,
+      "sha256": "75c11fac3017d9609ff96f6e8f3bad172c6f3480aa0f1ed2128ea2ab89550caa"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/mitigation_broad_clean_strip/analysis/coordinates.json",
+      "purpose": "같은 넓은 플룸에 사전 지정 청정 배경을 사용한 조건부 완화; F1=0.9998",
+      "caption": "",
+      "bytes": 2469,
+      "sha256": "0e4807ab3eb5e5c4c6fda72ba81b72c91f117407998736e99dd9db0e7c472950"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_curve_blank/analysis/panels.svg",
+      "purpose": "곡면 비플룸 배경에서335픽셀 오탐; F1=0",
+      "caption": "",
+      "bytes": 1153263,
+      "sha256": "334ddf9faf8cfa2dd01f8ba01e9363d9349b7120dc4c01eff2b003f4649c4ebe"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_curve_blank/result/plume_candidates.csv",
+      "purpose": "곡면 비플룸 배경에서335픽셀 오탐; F1=0",
+      "caption": "",
+      "bytes": 252,
+      "sha256": "4e567a8a1427d8cec67ae35810a9c70874b02466a26716673f56687641db8e34"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_curve_blank/result/plume_mask.csv",
+      "purpose": "곡면 비플룸 배경에서335픽셀 오탐; F1=0",
+      "caption": "",
+      "bytes": 57970,
+      "sha256": "6ed7d8f60b48b9b92f16536a4617956cbcae58f7676d493083ef4b30b88039d8"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_curve_blank/result/detection_summary.json",
+      "purpose": "곡면 비플룸 배경에서335픽셀 오탐; F1=0",
+      "caption": "",
+      "bytes": 981,
+      "sha256": "5df4d26f15494942daca5345c5450cdeaee9278711844f2a5a4902df448cb073"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_curve_blank/independent_metrics.json",
+      "purpose": "곡면 비플룸 배경에서335픽셀 오탐; F1=0",
+      "caption": "",
+      "bytes": 1483,
+      "sha256": "4efd49c5f2b815b9822b82ba3050cd53a1a25dc52029e73903f46f9d57745144"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/stress_curve_blank/analysis/coordinates.json",
+      "purpose": "곡면 비플룸 배경에서335픽셀 오탐; F1=0",
+      "caption": "",
+      "bytes": 2303,
+      "sha256": "e1e91538072f28aa536678556bc1bdbc1b808fb72bfc3b0e129052d282488465"
+    },
+    {
+      "module": "qualified_v4",
+      "path": "outputs/qualified_design_isolated_v4/qualified_observation_v4_final_report/qualified_tracking.png",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 303971,
+      "sha256": "d0e6b65edf2b6c1fff83011548321b7d247bc790a31a9c04fd0cec7d893a02a7"
+    },
+    {
+      "module": "qualified_v4",
+      "path": "outputs/qualified_design_isolated_v4/execution_snapshot_1/methane_project/outputs/design_650km/qualified_observation_result.json",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 14221,
+      "sha256": "46fa37c2394df26161bbd3671b4041d5932917c5a9da42dea4dd7cb1b1724adb"
+    },
+    {
+      "module": "qualified_v4",
+      "path": "outputs/qualified_design_isolated_v4/execution_snapshot_1/methane_project/outputs/exact_selected_replay/selected_observation_validation.json",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 12516,
+      "sha256": "9dea39ef1d8371361e82cb032d0fdb59bcd5dca88bac8f3d8801ae9269d415e6"
+    },
+    {
+      "module": "qualified_v4",
+      "path": "outputs/qualified_design_isolated_v4/execution_snapshot_1/methane_project/outputs/control_500km/qualified_observation_result.json",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 11432,
+      "sha256": "dd0ae8d84616630b534154a06443adb85c2c6da1a24c47c12a0848fee7a9a93c"
+    },
+    {
+      "module": "qualified_v4",
+      "path": "outputs/qualified_design_isolated_v4/execution_snapshot_1/methane_project/outputs/final_test_evidence/test_results.json",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 3846,
+      "sha256": "ec9bb39d1df7dc9386f28934338bc6bac67418a2f8bef0e15e726ca1c38159a2"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/report.json",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 52930,
+      "sha256": "ce3af791e14cf1c00e53bb448ada58440685b8bd54fa2eaf9452e094c67a71d3"
+    },
+    {
+      "module": "methane",
+      "path": "methane/outputs/generalization_validation_v1/report.md",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 6945,
+      "sha256": "5e229ff53489e28d16a631d8f636af080af023d915c03505675165c574a79922"
+    },
+    {
+      "module": "qualified_v4",
+      "path": "dist/qualified_observation_v4_final.manifest.json",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 235,
+      "sha256": "87679440584a3aacc9c5a3ab73d6d31da84961247a89573da26b33705dd8fb9a"
+    },
+    {
+      "module": "qualified_v4",
+      "path": "dist/qualified_observation_v4_final.replay.json",
+      "purpose": "원본 검증 근거",
+      "caption": "합성 모델 결과와 설계 조건을 구분",
+      "bytes": 618,
+      "sha256": "a17e95f326ca0aa67f103678aad74db362b258a3487080183284286c1719d697"
+    }
+  ],
+  "frozen_archive": {
+    "path": "dist/qualified_observation_v4_final.zip",
+    "sha256": "b18c3568d69bae627110436f1ad910c4f3af349422f6d1c2af204d6ad0ec16bd"
+  }
+}

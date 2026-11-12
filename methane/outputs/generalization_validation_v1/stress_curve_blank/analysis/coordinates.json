@@ -1,0 +1,62 @@
+{
+  "scene_id": "stress_curve_blank",
+  "crs": "EPSG:32631",
+  "coordinate_convention": "centres from upper-left outer corner; row south / column east",
+  "candidates": [
+    {
+      "plume_id": "stress_curve_blank_plume_001",
+      "centroid_row": 14.188059701492538,
+      "centroid_column": 55.301492537313436,
+      "centroid_x_m": 523348.0895522388,
+      "centroid_y_m": 1083118.7164179105,
+      "area_m2": 1206000.0
+    }
+  ],
+  "valid_pixel_count": 4588,
+  "nodata_pixel_count": 0,
+  "enhancement_display_limits_ppm_m": [
+    2.243511465763138,
+    192.55685573956748
+  ],
+  "source_kind": "synthetic",
+  "source_crs": "EPSG:32631",
+  "resampling_method": "not_applicable",
+  "native_resolution": "Not applicable for synthetic scenes; target pixel size is not sensor resolution.",
+  "model_diagnostics": {
+    "parameters": {
+      "threshold_method": "robust_plane_mad",
+      "threshold_sigma": 2.5,
+      "min_enhancement_ppm_m": 0.0,
+      "min_pixels": 1,
+      "min_area_m2": 14400.0,
+      "connectivity": 8,
+      "background_clip_sigma": 3.0,
+      "background_iterations": 8,
+      "noise_floor_ppm_m": 1e-06,
+      "background_regions": null
+    },
+    "valid_pixel_count": 4588,
+    "nodata_pixel_count": 0,
+    "background_coefficients_ppm_m": [
+      36.90513727472252,
+      -6.299096130251884,
+      -12.087524844830252
+    ],
+    "noise_sigma_ppm_m": 12.688520240824873,
+    "residual_threshold_ppm_m": 31.721300602062183,
+    "background_pixel_count": 4278,
+    "iterations": 5,
+    "projected_centroids": [
+      {
+        "plume_id": "stress_curve_blank_plume_001",
+        "easting_m": 523348.0895522388,
+        "northing_m": 1083118.7164179105,
+        "crs": "EPSG:32631"
+      }
+    ],
+    "background_selection_mode": "all_valid_pixels",
+    "background_available_pixel_count": 4588,
+    "effective_min_pixels": 4,
+    "background_model_assumptions": "Affine background and representative noise; all-grid fitting assumes a predominantly clean ROI. Explicit regions require externally justified uncontaminated samples; no clean-background certification. Broad plumes may be absorbed into background and nonlinear artifacts may be false positives. No candidates does not establish absence of a plume."
+  }
+}

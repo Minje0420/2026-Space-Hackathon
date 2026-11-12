@@ -1,0 +1,4 @@
+scene_id,plume_id,centroid_row,centroid_column,pixel_count,area_m2,max_enhancement_ppm_m,mean_enhancement_ppm_m
+new_multi_lobe,new_multi_lobe_plume_001,13.0,58.0,71,255600.0,246.71506556959895,202.6697400767866
+new_multi_lobe,new_multi_lobe_plume_002,29.0,46.0,29,104400.0,238.25115506129126,199.94786326630623
+new_multi_lobe,new_multi_lobe_plume_003,40.0,24.0,81,291600.0,232.84273776119073,190.32826209969667

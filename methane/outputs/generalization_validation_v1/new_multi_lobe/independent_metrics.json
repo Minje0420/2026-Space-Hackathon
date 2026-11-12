@@ -1,0 +1,102 @@
+{
+  "valid_pixels": 4292,
+  "tp": 181,
+  "fp": 0,
+  "fn": 0,
+  "tn": 4111,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "iou": 1.0
+  },
+  "truth_pixels": 181,
+  "predicted_pixels": 181,
+  "truth_components": 3,
+  "predicted_components": 3,
+  "matched_components": 3,
+  "unmatched_truth_components": 0,
+  "unmatched_predicted_components": 0,
+  "component_matches": [
+    {
+      "truth_component": 2,
+      "predicted_component": 2,
+      "iou": 1.0,
+      "area_error_m2": 0.0,
+      "centroid_distance_m": 0.0
+    },
+    {
+      "truth_component": 1,
+      "predicted_component": 1,
+      "iou": 1.0,
+      "area_error_m2": 0.0,
+      "centroid_distance_m": 0.0
+    },
+    {
+      "truth_component": 0,
+      "predicted_component": 0,
+      "iou": 1.0,
+      "area_error_m2": 0.0,
+      "centroid_distance_m": 0.0
+    }
+  ],
+  "scene_has_truth": true,
+  "scene_has_prediction": true,
+  "total_area_error_m2": 0.0,
+  "fixed_threshold_baseline": {
+    "valid_pixels": 4292,
+    "tp": 181,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4111,
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "iou": 1.0
+    },
+    "truth_pixels": 181,
+    "predicted_pixels": 181,
+    "truth_components": 3,
+    "predicted_components": 3,
+    "matched_components": 3,
+    "unmatched_truth_components": 0,
+    "unmatched_predicted_components": 0,
+    "component_matches": [
+      {
+        "truth_component": 2,
+        "predicted_component": 2,
+        "iou": 1.0,
+        "area_error_m2": 0.0,
+        "centroid_distance_m": 0.0
+      },
+      {
+        "truth_component": 1,
+        "predicted_component": 1,
+        "iou": 1.0,
+        "area_error_m2": 0.0,
+        "centroid_distance_m": 0.0
+      },
+      {
+        "truth_component": 0,
+        "predicted_component": 0,
+        "iou": 1.0,
+        "area_error_m2": 0.0,
+        "centroid_distance_m": 0.0
+      }
+    ],
+    "scene_has_truth": true,
+    "scene_has_prediction": true,
+    "total_area_error_m2": 0.0
+  },
+  "name": "new_multi_lobe",
+  "group": "geometry_holdout",
+  "shape": "multi",
+  "pixel_size_m": 60.0,
+  "truth_occupancy": 0.04217148182665424,
+  "truth_leakage_check": "passed_removed_and_flipped",
+  "candidate_consistency": "passed",
+  "candidate_count": 3,
+  "scenario_pair": null,
+  "parameters_sha256": "ae62c198d3868bdfb72f801d680c95c21aeefb554642c38b6b249ea94ba66d63"
+}

@@ -1,0 +1,11 @@
+{
+  "scene_id": "new_multi_lobe",
+  "candidate_count": 3,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "iou": 1.0
+  },
+  "note": "robust_plane_mad; valid=4292, NoData=0; NoData retained as false in mask and excluded from fitting, candidate area, and evaluation. Candidate maximum/mean are raw column enhancement ppm*m; centroids are unweighted row/column pixel-centre indices; areas are UTM planar m2. Pixel agreement with supplied reference on valid enhancement cells; zero-denominator metrics are null; reference provenance determines validity. No schedule supplied; acquisition linkage is unverified. Background=all_valid_pixels; min_pixels=1, min_area_m2=14400.0. Affine/representative clean-background assumptions are unverified for external scenes; broad plumes can be absorbed and curved artifacts can be false positives. No candidates does not establish absence of a plume. No emission rate or sensor detection-limit claim."
+}

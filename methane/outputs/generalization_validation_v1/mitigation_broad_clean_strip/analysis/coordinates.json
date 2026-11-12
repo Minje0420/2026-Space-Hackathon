@@ -1,0 +1,69 @@
+{
+  "scene_id": "mitigation_broad_clean_strip",
+  "crs": "EPSG:32631",
+  "coordinate_convention": "centres from upper-left outer corner; row south / column east",
+  "candidates": [
+    {
+      "plume_id": "mitigation_broad_clean_strip_plume_001",
+      "centroid_row": 29.99225079253258,
+      "centroid_column": 35.497358224727016,
+      "centroid_x_m": 512159.84149348363,
+      "centroid_y_m": 1070170.4649524482,
+      "area_m2": 10220400.0
+    }
+  ],
+  "valid_pixel_count": 4032,
+  "nodata_pixel_count": 0,
+  "enhancement_display_limits_ppm_m": [
+    20.136790103144186,
+    199.43081785370006
+  ],
+  "source_kind": "synthetic",
+  "source_crs": "EPSG:32631",
+  "resampling_method": "not_applicable",
+  "native_resolution": "Not applicable for synthetic scenes; target pixel size is not sensor resolution.",
+  "model_diagnostics": {
+    "parameters": {
+      "threshold_method": "robust_plane_mad",
+      "threshold_sigma": 2.5,
+      "min_enhancement_ppm_m": 0.0,
+      "min_pixels": 1,
+      "min_area_m2": 14400.0,
+      "connectivity": 8,
+      "background_clip_sigma": 3.0,
+      "background_iterations": 8,
+      "noise_floor_ppm_m": 1e-06,
+      "background_regions": [
+        {
+          "row_start": 0,
+          "row_end": 7,
+          "column_start": 0,
+          "column_end": 72
+        }
+      ]
+    },
+    "valid_pixel_count": 4032,
+    "nodata_pixel_count": 0,
+    "background_coefficients_ppm_m": [
+      37.02898548348819,
+      4.270236891771912,
+      8.865460943725264
+    ],
+    "noise_sigma_ppm_m": 4.8478772045920255,
+    "residual_threshold_ppm_m": 12.119693011480063,
+    "background_pixel_count": 502,
+    "iterations": 2,
+    "projected_centroids": [
+      {
+        "plume_id": "mitigation_broad_clean_strip_plume_001",
+        "easting_m": 512159.84149348363,
+        "northing_m": 1070170.4649524482,
+        "crs": "EPSG:32631"
+      }
+    ],
+    "background_selection_mode": "explicit_regions",
+    "background_available_pixel_count": 504,
+    "effective_min_pixels": 4,
+    "background_model_assumptions": "Affine background and representative noise; all-grid fitting assumes a predominantly clean ROI. Explicit regions require externally justified uncontaminated samples; no clean-background certification. Broad plumes may be absorbed into background and nonlinear artifacts may be false positives. No candidates does not establish absence of a plume."
+  }
+}
