@@ -59,7 +59,7 @@ scheduling은 power_feedback을, methane은 reference_mask와 observation_schedu
 
 fixture 모드는 `examples/fixtures/작업/`의 정적 예제를 내보내며 `implementation_status=scaffold`로 표시한다. 예제는 시뮬레이션 결과가 아니다. 전력 feasible과 탐지 성능 수치는 null이며, 이를 성공 수치로 바꾸면 예제 실행이 거부된다.
 
-model 모드는 `src/model.py`의 `run_model(request, inputs)`를 호출한다. 현재 이 함수는 MODEL_NOT_IMPLEMENTED 오류를 내도록 두었다. 실제 모델 대신 예제로 자동 전환하지 않는다. 구현자는 모든 필수 출력을 Python 행 사전 목록 또는 JSON 사전으로 반환한다. CLI가 검증·저장을 수행한다.
+model 모드는 `src/model.py`의 `run_model(request, inputs)`를 호출한다. 현재 5개 분야에 실제 모델 구현이 있다. 기본 예제 parameters와 입력은 fixture 연결용일 수 있으므로 model 실행에는 분야별 검증 문서의 실제 요청을 사용한다. 실제 모델 대신 예제로 자동 전환하지 않는다. 구현자는 모든 필수 출력을 Python 행 사전 목록 또는 JSON 사전으로 반환한다. CLI가 검증·저장을 수행한다.
 
 ## 오류 처리
 

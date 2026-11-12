@@ -1,6 +1,5 @@
 {
   "scientific_results": "synthetic model evidence; no hardware or flight certification",
-  "source_files": 721,
   "artifacts": [
     {
       "module": "orbit",
@@ -470,5 +469,45 @@
   "frozen_archive": {
     "path": "dist/qualified_observation_v4_final.zip",
     "sha256": "b18c3568d69bae627110436f1ad910c4f3af349422f6d1c2af204d6ad0ec16bd"
+  },
+  "initial_source_snapshot": {
+    "files": 721,
+    "commit": "c46b59bc1ec42767e720c89a95f664329f4d0037",
+    "note": "Scientific source and inputs preserved; explanatory documentation updated separately."
+  },
+  "documentation": [
+    {
+      "path": "README.md",
+      "sha256": "c8019c96f206d04bc8172f0af8c7a4c3f112ba31041005cc4845d6ed72aca199"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "d93a13d4a243741982d88f5b5f0e09a171e3941c1f895ac400b2356ecf180725"
+    },
+    {
+      "path": "docs/REFERENCES.md",
+      "sha256": "b06934c3de6c387b55a53acfbab563f2d24a59dff04f171fa3c9171ecbaaae80"
+    },
+    {
+      "path": "docs/INTERFACE.md",
+      "sha256": "0116dc79eff0ed57f0cfd7c54b6322620c5fb0af7b38c60d14bf5771123daaeb"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "eda624111235a344e7cc9d5cff87323e1e487b253835047a893da305ad320bca"
+    },
+    {
+      "path": "docs/TEST_REPORT.md",
+      "sha256": "734db8c8e3fb3b663cdc71c2197fb1343ecc018869779e389addbaa7b01cef20"
+    },
+    {
+      "path": "docs/notion_pages.json",
+      "sha256": "b3468ead269198752c5ca1b5dcd15cea193b2bd169d33fed1381ac1607b94b8c"
+    }
+  ],
+  "common_recheck": {
+    "tests": 71,
+    "status": "passed",
+    "scope": "interface contracts, I/O and consistency; not sensor or flight certification"
   }
 }

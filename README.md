@@ -4,6 +4,10 @@
 
 각 팀이 분야 폴더 하나를 받아 독립적으로 수정·실행하고, 같은 폴더 이름으로 모아 연결하는 초기 구조다. 각 분야 src/model.py에 실제 모델이 존재한다. 최신 궤도 피드백 수정과 orbit→ADCS·power budget 실제3단계 검증은 [ORBIT_HANDOFF_FEEDBACK.md](docs/ORBIT_HANDOFF_FEEDBACK.md)에 기록했다. 전체6단계 모델 통합·실측·하드웨어 인증은 별도다.
 
+## GitHub에서 바로 작업을 이어받기
+
+AI와 개발자는 [AGENTS.md](AGENTS.md)의 읽기 순서를 따른다. 분야별 논문·공식 문서·코드 적용·단순화 범위는 [레퍼런스 통합 문서](docs/REFERENCES.md)에 정리했다. Notion은 실행·이해의 필수 조건이 아니다.
+
 ## 발표용 결과와 재현 자료
 
 [분야별 결과 자료](docs/PRESENTATION_RESULTS.md) · [동결 실행본](dist/qualified_observation_v4_final.zip)
@@ -52,7 +56,7 @@ python run.py --mode fixture
 python -m unittest discover -s tests -v
 ```
 
-팀원은 src/model.py의 run_model 함수를 채우고 필요한 의존성을 requirements.txt에 고정한다. run.py와 _interface는 같은 규격으로 유지한다. 다시 모을 때 각 분야 폴더를 동일 이름으로 합친 뒤 공통 규격 검사와 전체 연결을 실행한다. 각 분야의 모델용 요청과 가상환경을 사용한다. 기존 run_pipeline.py의 기본 예제 parameters는 fixture용이므로 전체 model 실행에는 별도의 공통 임무 설정이 필요하다. 실제 궤도→ADCS·power budget 경계는 다음 명령으로 검증한다.
+팀원은 src/model.py의 run_model 구현을 수정·확장하고 필요한 의존성을 requirements.txt에 고정한다. run.py와 _interface는 같은 규격으로 유지한다. 다시 모을 때 각 분야 폴더를 동일 이름으로 합친 뒤 공통 규격 검사와 전체 연결을 실행한다. 각 분야의 모델용 요청과 가상환경을 사용한다. 기존 run_pipeline.py의 기본 예제 parameters는 fixture용이므로 전체 model 실행에는 별도의 공통 임무 설정이 필요하다. 실제 궤도→ADCS·power budget 경계는 다음 명령으로 검증한다.
 
 ```shell
 orbit/.venv/Scripts/python.exe tools/verify_orbit_handoff.py --output outputs/new_handoff --reference-step-s .1

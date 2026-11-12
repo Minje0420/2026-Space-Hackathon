@@ -7,70 +7,70 @@
   "entry": {
     "id": "41637b33-a10d-8124-836e-c1561ca6ddef",
     "url": "https://app.notion.com/p/41637b33a10d8124836ec1561ca6ddef?pvs=204",
-    "title": "0 ???? ?? ? ?? ??? ?? ??",
+    "title": "0 프로젝트 안내 · 전체 흐름과 작업 관리",
     "database_id": "41637b33-a10d-8060-9486-f6f5284c2d76"
   },
   "navigation": {
     "overview": {
       "id": "41637b33-a10d-813c-bde8-c7b4430c5679",
-      "title": "1 ?? ? ?? ?? ?????"
+      "title": "1 개요 · 전체 기술 파이프라인"
     },
     "full_plan": {
       "id": "41637b33-a10d-81dc-92aa-ef95e6f8ebf9",
-      "title": "2 ?? ?? ?? ? ????"
+      "title": "2 전체 구현 계획 · 풀스토리"
     },
     "implementation_scope": {
       "id": "41637b33-a10d-81d9-b265-c7a09b47c2ed",
-      "title": "3 ?? ?? ??"
+      "title": "3 이번 구현 범위"
     },
     "detailed_plan": {
       "id": "41637b33-a10d-817d-9eb4-fa6ee8ccad03",
-      "title": "4 ?? ?? ?? ? 5? ??"
+      "title": "4 세부 구현 계획 · 5개 분야"
     },
     "presentation": {
       "id": "41637b33-a10d-817d-ba4b-c74295933b4b",
-      "title": "5 PPT ????? ??"
+      "title": "5 PPT 정리·발표 대본"
     },
     "qa_preparation": {
       "id": "41637b33-a10d-81bc-a76c-ecbcc63ca14d",
-      "title": "6 ?? ????? ? ??"
+      "title": "6 예상 질문·답변 및 준비"
     }
   },
   "pages": {
     "interface": {
       "id": "41637b33-a10d-819a-834b-d1cae8ae4c67",
       "url": "https://app.notion.com/p/41637b33a10d819a834bd1cae8ae4c67?pvs=204",
-      "title": "?? ?? ? ?????? ?? ??"
+      "title": "공통 규격 · 인터페이스와 협업 규칙"
     },
     "orbit": {
       "id": "41637b33-a10d-8169-a721-ec4fd14b8cd4",
       "url": "https://app.notion.com/p/41637b33a10d8169a721ec4fd14b8cd4?pvs=204",
-      "title": "4-1 ?? ? ?? ??? ???"
+      "title": "4-1 궤도 · 관측 기회와 재방문"
     },
     "adcs": {
       "id": "41637b33-a10d-8168-9633-f39a80e8ab98",
       "url": "https://app.notion.com/p/41637b33a10d81689633f39a80e8ab98?pvs=204",
-      "title": "4-2 ???? ? ??? ?? ??"
+      "title": "4-2 자세제어 · 추적과 표적 전환"
     },
     "power": {
       "id": "41637b33-a10d-816f-8395-d6a2acdec196",
       "url": "https://app.notion.com/p/41637b33a10d816f8395d6a2acdec196?pvs=204",
-      "title": "4-3 ?? ? ??? ?? ???"
+      "title": "4-3 전력 · 예산과 일정 재검증"
     },
     "scheduling": {
       "id": "41637b33-a10d-8119-ab3e-fd7c5fdab8b4",
       "url": "https://app.notion.com/p/41637b33a10d8119ab3efd7c5fdab8b4?pvs=204",
-      "title": "4-4 ???? ? ?? ??? ???"
+      "title": "4-4 스케줄링 · 관측 선택과 재계획"
     },
     "methane": {
       "id": "41637b33-a10d-817d-b257-e8598ae3cf91",
       "url": "https://app.notion.com/p/41637b33a10d817db257e8598ae3cf91?pvs=204",
-      "title": "4-5 ?? ?? ? ?? ?? ?? ??"
+      "title": "4-5 메탄 탐지 · 통계 기반 플룸 검출"
     },
     "status": {
       "id": "41637b33-a10d-81ab-88b0-c3b5d99049a1",
       "url": "https://app.notion.com/p/41637b33a10d81ab88b0c3b5d99049a1?pvs=204",
-      "title": "?? ?? ? ?? ??? ?? ??"
+      "title": "검증 기록 · 구현 상태와 배포 이력"
     }
   },
   "management": {

@@ -1,8 +1,20 @@
+# 최신 공개 소스의 공통 검사
+
+2026-11-13, Windows/Python 3.13.9 환경의 공개 소스 스냅샷에서 다음 명령을 실행해 **71개 테스트 통과**를 확인했다(40.609초). 인터페이스 검사이며 실제 모델의 물리/분할 성능은 분야별 검증 문서를 따른다.
+
+```shell
+python -m unittest discover -s tests -q
+```
+
+v4 실제 관측 일정의 정확 구간 replay와 power budget→plan→verify 결과도 별도로 재현했다. [최신 조건과 한계](QUALIFIED_OBSERVATIONS.md), [분야별 자료](PRESENTATION_RESULTS.md)를 참조한다.
+
+아래는 초기 스캐폴드 배포 당시의 역사 기록이다. 당시의 모델 미구현 상태와 테스트 수를 현재 상태로 해석하지 않는다.
+
 # 인터페이스 검증 기록
 
 확인 환경: Windows, Python 3.13.9. 인터페이스 필수 실행은 표준 라이브러리만 사용한다. 현재 환경에 설치된 jsonschema를 이용한 독립 스키마 검증도 포함했다.
 
-## 루트 검증
+## 초기 인터페이스 배포 시점의 루트 검증
 
 ```shell
 python -m unittest discover -s tests -q
