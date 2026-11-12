@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/observation_windows.rows.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "window_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "satellite_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "facility_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "start_s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "end_s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "off_nadir_max_deg": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 90
+      },
+      "sun_elevation_min_deg": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+      },
+      "cloud_fraction": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": [
+      "window_id",
+      "satellite_id",
+      "facility_id",
+      "start_s",
+      "end_s",
+      "off_nadir_max_deg",
+      "sun_elevation_min_deg",
+      "cloud_fraction"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 0
+}

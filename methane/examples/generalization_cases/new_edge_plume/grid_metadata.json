@@ -1,0 +1,19 @@
+{
+  "scene_id": "new_edge_plume",
+  "facility_id": "synthetic-new-region-04",
+  "observation_id": "synthetic-new-new_edge_plume",
+  "rows": 54,
+  "columns": 70,
+  "pixel_size_m": 60.0,
+  "crs": "EPSG:32631",
+  "origin_x_m": 470000.0,
+  "origin_y_m": 1024000.0,
+  "source_kind": "synthetic",
+  "description": "New mathematical geometry/region holdout; no actual facility or sensor claim.",
+  "grid_layout": "north_up_square",
+  "origin_reference": "upper_left_pixel_outer_corner",
+  "row_direction": "south",
+  "column_direction": "east",
+  "source_crs": "EPSG:32631",
+  "resampling_method": "not_applicable"
+}

@@ -1,0 +1,19 @@
+{
+  "scene_id": "stress_broad_allgrid",
+  "facility_id": "synthetic-new-region-12",
+  "observation_id": "synthetic-new-stress_broad_allgrid",
+  "rows": 56,
+  "columns": 72,
+  "pixel_size_m": 60.0,
+  "crs": "EPSG:32631",
+  "origin_x_m": 510000.0,
+  "origin_y_m": 1072000.0,
+  "source_kind": "synthetic",
+  "description": "New mathematical geometry/region holdout; no actual facility or sensor claim.",
+  "grid_layout": "north_up_square",
+  "origin_reference": "upper_left_pixel_outer_corner",
+  "row_direction": "south",
+  "column_direction": "east",
+  "source_crs": "EPSG:32631",
+  "resampling_method": "not_applicable"
+}

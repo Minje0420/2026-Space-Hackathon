@@ -1,0 +1,1675 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "synthetic-stress_120_windows",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "synthetic-stress_120_windows",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 6000,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 240,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "sf-sat-A-00",
+        "name": "Synthetic facility sf-sat-A-00",
+        "latitude_deg": 36.0,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-01",
+        "name": "Synthetic facility sf-sat-A-01",
+        "latitude_deg": 36.01,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-02",
+        "name": "Synthetic facility sf-sat-A-02",
+        "latitude_deg": 36.02,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-03",
+        "name": "Synthetic facility sf-sat-A-03",
+        "latitude_deg": 36.03,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-04",
+        "name": "Synthetic facility sf-sat-A-04",
+        "latitude_deg": 36.04,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-05",
+        "name": "Synthetic facility sf-sat-A-05",
+        "latitude_deg": 36.05,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-06",
+        "name": "Synthetic facility sf-sat-A-06",
+        "latitude_deg": 36.06,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-07",
+        "name": "Synthetic facility sf-sat-A-07",
+        "latitude_deg": 36.07,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-08",
+        "name": "Synthetic facility sf-sat-A-08",
+        "latitude_deg": 36.08,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-09",
+        "name": "Synthetic facility sf-sat-A-09",
+        "latitude_deg": 36.09,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-10",
+        "name": "Synthetic facility sf-sat-A-10",
+        "latitude_deg": 36.1,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-11",
+        "name": "Synthetic facility sf-sat-A-11",
+        "latitude_deg": 36.11,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-12",
+        "name": "Synthetic facility sf-sat-A-12",
+        "latitude_deg": 36.12,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-13",
+        "name": "Synthetic facility sf-sat-A-13",
+        "latitude_deg": 36.13,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-14",
+        "name": "Synthetic facility sf-sat-A-14",
+        "latitude_deg": 36.14,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-15",
+        "name": "Synthetic facility sf-sat-A-15",
+        "latitude_deg": 36.15,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-16",
+        "name": "Synthetic facility sf-sat-A-16",
+        "latitude_deg": 36.16,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-17",
+        "name": "Synthetic facility sf-sat-A-17",
+        "latitude_deg": 36.17,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-18",
+        "name": "Synthetic facility sf-sat-A-18",
+        "latitude_deg": 36.18,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-19",
+        "name": "Synthetic facility sf-sat-A-19",
+        "latitude_deg": 36.19,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-20",
+        "name": "Synthetic facility sf-sat-A-20",
+        "latitude_deg": 36.2,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-21",
+        "name": "Synthetic facility sf-sat-A-21",
+        "latitude_deg": 36.21,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-22",
+        "name": "Synthetic facility sf-sat-A-22",
+        "latitude_deg": 36.22,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-23",
+        "name": "Synthetic facility sf-sat-A-23",
+        "latitude_deg": 36.23,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-24",
+        "name": "Synthetic facility sf-sat-A-24",
+        "latitude_deg": 36.24,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-25",
+        "name": "Synthetic facility sf-sat-A-25",
+        "latitude_deg": 36.25,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-26",
+        "name": "Synthetic facility sf-sat-A-26",
+        "latitude_deg": 36.26,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-27",
+        "name": "Synthetic facility sf-sat-A-27",
+        "latitude_deg": 36.27,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-28",
+        "name": "Synthetic facility sf-sat-A-28",
+        "latitude_deg": 36.28,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-29",
+        "name": "Synthetic facility sf-sat-A-29",
+        "latitude_deg": 36.29,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-30",
+        "name": "Synthetic facility sf-sat-A-30",
+        "latitude_deg": 36.3,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-31",
+        "name": "Synthetic facility sf-sat-A-31",
+        "latitude_deg": 36.31,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-32",
+        "name": "Synthetic facility sf-sat-A-32",
+        "latitude_deg": 36.32,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-33",
+        "name": "Synthetic facility sf-sat-A-33",
+        "latitude_deg": 36.33,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-34",
+        "name": "Synthetic facility sf-sat-A-34",
+        "latitude_deg": 36.34,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-35",
+        "name": "Synthetic facility sf-sat-A-35",
+        "latitude_deg": 36.35,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-36",
+        "name": "Synthetic facility sf-sat-A-36",
+        "latitude_deg": 36.36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-37",
+        "name": "Synthetic facility sf-sat-A-37",
+        "latitude_deg": 36.37,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-38",
+        "name": "Synthetic facility sf-sat-A-38",
+        "latitude_deg": 36.38,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-A-39",
+        "name": "Synthetic facility sf-sat-A-39",
+        "latitude_deg": 36.39,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-00",
+        "name": "Synthetic facility sf-sat-B-00",
+        "latitude_deg": 36.4,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-01",
+        "name": "Synthetic facility sf-sat-B-01",
+        "latitude_deg": 36.41,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-02",
+        "name": "Synthetic facility sf-sat-B-02",
+        "latitude_deg": 36.42,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-03",
+        "name": "Synthetic facility sf-sat-B-03",
+        "latitude_deg": 36.43,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-04",
+        "name": "Synthetic facility sf-sat-B-04",
+        "latitude_deg": 36.44,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-05",
+        "name": "Synthetic facility sf-sat-B-05",
+        "latitude_deg": 36.45,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-06",
+        "name": "Synthetic facility sf-sat-B-06",
+        "latitude_deg": 36.46,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-07",
+        "name": "Synthetic facility sf-sat-B-07",
+        "latitude_deg": 36.47,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-08",
+        "name": "Synthetic facility sf-sat-B-08",
+        "latitude_deg": 36.48,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-09",
+        "name": "Synthetic facility sf-sat-B-09",
+        "latitude_deg": 36.49,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-10",
+        "name": "Synthetic facility sf-sat-B-10",
+        "latitude_deg": 36.5,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-11",
+        "name": "Synthetic facility sf-sat-B-11",
+        "latitude_deg": 36.51,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-12",
+        "name": "Synthetic facility sf-sat-B-12",
+        "latitude_deg": 36.52,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-13",
+        "name": "Synthetic facility sf-sat-B-13",
+        "latitude_deg": 36.53,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-14",
+        "name": "Synthetic facility sf-sat-B-14",
+        "latitude_deg": 36.54,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-15",
+        "name": "Synthetic facility sf-sat-B-15",
+        "latitude_deg": 36.55,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-16",
+        "name": "Synthetic facility sf-sat-B-16",
+        "latitude_deg": 36.56,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-17",
+        "name": "Synthetic facility sf-sat-B-17",
+        "latitude_deg": 36.57,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-18",
+        "name": "Synthetic facility sf-sat-B-18",
+        "latitude_deg": 36.58,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-19",
+        "name": "Synthetic facility sf-sat-B-19",
+        "latitude_deg": 36.59,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-20",
+        "name": "Synthetic facility sf-sat-B-20",
+        "latitude_deg": 36.6,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-21",
+        "name": "Synthetic facility sf-sat-B-21",
+        "latitude_deg": 36.61,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-22",
+        "name": "Synthetic facility sf-sat-B-22",
+        "latitude_deg": 36.62,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-23",
+        "name": "Synthetic facility sf-sat-B-23",
+        "latitude_deg": 36.63,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-24",
+        "name": "Synthetic facility sf-sat-B-24",
+        "latitude_deg": 36.64,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-25",
+        "name": "Synthetic facility sf-sat-B-25",
+        "latitude_deg": 36.65,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-26",
+        "name": "Synthetic facility sf-sat-B-26",
+        "latitude_deg": 36.66,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-27",
+        "name": "Synthetic facility sf-sat-B-27",
+        "latitude_deg": 36.67,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-28",
+        "name": "Synthetic facility sf-sat-B-28",
+        "latitude_deg": 36.68,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-29",
+        "name": "Synthetic facility sf-sat-B-29",
+        "latitude_deg": 36.69,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-30",
+        "name": "Synthetic facility sf-sat-B-30",
+        "latitude_deg": 36.7,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-31",
+        "name": "Synthetic facility sf-sat-B-31",
+        "latitude_deg": 36.71,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-32",
+        "name": "Synthetic facility sf-sat-B-32",
+        "latitude_deg": 36.72,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-33",
+        "name": "Synthetic facility sf-sat-B-33",
+        "latitude_deg": 36.73,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-34",
+        "name": "Synthetic facility sf-sat-B-34",
+        "latitude_deg": 36.74,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-35",
+        "name": "Synthetic facility sf-sat-B-35",
+        "latitude_deg": 36.75,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-36",
+        "name": "Synthetic facility sf-sat-B-36",
+        "latitude_deg": 36.76,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-37",
+        "name": "Synthetic facility sf-sat-B-37",
+        "latitude_deg": 36.77,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-38",
+        "name": "Synthetic facility sf-sat-B-38",
+        "latitude_deg": 36.78,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-B-39",
+        "name": "Synthetic facility sf-sat-B-39",
+        "latitude_deg": 36.79,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-00",
+        "name": "Synthetic facility sf-sat-C-00",
+        "latitude_deg": 36.8,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-01",
+        "name": "Synthetic facility sf-sat-C-01",
+        "latitude_deg": 36.81,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-02",
+        "name": "Synthetic facility sf-sat-C-02",
+        "latitude_deg": 36.82,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-03",
+        "name": "Synthetic facility sf-sat-C-03",
+        "latitude_deg": 36.83,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-04",
+        "name": "Synthetic facility sf-sat-C-04",
+        "latitude_deg": 36.84,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-05",
+        "name": "Synthetic facility sf-sat-C-05",
+        "latitude_deg": 36.85,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-06",
+        "name": "Synthetic facility sf-sat-C-06",
+        "latitude_deg": 36.86,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-07",
+        "name": "Synthetic facility sf-sat-C-07",
+        "latitude_deg": 36.87,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-08",
+        "name": "Synthetic facility sf-sat-C-08",
+        "latitude_deg": 36.88,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-09",
+        "name": "Synthetic facility sf-sat-C-09",
+        "latitude_deg": 36.89,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-10",
+        "name": "Synthetic facility sf-sat-C-10",
+        "latitude_deg": 36.9,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-11",
+        "name": "Synthetic facility sf-sat-C-11",
+        "latitude_deg": 36.91,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-12",
+        "name": "Synthetic facility sf-sat-C-12",
+        "latitude_deg": 36.92,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-13",
+        "name": "Synthetic facility sf-sat-C-13",
+        "latitude_deg": 36.93,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-14",
+        "name": "Synthetic facility sf-sat-C-14",
+        "latitude_deg": 36.94,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-15",
+        "name": "Synthetic facility sf-sat-C-15",
+        "latitude_deg": 36.95,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-16",
+        "name": "Synthetic facility sf-sat-C-16",
+        "latitude_deg": 36.96,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-17",
+        "name": "Synthetic facility sf-sat-C-17",
+        "latitude_deg": 36.97,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-18",
+        "name": "Synthetic facility sf-sat-C-18",
+        "latitude_deg": 36.98,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-19",
+        "name": "Synthetic facility sf-sat-C-19",
+        "latitude_deg": 36.99,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-20",
+        "name": "Synthetic facility sf-sat-C-20",
+        "latitude_deg": 37.0,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-21",
+        "name": "Synthetic facility sf-sat-C-21",
+        "latitude_deg": 37.01,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-22",
+        "name": "Synthetic facility sf-sat-C-22",
+        "latitude_deg": 37.02,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-23",
+        "name": "Synthetic facility sf-sat-C-23",
+        "latitude_deg": 37.03,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-24",
+        "name": "Synthetic facility sf-sat-C-24",
+        "latitude_deg": 37.04,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-25",
+        "name": "Synthetic facility sf-sat-C-25",
+        "latitude_deg": 37.05,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-26",
+        "name": "Synthetic facility sf-sat-C-26",
+        "latitude_deg": 37.06,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-27",
+        "name": "Synthetic facility sf-sat-C-27",
+        "latitude_deg": 37.07,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-28",
+        "name": "Synthetic facility sf-sat-C-28",
+        "latitude_deg": 37.08,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-29",
+        "name": "Synthetic facility sf-sat-C-29",
+        "latitude_deg": 37.09,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-30",
+        "name": "Synthetic facility sf-sat-C-30",
+        "latitude_deg": 37.1,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-31",
+        "name": "Synthetic facility sf-sat-C-31",
+        "latitude_deg": 37.11,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-32",
+        "name": "Synthetic facility sf-sat-C-32",
+        "latitude_deg": 37.12,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-33",
+        "name": "Synthetic facility sf-sat-C-33",
+        "latitude_deg": 37.13,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-34",
+        "name": "Synthetic facility sf-sat-C-34",
+        "latitude_deg": 37.14,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-35",
+        "name": "Synthetic facility sf-sat-C-35",
+        "latitude_deg": 37.15,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-36",
+        "name": "Synthetic facility sf-sat-C-36",
+        "latitude_deg": 37.16,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-37",
+        "name": "Synthetic facility sf-sat-C-37",
+        "latitude_deg": 37.17,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-38",
+        "name": "Synthetic facility sf-sat-C-38",
+        "latitude_deg": 37.18,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "sf-sat-C-39",
+        "name": "Synthetic facility sf-sat-C-39",
+        "latitude_deg": 37.19,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 60,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "data": "All geometry, capability, energy and risk rows are synthetic, not physical predictions.",
+      "acquisition": "Initial acquisition is unassessed; future suffix assumes acquisition is handled externally.",
+      "energy": "Budget snapshots represent baseline-only usable bus Wh; sampled minimum is used without recharge credit."
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "beam_width": 128,
+    "requested_duration_s": 60,
+    "observation_mode": "inspection",
+    "observation_extra_power_w": 60,
+    "max_cloud_fraction": 0.5,
+    "replan_time_s": 0,
+    "age_scale_s": 86400,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "facility_priorities": {
+      "sf-sat-A-00": {
+        "base_priority": 4,
+        "risk_score": 0.969,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-01": {
+        "base_priority": 6,
+        "risk_score": 0.353,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-A-02": {
+        "base_priority": 6,
+        "risk_score": 0.666,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-03": {
+        "base_priority": 1,
+        "risk_score": 0.453,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-04": {
+        "base_priority": 6,
+        "risk_score": 0.366,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-A-05": {
+        "base_priority": 5,
+        "risk_score": 0.22,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-06": {
+        "base_priority": 8,
+        "risk_score": 0.727,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-07": {
+        "base_priority": 4,
+        "risk_score": 0.403,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-08": {
+        "base_priority": 5,
+        "risk_score": 0.355,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-09": {
+        "base_priority": 3,
+        "risk_score": 0.202,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-10": {
+        "base_priority": 8,
+        "risk_score": 0.676,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-11": {
+        "base_priority": 2,
+        "risk_score": 0.504,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-12": {
+        "base_priority": 5,
+        "risk_score": 0.84,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-13": {
+        "base_priority": 5,
+        "risk_score": 0.399,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-14": {
+        "base_priority": 6,
+        "risk_score": 0.126,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-15": {
+        "base_priority": 7,
+        "risk_score": 0.257,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-16": {
+        "base_priority": 3,
+        "risk_score": 0.154,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-17": {
+        "base_priority": 3,
+        "risk_score": 0.931,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-18": {
+        "base_priority": 2,
+        "risk_score": 0.78,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-19": {
+        "base_priority": 3,
+        "risk_score": 0.18,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-20": {
+        "base_priority": 7,
+        "risk_score": 0.903,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-21": {
+        "base_priority": 8,
+        "risk_score": 0.342,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-22": {
+        "base_priority": 5,
+        "risk_score": 0.082,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-23": {
+        "base_priority": 6,
+        "risk_score": 0.563,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-24": {
+        "base_priority": 2,
+        "risk_score": 0.181,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-A-25": {
+        "base_priority": 4,
+        "risk_score": 0.867,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-A-26": {
+        "base_priority": 8,
+        "risk_score": 0.145,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-27": {
+        "base_priority": 4,
+        "risk_score": 0.791,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-28": {
+        "base_priority": 7,
+        "risk_score": 0.68,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-29": {
+        "base_priority": 4,
+        "risk_score": 0.269,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-30": {
+        "base_priority": 6,
+        "risk_score": 0.284,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-A-31": {
+        "base_priority": 7,
+        "risk_score": 0.253,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-32": {
+        "base_priority": 7,
+        "risk_score": 0.783,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-33": {
+        "base_priority": 4,
+        "risk_score": 0.777,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-34": {
+        "base_priority": 4,
+        "risk_score": 0.279,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-35": {
+        "base_priority": 1,
+        "risk_score": 0.629,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-36": {
+        "base_priority": 6,
+        "risk_score": 0.856,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-37": {
+        "base_priority": 1,
+        "risk_score": 0.014,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-A-38": {
+        "base_priority": 2,
+        "risk_score": 0.625,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-A-39": {
+        "base_priority": 4,
+        "risk_score": 0.329,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-00": {
+        "base_priority": 4,
+        "risk_score": 0.931,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-01": {
+        "base_priority": 2,
+        "risk_score": 0.608,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-02": {
+        "base_priority": 5,
+        "risk_score": 0.2,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-03": {
+        "base_priority": 2,
+        "risk_score": 0.024,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-04": {
+        "base_priority": 1,
+        "risk_score": 0.825,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-05": {
+        "base_priority": 2,
+        "risk_score": 0.244,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-06": {
+        "base_priority": 5,
+        "risk_score": 0.785,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-07": {
+        "base_priority": 2,
+        "risk_score": 0.177,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-08": {
+        "base_priority": 3,
+        "risk_score": 0.678,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-B-09": {
+        "base_priority": 4,
+        "risk_score": 0.659,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-10": {
+        "base_priority": 8,
+        "risk_score": 0.857,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-B-11": {
+        "base_priority": 3,
+        "risk_score": 0.357,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-12": {
+        "base_priority": 2,
+        "risk_score": 0.434,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-B-13": {
+        "base_priority": 5,
+        "risk_score": 0.925,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-14": {
+        "base_priority": 4,
+        "risk_score": 0.479,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-15": {
+        "base_priority": 7,
+        "risk_score": 0.486,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-16": {
+        "base_priority": 7,
+        "risk_score": 0.596,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-17": {
+        "base_priority": 6,
+        "risk_score": 0.339,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-18": {
+        "base_priority": 6,
+        "risk_score": 0.238,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-19": {
+        "base_priority": 7,
+        "risk_score": 0.23,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-20": {
+        "base_priority": 3,
+        "risk_score": 0.422,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-21": {
+        "base_priority": 6,
+        "risk_score": 0.327,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-22": {
+        "base_priority": 7,
+        "risk_score": 0.835,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-23": {
+        "base_priority": 5,
+        "risk_score": 0.911,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-24": {
+        "base_priority": 2,
+        "risk_score": 0.953,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-25": {
+        "base_priority": 4,
+        "risk_score": 0.479,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-B-26": {
+        "base_priority": 1,
+        "risk_score": 0.113,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-27": {
+        "base_priority": 2,
+        "risk_score": 0.637,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-28": {
+        "base_priority": 1,
+        "risk_score": 0.149,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-29": {
+        "base_priority": 4,
+        "risk_score": 0.26,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-30": {
+        "base_priority": 6,
+        "risk_score": 0.511,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-31": {
+        "base_priority": 5,
+        "risk_score": 0.905,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-32": {
+        "base_priority": 1,
+        "risk_score": 0.371,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-33": {
+        "base_priority": 3,
+        "risk_score": 0.63,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-34": {
+        "base_priority": 6,
+        "risk_score": 0.621,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-35": {
+        "base_priority": 6,
+        "risk_score": 0.64,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-36": {
+        "base_priority": 4,
+        "risk_score": 0.374,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-37": {
+        "base_priority": 6,
+        "risk_score": 0.012,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-38": {
+        "base_priority": 3,
+        "risk_score": 0.968,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-B-39": {
+        "base_priority": 2,
+        "risk_score": 0.564,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-00": {
+        "base_priority": 1,
+        "risk_score": 0.134,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-C-01": {
+        "base_priority": 8,
+        "risk_score": 0.067,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-02": {
+        "base_priority": 4,
+        "risk_score": 0.508,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-03": {
+        "base_priority": 4,
+        "risk_score": 0.62,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-04": {
+        "base_priority": 2,
+        "risk_score": 0.961,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-05": {
+        "base_priority": 5,
+        "risk_score": 0.37,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-06": {
+        "base_priority": 7,
+        "risk_score": 0.389,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-07": {
+        "base_priority": 6,
+        "risk_score": 0.411,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-08": {
+        "base_priority": 2,
+        "risk_score": 0.982,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-09": {
+        "base_priority": 1,
+        "risk_score": 0.47,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-10": {
+        "base_priority": 3,
+        "risk_score": 0.101,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-11": {
+        "base_priority": 5,
+        "risk_score": 0.299,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-12": {
+        "base_priority": 1,
+        "risk_score": 0.107,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-13": {
+        "base_priority": 7,
+        "risk_score": 0.457,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-C-14": {
+        "base_priority": 5,
+        "risk_score": 0.586,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-15": {
+        "base_priority": 7,
+        "risk_score": 0.566,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-16": {
+        "base_priority": 1,
+        "risk_score": 0.83,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-17": {
+        "base_priority": 6,
+        "risk_score": 0.41,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-18": {
+        "base_priority": 7,
+        "risk_score": 0.983,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-19": {
+        "base_priority": 4,
+        "risk_score": 0.404,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-20": {
+        "base_priority": 4,
+        "risk_score": 0.722,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-21": {
+        "base_priority": 6,
+        "risk_score": 0.224,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-C-22": {
+        "base_priority": 6,
+        "risk_score": 0.399,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-23": {
+        "base_priority": 3,
+        "risk_score": 0.764,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-24": {
+        "base_priority": 8,
+        "risk_score": 0.157,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-25": {
+        "base_priority": 2,
+        "risk_score": 0.913,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-26": {
+        "base_priority": 8,
+        "risk_score": 0.554,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-27": {
+        "base_priority": 3,
+        "risk_score": 0.759,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-28": {
+        "base_priority": 5,
+        "risk_score": 0.48,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-29": {
+        "base_priority": 4,
+        "risk_score": 0.831,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-30": {
+        "base_priority": 2,
+        "risk_score": 0.029,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-31": {
+        "base_priority": 6,
+        "risk_score": 0.466,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-C-32": {
+        "base_priority": 8,
+        "risk_score": 0.1,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-33": {
+        "base_priority": 8,
+        "risk_score": 0.426,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-34": {
+        "base_priority": 5,
+        "risk_score": 0.884,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-35": {
+        "base_priority": 5,
+        "risk_score": 0.731,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-36": {
+        "base_priority": 6,
+        "risk_score": 0.568,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-37": {
+        "base_priority": 4,
+        "risk_score": 0.33,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "sf-sat-C-38": {
+        "base_priority": 1,
+        "risk_score": 0.877,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "sf-sat-C-39": {
+        "base_priority": 5,
+        "risk_score": 0.158,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      }
+    },
+    "configuration_status": "Synthetic durations, bus additional power and priorities; not validated hardware or risk data."
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "34be96a8fd92de5823159443013ea8112820dd6e5604a886690bdbd009b8e075",
+      "mission_sha256": "c87b697ace257a6c4643121f2c1a42f7d4ca6e31e870c33747a3d0a92c2ac035",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-stress_120_windows"
+    },
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "sha256": "1d7b2d62146c5093bfd348b303e53aaec6012001c7ea48a146d42d6ec3297b29",
+      "mission_sha256": "c87b697ace257a6c4643121f2c1a42f7d4ca6e31e870c33747a3d0a92c2ac035",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-stress_120_windows"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "source_kind": "synthetic",
+      "sha256": "1eb9ee4e93181714b60190d2ac79a4a14feefea6c628aee3e8861a1126c23f85",
+      "mission_sha256": "c87b697ace257a6c4643121f2c1a42f7d4ca6e31e870c33747a3d0a92c2ac035",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-stress_120_windows"
+    },
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "source_kind": "synthetic",
+      "sha256": "4e6e6ff67db6692f54ed726ce54aba92c48053063d5ff284dd9a6e660a3b2ea4",
+      "mission_sha256": "c87b697ace257a6c4643121f2c1a42f7d4ca6e31e870c33747a3d0a92c2ac035",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-stress_120_windows"
+    }
+  }
+}

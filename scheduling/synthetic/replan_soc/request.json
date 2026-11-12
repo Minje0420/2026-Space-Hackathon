@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "synthetic-replan_soc",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "synthetic-replan_soc",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 1200,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "frA0",
+        "name": "Synthetic facility frA0",
+        "latitude_deg": 36.0,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frA1",
+        "name": "Synthetic facility frA1",
+        "latitude_deg": 36.01,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frA2",
+        "name": "Synthetic facility frA2",
+        "latitude_deg": 36.02,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frA3",
+        "name": "Synthetic facility frA3",
+        "latitude_deg": 36.03,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frA4",
+        "name": "Synthetic facility frA4",
+        "latitude_deg": 36.04,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frB0",
+        "name": "Synthetic facility frB0",
+        "latitude_deg": 36.05,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frB1",
+        "name": "Synthetic facility frB1",
+        "latitude_deg": 36.06,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frB2",
+        "name": "Synthetic facility frB2",
+        "latitude_deg": 36.07,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frB3",
+        "name": "Synthetic facility frB3",
+        "latitude_deg": 36.08,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "frB4",
+        "name": "Synthetic facility frB4",
+        "latitude_deg": 36.09,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 60,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "data": "All geometry, capability, energy and risk rows are synthetic, not physical predictions.",
+      "acquisition": "Initial acquisition is unassessed; future suffix assumes acquisition is handled externally.",
+      "energy": "Budget snapshots represent baseline-only usable bus Wh; sampled minimum is used without recharge credit."
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "beam_width": 128,
+    "requested_duration_s": 60,
+    "observation_mode": "inspection",
+    "observation_extra_power_w": 60,
+    "max_cloud_fraction": 0.5,
+    "replan_time_s": 120,
+    "age_scale_s": 86400,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "facility_priorities": {
+      "frA0": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "frA1": {
+        "base_priority": 2,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "frA2": {
+        "base_priority": 3,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "frA3": {
+        "base_priority": 4,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "frA4": {
+        "base_priority": 5,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "frB0": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "frB1": {
+        "base_priority": 2,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "frB2": {
+        "base_priority": 3,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "frB3": {
+        "base_priority": 4,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "frB4": {
+        "base_priority": 5,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      }
+    },
+    "configuration_status": "Synthetic durations, bus additional power and priorities; not validated hardware or risk data."
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "287a349c1be02feb34f48ccc40c11184a5f6b4117ce319955bb29aa808e6acc4",
+      "mission_sha256": "1a67904c79a36992d1d3a87df0a8e1fef30cd966fa1589bc977a6657f7c4c91d",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-replan_soc"
+    },
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "sha256": "901eb64240bdfef3b1b89353f0292391c60f4f91e946431979ebb929c7dc17f0",
+      "mission_sha256": "1a67904c79a36992d1d3a87df0a8e1fef30cd966fa1589bc977a6657f7c4c91d",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-replan_soc"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "source_kind": "synthetic",
+      "sha256": "9722da4e06c35ac491c050b6f694985a4db32b8e66a4c6554dbdb9bbaea2e832",
+      "mission_sha256": "1a67904c79a36992d1d3a87df0a8e1fef30cd966fa1589bc977a6657f7c4c91d",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-replan_soc"
+    },
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "source_kind": "synthetic",
+      "sha256": "36f8beba7350577a7606b17184824a996b0d219b0f741b44239aec289fcdaf45",
+      "mission_sha256": "1a67904c79a36992d1d3a87df0a8e1fef30cd966fa1589bc977a6657f7c4c91d",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-replan_soc"
+    }
+  }
+}

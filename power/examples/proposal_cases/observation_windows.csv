@@ -1,0 +1,2 @@
+window_id,satellite_id,facility_id,start_s,end_s,off_nadir_max_deg,sun_elevation_min_deg,cloud_fraction
+proposal-table11-electrical-window,sat-model-A,synthetic-electrical-target,0,86400.0,30,30,0

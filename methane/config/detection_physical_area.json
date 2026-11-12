@@ -1,0 +1,11 @@
+{
+  "threshold_method": "robust_plane_mad",
+  "threshold_sigma": 2.5,
+  "min_enhancement_ppm_m": 0.0,
+  "min_pixels": 1,
+  "min_area_m2": 14400.0,
+  "connectivity": 8,
+  "background_clip_sigma": 3.0,
+  "background_iterations": 8,
+  "noise_floor_ppm_m": 0.000001
+}

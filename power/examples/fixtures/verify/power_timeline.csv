@@ -1,0 +1,7 @@
+satellite_id,time_s,generation_w,load_w,soc_fraction,unserved_energy_wh
+sat-A,0,80,25,0.8,0
+sat-A,1000,80,25,0.8,0
+sat-B,0,80,25,0.8,0
+sat-B,1000,80,25,0.8,0
+sat-C,0,80,25,0.8,0
+sat-C,1000,80,25,0.8,0

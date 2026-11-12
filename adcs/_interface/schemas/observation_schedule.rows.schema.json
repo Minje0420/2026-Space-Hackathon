@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/observation_schedule.rows.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "observation_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "satellite_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "facility_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "window_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "start_s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "end_s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "inspection",
+          "quantification"
+        ]
+      },
+      "priority_score": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "observation_id",
+      "satellite_id",
+      "facility_id",
+      "window_id",
+      "start_s",
+      "end_s",
+      "mode",
+      "priority_score"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 0
+}

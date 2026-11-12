@@ -1,0 +1,20 @@
+{
+  "name": "new_l_shape",
+  "shape": "l_shape",
+  "rows": 50,
+  "columns": 74,
+  "noise": 16,
+  "signal": 155,
+  "gradient": -0.8,
+  "missing": 0.0,
+  "seed": 8007,
+  "pixel_size_m": 60.0,
+  "group": "geometry_holdout",
+  "intended_scope": "varied_affine_background",
+  "support_sha256": "de2ad9b4240a6669804b7fbb2992bedfff835d1a103e151307ae66f19352ac23",
+  "truth_pixels": 144,
+  "truth_occupancy": 0.03891891891891892,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

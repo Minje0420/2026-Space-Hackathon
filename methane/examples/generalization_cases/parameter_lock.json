@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "threshold_method": "robust_plane_mad",
+    "threshold_sigma": 2.5,
+    "min_enhancement_ppm_m": 0.0,
+    "min_pixels": 1,
+    "min_area_m2": 14400.0,
+    "connectivity": 8,
+    "background_clip_sigma": 3.0,
+    "background_iterations": 8,
+    "noise_floor_ppm_m": 1e-06
+  },
+  "threshold_selection": "Historical four-scene tuning only; no new-case tuning",
+  "source_lock_path": "outputs/synthetic_validation_v3/parameter_lock.json",
+  "source_lock_sha256": "658d7a1faa199807c4529286312cef44cfec660d12c64ade7166d741493e171a",
+  "profile_path": "config/detection_physical_area.json",
+  "profile_sha256": "b9213b3ac5323a1ad8a8eb6799ab8ab9fb29b46f08da33fba4ad9a35d56806ce",
+  "parameters_sha256": "ae62c198d3868bdfb72f801d680c95c21aeefb554642c38b6b249ea94ba66d63",
+  "source_parameters": {
+    "threshold_method": "robust_plane_mad",
+    "threshold_sigma": 2.5,
+    "min_pixels": 4,
+    "connectivity": 8
+  },
+  "fixed_raw_baseline_ppm_m": 100,
+  "physical_area_policy": "14400 m2 from legacy 4 x 60m cells; explicit example configuration, not hardware sensitivity",
+  "new_evaluation_used_for_selection": false
+}

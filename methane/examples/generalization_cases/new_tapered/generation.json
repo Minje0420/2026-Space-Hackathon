@@ -1,0 +1,20 @@
+{
+  "name": "new_tapered",
+  "shape": "tapered",
+  "rows": 52,
+  "columns": 76,
+  "noise": 18,
+  "signal": 145,
+  "gradient": -1.3,
+  "missing": 0.0,
+  "seed": 8002,
+  "pixel_size_m": 60.0,
+  "group": "geometry_holdout",
+  "intended_scope": "varied_affine_background",
+  "support_sha256": "ca9dfc72185559092e6881132504e5af840d6409b86ec39a34a57c9f9460554b",
+  "truth_pixels": 306,
+  "truth_occupancy": 0.07742914979757085,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

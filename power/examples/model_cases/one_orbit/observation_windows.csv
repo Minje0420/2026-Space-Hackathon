@@ -1,0 +1,4 @@
+window_id,satellite_id,facility_id,start_s,end_s,off_nadir_max_deg,sun_elevation_min_deg,cloud_fraction
+win-physical-00-sufficient,sat-model-A,synthetic-electrical-target,100.0,180.0,30,30,0
+win-physical-00-shortage-0,sat-model-A,synthetic-electrical-target,100.0,1600.0,30,30,0
+win-physical-00-shortage-1,sat-model-A,synthetic-electrical-target,1650.0,3150.0,30,30,0

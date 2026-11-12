@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "adcs-feedback-rate500-v1",
+  "module": "adcs",
+  "operation": "analyze",
+  "mission": {
+    "mission_id": "adcs-feedback-rate500-v1",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 86400,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 240,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "fixture-facility-001",
+        "name": "합성 표적 1 실제 시설 아님",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "initial_phase": "All zero for interface examples only; revisit performance not verified.",
+      "payload_band": "Original baseline 1.6-1.7 um; not automatically a dual-band sensor.",
+      "fixtures": "This feedback input is a derived subset of the independent analytic physical orbit, not the original protocol fixture.",
+      "verification": "Analytic circular GCRS orbit; actual IAU2006/2000A GCRS target; offline EOP status preserved.",
+      "feedback_source": "Independent ADCS verification 2026-11-12; latest 500 km/40 deg 80-second rate counterexample; dynamics and limits unchanged."
+    }
+  },
+  "parameters": {
+    "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+    "earth_rotation_model": "iau2006_2000a",
+    "frame_interpolation_step_s": 60.0,
+    "inertia_diagonal_kg_m2": [
+      2.0,
+      2.5,
+      3.0
+    ],
+    "wheel_axes_body": [
+      [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      [
+        0.5773502691896258,
+        -0.5773502691896258,
+        -0.5773502691896258
+      ],
+      [
+        -0.5773502691896258,
+        0.5773502691896258,
+        -0.5773502691896258
+      ],
+      [
+        -0.5773502691896258,
+        -0.5773502691896258,
+        0.5773502691896258
+      ]
+    ],
+    "wheel_inertia_kg_m2": 0.0001,
+    "wheel_torque_limit_nm": 0.05,
+    "wheel_momentum_limit_nms": 0.4,
+    "wheel_speed_limit_rad_s": 6000,
+    "initial_quaternion_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "initial_body_rate_rad_s": [
+      0,
+      0,
+      0
+    ],
+    "initial_wheel_momentum_nms": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kp_nm_rad": [
+      0.5,
+      0.625,
+      0.75
+    ],
+    "kd_nms_rad": [
+      2.0,
+      2.5,
+      3.0
+    ],
+    "controller_mode": "full_ff",
+    "integration_step_s": 0.1,
+    "motor_efficiency": 0.8,
+    "torque_loss_w_per_nm2": 50.0,
+    "speed_loss_w_per_rad_s2": 1e-07,
+    "pointing_tolerance_rad": 0.001,
+    "rate_tolerance_rad_s": 0.0005,
+    "settling_hold_s": 2.0,
+    "transition_max_s": 60.0,
+    "transition_sample_step_s": 20.0,
+    "cost_safety_factor": 1.15,
+    "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+  },
+  "inputs": {
+    "ephemeris": {
+      "path": "ephemeris.csv",
+      "artifact_type": "ephemeris",
+      "source_kind": "derived",
+      "sha256": "98c61c29773a40cedb5a504ba170c645590ac65c99b9ccdce1069039d21ba801",
+      "mission_sha256": "8f7e8ae688793741ba16e953f59e78d49a1fb1a8ac4b2655a30d69f0daf9e8c1",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "adcs-feedback-rate500-v1"
+    },
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "derived",
+      "sha256": "853f26e2f7ef888806f308baf0be4c8b35b50ad64da6c8828675bdb6dccae323",
+      "mission_sha256": "8f7e8ae688793741ba16e953f59e78d49a1fb1a8ac4b2655a30d69f0daf9e8c1",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "adcs-feedback-rate500-v1"
+    }
+  }
+}

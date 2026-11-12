@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "standalone-fixture-v1",
+  "module": "methane",
+  "operation": "detect",
+  "mission": {
+    "mission_id": "methane-demo-v1",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 86400,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 240,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "fixture-facility-001",
+        "name": "합성 표적 1 실제 시설 아님",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "fixture-facility-002",
+        "name": "합성 표적 2 실제 시설 아님",
+        "latitude_deg": 36.5,
+        "longitude_deg": 128,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "initial_phase": "All zero for interface examples only; revisit performance not verified.",
+      "payload_band": "Original baseline 1.6-1.7 um; not automatically a dual-band sensor.",
+      "fixtures": "All supplied rows are hand-authored synthetic protocol examples, not physical calculations."
+    }
+  },
+  "parameters": {
+    "configuration_status": "example assumptions only; not verified hardware",
+    "threshold_method": "to_be_implemented"
+  },
+  "inputs": {
+    "enhancement_grid": {
+      "path": "input/enhancement_grid.csv",
+      "artifact_type": "enhancement_grid",
+      "source_kind": "fixture",
+      "sha256": "f41a72533316d22542e101f22b6021e7d8af9d55682f007a0284507de93d38ba",
+      "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "standalone-fixture-v1"
+    },
+    "grid_metadata": {
+      "path": "input/grid_metadata.json",
+      "artifact_type": "grid_metadata",
+      "source_kind": "fixture",
+      "sha256": "4fa898436cab0b2a8a138ebbc484059e451d8e8ffecae6f3028d536187f54705",
+      "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "standalone-fixture-v1"
+    },
+    "reference_mask": {
+      "path": "input/reference_mask.csv",
+      "artifact_type": "reference_mask",
+      "source_kind": "fixture",
+      "sha256": "9bc10dd01164ec15b4f349d3c41fa36e945115c43189c8b089d1dfc1b98c4f8b",
+      "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "standalone-fixture-v1"
+    },
+    "observation_schedule": {
+      "path": "input/observation_schedule.csv",
+      "artifact_type": "observation_schedule",
+      "source_kind": "fixture",
+      "sha256": "4719ad1f6ee9469b10d6f9a3e1bb7bb7d044e046a1ea9b91a19c207902281687",
+      "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "standalone-fixture-v1"
+    }
+  }
+}

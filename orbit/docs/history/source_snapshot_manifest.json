@@ -1,0 +1,15 @@
+{
+  "kind": "historical executed code; not current code",
+  "original_delivery_zip_sha256": "075573053bee31075d13d3bcc99ba48b0dc2075bfe5d815adf5a1b10a12d8899",
+  "source_snapshot_sha256": "46e1bd5343a9ff255439a5e680f4a1b3aeedd3001b96de5e2d5e4201e0832b1b",
+  "source_sha256": {
+    "requirements.txt": "2cdecfd9fba8950bd6596e563165fa37da20528c372279dafb17d57f95325c4d",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/dynamics.py": "a5b7425d2e683182ee700b1d770e6355cf6282e893860c39b29d1c8a5a44987f",
+    "src/frames.py": "8b70fd88798c9487f3a95a7f960157824fa34e78bd7a02d1acd5568b34aa22f6",
+    "src/metrics.py": "9f5cca30f84341c2cb9e886977b127b37b14cd22e56cfcc3a28c719025de70e5",
+    "src/model.py": "986fdaf3466dba8e33fb5a2ea55d692bafbb1b17807530904febf775d0750c68",
+    "tools/run_studies.py": "9970b9fa61204cacce3a2980e8020601c670064785897e93c6b112b3a9c1ad68",
+    "tools/generate_cases.py": "bfcbd771d72f7ca398b9dae15f3b8711cf62eeb41a5bd70813e5cede3bad4fb2"
+  }
+}

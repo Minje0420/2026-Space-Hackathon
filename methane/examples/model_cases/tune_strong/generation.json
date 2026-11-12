@@ -1,0 +1,9 @@
+{
+  "name": "tune_strong",
+  "split": "tuning",
+  "seed": 101,
+  "noise": 15,
+  "signal": 150,
+  "truth": "Noise-independent ellipse or two-pixel support; NoData does not erase underlying truth.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling; blank CSV cells preserve missing positions."
+}

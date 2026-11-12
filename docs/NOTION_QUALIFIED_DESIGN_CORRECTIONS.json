@@ -1,0 +1,27 @@
+{
+  "update": {
+    "page_id": "41637b33a10d81ab88b0c3b5d99049a1",
+    "command": "update_content",
+    "skill": "notion-knowledge-capture",
+    "content_updates": [
+      {
+        "old_str": "| 전력 | 動結v4의budget→일정→verify통과 | 同一parameters·위반0 | 두합성표적4×105초일정의수치전력적합;실제자세/패널결합·비행별도 |",
+        "new_str": "| 전력 | 동결 v4의 budget→일정→verify 통과 | 동일 parameters·위반0 | 두 합성 표적4×105초 일정의 수치 전력 적합;실제 자세/패널 결합·비행 별도 |"
+      },
+      {
+        "old_str": "| 궤도 | 기본5초·실제3단계 경계 검증 | 2체/J2·연속창·회귀27개 통과 | 실제 시설 하루2회·일반2.5배·평균105초 미입증 |",
+        "new_str": "| 궤도 | 기본5초·동결v4 실제5개모델작업 통과 | 2체/J2·연속창·회귀27개 통과 | 변경된650km 합성 사례4×105초;실제 전국시설·일반2.5배는미입증 |"
+      }
+    ]
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"page_id\":\"41637b33-a10d-81ab-88b0-c3b5d99049a1\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

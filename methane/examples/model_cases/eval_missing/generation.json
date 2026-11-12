@@ -1,0 +1,10 @@
+{
+  "name": "eval_missing",
+  "split": "evaluation",
+  "seed": 206,
+  "noise": 20,
+  "signal": 145,
+  "missing": 0.22,
+  "truth": "Noise-independent ellipse or two-pixel support; NoData does not erase underlying truth.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling; blank CSV cells preserve missing positions."
+}

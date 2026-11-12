@@ -1,0 +1,7 @@
+# Python >=3.11. Scientific runtime and standalone validation plots.
+numpy==2.3.5
+matplotlib==3.10.6
+scipy==1.16.3
+astropy==7.1.1
+pyerfa==2.0.1.5
+astropy-iers-data==0.2025.11.10.0.38.31

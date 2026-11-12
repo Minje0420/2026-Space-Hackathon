@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "power-proposal-budget-v1",
+  "module": "power",
+  "mission": {
+    "mission_id": "power-proposal-table11-v1",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 86400.0,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-model-A",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "synthetic-electrical-target",
+        "name": "합성 전기부하 표적 (실제 가시성 미검증)",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "orbit": "Analytic 500 km circular two-body orbit, mu=3.986004418e14 m3/s2, spherical equatorial Earth radius 6378137 m; no J2, drag or orbit control.",
+      "ephemeris": "Independent analytic position and velocity at 30 s spacing and an exact endpoint; covers the complete mission; no fixture extrapolation.",
+      "schedules": "Synthetic electrical duty-cycle schedule only. A single wide protocol window does not certify visibility, Sun elevation, tracking or science. Both imaging modes use the Table 11 20 W concept value.",
+      "hardware": "Assumed panel, battery, efficiencies and mode loads; no selected or qualified hardware.",
+      "load_budget": "Table 11 concept loads: ADCS 8 W + OBC 8 W continuous; payload 20 W at 15%; S-band 5 W at 30%; X-band 20 W at 10%; thermal/other 5 W at 50%. All are proposal assumptions, not measurements.",
+      "maneuver_accounting": "Table 11 already budgets continuous ADCS 8 W. This reference has zero separate initial acquisition and no inter-window maneuvers; no claim is made that actual maneuver consumption is covered by 8 W.",
+      "partial_period": "Each final partial nominal-orbit block is time-scaled to preserve exactly the Table 11 duty fractions over the requested duration; this is a load-budget arithmetic reference, not a predicted operational schedule."
+    }
+  },
+  "parameters": {
+    "configuration_status": "Proposal Table 11 concept load budget with assumed panel/battery hardware; not selected or qualified flight hardware",
+    "panel_area_m2": 0.24,
+    "panel_efficiency": 0.28,
+    "panel_degradation_factor": 0.85,
+    "power_conversion_efficiency": 0.92,
+    "solar_constant_w_m2": 1361,
+    "battery_capacity_wh": 120,
+    "initial_soc_fraction": 0.8,
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.9,
+    "minimum_soc_fraction": 0.3,
+    "maximum_soc_fraction": 0.95,
+    "baseline_load_w": 16,
+    "imaging_incremental_w": {
+      "inspection": 20,
+      "quantification": 20
+    },
+    "communication_incremental_w": 0,
+    "communication_events": [],
+    "periodic_loads": [
+      {
+        "name": "S-band",
+        "category": "communication",
+        "power_w": 5,
+        "period_s": 5676.9780285258585,
+        "duty_fraction": 0.3,
+        "phase_fraction": 0.5
+      },
+      {
+        "name": "X-band",
+        "category": "communication",
+        "power_w": 20,
+        "period_s": 5676.9780285258585,
+        "duty_fraction": 0.1,
+        "phase_fraction": 0.8
+      },
+      {
+        "name": "thermal-and-other",
+        "category": "auxiliary",
+        "power_w": 5,
+        "period_s": 5676.9780285258585,
+        "duty_fraction": 0.5,
+        "phase_fraction": 0
+      }
+    ],
+    "initial_acquisition_energy_wh": 0,
+    "initial_acquisition_duration_s": 0,
+    "integration_step_s": 20,
+    "eclipse_search_step_s": 10,
+    "ephemeris_max_gap_s": 120,
+    "solar_pointing_model": "ideal_sun_tracking",
+    "attitude_power_coupling": "not_modelled",
+    "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+    "usable_energy_basis": "deliverable_bus_wh_above_soc_floor",
+    "load_budget_reference": {
+      "source": "초소형위성 아이디어 제안서(메탄감시)_궤도이탈.pdf, Table 11, PDF pages 23-24",
+      "status": "Concept budget transcription and synthetic duty-cycle timing; not measured flight loads or a visibility-feasible mission schedule",
+      "components": [
+        {
+          "name": "SWIR payload including detector cooling",
+          "operating_power_w": 20,
+          "duty_fraction": 0.15,
+          "mean_power_w": 3,
+          "model_mapping": "imaging_incremental_w; both observation modes use the same Table 11 concept value; scheduled time determines actual mean"
+        },
+        {
+          "name": "ADCS including wheels, sensors and magnetorquers",
+          "operating_power_w": 8,
+          "duty_fraction": 1,
+          "mean_power_w": 8,
+          "model_mapping": "baseline_load_w contribution; initial acquisition is not separately added in the Table 11 reference; actual maneuver peaks and energy remain unverified"
+        },
+        {
+          "name": "On-board computer including autonomous operations",
+          "operating_power_w": 8,
+          "duty_fraction": 1,
+          "mean_power_w": 8,
+          "model_mapping": "baseline_load_w contribution"
+        },
+        {
+          "name": "S-band",
+          "operating_power_w": 5,
+          "duty_fraction": 0.3,
+          "mean_power_w": 1.5,
+          "model_mapping": "periodic_loads communication profile S-band"
+        },
+        {
+          "name": "X-band image downlink",
+          "operating_power_w": 20,
+          "duty_fraction": 0.1,
+          "mean_power_w": 2,
+          "model_mapping": "periodic_loads communication profile X-band"
+        },
+        {
+          "name": "Thermal control heater and other loads",
+          "operating_power_w": 5,
+          "duty_fraction": 0.5,
+          "mean_power_w": 2.5,
+          "model_mapping": "periodic_loads auxiliary profile thermal-and-other; no temperature feedback"
+        }
+      ],
+      "reference_mean_consumption_w": 25,
+      "baseline_mean_consumption_w": 16,
+      "without_imaging_mean_consumption_w": 22,
+      "assumed_sunlit_fraction": 0.6666666666666666,
+      "concept_sizing_margin_factor": 2,
+      "concept_sunlit_generation_requirement_w": 75,
+      "generation_comparison_scope": "25 W is consumption. The 75 W value is 25/(2/3)*2 concept sizing; compare BOL/EOL, panel and delivered-bus definitions before assessing hardware margin.",
+      "timing_assumption": "Profiles apply independently to each mission satellite. Each nominal 500 km orbit block uses the specified phase and duty fractions. The last partial block is time-scaled so the declared duty fractions hold over the evaluated horizon. This is synthetic electrical timing, not a real contact/thermal plan.",
+      "hardware_source_status": "0.24 m2, 120 Wh, conversion efficiencies and SOC limits are inherited engineering assumptions, not derived from selected component datasheets"
+    }
+  },
+  "operation": "budget",
+  "inputs": {
+    "ephemeris": {
+      "path": "ephemeris.csv",
+      "artifact_type": "ephemeris",
+      "source_kind": "synthetic",
+      "sha256": "18ec85343ce4a69abca76cc9d884b293361cfc8f26aacb7c1b6625f026b41ce3",
+      "mission_sha256": "a1703cde7d43652744e95f187de8d24acc6d4a7dbdd92a8d96527785fcca38f4",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-proposal-budget-v1"
+    }
+  }
+}

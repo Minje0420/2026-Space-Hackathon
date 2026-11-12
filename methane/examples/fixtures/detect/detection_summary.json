@@ -1,0 +1,11 @@
+{
+  "scene_id": "synthetic-scene-001",
+  "candidate_count": 1,
+  "metrics": {
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "iou": null
+  },
+  "note": "Fixed expected output for protocol checks; no detection algorithm or performance metric was run."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "stress_curve_positive",
+  "shape": "curve_positive",
+  "rows": 56,
+  "columns": 78,
+  "noise": 12,
+  "signal": 145,
+  "gradient": 0.5,
+  "missing": 0.0,
+  "seed": 8014,
+  "pixel_size_m": 60.0,
+  "group": "stress",
+  "intended_scope": "outside_affine_background_assumption",
+  "support_sha256": "b336a88d623680a529f728a506b653fcfa695f96ef710f5f3ea0517759f65e74",
+  "truth_pixels": 167,
+  "truth_occupancy": 0.038232600732600736,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

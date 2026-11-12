@@ -1,0 +1,5 @@
+window_id,max_tracking_s,pointing_error_rad,peak_rate_rad_s,peak_torque_nm,peak_momentum_nms
+window-A1,80,0.001,0.014,0.01,0.03
+window-A2,80,0.001,0.014,0.01,0.03
+window-B1,80,0.001,0.014,0.01,0.03
+window-C1,80,0.001,0.014,0.01,0.03

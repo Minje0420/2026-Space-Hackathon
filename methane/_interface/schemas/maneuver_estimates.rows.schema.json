@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/maneuver_estimates.rows.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "transition_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "satellite_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "from_window_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "to_window_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reference_time_s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "duration_s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "energy_wh": {
+        "type": "number",
+        "minimum": 0
+      },
+      "peak_torque_nm": {
+        "type": "number",
+        "minimum": 0
+      },
+      "peak_momentum_nms": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "transition_id",
+      "satellite_id",
+      "from_window_id",
+      "to_window_id",
+      "reference_time_s",
+      "duration_s",
+      "energy_wh",
+      "peak_torque_nm",
+      "peak_momentum_nms"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 0
+}

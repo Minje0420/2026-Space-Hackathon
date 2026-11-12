@@ -1,0 +1,10 @@
+{
+  "name": "eval_multiple",
+  "split": "evaluation",
+  "seed": 204,
+  "noise": 20,
+  "signal": 140,
+  "multiple": true,
+  "truth": "Noise-independent ellipse or two-pixel support; NoData does not erase underlying truth.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling; blank CSV cells preserve missing positions."
+}

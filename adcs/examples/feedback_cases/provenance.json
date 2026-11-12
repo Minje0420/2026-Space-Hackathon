@@ -1,0 +1,16 @@
+{
+  "generator": "scripts/prepare_feedback_case.py",
+  "source": "adcs_independent_verification_20261112/latest_final/cli_reproduction/adcs",
+  "source_sha256": {
+    "request.json": "5c9e61a467ef14e8c846d1c19b218631f2b8f951a51f9febd3fd6e64909b4fb1",
+    "ephemeris.csv": "46fe4a3678fe50adf07df583a1cba1f50120f453f8383a1866e67f940cc29239",
+    "observation_windows.csv": "2296939856a12a11dfeaf83ce212fecbc57f79ba7f3e1d1b3446bf19541c7207"
+  },
+  "ephemeris_rows": 166,
+  "subset_interval_s": [
+    57760.5,
+    57843.0
+  ],
+  "request_sha256": "3a455b4fdf9fc64f05028519dd1f3389d14e9144afdcec6e316fc7301b2842f1",
+  "note": "Source is read-only. Runtime needs only the derived files in this directory."
+}

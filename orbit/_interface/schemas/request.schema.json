@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/request.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "orbit",
+        "adcs",
+        "power",
+        "scheduling",
+        "methane"
+      ]
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission": {
+      "type": "object",
+      "properties": {
+        "mission_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "epoch_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 1e-06
+        },
+        "position_frame": {
+          "type": "string",
+          "const": "GCRS"
+        },
+        "ground_frame": {
+          "type": "string",
+          "const": "ITRS"
+        },
+        "quaternion_convention": {
+          "type": "string",
+          "const": "Hamilton wxyz active body-to-GCRS right-handed"
+        },
+        "satellites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "satellite_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mass_kg": {
+                "type": "number",
+                "minimum": 1e-06
+              },
+              "altitude_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "inclination_deg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 180
+              },
+              "raan_deg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 360
+              },
+              "argument_of_latitude_deg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 360
+              }
+            },
+            "required": [
+              "satellite_id",
+              "mass_kg",
+              "altitude_m",
+              "inclination_deg",
+              "raan_deg",
+              "argument_of_latitude_deg"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "facilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "facility_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "latitude_deg": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "longitude_deg": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "altitude_m": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "facility_id",
+              "name",
+              "latitude_deg",
+              "longitude_deg",
+              "altitude_m"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "off_nadir_max_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 90
+            },
+            "min_sun_elevation_deg": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "stare_duration_target_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "stare_peak_rate_target_deg_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "transition_time_target_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2
+            },
+            "pixel_size_target_m": {
+              "type": "number",
+              "minimum": 1e-06
+            }
+          },
+          "required": [
+            "off_nadir_max_deg",
+            "min_sun_elevation_deg",
+            "stare_duration_target_s",
+            "stare_peak_rate_target_deg_s",
+            "transition_time_target_s",
+            "pixel_size_target_m"
+          ],
+          "additionalProperties": false
+        },
+        "assumptions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "mission_id",
+        "epoch_utc",
+        "duration_s",
+        "position_frame",
+        "ground_frame",
+        "quaternion_convention",
+        "satellites",
+        "facilities",
+        "constraints",
+        "assumptions"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_type": {
+            "type": "string",
+            "enum": [
+              "ephemeris",
+              "observation_windows",
+              "maneuver_estimates",
+              "tracking_capability",
+              "energy_budget",
+              "observation_schedule",
+              "scheduling_decisions",
+              "power_timeline",
+              "power_assessment",
+              "enhancement_grid",
+              "grid_metadata",
+              "reference_mask",
+              "plume_mask",
+              "plume_candidates",
+              "detection_summary"
+            ]
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "fixture",
+              "synthetic",
+              "observed",
+              "derived"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "mission_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "contract_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_run_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "path",
+          "artifact_type",
+          "source_kind"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "module",
+    "operation",
+    "mission",
+    "parameters",
+    "inputs"
+  ],
+  "additionalProperties": false
+}

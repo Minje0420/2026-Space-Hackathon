@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "adcs-physical-saturated-v3",
+  "module": "adcs",
+  "operation": "analyze",
+  "mission": {
+    "mission_id": "adcs-physical-circular-700km-v3",
+    "epoch_utc": "2025-06-21T00:00:00Z",
+    "duration_s": 360,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-validation",
+        "mass_kg": 50,
+        "altitude_m": 700000,
+        "inclination_deg": 0,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 258.9369688659253
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "target-A",
+        "name": "Synthetic equatorial target A",
+        "latitude_deg": 0,
+        "longitude_deg": 0,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "target-B",
+        "name": "Synthetic equatorial target B",
+        "latitude_deg": 0,
+        "longitude_deg": 0.75,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 0,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "orbit": "Synthetic exact two-body equatorial circular orbit; mu=3.986004418e14 m3/s2; ephemeris spacing 0.5s.",
+      "earth_orientation": "Offline IAU2006/2000A c2t06a; TT precession/nutation, UT1 Earth rotation, bundled IERS-A xp/yp; no observed dX/dY.",
+      "hardware": "50kg is a mission label; all inertia and wheel data are illustrative, not qualified 50kg hardware.",
+      "windows": "Overlapping 80s windows test independent target tracking and directed costs; two complete observations are not jointly schedulable in this pass.",
+      "attitude": "Perfect state information, rigid body, pre-acquired exact reference attitude/rate at each tracking window; no sensor or jitter validation.",
+      "atmosphere": "No atmosphere; cloud_fraction=0 is a synthetic input. Sun metadata is conservative diagnostic input, not environmental validation."
+    }
+  },
+  "parameters": {
+    "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+    "earth_rotation_model": "iau2006_2000a",
+    "frame_interpolation_step_s": 60.0,
+    "inertia_diagonal_kg_m2": [
+      2.0,
+      2.5,
+      3.0
+    ],
+    "wheel_axes_body": [
+      [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      [
+        0.5773502691896258,
+        -0.5773502691896258,
+        -0.5773502691896258
+      ],
+      [
+        -0.5773502691896258,
+        0.5773502691896258,
+        -0.5773502691896258
+      ],
+      [
+        -0.5773502691896258,
+        -0.5773502691896258,
+        0.5773502691896258
+      ]
+    ],
+    "wheel_inertia_kg_m2": 0.0001,
+    "wheel_torque_limit_nm": 0.05,
+    "wheel_momentum_limit_nms": 2e-05,
+    "wheel_speed_limit_rad_s": 0.2,
+    "initial_quaternion_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "initial_body_rate_rad_s": [
+      0,
+      0,
+      0
+    ],
+    "initial_wheel_momentum_nms": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kp_nm_rad": [
+      0.5,
+      0.625,
+      0.75
+    ],
+    "kd_nms_rad": [
+      2.0,
+      2.5,
+      3.0
+    ],
+    "controller_mode": "full_ff",
+    "integration_step_s": 0.1,
+    "motor_efficiency": 0.8,
+    "torque_loss_w_per_nm2": 50.0,
+    "speed_loss_w_per_rad_s2": 1e-07,
+    "pointing_tolerance_rad": 0.001,
+    "rate_tolerance_rad_s": 0.0005,
+    "settling_hold_s": 2.0,
+    "transition_max_s": 60.0,
+    "transition_sample_step_s": 20.0,
+    "cost_safety_factor": 1.15,
+    "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+  },
+  "inputs": {
+    "ephemeris": {
+      "path": "ephemeris_physical.csv",
+      "artifact_type": "ephemeris",
+      "source_kind": "synthetic",
+      "sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+      "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "adcs-physical-saturated-v3"
+    },
+    "observation_windows": {
+      "path": "windows_saturated.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+      "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "adcs-physical-saturated-v3"
+    }
+  }
+}

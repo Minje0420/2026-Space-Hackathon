@@ -1,0 +1,2 @@
+transition_id,satellite_id,from_window_id,to_window_id,reference_time_s,duration_s,energy_wh,peak_torque_nm,peak_momentum_nms
+tr-win-physical-00-shortage-0-to-win-physical-00-shortage-1,sat-model-A,win-physical-00-shortage-0,win-physical-00-shortage-1,1640.0,20,0.3,0.01,0.03

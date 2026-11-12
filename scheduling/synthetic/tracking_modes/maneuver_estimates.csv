@@ -1,0 +1,13 @@
+transition_id,satellite_id,from_window_id,to_window_id,reference_time_s,duration_s,energy_wh,peak_torque_nm,peak_momentum_nms
+move-t0-t1,sat-A,t0,t1,100,20,0.1,0.01,0.03
+move-t0-t2,sat-A,t0,t2,100,20,0.1,0.01,0.03
+move-t0-t3,sat-A,t0,t3,100,20,0.1,0.01,0.03
+move-t1-t0,sat-A,t1,t0,200,20,0.1,0.01,0.03
+move-t1-t2,sat-A,t1,t2,200,20,0.1,0.01,0.03
+move-t1-t3,sat-A,t1,t3,200,20,0.1,0.01,0.03
+move-t2-t0,sat-A,t2,t0,300,20,0.1,0.01,0.03
+move-t2-t1,sat-A,t2,t1,300,20,0.1,0.01,0.03
+move-t2-t3,sat-A,t2,t3,300,20,0.1,0.01,0.03
+move-t3-t0,sat-A,t3,t0,400,20,0.1,0.01,0.03
+move-t3-t1,sat-A,t3,t1,400,20,0.1,0.01,0.03
+move-t3-t2,sat-A,t3,t2,400,20,0.1,0.01,0.03

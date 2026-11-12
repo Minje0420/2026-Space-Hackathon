@@ -1,0 +1,10 @@
+{
+  "name": "tune_blank",
+  "split": "tuning",
+  "seed": 103,
+  "noise": 30,
+  "signal": 0,
+  "gradient": 2,
+  "truth": "Noise-independent ellipse or two-pixel support; NoData does not erase underlying truth.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling; blank CSV cells preserve missing positions."
+}

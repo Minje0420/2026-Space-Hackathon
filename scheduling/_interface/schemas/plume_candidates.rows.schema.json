@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/plume_candidates.rows.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "scene_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "plume_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "centroid_row": {
+        "type": "number",
+        "minimum": 0
+      },
+      "centroid_column": {
+        "type": "number",
+        "minimum": 0
+      },
+      "pixel_count": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "area_m2": {
+        "type": "number",
+        "minimum": 0
+      },
+      "max_enhancement_ppm_m": {
+        "type": "number"
+      },
+      "mean_enhancement_ppm_m": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "scene_id",
+      "plume_id",
+      "centroid_row",
+      "centroid_column",
+      "pixel_count",
+      "area_m2",
+      "max_enhancement_ppm_m",
+      "mean_enhancement_ppm_m"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 0
+}

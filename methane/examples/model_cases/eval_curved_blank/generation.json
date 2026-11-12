@@ -1,0 +1,10 @@
+{
+  "name": "eval_curved_blank",
+  "split": "evaluation",
+  "seed": 213,
+  "noise": 12,
+  "signal": 0,
+  "curved": true,
+  "truth": "Noise-independent ellipse support; this scene has no plume.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling."
+}

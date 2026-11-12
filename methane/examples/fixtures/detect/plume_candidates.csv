@@ -1,0 +1,2 @@
+scene_id,plume_id,centroid_row,centroid_column,pixel_count,area_m2,max_enhancement_ppm_m,mean_enhancement_ppm_m
+synthetic-scene-001,fixture-plume-001,1.5,1.5,4,14400,1000,1000

@@ -1,0 +1,10 @@
+{
+  "name": "eval_tiny",
+  "split": "evaluation",
+  "seed": 209,
+  "noise": 15,
+  "signal": 200,
+  "tiny": true,
+  "truth": "Noise-independent ellipse or two-pixel support; NoData does not erase underlying truth.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling; blank CSV cells preserve missing positions."
+}

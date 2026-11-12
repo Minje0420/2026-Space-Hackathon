@@ -1,0 +1,6 @@
+# Python >=3.11. Core detector, synthetic validation and SVG diagnostics: standard library only.
+# Optional GeoTIFF/COG reprojection (install into this module's .venv):
+numpy==2.2.6
+rasterio==1.4.3
+# Independent Draft 2020-12 schema validation in development:
+jsonschema==4.25.1

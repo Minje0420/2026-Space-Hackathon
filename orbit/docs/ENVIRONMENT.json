@@ -1,0 +1,15 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "environment": "local orbit .venv with system-site-packages fallback because ensurepip temp and package download restrictions",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "astropy": "7.1.1",
+    "pyerfa": "2.0.1.5",
+    "astropy-iers-data": "0.2025.11.10.0.38.31",
+    "matplotlib": "3.10.6",
+    "jsonschema": "4.25.0"
+  },
+  "direct_versions_match_requirements": true
+}

@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "synthetic-seeded_multisat",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "synthetic-seeded_multisat",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 1200,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 240,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "f-sat-A-0",
+        "name": "Synthetic facility f-sat-A-0",
+        "latitude_deg": 36.0,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-A-1",
+        "name": "Synthetic facility f-sat-A-1",
+        "latitude_deg": 36.01,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-A-2",
+        "name": "Synthetic facility f-sat-A-2",
+        "latitude_deg": 36.02,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-A-3",
+        "name": "Synthetic facility f-sat-A-3",
+        "latitude_deg": 36.03,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-A-4",
+        "name": "Synthetic facility f-sat-A-4",
+        "latitude_deg": 36.04,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-A-5",
+        "name": "Synthetic facility f-sat-A-5",
+        "latitude_deg": 36.05,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-A-6",
+        "name": "Synthetic facility f-sat-A-6",
+        "latitude_deg": 36.06,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-A-7",
+        "name": "Synthetic facility f-sat-A-7",
+        "latitude_deg": 36.07,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-B-0",
+        "name": "Synthetic facility f-sat-B-0",
+        "latitude_deg": 36.08,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-B-1",
+        "name": "Synthetic facility f-sat-B-1",
+        "latitude_deg": 36.09,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-B-2",
+        "name": "Synthetic facility f-sat-B-2",
+        "latitude_deg": 36.1,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-B-3",
+        "name": "Synthetic facility f-sat-B-3",
+        "latitude_deg": 36.11,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-B-4",
+        "name": "Synthetic facility f-sat-B-4",
+        "latitude_deg": 36.12,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-B-5",
+        "name": "Synthetic facility f-sat-B-5",
+        "latitude_deg": 36.13,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-B-6",
+        "name": "Synthetic facility f-sat-B-6",
+        "latitude_deg": 36.14,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-B-7",
+        "name": "Synthetic facility f-sat-B-7",
+        "latitude_deg": 36.15,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-C-0",
+        "name": "Synthetic facility f-sat-C-0",
+        "latitude_deg": 36.16,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-C-1",
+        "name": "Synthetic facility f-sat-C-1",
+        "latitude_deg": 36.17,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-C-2",
+        "name": "Synthetic facility f-sat-C-2",
+        "latitude_deg": 36.18,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-C-3",
+        "name": "Synthetic facility f-sat-C-3",
+        "latitude_deg": 36.19,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-C-4",
+        "name": "Synthetic facility f-sat-C-4",
+        "latitude_deg": 36.2,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-C-5",
+        "name": "Synthetic facility f-sat-C-5",
+        "latitude_deg": 36.21,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-C-6",
+        "name": "Synthetic facility f-sat-C-6",
+        "latitude_deg": 36.22,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f-sat-C-7",
+        "name": "Synthetic facility f-sat-C-7",
+        "latitude_deg": 36.23,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 60,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "data": "All geometry, capability, energy and risk rows are synthetic, not physical predictions.",
+      "acquisition": "Initial acquisition is unassessed; future suffix assumes acquisition is handled externally.",
+      "energy": "Budget snapshots represent baseline-only usable bus Wh; sampled minimum is used without recharge credit."
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "beam_width": 128,
+    "requested_duration_s": 60,
+    "observation_mode": "inspection",
+    "observation_extra_power_w": 60,
+    "max_cloud_fraction": 0.5,
+    "replan_time_s": 0,
+    "age_scale_s": 86400,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "facility_priorities": {
+      "f-sat-A-0": {
+        "base_priority": 5,
+        "risk_score": 0.849,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-A-1": {
+        "base_priority": 8,
+        "risk_score": 0.448,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-A-2": {
+        "base_priority": 1,
+        "risk_score": 0.731,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-A-3": {
+        "base_priority": 8,
+        "risk_score": 0.048,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-A-4": {
+        "base_priority": 3,
+        "risk_score": 0.816,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "f-sat-A-5": {
+        "base_priority": 8,
+        "risk_score": 0.452,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "f-sat-A-6": {
+        "base_priority": 5,
+        "risk_score": 0.508,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-A-7": {
+        "base_priority": 2,
+        "risk_score": 0.263,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-B-0": {
+        "base_priority": 2,
+        "risk_score": 0.067,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-B-1": {
+        "base_priority": 5,
+        "risk_score": 0.569,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-B-2": {
+        "base_priority": 5,
+        "risk_score": 0.736,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "f-sat-B-3": {
+        "base_priority": 8,
+        "risk_score": 0.274,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "f-sat-B-4": {
+        "base_priority": 2,
+        "risk_score": 0.308,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-B-5": {
+        "base_priority": 5,
+        "risk_score": 0.955,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-B-6": {
+        "base_priority": 7,
+        "risk_score": 0.943,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-B-7": {
+        "base_priority": 4,
+        "risk_score": 0.69,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "f-sat-C-0": {
+        "base_priority": 3,
+        "risk_score": 0.187,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-C-1": {
+        "base_priority": 3,
+        "risk_score": 0.874,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-C-2": {
+        "base_priority": 4,
+        "risk_score": 0.628,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-C-3": {
+        "base_priority": 6,
+        "risk_score": 0.389,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-C-4": {
+        "base_priority": 8,
+        "risk_score": 0.863,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f-sat-C-5": {
+        "base_priority": 3,
+        "risk_score": 0.71,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "f-sat-C-6": {
+        "base_priority": 2,
+        "risk_score": 0.926,
+        "last_observed_s": 0,
+        "repair_confirmation": true
+      },
+      "f-sat-C-7": {
+        "base_priority": 6,
+        "risk_score": 0.142,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      }
+    },
+    "configuration_status": "Synthetic durations, bus additional power and priorities; not validated hardware or risk data."
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "01a2b059ab050823620f6fd244894ab56fd66d06a0196e6ff9b328624681076b",
+      "mission_sha256": "b6bbfd3079847a1421cc6a0029b928da31148c12d135b006e5c818caeb518f4e",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-seeded_multisat"
+    },
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "sha256": "fa9bb5751c2e84b929f29014a3172ba99aae6d72b7c142dd7814e43ccbd44531",
+      "mission_sha256": "b6bbfd3079847a1421cc6a0029b928da31148c12d135b006e5c818caeb518f4e",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-seeded_multisat"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "source_kind": "synthetic",
+      "sha256": "ca7080ead3214a407eb5d6c01742b2926f510d5fd71888829b52cd8184ce9ee4",
+      "mission_sha256": "b6bbfd3079847a1421cc6a0029b928da31148c12d135b006e5c818caeb518f4e",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-seeded_multisat"
+    },
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "source_kind": "synthetic",
+      "sha256": "4f7517bc3c6a93cbfa32e95272f099f0f0ae64f3273ae5edba7aca9b2e875e50",
+      "mission_sha256": "b6bbfd3079847a1421cc6a0029b928da31148c12d135b006e5c818caeb518f4e",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-seeded_multisat"
+    }
+  }
+}

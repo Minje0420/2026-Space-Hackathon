@@ -1,0 +1,20 @@
+{
+  "name": "new_multi_lobe",
+  "shape": "multi",
+  "rows": 58,
+  "columns": 74,
+  "noise": 18,
+  "signal": 160,
+  "gradient": 0.5,
+  "missing": 0.0,
+  "seed": 8004,
+  "pixel_size_m": 60.0,
+  "group": "geometry_holdout",
+  "intended_scope": "varied_affine_background",
+  "support_sha256": "c85c7ac85318966fdd856d34f963a9eefc9ec4f36458c8a756da1fc2a7670a45",
+  "truth_pixels": 181,
+  "truth_occupancy": 0.04217148182665424,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

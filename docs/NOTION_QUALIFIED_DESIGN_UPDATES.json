@@ -1,0 +1,154 @@
+{
+  "version": "qualified_design_v4",
+  "preserve_structure": true,
+  "updates": [
+    {
+      "page_id": "41637b33a10d8169a721ec4fd14b8cd4",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "| 실제 전달 | orbit analyze→ADCS analyze 및 power budget3단계 통과.4관측창·4추적행·4전환 비용·전력51,934행 |",
+          "new_str": "| 실제 전달 | 초기 제약 강화 전3단계 전달 기록.4추적행의 양의시간을현재500km임무적합근거로쓰지않음.현재대조군은80초일정0이며,새설계는아래v4근거로구분 |"
+        },
+        {
+          "old_str": "## 입출력 계약",
+          "new_str": "### 동결 검증 v4 · 실제 105초 관측을 배치한 변경 설계\n\n**두 합성 표적에 서로 다른 접근 2회씩, 총 4회 × 105초**를 실제 일정에 배치했다. 각 예정 시작·종료를 그대로 다시 동역학 계산했고, 보수계수 1.15 적용 body 각속도는 **0.698365 / 0.727871 / 0.711968 / 0.731244°/s**로 모두0.8°/s 이하다. power.verify는feasible=true,requires_replan=false,위반0이다. 각속도 제한·보수계수·30° 지향·30° 조명 조건을 완화하지 않았다.\n\n| 항목 | 원래 대조군 | 검증된 변경 설계 |\n| --- | --- | --- |\n| 위성/경사각 | 3기/40° | 유지 |\n| 고도 |500km|**650km**|\n|RAAN|0/120/240°|**0/1/2° 지역 집중 배치**|\n|초기 u|0/0/0°|유지|\n|roll|투영 북극 고정|**평행이동 최소회전·자유 roll**|\n|임무 적합 일정|80초 일정0|**105초 일정4,표적별2개씩**|\n\nepoch2025-06-21 UTC의1일,위도36/36.5°·경도127/128°의 합성 점 표적2개,맑음 가정이다. sat-A는표적1,sat-B는표적2,sat-C는예비로사전지정했다. 동시 중복 표적 관측을 별도 접근으로 더하지 않았으며,각 표적의 두 일정은 서로 다른 통과다.\n\n| 위성·표적 | 첫105초 구간(epoch 이후 s) | 둘째105초 구간 |\n| --- | --- | --- |\n|sat-A·표적1|6941.592197–7046.592197|19316.540959–19421.540959|\n|sat-B·표적2|6940.548809–7045.548809|19313.057114–19418.057114|\n\n궤도 계산→명시적 적격 부분 창→ADCS 재실행→power.budget→scheduling.plan→동일parameters의power.verify를 수행했다. 이후 실제 선택된4구간의 정확한 시작·끝에서 별도폐루프재실행으로각속도·지향/자세/각속도오차·휠토크/운동량·quaternion·가림/지향각검사를통과했다. 사전획득상태와설정h0에서의검증이며비행실증은아니다. 초기획득전력은0.1Wh/15초별도가정이고실제자세/패널발전결합은미모델링이다.\n\n검증 중 작업공간의 외부 소스 변경이 감지된live결과는 최종근거에서 제외했다. **718개 파일을 복사·해시 고정한 실행 트리**에서 대조군·변경설계·정확한관측재실행을 완료했고 전후 소스변경0이다. 같은버전의 **orbit27·ADCS45·공통71개 검사와규격동기화**가 통과했다. 공통science=not_assessed는유지한다.\n\n이 결과는원래500km·120°배치의성능을소급해달성한것이아니다. 같은광학계를유지하면650km의nadir표본규모는약32.5m로25m가유지되지않는다. 자유roll은영상방향보정이가능하다는가정이며고정north-up/특정pushbroom방향호환성은미검증이다. 지역집중배치의명목60초격자최소위성간거리약93.912km는충돌안전인증이아니다. 실제시설·기상·장기운용·광학/SNR·비행하드웨어·촬영/메탄검출성공이나일반적SSO2.5배는입증하지않았다. 과거90일평균71.393초는그대로보존했다.\n\n최신근거: `docs/QUALIFIED_OBSERVATIONS.md`, `outputs/qualified_design_isolated_v4/isolated_design_result.json`, `dist/qualified_observation_v4_final.zip`. ZIP에는실행한소스·요청·해시·로그·추적CSV·일정·전력결과를포함한다.\n\n## 입출력 계약"
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d81689633f39a80e8ab98",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "실제1일500km·40°·3기 궤도 출력51,843행/4관측창을 받아4추적행과4개 전환 비용을 생성했다. power budget과 함께 같은 mission/run/contract/파일 해시의 실제3단계를 통과했다. 기준 자세 간격0.2/0.1초 비교에서 추적 가능 시간과 목표 판정은 같았다.",
+          "new_str": "초기500km전달시험의4추적행·4전환비용은각속도하드제약추가전의실행기록이다. 현재원래4창은0.8°/s조건으로전체추적부적격이며그양의시간을현재성능근거로인용하지않는다. 변경설계의실제임무적합일정은아래동결검증v4로분리한다."
+        },
+        {
+          "old_str": "## 입출력 계약",
+          "new_str": "부분구간기능은 `analyze_qualified_intervals`로 분리했다. 기존공통출력은전체창적격또는0초를유지하며,부분구간은새ID·부모계보·새파일해시의관측창으로만후속전달하고ADCS를다시실행한다. 분리된짧은구간을합해80초로세지않는다. 원래500km·북극고정roll대조군의전체4창은여전히부적격이고,발견한마지막약2.68초부분구간도80초관측으로인정하지않았다.\n\n평행이동roll은LOS정렬을유지하면서불필요한LOS축회전을줄이는이산shortest-rotation방식이다. 기본projected_gcrs_north는바꾸지않고 `roll_reference=parallel_transport`를명시한변경설계에만적용한다. [최소회전프레임방법근거](https://escholarship.org/content/qt8dk4s1kd/qt8dk4s1kd_noSplash_7431a14a28f28924f957eac9bc404eb3.pdf)의rationalPH해법과동일한코드라고주장하지않는다.\n\n### 동결 검증 v4 · 실제 105초 관측을 배치한 변경 설계\n\n**두 합성 표적에 서로 다른 접근 2회씩, 총 4회 × 105초**를 실제 일정에 배치했다. 각 예정 시작·종료를 그대로 다시 동역학 계산했고, 보수계수 1.15 적용 body 각속도는 **0.698365 / 0.727871 / 0.711968 / 0.731244°/s**로 모두0.8°/s 이하다. power.verify는feasible=true,requires_replan=false,위반0이다. 각속도 제한·보수계수·30° 지향·30° 조명 조건을 완화하지 않았다.\n\n| 항목 | 원래 대조군 | 검증된 변경 설계 |\n| --- | --- | --- |\n| 위성/경사각 | 3기/40° | 유지 |\n| 고도 |500km|**650km**|\n|RAAN|0/120/240°|**0/1/2° 지역 집중 배치**|\n|초기 u|0/0/0°|유지|\n|roll|투영 북극 고정|**평행이동 최소회전·자유 roll**|\n|임무 적합 일정|80초 일정0|**105초 일정4,표적별2개씩**|\n\nepoch2025-06-21 UTC의1일,위도36/36.5°·경도127/128°의 합성 점 표적2개,맑음 가정이다. sat-A는표적1,sat-B는표적2,sat-C는예비로사전지정했다. 동시 중복 표적 관측을 별도 접근으로 더하지 않았으며,각 표적의 두 일정은 서로 다른 통과다.\n\n| 위성·표적 | 첫105초 구간(epoch 이후 s) | 둘째105초 구간 |\n| --- | --- | --- |\n|sat-A·표적1|6941.592197–7046.592197|19316.540959–19421.540959|\n|sat-B·표적2|6940.548809–7045.548809|19313.057114–19418.057114|\n\n궤도 계산→명시적 적격 부분 창→ADCS 재실행→power.budget→scheduling.plan→동일parameters의power.verify를 수행했다. 이후 실제 선택된4구간의 정확한 시작·끝에서 별도폐루프재실행으로각속도·지향/자세/각속도오차·휠토크/운동량·quaternion·가림/지향각검사를통과했다. 사전획득상태와설정h0에서의검증이며비행실증은아니다. 초기획득전력은0.1Wh/15초별도가정이고실제자세/패널발전결합은미모델링이다.\n\n검증 중 작업공간의 외부 소스 변경이 감지된live결과는 최종근거에서 제외했다. **718개 파일을 복사·해시 고정한 실행 트리**에서 대조군·변경설계·정확한관측재실행을 완료했고 전후 소스변경0이다. 같은버전의 **orbit27·ADCS45·공통71개 검사와규격동기화**가 통과했다. 공통science=not_assessed는유지한다.\n\n이 결과는원래500km·120°배치의성능을소급해달성한것이아니다. 같은광학계를유지하면650km의nadir표본규모는약32.5m로25m가유지되지않는다. 자유roll은영상방향보정이가능하다는가정이며고정north-up/특정pushbroom방향호환성은미검증이다. 지역집중배치의명목60초격자최소위성간거리약93.912km는충돌안전인증이아니다. 실제시설·기상·장기운용·광학/SNR·비행하드웨어·촬영/메탄검출성공이나일반적SSO2.5배는입증하지않았다. 과거90일평균71.393초는그대로보존했다.\n\n최신근거: `docs/QUALIFIED_OBSERVATIONS.md`, `outputs/qualified_design_isolated_v4/isolated_design_result.json`, `dist/qualified_observation_v4_final.zip`. ZIP에는실행한소스·요청·해시·로그·추적CSV·일정·전력결과를포함한다.\n\n## 입출력 계약"
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d816f8395d6a2acdec196",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "## 입출력 계약",
+          "new_str": "### 변경 설계 v4의 실제 촬영 일정 전력 재검증\n\n650km·RAAN0/1/2°·자유roll의변경설계에서두합성표적각각2회,총4회105초일정을만들고동일한budget/verify parameters로다시검증했다. **feasible=true,requires_replan=false,violations=[]**다. 기본부하25W에quantification추가55W,초기획득0.1Wh/15초와ADCS추가기동Wh를명시했다. sat-A/B가표적별2회를담당하고sat-C는예비다.\n\n이전baselinebudget전달과이번실제일정verify를구분한다. 이상적태양추적,실제촬영자세/패널결합미모델링,예시패널/배터리/관성가정을유지하며실제하드웨어나촬영/검출성공을주장하지않는다.0.8°/s·보수계수1.15를통과한정확한예정구간의동역학재실행과718파일동결감사를함께보존했다.\n\n근거: `docs/QUALIFIED_OBSERVATIONS.md` 및 `outputs/qualified_design_isolated_v4/isolated_design_result.json`.\n\n## 입출력 계약"
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d8119ab3efd7c5fdab8b4",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "## 입출력 계약",
+          "new_str": "### 궤도·자세·전력 연계 사례 v4 · 105초 일정\n\n650km·40°·3기·RAAN0/1/2°·평행이동roll변경설계의동역학검증된부분창을입력으로실제plan과power.verify를실행했다. **두합성표적각각서로다른접근2회,총4회105초**를배치했고전력재검증이적합했다. sat-A는표적1,sat-B는표적2,sat-C는예비로사전지정해후보를분리했다.일반최적배치나전국시설보장을주장하지않는다.\n\n부분창에는새ID와부모창계보·실제파일해시를부여했다. 기존창에최대시간만붙여임의시각에배치하지않았으며,예정된정확한시작/끝을별도폐루프재실행해0.8°/s·계수1.15·지향/휠제약을확인했다.동일표적의동시중복관측은서로다른접근으로세지않는다. acquired진입/h0가정과실제연속휠이력·비행획득미검증은유지한다.\n\n실행버전과718파일소스고정기록: `outputs/qualified_design_isolated_v4/`. 판정범위와해상도32.5m절충: `docs/QUALIFIED_OBSERVATIONS.md`.\n\n## 입출력 계약"
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d817d9eb4fa6ee8ccad03",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "실제 orbit→ADCS 및 orbit→power budget을 같은1일 합성 임무·입출력 해시로 실행해4관측창·4추적행·4전환 비용과 전력51,934행을 확인했습니다. 상세 구현·한계·재실행 명령은 기존 궤도/자세제어/전력 하위 문서의 세부 구현 사항에 넣었습니다. 원래 페이지·목차·하위 링크는 유지합니다.",
+          "new_str": "초기3단계전달기록은각속도제약추가전의실행입니다. 현재500km대조군의80초가능일정은0개입니다. 이후명시한650km·지역집중RAAN·자유roll변경설계는정확한예정구간재실행과전력verify까지통과했으며아래v4근거로구분합니다. 기존페이지·목차·링크는유지합니다."
+        },
+        {
+          "old_str": "## 5. 분야별 인수 기준",
+          "new_str": "### 실행 가능한 변경 설계 · 동결 검증 v4\n\n**두합성표적에하루2회씩,총4회×105초**를실제일정에배치하고정확한시작/끝의동역학과전력verify를통과했습니다. 최대보수적body각속도0.731244°/s≤0.8°/s,보수계수1.15는유지했습니다.\n\n이는**650km·3기·40°·RAAN0/1/2°·자유roll·지역집중배치**로바꾼설계입니다. 원래500km/120°배치의성능달성으로표현하지않습니다. 고정광학계라면25m→32.5m해상도절충,자유roll탑재체가정,사전획득/h0가정이있습니다.실제시설·기상·센서·비행실증이나일반적SSO2.5배는미입증입니다.\n\n소스를복사·해시고정한718파일실행트리에서대조군·5개실제모델작업·정확한4관측재실행을완료했습니다. orbit27·ADCS45·공통71개검사도통과했습니다. 상세입력·시간구간·해시·CSV·한계는기존하위문서의동결검증v4와 `docs/QUALIFIED_OBSERVATIONS.md`에넣었습니다.\n\n## 5. 분야별 인수 기준"
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d81ab88b0c3b5d99049a1",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "| 자세제어 | IAU/ERFA 좌표 정합·실제 입력 확인 | 강체/휠/제어·회귀25개 통과 | 500km 사례 원시1.134–1.346°/s로0.8°/s 목표 초과 |",
+          "new_str": "| 자세제어 | 동결v4의정확한일정재실행통과 | 회귀45개,부분창/평행이동roll추가 | 500km대조80초일정0;650km변경설계4×105초/최대보수각속도0.731244°/s |"
+        },
+        {
+          "old_str": "| 전력 | 5초 실제 궤도 입력·budget 확인 | 예시3기1일 budget51,934행 | 실제 일정 verify·자세/패널 결합·비행 실증 별도 |",
+          "new_str": "| 전력 | 動結v4의budget→일정→verify통과 | 同一parameters·위반0 | 두합성표적4×105초일정의수치전력적합;실제자세/패널결합·비행별도 |"
+        },
+        {
+          "old_str": "## 분야별 모델 상태",
+          "new_str": "### 실제 임무 제약을 통과한 변경 설계 v4\n\n0.8°/s와계수1.15를유지한상태로650km·RAAN0/1/2°·자유roll의지역집중설계를실행했습니다. 두합성표적각각서로다른2회,총4회105초일정과정확한관측동역학·전력verify가통과했습니다.최대보수각속도0.731244°/s입니다.원래500km대조는계속80초일정0입니다.\n\n718파일소스를동결해실행전후변경0을확인했고orbit27·ADCS45·공통71검사가통과했습니다.실제시설·센서·날씨·장기운용·하드웨어성능보장은아니며25m→32.5m광학절충과자유roll/사전획득가정을표시합니다. 최신근거는 `docs/QUALIFIED_OBSERVATIONS.md`와 `dist/qualified_observation_v4_final.zip`입니다. 기존3단계기록은제약강화전이력으로보존합니다.\n\n## 분야별 모델 상태"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-8169-a721-ec4fd14b8cd4\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-8168-9633-f39a80e8ab98\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-816f-8395-d6a2acdec196\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-8119-ab3e-fd7c5fdab8b4\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-817d-9eb4-fa6ee8ccad03\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-81ab-88b0-c3b5d99049a1\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ]
+}

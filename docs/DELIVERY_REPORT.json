@@ -1,0 +1,87 @@
+{
+  "verified_at_utc": "2026-11-12T12:38:26.520340Z",
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.9"
+  },
+  "root_tests": {
+    "count": 68,
+    "status": "passed",
+    "command": "python -m unittest discover -s tests -q"
+  },
+  "independent_archive_tests": [
+    {
+      "module": "orbit",
+      "tests": 3,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.328s\n\nOK\n"
+    },
+    {
+      "module": "adcs",
+      "tests": 3,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.373s\n\nOK\n"
+    },
+    {
+      "module": "power",
+      "tests": 3,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.358s\n\nOK\n"
+    },
+    {
+      "module": "scheduling",
+      "tests": 3,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.450s\n\nOK\n"
+    },
+    {
+      "module": "methane",
+      "tests": 3,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.405s\n\nOK\n"
+    }
+  ],
+  "archives": [
+    {
+      "module": "orbit",
+      "path": "orbit_starter_v1.1.0.zip",
+      "sha256": "3ada12910ce3c7a3c7c369af9b6ca0de8f407ed4346b560ba09855c224888796"
+    },
+    {
+      "module": "adcs",
+      "path": "adcs_starter_v1.1.0.zip",
+      "sha256": "065acf0a13433202538ccf398ee1b691519802a2fb938ad590d068b0d0898666"
+    },
+    {
+      "module": "power",
+      "path": "power_starter_v1.1.0.zip",
+      "sha256": "6d6fc2361112ade2366a5c5c4cf9a2b725ad13f8b62dbdcd72a43efacd84e25c"
+    },
+    {
+      "module": "scheduling",
+      "path": "scheduling_starter_v1.1.0.zip",
+      "sha256": "147b81d08a6958ecef622182eedf067d1c03ab528b85b265b514188b56639d5f"
+    },
+    {
+      "module": "methane",
+      "path": "methane_starter_v1.1.0.zip",
+      "sha256": "5a50b23b8bb13e6ffc4ff5541d6345d53141da24fea43fcc05528f92e2242d86"
+    }
+  ],
+  "scientific_models": "not_implemented",
+  "scientific_status": "not_assessed",
+  "reassembled_pipeline": {
+    "status": "passed",
+    "steps": 6,
+    "mode": "fixture",
+    "scientific_status": "not_assessed",
+    "output": "C:\\SPACE\\methane_project\\.delivery_check\\0330d51c101d471189b5cd4303cbf289\\assembled\\outputs\\reassembled",
+    "stdout": "{\"output\": \"C:\\\\SPACE\\\\methane_project\\\\.delivery_check\\\\0330d51c101d471189b5cd4303cbf289\\\\assembled\\\\outputs\\\\reassembled\", \"integration_status\": \"passed\", \"scientific_status\": \"not_assessed\", \"mode\": \"fixture\", \"steps\": 6}\n"
+  },
+  "total_independent_tests": 15
+}

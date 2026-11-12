@@ -1,0 +1,10 @@
+{
+  "name": "eval_gradient",
+  "split": "evaluation",
+  "seed": 205,
+  "noise": 20,
+  "signal": 140,
+  "gradient": 6,
+  "truth": "Noise-independent ellipse or two-pixel support; NoData does not erase underlying truth.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling; blank CSV cells preserve missing positions."
+}

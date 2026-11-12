@@ -1,0 +1,16 @@
+{
+  "generator": "scripts/generate_cases.py",
+  "orbit_step_s": 0.5,
+  "orbit_radius_m": 7078137.0,
+  "mu_m3_s2": 398600441800000.0,
+  "epoch_utc": "2025-06-21T00:00:00Z",
+  "source": "synthetic analytic two-body solution; no downloaded data",
+  "requests": {
+    "request_nominal.json": "b3623d4026b1beac7d56812681b1327011b4f3d60714b768bd20dd2f1f95e2da",
+    "request_slow_gains.json": "0a68b252f9ab78f9a0c39daa87c7a9b0300c28992a5a8f3f8fadac9f44bda0bd",
+    "request_high_inertia_weak_wheels.json": "bfd800dda7d3849558dd1801d6839e652fe2bcbdb40fe0189eb8d97532f5c5f7",
+    "request_saturated.json": "b27ac4edd2017bf09057b67ec334216f7816f4b2f596bfb1425c3f58060678dd",
+    "request_short_windows.json": "debb45c48c318fb87092a81cc8528c9accec01b71b52bed1bb54271f56663863",
+    "request_sequential.json": "2c614e4546347e489c5cfaf024fb79e0189a4f4103ff7d2d1151c86fdc88166d"
+  }
+}

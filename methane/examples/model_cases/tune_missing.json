@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "synthetic-tune_missing-v1",
+  "module": "methane",
+  "operation": "detect",
+  "mission": {
+    "mission_id": "methane-independent-synthetic-v1",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 86400,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 240,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "synthetic-facility",
+        "name": "Mathematical field, no real facility",
+        "latitude_deg": 36,
+        "longitude_deg": 129,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "validation": "Seeded enhancement/truth fields only; no satellite or sensor simulation."
+    }
+  },
+  "parameters": {
+    "threshold_method": "robust_plane_mad",
+    "threshold_sigma": 3.5,
+    "min_pixels": 4,
+    "connectivity": 8
+  },
+  "inputs": {
+    "grid_metadata": {
+      "path": "tune_missing/grid_metadata.json",
+      "artifact_type": "grid_metadata",
+      "source_kind": "synthetic",
+      "sha256": "6f367c11dae26d11135ef0bbd74597c353ec8c31c6261ce647f35983ab40ed73",
+      "mission_sha256": "2a0e051e1f59ba4132b169e0bf228db412f321980d1faece1fee03ee42cd53e3",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-tune_missing-v1"
+    },
+    "enhancement_grid": {
+      "path": "tune_missing/enhancement_grid.csv",
+      "artifact_type": "enhancement_grid",
+      "source_kind": "synthetic",
+      "sha256": "51a7bf63d35e6b08f8cda48c4f6127ebfed38a249f37df7900f8219c66aefc74",
+      "mission_sha256": "2a0e051e1f59ba4132b169e0bf228db412f321980d1faece1fee03ee42cd53e3",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-tune_missing-v1"
+    },
+    "reference_mask": {
+      "path": "tune_missing/reference_mask.csv",
+      "artifact_type": "reference_mask",
+      "source_kind": "synthetic",
+      "sha256": "f537a5316a09fd7a8009980eb6ec7ad440b747b84d9e5322be597510b0f69988",
+      "mission_sha256": "2a0e051e1f59ba4132b169e0bf228db412f321980d1faece1fee03ee42cd53e3",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-tune_missing-v1"
+    }
+  }
+}

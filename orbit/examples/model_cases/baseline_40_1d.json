@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "model-baseline_40_1d-v1",
+  "module": "orbit",
+  "operation": "analyze",
+  "mission": {
+    "mission_id": "synthetic-orbit-baseline_40_1d-v1",
+    "epoch_utc": "2025-06-21T00:00:00Z",
+    "duration_s": 86400.0,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50.0,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40.0,
+        "raan_deg": 0.0,
+        "argument_of_latitude_deg": 0.0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50.0,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40.0,
+        "raan_deg": 120.0,
+        "argument_of_latitude_deg": 0.0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50.0,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40.0,
+        "raan_deg": 240.0,
+        "argument_of_latitude_deg": 0.0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "syn20",
+        "name": "Synthetic latitude 20 deg; not a real facility",
+        "latitude_deg": 20.0,
+        "longitude_deg": 127.0,
+        "altitude_m": 0.0
+      },
+      {
+        "facility_id": "syn36",
+        "name": "Synthetic latitude 36 deg; not a real facility",
+        "latitude_deg": 36.0,
+        "longitude_deg": 127.0,
+        "altitude_m": 0.0
+      },
+      {
+        "facility_id": "syn40",
+        "name": "Synthetic latitude 40 deg; not a real facility",
+        "latitude_deg": 40.0,
+        "longitude_deg": 127.0,
+        "altitude_m": 0.0
+      },
+      {
+        "facility_id": "syn50",
+        "name": "Synthetic latitude 50 deg; not a real facility",
+        "latitude_deg": 50.0,
+        "longitude_deg": 127.0,
+        "altitude_m": 0.0
+      },
+      {
+        "facility_id": "syn70",
+        "name": "Synthetic latitude 70 deg; not a real facility",
+        "latitude_deg": 70.0,
+        "longitude_deg": 127.0,
+        "altitude_m": 0.0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30.0,
+      "min_sun_elevation_deg": 30.0,
+      "stare_duration_target_s": 80.0,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "facilities": "Five synthetic point targets at longitude127 deg and latitude20/36/40/50/70 deg; no real facility coordinates or observations used.",
+      "initial_phase": "GCRS argument-of-latitude degrees [0.0, 0.0, 0.0]; fixed before calculation, not optimized.",
+      "initial_state": "Circular osculating GCRS state; a=WGS84 equatorial radius+500 km. This is not constant geodetic altitude.",
+      "weather": "No cloud data; cloud_fraction=0 explicitly assumes clear sky, not a weather observation.",
+      "sensor": "Instantaneous ground footprint reference 11 km distinct from +/-30 deg pointing reach; point-target opportunity assumes ideal tracking, not exposure or methane detection success.",
+      "forces": "Newtonian Earth two-body plus Cartesian J2 about frozen epoch CIP; drag, higher harmonics, third bodies, SRP omitted.",
+      "epoch": "2025 dates chosen inside bundled IERS coverage; seasonal labels identify prescribed epoch, not an optimized constellation.",
+      "baseline": "GCRS inclination40 deg, RAAN0/120/240 deg, all u0 unless named sensitivity; no claimed optimized phase."
+    }
+  },
+  "parameters": {
+    "force_model": "j2",
+    "rtol": 1e-10,
+    "atol": 1e-05,
+    "max_step_s": 120.0,
+    "event_step_s": 60.0,
+    "ephemeris_step_s": 300.0,
+    "event_tolerance_s": 0.001,
+    "frame_interpolation_step_s": 60.0,
+    "cloud_fraction": 0.0,
+    "sensor_instantaneous_ground_width_m": 11000.0,
+    "configuration_status": "synthetic design study; no verified spacecraft hardware or real facility data"
+  },
+  "inputs": {}
+}

@@ -1,0 +1,20 @@
+{
+  "name": "new_curved_tube",
+  "shape": "tube",
+  "rows": 60,
+  "columns": 80,
+  "noise": 16,
+  "signal": 155,
+  "gradient": 1.5,
+  "missing": 0.0,
+  "seed": 8003,
+  "pixel_size_m": 60.0,
+  "group": "geometry_holdout",
+  "intended_scope": "varied_affine_background",
+  "support_sha256": "7d159711eb0188843af091b50c29850154c65d958e5dde2e3d397dbc3715a326",
+  "truth_pixels": 277,
+  "truth_occupancy": 0.057708333333333334,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

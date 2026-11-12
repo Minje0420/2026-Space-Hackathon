@@ -1,0 +1,20 @@
+{
+  "note": "Hand-authored interface fixtures, not research results.",
+  "types": [
+    "ephemeris",
+    "observation_windows",
+    "maneuver_estimates",
+    "tracking_capability",
+    "energy_budget",
+    "observation_schedule",
+    "scheduling_decisions",
+    "power_timeline",
+    "power_assessment",
+    "grid_metadata",
+    "enhancement_grid",
+    "reference_mask",
+    "plume_mask",
+    "plume_candidates",
+    "detection_summary"
+  ]
+}

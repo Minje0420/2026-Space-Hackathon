@@ -1,0 +1,20 @@
+{
+  "name": "new_blank_gradient",
+  "shape": "blank",
+  "rows": 51,
+  "columns": 77,
+  "noise": 22,
+  "signal": 0,
+  "gradient": 5.2,
+  "missing": 0.0,
+  "seed": 8010,
+  "pixel_size_m": 60.0,
+  "group": "geometry_holdout",
+  "intended_scope": "varied_affine_background",
+  "support_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "truth_pixels": 0,
+  "truth_occupancy": 0.0,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

@@ -1,0 +1,2 @@
+observation_id,satellite_id,facility_id,window_id,start_s,end_s,mode,priority_score
+obs-physical-00-sufficient,sat-model-A,synthetic-electrical-target,win-physical-00-sufficient,100.0,180.0,inspection,1

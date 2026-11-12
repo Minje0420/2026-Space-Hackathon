@@ -1,0 +1,13 @@
+{
+  "feasible": false,
+  "requires_replan": true,
+  "violations": [
+    {
+      "satellite_id": "sat-A",
+      "time_s": 120,
+      "code": "SYNTHETIC_SOC",
+      "message": "Synthetic failed power verify; no revised budget or successful verify is available."
+    }
+  ],
+  "note": "Synthetic feedback only, not a real power model result."
+}

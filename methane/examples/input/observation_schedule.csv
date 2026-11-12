@@ -1,0 +1,5 @@
+observation_id,satellite_id,facility_id,window_id,start_s,end_s,mode,priority_score
+obs-001,sat-A,fixture-facility-001,window-A1,110,115,inspection,10
+obs-002,sat-A,fixture-facility-002,window-A2,240,245,inspection,9
+obs-003,sat-B,fixture-facility-001,window-B1,510,515,inspection,8
+obs-004,sat-C,fixture-facility-002,window-C1,810,815,inspection,7

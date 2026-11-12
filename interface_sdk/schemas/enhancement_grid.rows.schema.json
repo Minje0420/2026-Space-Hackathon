@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/enhancement_grid.rows.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "row": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "column": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "enhancement_ppm_m": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "row",
+      "column",
+      "enhancement_ppm_m"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

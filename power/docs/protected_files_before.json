@@ -1,0 +1,158 @@
+﻿[
+    {
+        "path":  "run.py",
+        "sha256":  "A7046407A06A910F3B11059951EC010D3FC3416D6D92B5A1C4929AC6FC2407B3"
+    },
+    {
+        "path":  "_interface/cli.py",
+        "sha256":  "EEB5B3D7F7364709C46EF49E0AB88903CC6EDC744EB6CFCD0DCE736D8DE2FBD2"
+    },
+    {
+        "path":  "_interface/contract.json",
+        "sha256":  "AAD9D4E02BADF273CA78AE28D4760DA3BD11309ED62469BD0F2DC6EE204D901A"
+    },
+    {
+        "path":  "_interface/errors.py",
+        "sha256":  "14376F1CF41902AC970412D9D0880F345F8A54D5487A1F30B5D526FAE0275933"
+    },
+    {
+        "path":  "_interface/grid_geometry.py",
+        "sha256":  "21E409145CB81519DEE224FC6EF590F17C766CDCE9BA075604D0E1944BE7FED7"
+    },
+    {
+        "path":  "_interface/power_policy.py",
+        "sha256":  "3792C39E796041B00EA3C3B4D850BCE48DE412027430C3347EC7C8FAC10CAFEE"
+    },
+    {
+        "path":  "_interface/runtime.py",
+        "sha256":  "0CDDF48F1CA0C72017B73BC2935FE5C2CA95D6F30039BDB5B42270A2B602CF27"
+    },
+    {
+        "path":  "_interface/semantics.py",
+        "sha256":  "ECAA7591887B0A8CDD077BB38F17D0C57A6F7ED45050A4BA25BBBBED6420E142"
+    },
+    {
+        "path":  "_interface/validation.py",
+        "sha256":  "07A3CB215C1048D469593476EFD65F834BD90620AB72E09225B6EDB5DCF39852"
+    },
+    {
+        "path":  "_interface/__init__.py",
+        "sha256":  "619E2A2EC97D90AAD729DA8180272417FFEC25E2B70C675EF75DFE386C91FA0D"
+    },
+    {
+        "path":  "_interface/schemas/detection_summary.schema.json",
+        "sha256":  "B3DC635A65CEC8A56CD8A9A592B4139785118C43D6D17516F7159255141F04E5"
+    },
+    {
+        "path":  "_interface/schemas/energy_budget.rows.schema.json",
+        "sha256":  "0EF076D691C8B9525A17AB6A331AF64D79F59BB65C726033DC8785EF8E673297"
+    },
+    {
+        "path":  "_interface/schemas/enhancement_grid.rows.schema.json",
+        "sha256":  "04902E05A3584D7B5F1D42F8A5E4FE373163B4C356DF68F7F960F4FDE18A244F"
+    },
+    {
+        "path":  "_interface/schemas/ephemeris.rows.schema.json",
+        "sha256":  "4F4351CECB50054B574AA527418A686F7C0A7EA706EEFF4E82E4FF4613232B25"
+    },
+    {
+        "path":  "_interface/schemas/grid_metadata.schema.json",
+        "sha256":  "40E1DA4BF647C21E9919E0C13C8397E770AF6A2E1742C6E2364BF869DB40CD77"
+    },
+    {
+        "path":  "_interface/schemas/maneuver_estimates.rows.schema.json",
+        "sha256":  "94A2A44830D8017905B4661CA3008C65C6D06507F519C14F7AB07ABB63551049"
+    },
+    {
+        "path":  "_interface/schemas/mission.schema.json",
+        "sha256":  "1F5875B13F15A747339184EC8B7B473DC7D20B9BCC589673019E0427204DF621"
+    },
+    {
+        "path":  "_interface/schemas/observation_schedule.rows.schema.json",
+        "sha256":  "25D757B675C1F20EFED86B9A317972E27EB50055487596E14C7FAE942DA34F88"
+    },
+    {
+        "path":  "_interface/schemas/observation_windows.rows.schema.json",
+        "sha256":  "BDD44C0F450965BB7442368A2D6A7C57331824ADEFC53AD3BA32C56083AE2C4B"
+    },
+    {
+        "path":  "_interface/schemas/plume_candidates.rows.schema.json",
+        "sha256":  "8E491D268A87510D8BD16C78AFC9B34A5DD4CF859C3B3DB61836CB0CD10B9CB0"
+    },
+    {
+        "path":  "_interface/schemas/plume_mask.rows.schema.json",
+        "sha256":  "0CF7B79957E4D011353DC733D9AFBD8FDE632B5A269A19BFCAD20FD027D6DF1D"
+    },
+    {
+        "path":  "_interface/schemas/power_assessment.schema.json",
+        "sha256":  "F4B4537B456CF1BA89460D25BDA60A19960E82BA0B36CD3BA94A753F2831CB8A"
+    },
+    {
+        "path":  "_interface/schemas/power_parameters.schema.json",
+        "sha256":  "D9B4189DAEADD75B8B9C677ACB11E7DC9F659C871E95FD66CCBA4A1A2BF88981"
+    },
+    {
+        "path":  "_interface/schemas/power_timeline.rows.schema.json",
+        "sha256":  "8C02C0F47B47EF657D864E4BA8C5322418C89A0F0D79E70CD3930CC1ADE2CDE4"
+    },
+    {
+        "path":  "_interface/schemas/reference_mask.rows.schema.json",
+        "sha256":  "1D9A99D085FA0A94D9BF36DA779CFBDBECF39AD76633BBEF3EDB5177DF8AED40"
+    },
+    {
+        "path":  "_interface/schemas/request.schema.json",
+        "sha256":  "6559BC9AA64F3D78B4D26B8C4014AACE514DA4425D705466889C9EEE22873665"
+    },
+    {
+        "path":  "_interface/schemas/result.schema.json",
+        "sha256":  "6C319633D5CC7521E8AA5B3F971C9D02EE14487BDCEA890125DB39435BF877A0"
+    },
+    {
+        "path":  "_interface/schemas/scheduling_decisions.schema.json",
+        "sha256":  "6927DB20902B0F8EA3AC75D171482E7E7E73FF60B5480EE49795B7D751C4053C"
+    },
+    {
+        "path":  "_interface/schemas/tracking_capability.rows.schema.json",
+        "sha256":  "6409A59E5FB0C3DFC5D4DAF12EAE64C00D8BEDD621C2D8B57644CE065A8E4689"
+    },
+    {
+        "path":  "examples/request.json",
+        "sha256":  "80F846F30EDEA1E500820AAD6FD888D304C69B8FFD1E5EF93E11851122AF9766"
+    },
+    {
+        "path":  "examples/request_verify.json",
+        "sha256":  "5583B6814A6F23425F572830A9233834AB40E13D81302722E7B9EB5089607AB1"
+    },
+    {
+        "path":  "examples/input/ephemeris.csv",
+        "sha256":  "574D1F5C72A2A0B7ADFF77254B6002A27B99E648C6EFB2666E087197261B5D57"
+    },
+    {
+        "path":  "examples/input/maneuver_estimates.csv",
+        "sha256":  "B04F3E55C20F316A019747E7CE340117BDB35915700AD887A2C8CBF437514956"
+    },
+    {
+        "path":  "examples/input/observation_schedule.csv",
+        "sha256":  "4719AD1F6EE9469B10D6F9A3E1BB7BB7D044E046A1EA9B91A19C207902281687"
+    },
+    {
+        "path":  "examples/input/observation_windows.csv",
+        "sha256":  "222EBF178F8A040B2C8AD7E2D972630A4BA84C61CC2DF911AC3125F10C00C6A3"
+    },
+    {
+        "path":  "examples/fixtures/budget/energy_budget.csv",
+        "sha256":  "507E05F1411D104DFF2D64B65AA6842D36C298FBC837E59A5EDF80112518F93E"
+    },
+    {
+        "path":  "examples/fixtures/verify/power_assessment.json",
+        "sha256":  "22CD72FBA81C2830E02930DC6D461FC2083FFD49F2BB3C133150071CC52F8E7F"
+    },
+    {
+        "path":  "examples/fixtures/verify/power_timeline.csv",
+        "sha256":  "169E1A2AC195CA5FE954F305A1B0519D6E14C20806361A81FDE4CA0EF06831B1"
+    },
+    {
+        "path":  "docs/INTERFACE.md",
+        "sha256":  "13E04F7A550F3C95A39B6E4BF08CEABDCAFCA07D1000F1195CEF5D01987BFDD7"
+    }
+]

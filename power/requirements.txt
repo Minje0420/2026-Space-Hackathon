@@ -1,0 +1,5 @@
+# Python >=3.11. run.py, model, case generation and unittest use stdlib only.
+# These pinned dependencies are for scripts/analyze_cases.py publication plots.
+# Without them the analysis script can emit portable SVG plots using stdlib.
+matplotlib==3.10.6
+numpy==2.3.5

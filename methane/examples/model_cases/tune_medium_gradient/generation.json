@@ -1,0 +1,10 @@
+{
+  "name": "tune_medium_gradient",
+  "split": "tuning",
+  "seed": 102,
+  "noise": 25,
+  "signal": 110,
+  "gradient": 3,
+  "truth": "Noise-independent ellipse or two-pixel support; NoData does not erase underlying truth.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling; blank CSV cells preserve missing positions."
+}

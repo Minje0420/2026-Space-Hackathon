@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/result.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "module": {
+      "type": "string",
+      "enum": [
+        "orbit",
+        "adcs",
+        "power",
+        "scheduling",
+        "methane"
+      ]
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "fixture",
+        "model"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "const": "completed"
+    },
+    "implementation_status": {
+      "type": "string",
+      "enum": [
+        "scaffold",
+        "implemented"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "interface": {
+          "type": "string",
+          "const": "passed"
+        },
+        "science": {
+          "type": "string",
+          "const": "not_assessed"
+        }
+      },
+      "required": [
+        "interface",
+        "science"
+      ],
+      "additionalProperties": false
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mission_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "contract_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_type": {
+            "type": "string",
+            "enum": [
+              "ephemeris",
+              "observation_windows",
+              "maneuver_estimates",
+              "tracking_capability",
+              "energy_budget",
+              "observation_schedule",
+              "scheduling_decisions",
+              "power_timeline",
+              "power_assessment",
+              "enhancement_grid",
+              "grid_metadata",
+              "reference_mask",
+              "plume_mask",
+              "plume_candidates",
+              "detection_summary"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "fixture",
+              "synthetic",
+              "observed",
+              "derived"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "artifact_type",
+          "path",
+          "sha256",
+          "source_kind"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_type": {
+            "type": "string",
+            "enum": [
+              "ephemeris",
+              "observation_windows",
+              "maneuver_estimates",
+              "tracking_capability",
+              "energy_budget",
+              "observation_schedule",
+              "scheduling_decisions",
+              "power_timeline",
+              "power_assessment",
+              "enhancement_grid",
+              "grid_metadata",
+              "reference_mask",
+              "plume_mask",
+              "plume_candidates",
+              "detection_summary"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "fixture",
+              "derived"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "artifact_type",
+          "sha256",
+          "source_kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "parameters_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "module",
+    "operation",
+    "mode",
+    "status",
+    "implementation_status",
+    "validation",
+    "created_at_utc",
+    "mission_sha256",
+    "contract_sha256",
+    "inputs",
+    "artifacts",
+    "summary",
+    "parameters",
+    "parameters_sha256"
+  ],
+  "additionalProperties": false
+}

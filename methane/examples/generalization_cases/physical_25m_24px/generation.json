@@ -1,0 +1,21 @@
+{
+  "name": "physical_25m_24px",
+  "shape": "physical_patch",
+  "rows": 32,
+  "columns": 48,
+  "noise": 0,
+  "signal": 200,
+  "gradient": 0,
+  "missing": 0,
+  "seed": 9017,
+  "pixel_size_m": 25.0,
+  "pixel_count": 24,
+  "group": "physical_area",
+  "intended_scope": "exact_planar_area_filter",
+  "support_sha256": "b7a4d342e51d67289bc78b2f8411fa51067308dba13327c7ce7cd90b9a17aee0",
+  "truth_pixels": 24,
+  "truth_occupancy": 0.015625,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

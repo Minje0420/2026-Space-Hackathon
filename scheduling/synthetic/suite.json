@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.1.0",
+  "generator": "scripts/generate_synthetic.py",
+  "generator_sha256": "232e25505f4f0102650efc5162a491b0d1facbb4bc4e0d59de8697215f945813",
+  "seed": 1729,
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "source_kind": "synthetic",
+  "cases": [
+    {
+      "name": "transition_trap",
+      "request": "transition_trap/request.json",
+      "request_sha256": "44317c5d1878adaf02b92cd96d263b49eac2dfe8ae96e76389da69d795e1c889",
+      "description": "Early reward 12 blocks later windows; b+c+d earn 14 including synthetic repair urgency.",
+      "event": null,
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "energy_snapshots",
+      "request": "energy_snapshots/request.json",
+      "request_sha256": "95554449faeb5b5ce63435783a74c1e3c357c25bbbb82ab0792c5c14e621faf9",
+      "description": "Each 60 s observation costs 2 Wh; repeated 3 Wh snapshots are never summed.",
+      "event": null,
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "energy_snapshots_dense",
+      "request": "energy_snapshots_dense/request.json",
+      "request_sha256": "eb89fbb0f96e79d45388809cc26fbb2d2e2ba5db3a7a611112284f4f18f02bdb",
+      "description": "Same 3 Wh envelope and inputs, denser repeated snapshots; reward must match energy_snapshots.",
+      "event": null,
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "missing_direction",
+      "request": "missing_direction/request.json",
+      "request_sha256": "df1c4e03cbf8bc976e8d6e05d34227fb5b3e9d7865aa8b57989e4fa218be3116",
+      "description": "Reverse m1→m0 does not supply missing m0→m1; unevaluated costs forbid a sequence.",
+      "event": null,
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "tracking_modes",
+      "request": "tracking_modes/request.json",
+      "request_sha256": "5ed2b97f53b43910cfab2a088a037ff65a5a62f4ce84d0796d31281c46b6e7d6",
+      "description": "Zero and insufficient tracking are rejected; quantification is a declared 45 s synthetic request.",
+      "event": null,
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "seeded_multisat",
+      "request": "seeded_multisat/request.json",
+      "request_sha256": "83116a5f837521f432eb3f198f8591cf19303fe336411d43509ec57d65d03ff0",
+      "description": "Seed 1729; 3 independent satellites × 8 windows, synthetic clouds/risk/repair requests and 5.5 Wh each.",
+      "event": null,
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "replan_base",
+      "request": "replan_base/request.json",
+      "request_sha256": "e9ba24ef078a23b9666d7f28ae91b4a460f38188ff0e1abf5fdeaad172d2885f",
+      "description": "Information snapshot before events; no future clouds/failures/SOC changes are supplied.",
+      "event": null,
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "replan_cloud",
+      "request": "replan_cloud/request.json",
+      "request_sha256": "5c0eede1f48d0e06bf0446ade67032bfc5ad2bbc79dd7acfd5bd242feab0b39d",
+      "description": "cloud information first revealed at 120 s to every algorithm; future suffix is recomputed.",
+      "event": {
+        "revealed_at_s": 120,
+        "type": "cloud",
+        "base_case": "replan_base",
+        "execution_scope": "Future suffix only; no executed prefix or acquisition state is represented."
+      },
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "replan_failure",
+      "request": "replan_failure/request.json",
+      "request_sha256": "e8bd38e1cc34df6bdbb771089409ef96eb8524952e4954bb157f46b19805bdb3",
+      "description": "failure information first revealed at 120 s to every algorithm; future suffix is recomputed.",
+      "event": {
+        "revealed_at_s": 120,
+        "type": "failure",
+        "base_case": "replan_base",
+        "execution_scope": "Future suffix only; no executed prefix or acquisition state is represented."
+      },
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "replan_soc",
+      "request": "replan_soc/request.json",
+      "request_sha256": "5a0d9791e787d59563bdc07a76f7c81a416c2bafa1355f84db2ae4c2b38cdc63",
+      "description": "soc information first revealed at 120 s to every algorithm; future suffix is recomputed.",
+      "event": {
+        "revealed_at_s": 120,
+        "type": "soc",
+        "base_case": "replan_base",
+        "execution_scope": "Future suffix only; no executed prefix or acquisition state is represented."
+      },
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "replan_feedback",
+      "request": "replan_feedback/request.json",
+      "request_sha256": "4429e8f3385c6114c3e371af70e98523e82b5fa5ac177e82fa7739905a72d609",
+      "description": "feedback information first revealed at 120 s to every algorithm; future suffix is recomputed.",
+      "event": {
+        "revealed_at_s": 120,
+        "type": "feedback",
+        "base_case": "replan_base",
+        "execution_scope": "Future suffix only; no executed prefix or acquisition state is represented."
+      },
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware",
+        "exact"
+      ]
+    },
+    {
+      "name": "stress_120_windows",
+      "request": "stress_120_windows/request.json",
+      "request_sha256": "e524de6cdbe720c9b12b6c37141ec54551de0cd851088a7037eed09eaececc14",
+      "description": "Seed 1729; 120 windows, 4680 directed pair costs; approximate-method latency stress only, exact oracle deliberately skipped.",
+      "event": null,
+      "algorithms": [
+        "fixed_order",
+        "greedy",
+        "transition_aware"
+      ]
+    }
+  ],
+  "scope": "Synthetic scheduling behavior only; geometry, physical success and power feasibility are unverified."
+}

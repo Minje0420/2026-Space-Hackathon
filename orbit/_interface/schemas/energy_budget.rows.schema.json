@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/energy_budget.rows.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "satellite_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "time_s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "generation_w": {
+        "type": "number",
+        "minimum": 0
+      },
+      "baseline_load_w": {
+        "type": "number",
+        "minimum": 0
+      },
+      "soc_fraction": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "usable_energy_wh": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "satellite_id",
+      "time_s",
+      "generation_w",
+      "baseline_load_w",
+      "soc_fraction",
+      "usable_energy_wh"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

@@ -1,0 +1,18 @@
+{
+  "status": "saved",
+  "skill": "notion-knowledge-capture",
+  "pages": [
+    {"page_id": "41637b33a10d817db257e8598ae3cf91", "change": "Methane implementation, fixed physical-area profile, grouped synthetic results, failures and remaining validation"},
+    {"page_id": "41637b33a10d817d9eb4fa6ee8ccad03", "change": "Methane integration conditions only"},
+    {"page_id": "41637b33a10d81ab88b0c3b5d99049a1", "change": "Methane status row only"},
+    {"page_id": "41637b33a10d817dba4bc74295933b4b", "change": "Methane presentation paragraph only, integration placeholders retained"},
+    {"page_id": "41637b33a10d819a834bd1cae8ae4c67", "change": "Two stale scaffold-status sentences; contract semantics unchanged"}
+  ],
+  "reviewed_without_change": [
+    "41637b33a10d8124836ec1561ca6ddef",
+    "41637b33a10d81d9b265c7a09b47c2ed",
+    "41637b33a10d81bca76cecbcc63ca14d"
+  ],
+  "unrelated_fields_changed": false,
+  "prompt_saved": false
+}

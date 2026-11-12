@@ -1,0 +1,62 @@
+COMMAND: .venv/Scripts/python.exe run.py --mode fixture --output outputs/fixture_feedback_final_01
+{"status": "completed", "module": "methane", "mode": "fixture", "validation": {"interface": "passed", "science": "not_assessed"}, "result": "C:\\SPACE\\methane_project\\methane\\outputs\\fixture_feedback_final_01\\result.json"}
+EXIT: 0
+
+COMMAND: .venv/Scripts/python.exe -m unittest discover -s tests -v
+test_example_requests (test_interface.InterfaceSmokeTests.test_example_requests) ... ok
+test_fixture_execution (test_interface.InterfaceSmokeTests.test_fixture_execution) ... ok
+test_input_hash_mission_and_run_mismatch (test_interface.InterfaceSmokeTests.test_input_hash_mission_and_run_mismatch) ... ok
+test_model_execution_manifest_and_hashes (test_interface.InterfaceSmokeTests.test_model_execution_manifest_and_hashes) ... ok
+test_version_mismatch (test_interface.InterfaceSmokeTests.test_version_mismatch) ... ok
+test_all_missing_is_valid_empty_mask (test_model.ScientificModelTests.test_all_missing_is_valid_empty_mask) ... ok
+test_analytical_stats_centroid_area_and_exact_contract (test_model.ScientificModelTests.test_analytical_stats_centroid_area_and_exact_contract) ... ok
+test_empty_prediction_and_empty_truth_denominators (test_model.ScientificModelTests.test_empty_prediction_and_empty_truth_denominators) ... ok
+test_empty_truth_with_nonempty_prediction (test_model.ScientificModelTests.test_empty_truth_with_nonempty_prediction) ... ok
+test_four_versus_eight_connectivity (test_model.ScientificModelTests.test_four_versus_eight_connectivity) ... ok
+test_geographic_crs_rejected (test_model.ScientificModelTests.test_geographic_crs_rejected) ... ok
+test_independent_evaluator_matches_model (test_model.ScientificModelTests.test_independent_evaluator_matches_model) ... ok
+test_invalid_model_parameters_are_rejected (test_model.ScientificModelTests.test_invalid_model_parameters_are_rejected) ... ok
+test_minimum_area_and_multiple_components (test_model.ScientificModelTests.test_minimum_area_and_multiple_components) ... ok
+test_nodata_preserves_indices_and_excludes_missing_truth (test_model.ScientificModelTests.test_nodata_preserves_indices_and_excludes_missing_truth) ... ok
+test_outputs_with_independent_draft202012_validator (test_model.ScientificModelTests.test_outputs_with_independent_draft202012_validator) ... skipped 'Optional independent jsonschema unavailable'
+test_plane_gradient_and_order_invariance (test_model.ScientificModelTests.test_plane_gradient_and_order_invariance) ... ok
+test_reference_is_post_detection_only_and_inputs_unmodified (test_model.ScientificModelTests.test_reference_is_post_detection_only_and_inputs_unmodified) ... ok
+test_schedule_identity_mismatch_is_rejected (test_model.ScientificModelTests.test_schedule_identity_mismatch_is_rejected) ... ok
+test_single_row_supports_background_fit (test_model.ScientificModelTests.test_single_row_supports_background_fit) ... ok
+test_area_threshold_is_inclusive_and_pixel_constraint_still_applies (test_model_v2.FeedbackRegressionTests.test_area_threshold_is_inclusive_and_pixel_constraint_still_applies) ... ok
+test_background_with_no_valid_samples_is_rejected (test_model_v2.FeedbackRegressionTests.test_background_with_no_valid_samples_is_rejected) ... ok
+test_curved_nonplume_background_remains_an_explicit_failure_case (test_model_v2.FeedbackRegressionTests.test_curved_nonplume_background_remains_an_explicit_failure_case) ... ok
+test_explicit_background_does_not_read_reference_or_mutate_parameters (test_model_v2.FeedbackRegressionTests.test_explicit_background_does_not_read_reference_or_mutate_parameters) ... ok
+test_invalid_background_region_definitions_are_rejected (test_model_v2.FeedbackRegressionTests.test_invalid_background_region_definitions_are_rejected) ... ok
+test_majority_plume_failure_and_predeclared_clean_strip_mitigation (test_model_v2.FeedbackRegressionTests.test_majority_plume_failure_and_predeclared_clean_strip_mitigation) ... ok
+test_one_row_background_cannot_constrain_two_dimensional_plane (test_model_v2.FeedbackRegressionTests.test_one_row_background_cannot_constrain_two_dimensional_plane) ... ok
+test_overlapping_background_rectangles_use_unique_valid_samples (test_model_v2.FeedbackRegressionTests.test_overlapping_background_rectangles_use_unique_valid_samples) ... ok
+test_physical_minimum_area_is_applied_at_25_60_and_120_m (test_model_v2.FeedbackRegressionTests.test_physical_minimum_area_is_applied_at_25_60_and_120_m) ... ok
+test_coarse_average_window_matches_full_source_warp (test_preprocess.RasterReprojectionTests.test_coarse_average_window_matches_full_source_warp) ... skipped 'Optional rasterio unavailable: actual raster reprojection has not been validated'
+test_real_warp_metres_nodata_masks_and_hashes (test_preprocess.RasterReprojectionTests.test_real_warp_metres_nodata_masks_and_hashes) ... skipped 'Optional rasterio unavailable: actual raster reprojection has not been validated'
+test_reject_concentration_reference_and_incomplete_truth (test_preprocess.RasterReprojectionTests.test_reject_concentration_reference_and_incomplete_truth) ... skipped 'Optional rasterio unavailable: actual raster reprojection has not been validated'
+test_reject_fake_geographic_crs (test_preprocess.RasterReprojectionTests.test_reject_fake_geographic_crs) ... skipped 'Optional rasterio unavailable: actual raster reprojection has not been validated'
+test_explicit_parameters_are_preserved_and_template_placeholders_ignored (test_preprocess.UtmChoiceTests.test_explicit_parameters_are_preserved_and_template_placeholders_ignored) ... ok
+test_northern_and_southern_hemispheres (test_preprocess.UtmChoiceTests.test_northern_and_southern_hemispheres) ... ok
+test_output_cannot_escape_module (test_preprocess.UtmChoiceTests.test_output_cannot_escape_module) ... ok
+test_reject_ambiguous_or_outside_utm_rois (test_preprocess.UtmChoiceTests.test_reject_ambiguous_or_outside_utm_rois) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.851s
+
+OK (skipped=5)
+EXIT: 0
+
+COMMAND: .venv/Scripts/python.exe run.py --mode model --input examples/generalization_cases/new_rotated_ellipse.json --output outputs/model_feedback_final_01
+{"status": "completed", "module": "methane", "mode": "model", "validation": {"interface": "passed", "science": "not_assessed"}, "result": "C:\\SPACE\\methane_project\\methane\\outputs\\model_feedback_final_01\\result.json"}
+EXIT: 0
+
+COMMAND: .venv/Scripts/python.exe run.py --mode model --input examples/generalization_cases/mitigation_broad_clean_strip.json --output outputs/broad_feedback_final_01
+{"status": "completed", "module": "methane", "mode": "model", "validation": {"interface": "passed", "science": "not_assessed"}, "result": "C:\\SPACE\\methane_project\\methane\\outputs\\broad_feedback_final_01\\result.json"}
+EXIT: 0
+
+SYSTEM PYTHON: python -X utf8 -m unittest discover -s tests -v
+37 tests: 33 passed, 4 Rasterio skipped; independent jsonschema passed; exit=0
+PROTECTED SOURCE/FIXTURE: 37 unchanged
+HISTORICAL INPUTS/RESULTS: 225 unchanged (src/model.py intentionally changed)
+GENERALIZATION: 22 CLI cases; 21 aggregate + 1 paired mitigation. Model aggregate F1=0.4234060171128899; raw baseline F1=0.78015823628767

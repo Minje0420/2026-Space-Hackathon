@@ -1,0 +1,20 @@
+{
+  "name": "new_rotated_ellipse",
+  "shape": "rotated",
+  "rows": 56,
+  "columns": 72,
+  "noise": 16,
+  "signal": 160,
+  "gradient": 1.2,
+  "missing": 0.0,
+  "seed": 8001,
+  "pixel_size_m": 60.0,
+  "group": "geometry_holdout",
+  "intended_scope": "varied_affine_background",
+  "support_sha256": "f37d6331025405215b7882f7de25346dc15621e8f94b6c3eb311194b48ea6074",
+  "truth_pixels": 163,
+  "truth_occupancy": 0.040426587301587304,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

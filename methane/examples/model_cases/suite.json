@@ -1,0 +1,144 @@
+{
+  "generator_version": "1",
+  "cases": [
+    {
+      "name": "tune_strong",
+      "split": "tuning",
+      "seed": 101,
+      "noise": 15,
+      "signal": 150
+    },
+    {
+      "name": "tune_medium_gradient",
+      "split": "tuning",
+      "seed": 102,
+      "noise": 25,
+      "signal": 110,
+      "gradient": 3
+    },
+    {
+      "name": "tune_blank",
+      "split": "tuning",
+      "seed": 103,
+      "noise": 30,
+      "signal": 0,
+      "gradient": 2
+    },
+    {
+      "name": "tune_missing",
+      "split": "tuning",
+      "seed": 104,
+      "noise": 20,
+      "signal": 130,
+      "missing": 0.12
+    },
+    {
+      "name": "eval_strong",
+      "split": "evaluation",
+      "seed": 201,
+      "noise": 15,
+      "signal": 170
+    },
+    {
+      "name": "eval_medium",
+      "split": "evaluation",
+      "seed": 202,
+      "noise": 25,
+      "signal": 120
+    },
+    {
+      "name": "eval_weak",
+      "split": "evaluation",
+      "seed": 203,
+      "noise": 30,
+      "signal": 45
+    },
+    {
+      "name": "eval_multiple",
+      "split": "evaluation",
+      "seed": 204,
+      "noise": 20,
+      "signal": 140,
+      "multiple": true
+    },
+    {
+      "name": "eval_gradient",
+      "split": "evaluation",
+      "seed": 205,
+      "noise": 20,
+      "signal": 140,
+      "gradient": 6
+    },
+    {
+      "name": "eval_missing",
+      "split": "evaluation",
+      "seed": 206,
+      "noise": 20,
+      "signal": 145,
+      "missing": 0.22
+    },
+    {
+      "name": "eval_blank",
+      "split": "evaluation",
+      "seed": 207,
+      "noise": 30,
+      "signal": 0
+    },
+    {
+      "name": "eval_blank_gradient",
+      "split": "evaluation",
+      "seed": 208,
+      "noise": 30,
+      "signal": 0,
+      "gradient": 5
+    },
+    {
+      "name": "eval_tiny",
+      "split": "evaluation",
+      "seed": 209,
+      "noise": 15,
+      "signal": 200,
+      "tiny": true
+    },
+    {
+      "name": "eval_impulse_noise",
+      "split": "evaluation",
+      "seed": 210,
+      "noise": 20,
+      "signal": 0,
+      "impulses": true
+    },
+    {
+      "name": "eval_curved_background",
+      "split": "evaluation",
+      "seed": 211,
+      "noise": 12,
+      "signal": 110,
+      "curved": true
+    },
+    {
+      "name": "eval_all_missing",
+      "split": "evaluation",
+      "seed": 212,
+      "noise": 20,
+      "signal": 0,
+      "missing": 1
+    },
+    {
+      "name": "eval_curved_blank",
+      "split": "evaluation",
+      "seed": 213,
+      "noise": 12,
+      "signal": 0,
+      "curved": true
+    }
+  ],
+  "tuning_candidates": [
+    2.5,
+    3.0,
+    3.5,
+    4.0
+  ],
+  "selection": "Tuning macro F1 over defined scenes; tie chooses larger sigma.",
+  "claims": "Mathematical segmentation tests; not sensor detection limits or controlled-release evidence."
+}

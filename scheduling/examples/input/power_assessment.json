@@ -1,0 +1,6 @@
+{
+  "feasible": null,
+  "requires_replan": false,
+  "violations": [],
+  "note": "Fixture only: no physical power balance or safety decision was calculated."
+}

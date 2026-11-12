@@ -1,0 +1,20 @@
+{
+  "name": "new_edge_plume",
+  "shape": "edge",
+  "rows": 54,
+  "columns": 70,
+  "noise": 15,
+  "signal": 170,
+  "gradient": -1.0,
+  "missing": 0.0,
+  "seed": 8005,
+  "pixel_size_m": 60.0,
+  "group": "geometry_holdout",
+  "intended_scope": "varied_affine_background",
+  "support_sha256": "d25803732606c0525a592c762910411a8d49687a57d23d6e27db755d9eaf9e0f",
+  "truth_pixels": 126,
+  "truth_occupancy": 0.03333333333333333,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

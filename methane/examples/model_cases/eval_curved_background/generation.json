@@ -1,0 +1,10 @@
+{
+  "name": "eval_curved_background",
+  "split": "evaluation",
+  "seed": 211,
+  "noise": 12,
+  "signal": 110,
+  "curved": true,
+  "truth": "Noise-independent ellipse or two-pixel support; NoData does not erase underlying truth.",
+  "preprocessing": "Generated directly on UTM plane; no reprojection or resampling; blank CSV cells preserve missing positions."
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "power-physical-v1",
+  "module": "power",
+  "mission": {
+    "mission_id": "power-two-body-24h",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 86400,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-model-A",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "synthetic-electrical-target",
+        "name": "합성 전기부하 표적 (실제 가시성 미검증)",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "orbit": "Analytic 500 km circular two-body orbit, mu=3.986004418e14 m3/s2, spherical equatorial Earth radius 6378137 m; no J2, drag or orbit control.",
+      "ephemeris": "Independent analytic position and velocity at 30 s spacing and an exact endpoint; covers the complete mission; no fixture extrapolation.",
+      "schedules": "Synthetic electrical stress schedules only; visibility, Sun elevation, cloud, tracking feasibility and image science are not independently established.",
+      "hardware": "Assumed panel, battery, efficiencies and mode loads; no selected or qualified hardware."
+    }
+  },
+  "parameters": {
+    "configuration_status": "Synthetic engineering assumptions; not verified or selected hardware",
+    "panel_area_m2": 0.24,
+    "panel_efficiency": 0.28,
+    "panel_degradation_factor": 0.85,
+    "power_conversion_efficiency": 0.92,
+    "solar_constant_w_m2": 1361,
+    "battery_capacity_wh": 120,
+    "initial_soc_fraction": 0.8,
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.9,
+    "minimum_soc_fraction": 0.3,
+    "maximum_soc_fraction": 0.95,
+    "baseline_load_w": 25,
+    "imaging_incremental_w": {
+      "inspection": 35,
+      "quantification": 55
+    },
+    "communication_incremental_w": 20,
+    "communication_events": [
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 3600.0,
+        "end_s": 4200.0
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 9276.978028525858,
+        "end_s": 9876.978028525858
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 14953.956057051717,
+        "end_s": 15553.956057051717
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 20630.934085577574,
+        "end_s": 21230.934085577574
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 26307.912114103434,
+        "end_s": 26907.912114103434
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 31984.890142629294,
+        "end_s": 32584.890142629294
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 37661.86817115515,
+        "end_s": 38261.86817115515
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 43338.84619968101,
+        "end_s": 43938.84619968101
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 49015.82422820687,
+        "end_s": 49615.82422820687
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 54692.80225673273,
+        "end_s": 55292.80225673273
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 60369.78028525859,
+        "end_s": 60969.78028525859
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 66046.75831378443,
+        "end_s": 66646.75831378443
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 71723.7363423103,
+        "end_s": 72323.7363423103
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 77400.71437083615,
+        "end_s": 78000.71437083615
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 83077.69239936201,
+        "end_s": 83677.69239936201
+      }
+    ],
+    "initial_acquisition_energy_wh": 0.1,
+    "initial_acquisition_duration_s": 15,
+    "integration_step_s": 20,
+    "eclipse_search_step_s": 10,
+    "ephemeris_max_gap_s": 120,
+    "solar_pointing_model": "ideal_sun_tracking",
+    "attitude_power_coupling": "not_modelled",
+    "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+    "usable_energy_basis": "deliverable_bus_wh_above_soc_floor"
+  },
+  "operation": "verify",
+  "inputs": {
+    "ephemeris": {
+      "path": "24h/ephemeris.csv",
+      "artifact_type": "ephemeris",
+      "source_kind": "synthetic",
+      "sha256": "18ec85343ce4a69abca76cc9d884b293361cfc8f26aacb7c1b6625f026b41ce3",
+      "mission_sha256": "a44c9b8d9c7d8225d03265c95e04b3f401299a7778abdc07780fb737c76bfa5e",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-physical-v1"
+    },
+    "observation_windows": {
+      "path": "24h/observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "6a9da48ba2089c451d848b2f8776cb5b2b52aa7cd0c025d9b4175b7a95a1bc34",
+      "mission_sha256": "a44c9b8d9c7d8225d03265c95e04b3f401299a7778abdc07780fb737c76bfa5e",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-physical-v1"
+    },
+    "maneuver_estimates": {
+      "path": "24h/maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "sha256": "f94fbe5bcca768f5018c7fb62b2c153a6f43a26bfa91f6889d185b0dab853a36",
+      "mission_sha256": "a44c9b8d9c7d8225d03265c95e04b3f401299a7778abdc07780fb737c76bfa5e",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-physical-v1"
+    },
+    "observation_schedule": {
+      "path": "24h/schedule_shortage.csv",
+      "artifact_type": "observation_schedule",
+      "source_kind": "synthetic",
+      "sha256": "7757fda6d4d70410f373abbd5f5f768aec87a80626c5520f46d2fd38ad8383a9",
+      "mission_sha256": "a44c9b8d9c7d8225d03265c95e04b3f401299a7778abdc07780fb737c76bfa5e",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-physical-v1"
+    }
+  }
+}

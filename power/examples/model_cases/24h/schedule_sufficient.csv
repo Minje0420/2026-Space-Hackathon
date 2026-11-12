@@ -1,0 +1,17 @@
+observation_id,satellite_id,facility_id,window_id,start_s,end_s,mode,priority_score
+obs-physical-00-sufficient,sat-model-A,synthetic-electrical-target,win-physical-00-sufficient,100.0,180.0,inspection,1
+obs-physical-01-sufficient,sat-model-A,synthetic-electrical-target,win-physical-01-sufficient,5776.9780285258585,5856.9780285258585,inspection,1
+obs-physical-02-sufficient,sat-model-A,synthetic-electrical-target,win-physical-02-sufficient,11453.956057051717,11533.956057051717,inspection,1
+obs-physical-03-sufficient,sat-model-A,synthetic-electrical-target,win-physical-03-sufficient,17130.934085577574,17210.934085577574,inspection,1
+obs-physical-04-sufficient,sat-model-A,synthetic-electrical-target,win-physical-04-sufficient,22807.912114103434,22887.912114103434,inspection,1
+obs-physical-05-sufficient,sat-model-A,synthetic-electrical-target,win-physical-05-sufficient,28484.890142629294,28564.890142629294,inspection,1
+obs-physical-06-sufficient,sat-model-A,synthetic-electrical-target,win-physical-06-sufficient,34161.86817115515,34241.86817115515,inspection,1
+obs-physical-07-sufficient,sat-model-A,synthetic-electrical-target,win-physical-07-sufficient,39838.84619968101,39918.84619968101,inspection,1
+obs-physical-08-sufficient,sat-model-A,synthetic-electrical-target,win-physical-08-sufficient,45515.82422820687,45595.82422820687,inspection,1
+obs-physical-09-sufficient,sat-model-A,synthetic-electrical-target,win-physical-09-sufficient,51192.80225673273,51272.80225673273,inspection,1
+obs-physical-10-sufficient,sat-model-A,synthetic-electrical-target,win-physical-10-sufficient,56869.78028525859,56949.78028525859,inspection,1
+obs-physical-11-sufficient,sat-model-A,synthetic-electrical-target,win-physical-11-sufficient,62546.75831378444,62626.75831378444,inspection,1
+obs-physical-12-sufficient,sat-model-A,synthetic-electrical-target,win-physical-12-sufficient,68223.7363423103,68303.7363423103,inspection,1
+obs-physical-13-sufficient,sat-model-A,synthetic-electrical-target,win-physical-13-sufficient,73900.71437083615,73980.71437083615,inspection,1
+obs-physical-14-sufficient,sat-model-A,synthetic-electrical-target,win-physical-14-sufficient,79577.69239936201,79657.69239936201,inspection,1
+obs-physical-15-sufficient,sat-model-A,synthetic-electrical-target,win-physical-15-sufficient,85254.67042788788,85334.67042788788,inspection,1

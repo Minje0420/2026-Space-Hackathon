@@ -1,0 +1,20 @@
+{
+  "name": "new_missing_rotated",
+  "shape": "rotated_missing",
+  "rows": 60,
+  "columns": 68,
+  "noise": 17,
+  "signal": 165,
+  "gradient": 0.9,
+  "missing": 0.18,
+  "seed": 8006,
+  "pixel_size_m": 60.0,
+  "group": "geometry_holdout",
+  "intended_scope": "varied_affine_background",
+  "support_sha256": "d54ebaf4fd60336cf87336f4b85644ea418e750dbfc48ba7f70a6c4d88db823c",
+  "truth_pixels": 173,
+  "truth_occupancy": 0.04240196078431373,
+  "truth_method": "Deterministic geometry before noise; never a thresholded enhancement mask",
+  "background_choice": "all valid input cells",
+  "facility_meaning": "Synthetic region identifier only; no observed facility or acquisition independence claimed"
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "synthetic-energy_snapshots",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "synthetic-energy_snapshots",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 1200,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "fe0",
+        "name": "Synthetic facility fe0",
+        "latitude_deg": 36.0,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "fe1",
+        "name": "Synthetic facility fe1",
+        "latitude_deg": 36.01,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "fe2",
+        "name": "Synthetic facility fe2",
+        "latitude_deg": 36.02,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 60,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "data": "All geometry, capability, energy and risk rows are synthetic, not physical predictions.",
+      "acquisition": "Initial acquisition is unassessed; future suffix assumes acquisition is handled externally.",
+      "energy": "Budget snapshots represent baseline-only usable bus Wh; sampled minimum is used without recharge credit."
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "beam_width": 128,
+    "requested_duration_s": 60,
+    "observation_mode": "inspection",
+    "observation_extra_power_w": 120,
+    "max_cloud_fraction": 0.5,
+    "replan_time_s": 0,
+    "age_scale_s": 86400,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "facility_priorities": {
+      "fe0": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "fe1": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "fe2": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      }
+    },
+    "configuration_status": "Synthetic durations, bus additional power and priorities; not validated hardware or risk data."
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "bfb0e35f6671030ba33ff23ff7e6641dd883438718b6cb003dd29e2bb4fd671c",
+      "mission_sha256": "5ad46f149691882ba5e7aac22a0646eae4671baf272583685e6d1a392fef7313",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-energy_snapshots"
+    },
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "sha256": "5d907479874595f294ce94a367076b6b0832624cf6fec0d515206b30a380a8ec",
+      "mission_sha256": "5ad46f149691882ba5e7aac22a0646eae4671baf272583685e6d1a392fef7313",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-energy_snapshots"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "source_kind": "synthetic",
+      "sha256": "896364c0cebe757edbd8b550048ad3bad80c7a1c934ea56736b0cc32456fbc46",
+      "mission_sha256": "5ad46f149691882ba5e7aac22a0646eae4671baf272583685e6d1a392fef7313",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-energy_snapshots"
+    },
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "source_kind": "synthetic",
+      "sha256": "eb368c9d41679fcd08f8f4413556ab0b234e1d11cb72ecce8005b48a86731dbc",
+      "mission_sha256": "5ad46f149691882ba5e7aac22a0646eae4671baf272583685e6d1a392fef7313",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-energy_snapshots"
+    }
+  }
+}

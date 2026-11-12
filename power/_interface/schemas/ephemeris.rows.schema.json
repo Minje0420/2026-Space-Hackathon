@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/ephemeris.rows.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "satellite_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "time_s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "frame": {
+        "const": "GCRS",
+        "type": "string"
+      },
+      "x_m": {
+        "type": "number"
+      },
+      "y_m": {
+        "type": "number"
+      },
+      "z_m": {
+        "type": "number"
+      },
+      "vx_m_s": {
+        "type": "number"
+      },
+      "vy_m_s": {
+        "type": "number"
+      },
+      "vz_m_s": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "satellite_id",
+      "time_s",
+      "frame",
+      "x_m",
+      "y_m",
+      "z_m",
+      "vx_m_s",
+      "vy_m_s",
+      "vz_m_s"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

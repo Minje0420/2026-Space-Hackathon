@@ -1,0 +1,33 @@
+{
+  "generator": "scripts/generate_cases.py",
+  "earth_radius_m": 6378137.0,
+  "mu_m3_s2": 398600441800000.0,
+  "radius_m": 6878137.0,
+  "orbital_period_s": 5676.9780285258585,
+  "sampling_interval_s": 30,
+  "day": {
+    "duration_s": 86400,
+    "ephemeris_rows": 2881,
+    "sufficient_observations": 16,
+    "shortage_observations": 30,
+    "requests": [
+      "request_24h_budget_baseline.json",
+      "request_24h_verify_sufficient.json",
+      "request_24h_verify_shortage.json"
+    ],
+    "mission_sha256": "a44c9b8d9c7d8225d03265c95e04b3f401299a7778abdc07780fb737c76bfa5e",
+    "parameters_sha256": "46144a746a07f164be45f70022dc268cbc734ac95882234642af0f8bf6e93203"
+  },
+  "orbit": {
+    "duration_s": 5676.9780285258585,
+    "ephemeris_rows": 191,
+    "sufficient_observations": 1,
+    "shortage_observations": 2,
+    "requests": [
+      "request_one_orbit_budget_baseline.json",
+      "request_one_orbit_verify_sufficient.json"
+    ],
+    "mission_sha256": "a254b28b6e3f0272edc0146200347968d85af8940af6401ecb85ee435c83a5c0",
+    "parameters_sha256": "800b3ce3ba60f53050403041801503bbc7057920e5acf6d6633219b801772a2c"
+  }
+}

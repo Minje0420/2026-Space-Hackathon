@@ -1,0 +1,17 @@
+observation_id,satellite_id,facility_id,window_id,start_s,end_s,mode,priority_score
+proposal-table11-observation-00,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,567.6978028525858,1419.2445071314646,inspection,1
+proposal-table11-observation-01,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,6244.675831378444,7096.2225356573235,inspection,1
+proposal-table11-observation-02,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,11921.653859904303,12773.200564183182,inspection,1
+proposal-table11-observation-03,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,17598.631888430158,18450.17859270904,inspection,1
+proposal-table11-observation-04,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,23275.60991695602,24127.1566212349,inspection,1
+proposal-table11-observation-05,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,28952.58794548188,29804.13464976076,inspection,1
+proposal-table11-observation-06,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,34629.56597400773,35481.11267828661,inspection,1
+proposal-table11-observation-07,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,40306.54400253359,41158.09070681247,inspection,1
+proposal-table11-observation-08,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,45983.52203105945,46835.06873533833,inspection,1
+proposal-table11-observation-09,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,51660.50005958531,52512.04676386419,inspection,1
+proposal-table11-observation-10,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,57337.47808811117,58189.02479239005,inspection,1
+proposal-table11-observation-11,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,63014.456116637026,63866.002820915906,inspection,1
+proposal-table11-observation-12,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,68691.43414516289,69542.98084944175,inspection,1
+proposal-table11-observation-13,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,74368.41217368875,75219.95887796761,inspection,1
+proposal-table11-observation-14,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,80045.3902022146,80896.93690649347,inspection,1
+proposal-table11-observation-15,sat-model-A,synthetic-electrical-target,proposal-table11-electrical-window,85279.20338509908,85466.0028209159,inspection,1

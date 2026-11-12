@@ -1,0 +1,24 @@
+{
+  "decisions": [
+    {
+      "window_id": "window-A1",
+      "decision": "selected",
+      "reason": "Fixed interface fixture; no scheduling algorithm evaluated."
+    },
+    {
+      "window_id": "window-A2",
+      "decision": "selected",
+      "reason": "Fixed interface fixture; no scheduling algorithm evaluated."
+    },
+    {
+      "window_id": "window-B1",
+      "decision": "selected",
+      "reason": "Fixed interface fixture; no scheduling algorithm evaluated."
+    },
+    {
+      "window_id": "window-C1",
+      "decision": "selected",
+      "reason": "Fixed interface fixture; no scheduling algorithm evaluated."
+    }
+  ]
+}

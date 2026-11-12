@@ -1,0 +1,229 @@
+{
+  "date": "2026-11-12",
+  "skill": "notion-knowledge-capture",
+  "policy": "Targeted updates only; preserved headings, page URLs, hierarchy, tables, existing child-page links",
+  "initial_updates": [
+    {
+      "page_id": "41637b33a10d8169a721ec4fd14b8cd4",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "로컬 근거: <code>orbit/docs/VALIDATION.md</code>. 이번 문서 정리에서는 코드와 보고서의 존재·범위를 확인했으며 모든 시험을 독립 재실행하지 않았습니다. 모델 실행·분야별 수치 검증·최신 실제 통합·하드웨어 실증을 구분합니다.",
+          "new_str": "로컬 근거: <code>orbit/docs/FEEDBACK_REVISION.md</code>와 <code>docs/ORBIT_HANDOFF_FEEDBACK.md</code>. 2026-11-12 검증 피드백을 반영해 기본5초 출력과 ADCS 좌표 정합을 수정하고 실제 orbit→ADCS·power budget3단계 및 회귀 검사를 실행했습니다. 과거90일 연구와 전체6단계·하드웨어 실증은 별도 범위입니다."
+        },
+        {
+          "old_str": "- [ ] ADCS 입력 요구에 맞게 ephemeris 출력 간격·보간 범위와 오차를 정한다.",
+          "new_str": "- [x] ADCS 기본5초·전력 기본120초 요구에 맞춘 기본5초 출력과 같은 시간·좌표·EOP의 실제 전달을 검증했다."
+        },
+        {
+          "old_str": "## 입출력 계약",
+          "new_str": "### 세부 구현 사항 · 검증 피드백 반영 (2026-11-12)\n\n독립 구현 검증, 다른 분야와의 물리적 연결, 제안서 성능 달성을 별도로 판정한다. 재현된 두 연결 결함을 수정하고 같은 임무·run·계약·파일 해시를 가진 실제 모델 CLI로 다시 검증했다. 계약은1.1.0이며 공통 SDK·스키마·실행기는 유지했다.\n\n| 항목 | 수정 및 실제 확인 |\n| --- | --- |\n| ephemeris | 기본60초→5초. ADCS 기본5초·전력 기본120초 제한을 완화하지 않음.1일3기51,843행,0..86400초 전체 범위 |\n| 좌표 | ADCS도 독립 IAU2006/2000A ERFA c2t06a,UTC+SI초·TT/UT1·xp/yp·동일 오프라인 IERS 정책 사용. 분야 간 코드 import 없음 |\n| 실제 전달 | orbit analyze→ADCS analyze 및 power budget3단계 통과.4관측창·4추적행·4전환 비용·전력51,934행 |\n| 좌표 회귀 | 창 시작·중앙·끝12점의 지상점 최대차9.31e-10m,off-nadir 최대차 약6.4e-14°. 기존38.339km/30°대32.799° 불일치 제거 |\n| 검사 | orbit27개,ADCS24개 회귀 검사 통과. ADCS 기준 간격0.2→0.1초에서 추적시간·설계목표 판정 동일 |\n| 인수 범위 | 위3단계 경계 검증. 전체6단계 모델 통합·비행 하드웨어·실제 시설군·촬영/검출 성공 미검증 |\n\n실제 새 사례는2025-06-21 UTC,3기·500km·40°·RAAN0/120/240°·u0/0/0°,위도36/36.5°·경도127/128°의 합성 점 표적2개,off-nadir30°·태양고도30°·맑음 가정이다. 출력은5초,이벤트 수치 허용치는1e-5초,프레임 보간은10초로 경계 수치 오차를 줄였다. 관측 조건·하드웨어를 목표에 맞춰 완화하지 않았다. 공통 result.json의 science=not_assessed를 유지한다.\n\n과거90일 연구의300초 CSV와 요청은 그대로 보존했다. 당시 실행 소스8개를 최초 ZIP에서 추출해 해시를 검증한 source snapshot과 연결하고20사례를 historical_snapshot 범위로 다시 감사했다. 수정 후 코드의90일 새 전파를 실행했다고 표현하지 않는다.\n\n| 90일 합성 표적 | 합집합 기회/일 | 같은 위성80초 이상 기회/일 | 위성별 창 평균 길이 | 40°/주간 동일면SSO |\n| --- | --- | --- | --- | --- |\n|20°N|0.733333|0.300000|68.283628초|1.031250배|\n|36°N|1.866667|0.644444|67.242146초|2.301370배|\n|40°N|2.200000|1.355556|75.950998초|2.444444배|\n|50/70°N|0|0|해당 없음|0배|\n\n전체432개 위성별 창의 평균71.392819초·최대88.712858초·105초 이상0개다. 평균105초는 이 조건에서 재현되지 않았다. 실제 시설 목록·원래 epoch·초기 상태가 없어 제안서 원계산 자체 오류로 단정하지 않는다. 전국 시설의 하루2회 보장·일반적인2.5배·평균105초·실제 촬영/메탄 검출 성공은 입증된 성능으로 쓰지 않는다. SSO3면과 같은 주간 면은 서로 다른 배치이며 배수를 경사각만의 효과로 해석하지 않는다.\n\n독립 LSODA 대조0.000162m는 두 계산의 일치도다. 참조 설정 강화 변화0.00255m가 있어 서브밀리미터 절대 정확도/절대 오차 상한을 주장하지 않는다. Crisp의 지상 최소 고도각30°와 이번 off-nadir 최대30°를 구분한다. Cartesian J2 적분을 평균 세차식의 명시적 J2² 항 부재만으로 누락 판정하지 않는다. 공식 MATLAB 실행 동등성·GMAT 실행 대조·SGP4 대조는 미수행이다. 고정CIP·J2geo·항력/고차중력/제3체/SRP 생략과2026 기본 epoch EOP 끝값 근사 한계도 유지한다.\n\n로컬 상세: `orbit/docs/FEEDBACK_REVISION.md`, `docs/ORBIT_HANDOFF_FEEDBACK.md`, `outputs/orbit_handoff_feedback_v2_ref01/handoff_verification.json`, `orbit/docs/history/source_snapshot_manifest.json`.\n\n```powershell\norbit/.venv/Scripts/python.exe tools/verify_orbit_handoff.py --output outputs/new_handoff --reference-step-s .1\n```\n\n## 입출력 계약"
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d81689633f39a80e8ab98",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "쿼터니언 PD/피드포워드, 강체·4휠 동역학, 추적·전환·추가 기동 에너지 코드와 독립 검증 보고서가 존재합니다. 독립 사례는 700 km 적도 합성 궤도와 GMST 근사이며 실제 500 km·40° 통합 및 센서/외란·연속 상태의 비행 검증과 구분합니다.",
+          "new_str": "쿼터니언 PD/피드포워드, 강체·4휠 동역학, 추적·전환·추가 기동 에너지와 검증 보고서가 존재합니다. 2026-11-12에는 GMST 근사를 독립 IAU/ERFA GCRS 변환으로 수정하고 실제500km·40° 궤도와의3단계 경계 전달을 검증했습니다. 과거700km GMST 수치,전체6단계 운용·센서/외란·연속 상태 비행 실증은 별도로 구분합니다."
+        },
+        {
+          "old_str": "- [ ] 공통 궤도 결과의 시간 간격·보간·좌표 변환 근사 수준을 맞춘다.",
+          "new_str": "- [x] 기본5초 ephemeris와 독립 IAU/ERFA·시간·EOP 정책을 맞추고 실제 궤도 출력의 지상점/지향을 대조했다."
+        },
+        {
+          "old_str": "로컬 근거: <code>adcs/docs/VALIDATION.md</code>. 이번 문서 정리에서는 코드와 보고서의 존재·범위를 확인했으며 모든 시험을 독립 재실행하지 않았습니다. 모델 실행·분야별 수치 검증·최신 실제 통합·하드웨어 실증을 구분합니다.",
+          "new_str": "로컬 근거: <code>adcs/docs/FRAME_ALIGNMENT_VALIDATION.md</code>와 <code>docs/ORBIT_HANDOFF_FEEDBACK.md</code>. 24개 회귀 검사와 실제500km 궤도 입력의3단계 경계 검증을 실행했습니다. 최대 전체 자세 각속도 약1.548°/s는0.8°/s 설계 목표를 넘었으며 수치 연결 통과와 성능 목표를 분리합니다."
+        },
+        {
+          "old_str": "## 입출력 계약",
+          "new_str": "### 세부 구현 사항 · GCRS 지상점 정합 수정 (2026-11-12)\n\n기존 GMST 단독 지상점은 GCRS ephemeris와 결합할 때 약38.339km의 차이를 만들었다. `src/frames.py`에 독립 IAU2006/2000A ERFA 변환을 구현하고 `ground_position`을 ITRS→GCRS로 교체했다. UTC+SI초,TT/UT1,xp/yp,고정 IERS/윤초 자료·해시·예측/범위 밖 상태를 궤도와 맞췄다. 궤도 소스를 import하지 않으며 명시적 gmst_z_only 설정은 거부한다.\n\nHermite 위치 보간은 벡터화하고 기준 자세 생성 범위를 필요한 창/전환 구간으로 제한했다. 지상점 spline은60초 이하,짧은 구간도 최소4개 knot를 써 선형 퇴화를 막는다. 창 경계는 실제 좌표와 WGS84 가림·off-nadir에서 다시 검사한다. 입력5초 제한과30° 지향 제한은 유지한다.\n\n24개 회귀 검사가 통과했다. 대표 사건 t=6721.433670824474초의 off-nadir는 이전32.7993298456°에서30.0000000008°로 정합됐다. 같은 ERFA 이론의 독립 Astropy 경로 대조와 단구간 보간 검사도 포함하며 실제 지상 지향 정확도 인증으로 해석하지 않는다.\n\n실제1일500km·40°·3기 궤도 출력51,843행/4관측창을 받아4추적행과4개 전환 비용을 생성했다. power budget과 함께 같은 mission/run/contract/파일 해시의 실제3단계를 통과했다. 기준 자세 간격0.2/0.1초 비교에서 추적 가능 시간과 목표 판정은 같았다.\n\n이번500km 사례의 최대 전체 body 각속도는 약1.548°/s로0.8°/s 설계 목표를 초과한다. 이는 LOS 변화와 투영 북극 roll 기준을 포함하며 LOS 방향 변화율만은 아니다. 추적 시간이 양수라고 설계 목표 달성으로 표현하지 않는다. 관성·휠은 예시 사양이고 acquired 초기 상태·독립 창 사이 휠 상태 재설정 등 가정은 유지한다.\n\n최신 독립 좌표 검증은 `adcs/docs/FRAME_ALIGNMENT_VALIDATION.md`, 실제 전달은 `docs/ORBIT_HANDOFF_FEEDBACK.md`와 `outputs/orbit_handoff_feedback_v2_ref01/`에 기록했다. 기존 GMST 보고서 수치는 과거 입력에 대한 기록으로 보존한다. 전체6단계 운용·최초 획득·연속 휠 이력·실물 센서/지터·촬영 성공은 미검증이다.\n\n## 입출력 계약"
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d816f8395d6a2acdec196",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "## 입출력 계약",
+          "new_str": "### 세부 구현 사항 · 궤도 입력 전달 확인 (2026-11-12)\n\n검증 피드백의 연구용300초 ephemeris는 전력 기본 최대120초 제한으로 거부되는 문제를 확인했다. orbit 기본 출력을5초로 수정하고 입력 제한은 완화하지 않았다. 같은2025-06-21 UTC,1일,3기·500km·40° 임무의 실제 GCRS ephemeris51,843행을 받아 power budget51,934행을 생성했다.3기 모두0..86400초를 덮고 실제 파일·mission·run·contract·parameters 해시를 확인했다.\n\n설정은 기존24h budget 예시 하드웨어·기본 부하이며 별도 사례의 위성ID가 붙은 통신 이벤트는 이 시험에서 사용하지 않는다고 명시했다. 최소SOC는 sat-A/B0.8,sat-C약0.73018이었다. 이는 baseline budget 수치이며 실제 촬영 일정의 전력 적합성이나 budget→scheduling→verify 완료를 뜻하지 않는다. 이상적 태양 추적·실제 자세/패널 결합 미모델링 가정과 science=not_assessed를 유지한다.\n\n연결 근거는 `docs/ORBIT_HANDOFF_FEEDBACK.md`, 실제 요청·로그·산출물은 `outputs/orbit_handoff_feedback_v2_ref01/`에 있다. 이번 검증은 orbit→ADCS 및 orbit→power budget의3단계 범위다.\n\n## 입출력 계약"
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d817d9eb4fa6ee8ccad03",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "- <b>시간 해상도:</b> 궤도 보고서의 300초 출력과 ADCS의 기본 5초 제한을 조정합니다.",
+          "new_str": "- <b>시간 해상도:</b> 기본5초 궤도 출력으로 수정하고 ADCS5초·전력120초 입력 제한을 유지한 실제 전달을 검증했습니다. 과거300초 연구 출력은 기록으로 보존하며 새5초 요청/해시로 재실행합니다."
+        },
+        {
+          "old_str": "- <b>좌표 모델:</b> 궤도의 IAU/ERFA 변환과 ADCS의 GMST 근사의 차이를 확인하고 같은 지향 기준을 정합니다.",
+          "new_str": "- <b>좌표 모델:</b> ADCS를 독립 IAU2006/2000A ERFA·같은 시간/EOP 정책으로 수정했습니다. 실제 창12점에서 궤도와 지상점·off-nadir가 일치했습니다.3단계 경계 검증이며 전체6단계·하드웨어 완료와 구분합니다."
+        },
+        {
+          "old_str": "## 5. 분야별 인수 기준",
+          "new_str": "### 검증 피드백 반영 결과 · 2026-11-12\n\n실제 orbit→ADCS 및 orbit→power budget을 같은1일 합성 임무·입출력 해시로 실행해4관측창·4추적행·4전환 비용과 전력51,934행을 확인했습니다. 상세 구현·한계·재실행 명령은 기존 궤도/자세제어/전력 하위 문서의 세부 구현 사항에 넣었습니다. 원래 페이지·목차·하위 링크는 유지합니다.\n\n일반적인 하루2회·SSO 대비2.5배·평균105초는 미입증입니다. 과거90일432창 평균은71.392819초입니다. 새500km 추적 사례의 최대 전체 자세 각속도 약1.548°/s는0.8°/s 설계 목표를 초과했습니다. 수치 연결 통과를 임무·촬영·검출 성공으로 확대하지 않습니다.\n\n## 5. 분야별 인수 기준"
+        }
+      ]
+    }
+  ],
+  "final_updates": [
+    {
+      "page_id": "41637b33a10d8169a721ec4fd14b8cd4",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "orbit27개,ADCS24개 회귀 검사 통과.",
+          "new_str": "orbit27개,ADCS25개 회귀 검사 통과."
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d81689633f39a80e8ab98",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "24개 회귀 검사와 실제500km 궤도 입력의3단계 경계 검증을 실행했습니다. 최대 전체 자세 각속도 약1.548°/s는0.8°/s 설계 목표를 넘었으며 수치 연결 통과와 성능 목표를 분리합니다.",
+          "new_str": "25개 회귀 검사와 실제500km 궤도 입력의3단계 경계 검증을 실행했습니다. 원시 최대 전체 자세 각속도는 약1.346°/s이며 보수계수1.15를 적용한 출력은 약1.548°/s입니다. 모두0.8°/s 설계 목표를 넘었으며 수치 연결 통과와 성능 목표를 분리합니다."
+        },
+        {
+          "old_str": "24개 회귀 검사가 통과했다.",
+          "new_str": "25개 회귀 검사가 통과했다."
+        },
+        {
+          "old_str": "이번500km 사례의 최대 전체 body 각속도는 약1.548°/s로0.8°/s 설계 목표를 초과한다. 이는 LOS 변화와 투영 북극 roll 기준을 포함하며 LOS 방향 변화율만은 아니다.",
+          "new_str": "이번500km 사례의 원시 최대 전체 body 각속도는 약1.346°/s,보수계수1.15를 적용한 tracking_capability 출력은 약1.548°/s다.4창의 원시 최대값은 약1.134–1.346°/s로 모두0.8°/s 설계 목표를 초과한다. 이는 LOS 변화와 투영 북극 roll 기준을 포함하며 LOS 방향 변화율만은 아니다."
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d817d9eb4fa6ee8ccad03",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "새500km 추적 사례의 최대 전체 자세 각속도 약1.548°/s는0.8°/s 설계 목표를 초과했습니다.",
+          "new_str": "새500km 추적 사례의 원시 최대 전체 자세 각속도 약1.346°/s(보수계수1.15 적용 출력 약1.548°/s)는0.8°/s 설계 목표를 초과했습니다."
+        }
+      ]
+    },
+    {
+      "page_id": "41637b33a10d81ab88b0c3b5d99049a1",
+      "command": "update_content",
+      "skill": "notion-knowledge-capture",
+      "content_updates": [
+        {
+          "old_str": "<date start=\"2026-11-12\" /> 코드·문서 확인 기준으로 5개 분야 모두 실제 모델과 자체 검증 보고서가 존재한다. 이 정리에서는 전체 시험을 재실행하지 않았다. 최신 실제 모델의 공통 시나리오 통합·실측·하드웨어 실증 여부는 별도로 확인한다.",
+          "new_str": "<date start=\"2026-11-12\" /> 5개 분야에 실제 모델과 자체 보고서가 존재한다. 초기 문서 정리는 코드 존재 확인 범위였으며, 이후 검증 피드백을 수용해 궤도 기본5초 출력과 ADCS IAU/ERFA 좌표를 수정했다. 궤도27개·ADCS25개·공통71개 회귀 검사 및 같은1일 합성 임무의 orbit→ADCS·power budget 실제3단계가 통과했다. 전체6단계 모델 통합·실측·하드웨어 실증은 별도다."
+        },
+        {
+          "old_str": "| 궤도 | 초기 예제 연결 기록 존재 | 모델 코드·자체 보고서 존재 | 최신 통합·실증 별도 확인 |",
+          "new_str": "| 궤도 | 기본5초·실제3단계 경계 검증 | 2체/J2·연속창·회귀27개 통과 | 실제 시설 하루2회·일반2.5배·평균105초 미입증 |"
+        },
+        {
+          "old_str": "| 자세제어 | 초기 예제 연결 기록 존재 | 모델 코드·자체 보고서 존재 | 최신 통합·실증 별도 확인 |",
+          "new_str": "| 자세제어 | IAU/ERFA 좌표 정합·실제 입력 확인 | 강체/휠/제어·회귀25개 통과 | 500km 사례 원시1.134–1.346°/s로0.8°/s 목표 초과 |"
+        },
+        {
+          "old_str": "| 전력 | 초기 예제 연결 기록 존재 | 모델 코드·자체 보고서 존재 | 최신 통합·실증 별도 확인 |",
+          "new_str": "| 전력 | 5초 실제 궤도 입력·budget 확인 | 예시3기1일 budget51,934행 | 실제 일정 verify·자세/패널 결합·비행 실증 별도 |"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-8169-a721-ec4fd14b8cd4\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-8168-9633-f39a80e8ab98\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-816f-8395-d6a2acdec196\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-817d-9eb4-fa6ee8ccad03\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "final_results": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-8169-a721-ec4fd14b8cd4\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-8168-9633-f39a80e8ab98\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-817d-9eb4-fa6ee8ccad03\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"41637b33-a10d-81ab-88b0-c3b5d99049a1\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ]
+}

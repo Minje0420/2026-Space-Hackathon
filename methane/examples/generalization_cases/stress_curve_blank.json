@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "generalization-stress_curve_blank-v2",
+  "module": "methane",
+  "operation": "detect",
+  "mission": {
+    "mission_id": "methane-group-holdout-v2",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 86400,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 240,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "synthetic-new-region-14",
+        "name": "Synthetic region only; not an observed facility",
+        "latitude_deg": 9,
+        "longitude_deg": 3,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "validation": "No real facilities, acquisitions, sensor simulations, or emission-rate claims."
+    }
+  },
+  "parameters": {
+    "threshold_method": "robust_plane_mad",
+    "threshold_sigma": 2.5,
+    "min_enhancement_ppm_m": 0.0,
+    "min_pixels": 1,
+    "min_area_m2": 14400.0,
+    "connectivity": 8,
+    "background_clip_sigma": 3.0,
+    "background_iterations": 8,
+    "noise_floor_ppm_m": 1e-06
+  },
+  "inputs": {
+    "enhancement_grid": {
+      "path": "stress_curve_blank/enhancement_grid.csv",
+      "artifact_type": "enhancement_grid",
+      "source_kind": "synthetic",
+      "sha256": "2842ec7bfbd06b1776fb94dcc9710f0f6c4ca67456d0f13601df0940eb8ec599",
+      "mission_sha256": "c7d587221019ec2ddc9853a09ea00eef5deb780c49b6fc579c3137ad6a956cc2",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "generalization-stress_curve_blank-v2"
+    },
+    "grid_metadata": {
+      "path": "stress_curve_blank/grid_metadata.json",
+      "artifact_type": "grid_metadata",
+      "source_kind": "synthetic",
+      "sha256": "cd156d027e26ef1a5b21102ab246ddc9cfeb35b7161e3d6aced6841a70eba866",
+      "mission_sha256": "c7d587221019ec2ddc9853a09ea00eef5deb780c49b6fc579c3137ad6a956cc2",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "generalization-stress_curve_blank-v2"
+    },
+    "reference_mask": {
+      "path": "stress_curve_blank/reference_mask.csv",
+      "artifact_type": "reference_mask",
+      "source_kind": "synthetic",
+      "sha256": "aac7bfb3121ac239954f0956909521e29e2b8f36f255106362a96db8a8691c38",
+      "mission_sha256": "c7d587221019ec2ddc9853a09ea00eef5deb780c49b6fc579c3137ad6a956cc2",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "generalization-stress_curve_blank-v2"
+    }
+  }
+}

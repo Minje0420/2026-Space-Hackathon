@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/grid_metadata.schema.json",
+  "type": "object",
+  "properties": {
+    "scene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pixel_size_m": {
+      "type": "number",
+      "minimum": 1e-06
+    },
+    "crs": {
+      "type": "string",
+      "pattern": "^EPSG:(326|327)(0[1-9]|[1-5][0-9]|60)$"
+    },
+    "origin_x_m": {
+      "type": "number"
+    },
+    "origin_y_m": {
+      "type": "number"
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "observed"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grid_layout": {
+      "type": "string",
+      "const": "north_up_square"
+    },
+    "origin_reference": {
+      "type": "string",
+      "const": "upper_left_pixel_outer_corner"
+    },
+    "row_direction": {
+      "type": "string",
+      "const": "south"
+    },
+    "column_direction": {
+      "type": "string",
+      "const": "east"
+    },
+    "source_crs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resampling_method": {
+      "type": "string",
+      "enum": [
+        "not_applicable",
+        "nearest",
+        "bilinear",
+        "average"
+      ]
+    }
+  },
+  "required": [
+    "scene_id",
+    "facility_id",
+    "observation_id",
+    "rows",
+    "columns",
+    "pixel_size_m",
+    "crs",
+    "origin_x_m",
+    "origin_y_m",
+    "source_kind",
+    "description",
+    "grid_layout",
+    "origin_reference",
+    "row_direction",
+    "column_direction"
+  ],
+  "additionalProperties": false
+}

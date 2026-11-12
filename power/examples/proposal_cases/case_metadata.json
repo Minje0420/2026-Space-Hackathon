@@ -1,0 +1,23 @@
+{
+  "generator": "scripts/generate_proposal_cases.py",
+  "requests": [
+    "request_budget.json",
+    "request_verify.json"
+  ],
+  "duration_s": 86400.0,
+  "nominal_period_s": 5676.9780285258585,
+  "ephemeris_rows": 2881,
+  "observations": 16,
+  "imaging_seconds": 12959.999999999982,
+  "expected_baseline_wh": 384,
+  "expected_communication_wh": 84,
+  "expected_auxiliary_wh": 60,
+  "expected_imaging_wh": 72,
+  "expected_budget_load_wh": 528,
+  "expected_verify_load_wh": 600,
+  "expected_verify_mean_load_w": 25,
+  "parameters_sha256": "201da4f4d5578a4ad17793c0929a881230630287e0a150044c4bfb99e5c3dbbb",
+  "mission_sha256": "a1703cde7d43652744e95f187de8d24acc6d4a7dbdd92a8d96527785fcca38f4",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "source": "Proposal Table 11, PDF pages 23-24; concept assumptions, not measured hardware"
+}

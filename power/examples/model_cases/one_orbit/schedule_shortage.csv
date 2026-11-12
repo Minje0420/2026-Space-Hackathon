@@ -1,0 +1,3 @@
+observation_id,satellite_id,facility_id,window_id,start_s,end_s,mode,priority_score
+obs-physical-00-shortage-0,sat-model-A,synthetic-electrical-target,win-physical-00-shortage-0,100.0,1600.0,quantification,1
+obs-physical-00-shortage-1,sat-model-A,synthetic-electrical-target,win-physical-00-shortage-1,1650.0,3150.0,quantification,1

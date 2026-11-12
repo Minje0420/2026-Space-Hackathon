@@ -1,0 +1,3 @@
+# Python >=3.11. Scheduler, independent audit, tests, synthetic generation,
+# comparison SVG and ZIP packaging use only the Python standard library.
+# No third-party runtime or development dependencies are required.
