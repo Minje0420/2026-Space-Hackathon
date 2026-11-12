@@ -478,11 +478,11 @@
   "documentation": [
     {
       "path": "README.md",
-      "sha256": "c8019c96f206d04bc8172f0af8c7a4c3f112ba31041005cc4845d6ed72aca199"
+      "sha256": "aca50685bacf0c7c6feb7debf7bf9f898d6c77948d477dc1254d59dfed14d2e6"
     },
     {
       "path": "AGENTS.md",
-      "sha256": "d93a13d4a243741982d88f5b5f0e09a171e3941c1f895ac400b2356ecf180725"
+      "sha256": "aeb81bf5dbf05e824cd9c244d0146de7e0886d69e79d5b1fa1666565a2d1e53a"
     },
     {
       "path": "docs/REFERENCES.md",
@@ -490,24 +490,25 @@
     },
     {
       "path": "docs/INTERFACE.md",
-      "sha256": "0116dc79eff0ed57f0cfd7c54b6322620c5fb0af7b38c60d14bf5771123daaeb"
+      "sha256": "af3f657a539be271bda77bf4d2b65d0dbd09b6d8a1c5ea26896e39fc6def3a3c"
     },
     {
       "path": "docs/IMPLEMENTATION_STATUS.md",
-      "sha256": "eda624111235a344e7cc9d5cff87323e1e487b253835047a893da305ad320bca"
+      "sha256": "3ce1e3607141f9d53cc93ba93854d43f0bd535cbb8ba062cb9446822f2e3d719"
     },
     {
       "path": "docs/TEST_REPORT.md",
-      "sha256": "734db8c8e3fb3b663cdc71c2197fb1343ecc018869779e389addbaa7b01cef20"
+      "sha256": "adf5c2a80a83b2a84362f9d8c7caf9e7893eec54153d19431bf9f0bd5a80ed81"
     },
     {
       "path": "docs/notion_pages.json",
-      "sha256": "b3468ead269198752c5ca1b5dcd15cea193b2bd169d33fed1381ac1607b94b8c"
+      "sha256": "31cda2786b884d3a5ae921b2b21ab742aa45d0f892213dcf7a7fa588fee378e0"
     }
   ],
   "common_recheck": {
     "tests": 71,
     "status": "passed",
     "scope": "interface contracts, I/O and consistency; not sensor or flight certification"
-  }
+  },
+  "documentation_encoding": "UTF-8 with LF line endings"
 }
