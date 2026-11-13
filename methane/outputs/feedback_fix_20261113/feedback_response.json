@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "module": "methane",
+  "scope": "audit_feedback_regressions_only",
+  "review_id": "audit_20261113T080647Z",
+  "review_source": {
+    "path": "C:\\SPACE\\.review\\external_validation\\methane\\audit_20261113T080647Z\\review_verdict.json",
+    "sha256": "9c7e8286b5f2c67ff9934aaae80477d81188854df432894af8f82d4e122914eb"
+  },
+  "software_regression_status": "passed",
+  "accepted_fixes": [
+    "EMIT-IDENTITY-UNIT",
+    "EMIT-PARTIAL-DOWNLOAD",
+    "PALM-RESOURCE-GUARD"
+  ],
+  "documented_preconditions": [
+    "EVIDENCE-HELPER-DEFENSE"
+  ],
+  "core_detector_changed": false,
+  "interface_changed": false,
+  "tests": {
+    "venv_final": {
+      "command": [
+        "C:\\SPACE\\methane_project\\methane\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at_utc": "2026-11-13T08:38:54.313784+00:00",
+      "returncode": 0,
+      "collected": 126,
+      "skipped": 9,
+      "passed": 117
+    },
+    "system_final": {
+      "command": [
+        "C:\\Users\\hee30\\anaconda4\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at_utc": "2026-11-13T08:39:01.413630+00:00",
+      "returncode": 0,
+      "collected": 126,
+      "skipped": 6,
+      "passed": 120
+    }
+  },
+  "protocol_demo": {
+    "status": "passed",
+    "scope": "synthetic_pipeline_demo",
+    "observations": [
+      {
+        "path": "outputs/feedback_fix_20261113/protocol_demo/demo_cloud_unknown/methane_observation_evidence.json",
+        "assessment": "unknown",
+        "scope": "synthetic_pipeline_demo"
+      },
+      {
+        "path": "outputs/feedback_fix_20261113/protocol_demo/demo_negative/methane_observation_evidence.json",
+        "assessment": "negative",
+        "scope": "synthetic_pipeline_demo"
+      },
+      {
+        "path": "outputs/feedback_fix_20261113/protocol_demo/demo_positive/methane_observation_evidence.json",
+        "assessment": "positive",
+        "scope": "synthetic_pipeline_demo"
+      }
+    ]
+  },
+  "external_validation": {
+    "new_actual_external_runs": 0,
+    "complete_evaluation_cases": 0,
+    "metrics": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+    },
+    "status": "blocked",
+    "prior_status_evidence": "outputs/external_sources_recheck_v3/validation_summary.json",
+    "note": "No actual acquisition or PALM run reattempted for these targeted code fixes."
+  },
+  "integrity": {
+    "pre_feedback_files_checked": 321,
+    "changed_existing_files": [
+      "validation/evidence.py",
+      "validation/emit/acquire.py",
+      "validation/emit/adapter.py",
+      "validation/palm/adapter.py",
+      "tests/test_external_emit.py",
+      "tests/test_external_palm.py",
+      "docs/EXTERNAL_VALIDATION.md",
+      "docs/INTEGRATION_HANDOFF.md"
+    ],
+    "added_source_files": [
+      "tests/test_emit_download_integrity.py",
+      "docs/EXTERNAL_FEEDBACK_FIX_20261113.md"
+    ],
+    "legacy_core_contract_example_files_checked": 249,
+    "legacy_changed": [],
+    "previous_result_files_checked": 411,
+    "previous_result_files_changed": [],
+    "current_change_sha256": {
+      "validation/evidence.py": "c6520b82aa65c0a9f5e5ecd4c93a4f021d69d41108afd93a4992d284e4f3c70f",
+      "validation/emit/acquire.py": "985d70376ef9defddc4a882e85308b4f8dca77e6ad2114a12bc2130eb1869fdb",
+      "validation/emit/adapter.py": "14d3865a5fcf8f08ddc491c644bb28eeec60d769f9ce34ff1f2db42639d8d74e",
+      "validation/palm/adapter.py": "0debbb91cb9934b401aa3bf3142ff85273bc5eec938e1cbec9f3d1c540fd5f25",
+      "tests/test_external_emit.py": "453971b0cb09a1b4313ab789d93416da33582efb0a5c69699a4af70bd4e5b567",
+      "tests/test_external_palm.py": "cf93bde916cbcd21224bbd6cafbb68edf5a712ead133a32bcbff77bc05aa6d31",
+      "docs/EXTERNAL_VALIDATION.md": "5632163080a082ba7136ae15d19279f06ec56b4bc41eee4d18968a89a8194810",
+      "docs/INTEGRATION_HANDOFF.md": "b0abdd49ae6fddc81c9f3dd983eafbd10c7e7d1563783d9706cad94be40e9475",
+      "tests/test_emit_download_integrity.py": "998f91c8e842216f48f618f21d9b9f9bc5ad93ba95e44b3ef5ec3c770f6706fa",
+      "docs/EXTERNAL_FEEDBACK_FIX_20261113.md": "486bbe7f76bf3dd47fbc88d92c94861eaa465205a50fb47356f7ad5692a4003a"
+    }
+  },
+  "limitations": [
+    "No authentic external PALM evaluation or numeric EMIT COG acquired",
+    "Rasterio integration remains skipped, not successful",
+    "Resource estimate is not an absolute process RSS guarantee",
+    "Standalone evidence helper requires trusted validated detector outputs or independent equivalent semantic checks",
+    "Existing synthetic stress failures preserved"
+  ]
+}

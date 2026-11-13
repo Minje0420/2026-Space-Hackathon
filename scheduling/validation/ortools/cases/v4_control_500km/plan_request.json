@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "qualified-20261112T143212764675Z",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "qualified-design-500km-projected_gcrs_north-v3",
+    "epoch_utc": "2025-06-21T00:00:00Z",
+    "duration_s": 86400.0,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 0.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 120.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 240.0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "handoff-syn-1",
+        "name": "Synthetic handoff target 1; not a real facility",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "handoff-syn-2",
+        "name": "Synthetic handoff target 2; not a real facility",
+        "latitude_deg": 36.5,
+        "longitude_deg": 128,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "targets": "Two synthetic point targets, latitude36/36.5deg longitude127/128deg; no actual facilities.",
+      "orbit": "3 circular osculating500km states, GCRS inclination40deg, RAAN0/120/240deg, u0/0/0deg; Cartesian J2 about frozen epoch CIP.",
+      "weather": "cloud_fraction=0 is a clear-sky assumption, not measured meteorology.",
+      "scope": "Actual orbit/ADCS/budget/plan/verify numerical operations; synthetic facilities,clear sky,illustrative hardware,pre-acquired tracking entries; not image or methane success.",
+      "hardware": "ADCS and power scenario parameters are copied from their declared illustrative model cases, not selected flight hardware.",
+      "design_change": "Explicit altitude 500km and RAAN degrees [0.0, 120.0, 240.0];3sat count,40deg,u0 retained. Any changed altitude/node spacing is a redesign, not original500km/120deg target fulfillment.",
+      "tasking": "All geometric parent windows nominated with equal task priority",
+      "payload_roll": "Original projected GCRS north roll maintained.",
+      "resolution": "If optics unchanged,25m at500km scales to 25m at this altitude;25m remains an unverified optical design target."
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "requested_duration_s": 80.0,
+    "observation_mode": "quantification",
+    "observation_extra_power_w": 55,
+    "max_cloud_fraction": 0.0,
+    "extra_settling_s": 0.0,
+    "energy_reserve_wh": 0.0,
+    "beam_width": 256,
+    "priority_weights": {
+      "base": 1.0,
+      "risk": 0.0,
+      "age": 0.0,
+      "repair": 0.0
+    }
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "sha256": "f593fdf446e7229344f7e97528576a1e29bf635d681b96d90953eac9596a3ce4",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143212764675Z",
+      "mission_sha256": "8b2e1d3fd8cae77113631afc7cec9eda38d5bacebd372baea0a5d613edb2cd37",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "sha256": "9b2d038a2ac32eddde50f24084b4b12e5fea6a3952ca54c8ec11805fe3aa3850",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143212764675Z",
+      "mission_sha256": "8b2e1d3fd8cae77113631afc7cec9eda38d5bacebd372baea0a5d613edb2cd37",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    },
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "sha256": "d33571c77b8e402f9648b5bb15df9594c8a702d854e18e6533b526fdb3d28763",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143212764675Z",
+      "mission_sha256": "8b2e1d3fd8cae77113631afc7cec9eda38d5bacebd372baea0a5d613edb2cd37",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    },
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "sha256": "676ddda5d18f4e4dcf8be348fa7bafd801b4d4f6653f3c3c53cd5358b7b71348",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143212764675Z",
+      "mission_sha256": "8b2e1d3fd8cae77113631afc7cec9eda38d5bacebd372baea0a5d613edb2cd37",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    }
+  }
+}

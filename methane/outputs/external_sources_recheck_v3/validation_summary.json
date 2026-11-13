@@ -1,0 +1,150 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "methane",
+  "run_id": "palm-direct-emit-recheck-v2",
+  "case_id": "all_cases",
+  "status": "blocked",
+  "tool_versions": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": null,
+    "rasterio": null,
+    "xarray": null,
+    "scipy": null,
+    "h5netcdf": null,
+    "jsonschema": null
+  },
+  "input_hashes": {
+    "validation_request": "22d19b5d1310d32264d6d8b2790219cbf68d8fe5885a1c5adf994ebe2232a4c0",
+    "parameters": "b9213b3ac5323a1ad8a8eb6799ab8ab9fb29b46f08da33fba4ad9a35d56806ce"
+  },
+  "criteria": {
+    "scope": "actual external source required; synthetic success is not a substitute"
+  },
+  "metrics": {
+    "case_statuses": {
+      "palm_acquisition": "blocked",
+      "emit_acquisition": "blocked"
+    },
+    "complete_external_evaluation_cases": 0,
+    "external_pixel_counts": null,
+    "external_micro_metrics": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+    }
+  },
+  "artifacts": {
+    "validation_lock.json": {
+      "path": "validation_lock.json",
+      "sha256": "702bc119ed0a38c12f20223eeee2fe7652c64b566d4a1dd4ef62f72f9518ad5b",
+      "source": "wrapper output; role=artifact"
+    },
+    "observation_evidence_index.json": {
+      "path": "observation_evidence_index.json",
+      "sha256": "64cbca1c49a4dc699ce90416ff9b3663239dd1aad301cdbb5d421cd4df98572b",
+      "source": "wrapper output; role=artifact"
+    },
+    "repeated_observation_comparison.json": {
+      "path": "repeated_observation_comparison.json",
+      "sha256": "85f40365e3295b7351f2f5336d8d1c01dba964ba78551c5533239f4057119532",
+      "source": "wrapper output; role=artifact"
+    }
+  },
+  "limitations": [
+    "Synthetic demonstrations cannot replace PALM execution or EMIT acquisition.",
+    "No field, sensor-resolution, emission-rate, repair-success or recurrence certification."
+  ],
+  "cases": [
+    {
+      "validation_schema_version": "1.0",
+      "module": "methane",
+      "run_id": "palm-direct-emit-recheck-v2",
+      "case_id": "palm_acquisition",
+      "status": "blocked",
+      "tool_versions": {
+        "python": "3.13.9",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "numpy": null,
+        "rasterio": null,
+        "xarray": null,
+        "scipy": null,
+        "h5netcdf": null,
+        "jsonschema": null
+      },
+      "input_hashes": {
+        "validation_request": "22d19b5d1310d32264d6d8b2790219cbf68d8fe5885a1c5adf994ebe2232a4c0"
+      },
+      "criteria": {
+        "require_complete_reference": true,
+        "require_direct_execution": true
+      },
+      "metrics": null,
+      "artifacts": {
+        "preparation": {
+          "path": "preparation.json",
+          "sha256": "4f4deb4ac7c339cc3f3493a10390f6afb793887ef44d846986958b391a464cc5",
+          "source": "adapter provenance and acquisition log locations; role=artifact"
+        },
+        "observation_evidence": {
+          "path": "methane_observation_evidence.json",
+          "sha256": "a0678ce8f33cddaac4f530529c18c1de4666fbbb12e5f0116a65adb6f54f4358",
+          "source": "observation assessment with quality gate; role=artifact"
+        }
+      },
+      "limitations": [
+        "PALM LES is external simulated transport, not independent field truth or a sensor detection-limit test.",
+        "Passive dilute methane proxy omits chemistry and radiative transfer; no emission-rate retrieval is performed.",
+        "No accessible Linux PALM palmrun runtime; execution was not attempted.",
+        "No detector result: external source/runtime was not prepared."
+      ],
+      "scope": "external_validation",
+      "external_kind": "palm",
+      "split": "evaluation"
+    },
+    {
+      "validation_schema_version": "1.0",
+      "module": "methane",
+      "run_id": "palm-direct-emit-recheck-v2",
+      "case_id": "emit_acquisition",
+      "status": "blocked",
+      "tool_versions": {
+        "python": "3.13.9",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "numpy": null,
+        "rasterio": null,
+        "xarray": null,
+        "scipy": null,
+        "h5netcdf": null,
+        "jsonschema": null
+      },
+      "input_hashes": {
+        "validation_request": "22d19b5d1310d32264d6d8b2790219cbf68d8fe5885a1c5adf994ebe2232a4c0"
+      },
+      "criteria": {
+        "require_complete_reference": true
+      },
+      "metrics": null,
+      "artifacts": {
+        "preparation": {
+          "path": "preparation.json",
+          "sha256": "ccf54e7c1c3f32a5a80819e49d61f7a1af7bf66a848f4c65f6c43d0959f127fa",
+          "source": "adapter provenance and acquisition log locations; role=artifact"
+        },
+        "observation_evidence": {
+          "path": "methane_observation_evidence.json",
+          "sha256": "f6dad01d74b19a58f109feaf529d6863d05b3d8b48ddcafd3890cb48d96d483e",
+          "source": "observation assessment with quality gate; role=artifact"
+        }
+      },
+      "limitations": [
+        "No paired numeric ENH/UNCERT/SENS COGs: discovery/access must precede observation validation",
+        "No detector result: external source/runtime was not prepared."
+      ],
+      "scope": "external_validation",
+      "external_kind": "emit",
+      "split": "evaluation"
+    }
+  ]
+}

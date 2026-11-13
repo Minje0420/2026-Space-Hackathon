@@ -1,0 +1,29 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "maneuver_boundary",
+  "run_id": "synthetic-maneuver_boundary",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "86a7ce1a49b4ef073797fd1dd7a779e142159a2494978d843f45014f507abc95"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "OPTIMAL"
+  },
+  "lineage": {
+    "source_kind": "synthetic",
+    "description": "Two distinct accesses to the same facility fit an exact 0.3 s gap; facility repetition remains allowed."
+  }
+}

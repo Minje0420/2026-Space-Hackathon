@@ -1,0 +1,88 @@
+{
+  "problem_version": "1.0",
+  "time_step_s": "0.1",
+  "energy_step_wh": "0.0001",
+  "reward_scale": 1000000,
+  "now": 0,
+  "candidates": [],
+  "costs": [
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "a",
+      "to_window_id": "b",
+      "duration": 200,
+      "energy": 1000
+    },
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "a",
+      "to_window_id": "c",
+      "duration": 200,
+      "energy": 1000
+    },
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "b",
+      "to_window_id": "a",
+      "duration": 200,
+      "energy": 1000
+    },
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "b",
+      "to_window_id": "c",
+      "duration": 200,
+      "energy": 1000
+    },
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "c",
+      "to_window_id": "a",
+      "duration": 200,
+      "energy": 1000
+    },
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "c",
+      "to_window_id": "b",
+      "duration": 200,
+      "energy": 1000
+    }
+  ],
+  "capacity": {
+    "sat-A": 100000
+  },
+  "decisions": [
+    {
+      "window_id": "a",
+      "decision": "excluded",
+      "reason": "quantized_tracking_limit"
+    },
+    {
+      "window_id": "b",
+      "decision": "excluded",
+      "reason": "quantized_tracking_limit"
+    },
+    {
+      "window_id": "c",
+      "decision": "excluded",
+      "reason": "quantized_tracking_limit"
+    }
+  ],
+  "mandatory_window_ids": [
+    "a"
+  ],
+  "duplicate_policy": "At most once per window; distinct accesses to the same facility are allowed.",
+  "rounding": {
+    "start": "ceil",
+    "end": "floor",
+    "duration": "ceil",
+    "tracking": "floor",
+    "maneuver_and_settling": "ceil_combined",
+    "observation_energy": "ceil_power_times_quantized_duration",
+    "maneuver_energy": "ceil",
+    "capacity": "floor_min_snapshot_minus_reserve",
+    "reward": "floor_original_reward_times_scale"
+  },
+  "scope": "Conservative sampled-budget integer problem, separate from original Decimal exact-duration problem; initial acquisition and continuous attitude/power remain unassessed."
+}

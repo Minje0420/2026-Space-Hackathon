@@ -1,0 +1,39 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "v4_design_650km",
+  "run_id": "qualified-20261112T143329213752Z",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "f8b762c91d5f12428cd9154d38d63e5b7b07418d51460e28d5540dc6bc873128"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "OPTIMAL"
+  },
+  "lineage": {
+    "source_kind": "derived",
+    "original_request_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\requests\\scheduling.json",
+    "original_request_sha256": "bf141a0ae7544c21857f0be83b316e331f526964a48abd48041067d300a469b6",
+    "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+    "design": "design_650km",
+    "original_inputs": {
+      "observation_windows": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d",
+      "tracking_capability": "a01cf30632b8645ca17331e1425560a92c350e9f7a730e5f36a7fcf8d1a4756c",
+      "maneuver_estimates": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c",
+      "energy_budget": "798cdcafc9d8c3f3260a8a33f0b5259c729266b91ab952c3dbcf627a0b1bc717"
+    },
+    "note": "Genuine frozen v4 handoff; 500km control and 650km design are separate cases. Physical qualification is outside CP-SAT."
+  }
+}

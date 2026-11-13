@@ -1,3 +1,5 @@
+> **2026-11-13 update:** [5-module external validation and operations handoff](docs/UPDATE_2026_11_13.md). Read the current per-module reports before interpreting historical v4 results.
+
 # 메탄감시 5개 분야 통합 인터페이스
 
 > 최신 검증 버전은 [임무 적합 관측 설계 v4](docs/QUALIFIED_OBSERVATIONS.md)다. 650km·RAAN0/1/2°·자유 roll 변경 설계에서 두 합성 표적에 각각 하루2회,총4회105초 일정을 계산하고 정확한 예정 구간의 ADCS 및 전력 verify를 통과했다. 원래500km 대조는80초 일정0이다. 재실행 소스·요청·해시는 dist/qualified_observation_v4_final.zip의 동결 실행 트리에 있다.
@@ -75,3 +77,4 @@ orbit/.venv/Scripts/python.exe tools/verify_orbit_handoff.py --output outputs/ne
 ## Notion 구현 문서
 
 [메탄감시 구현 개발](https://app.notion.com/p/41637b33a10d81618bedc02d50abf4ac?pvs=204)
+

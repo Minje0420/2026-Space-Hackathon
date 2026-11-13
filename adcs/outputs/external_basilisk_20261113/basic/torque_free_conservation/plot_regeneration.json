@@ -1,0 +1,20 @@
+{
+  "plot_schema_version": "1.0",
+  "operation": "Regenerate figures from saved raw CSV; no dynamics execution or qualification change",
+  "cases": [
+    {
+      "case_id": "torque_free_conservation",
+      "graphs": {
+        "local_sampling_only.png": {
+          "sha256": "8bc06889a4e324b6c559a5a2a9fd124f91390d01aafa866895b33296acce2760",
+          "bytes": 121880
+        }
+      },
+      "input_hashes": {
+        "local_matched_causal_trace.csv": "51c92e12e37739b56be060dc6fd3602deea93d37258a69695c9f259321e6d4ca"
+      },
+      "scope": "local preparation only; Basilisk NOT executed",
+      "status": "rendered"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "facility_id": "operations-synthetic-facility",
+  "observation_id": "observation-ops-negative",
+  "scene_id": "causal-synthetic-negative",
+  "observed_at_utc": "2026-11-12T00:10:30Z",
+  "assessment": "negative",
+  "reason_codes": [
+    "SYNTHETIC_CAUSAL_PRESENTATION_FIXTURE"
+  ],
+  "quality": {
+    "cloud_fraction": 0.1,
+    "valid_pixel_fraction": 1,
+    "analysis_valid": true,
+    "quality_passed": true
+  },
+  "evidence_refs": {
+    "observation_schedule": {
+      "path": "..\\stage1_repair_received\\planning\\result\\observation_schedule.csv",
+      "sha256": "0f96af685b80c2788b8b147f3d52d5b33049d8b485536d4c18ce326809ce0799",
+      "source_info": {
+        "source_kind": "synthetic",
+        "description": "Synthetic fixture only; a computed schedule is not proof of execution.",
+        "run_id": "operations-synthetic-v1",
+        "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+      }
+    },
+    "grid_metadata": {
+      "path": "grid_metadata.json",
+      "sha256": "acb7cccedcdbac700cab5a888a9ae0f37d4725f6faf85be4f5192b0ce5997491",
+      "source_info": {
+        "source_kind": "synthetic",
+        "description": "Synthetic fixture only; a computed schedule is not proof of execution.",
+        "run_id": "operations-synthetic-v1",
+        "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+      }
+    },
+    "detection_summary": {
+      "path": "detection_summary.json",
+      "sha256": "2599c49b4fa6a06980e4000572b151f32ce811ae50caea7d1420150e544f926a",
+      "source_info": {
+        "source_kind": "synthetic",
+        "description": "Synthetic fixture only; a computed schedule is not proof of execution.",
+        "run_id": "operations-synthetic-v1",
+        "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+      }
+    },
+    "source_result": {
+      "path": "synthetic_source_result.json",
+      "sha256": "100422ea41dcfbb749ff74e67357e1cacc427af0e203170c6303e21ac1ee9a95",
+      "source_info": {
+        "source_kind": "synthetic",
+        "description": "Synthetic fixture only; a computed schedule is not proof of execution.",
+        "run_id": "operations-synthetic-v1",
+        "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+      }
+    }
+  }
+}

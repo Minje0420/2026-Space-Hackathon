@@ -1,0 +1,63 @@
+{
+  "status": "blocked",
+  "metadata": null,
+  "enhancement": null,
+  "reference_mask": null,
+  "evaluation_mask": null,
+  "positive_reference_mask": null,
+  "provenance": {
+    "acquisition": {
+      "status": "blocked",
+      "created_at_utc": "2026-11-13T06:39:14Z",
+      "attempts": [
+        {
+          "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=EMITL2BCH4ENH&version=002&page_size=1",
+          "attempted_at_utc": "2026-11-13T06:39:05Z",
+          "authentication": "public_no_credentials",
+          "status": "blocked",
+          "reason": "Network/proxy/TLS access failed",
+          "error_type": "URLError",
+          "detail": "<urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+        },
+        {
+          "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=EMITL2BCH4PLM&version=002&page_size=1",
+          "attempted_at_utc": "2026-11-13T06:39:07Z",
+          "authentication": "public_no_credentials",
+          "status": "blocked",
+          "reason": "Network/proxy/TLS access failed",
+          "error_type": "URLError",
+          "detail": "<urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+        },
+        {
+          "url": "https://earth.gov/eic/api/stac/ghgc/collections/emit-ch4plume-v2/items?limit=1",
+          "attempted_at_utc": "2026-11-13T06:39:10Z",
+          "authentication": "public_no_credentials",
+          "status": "blocked",
+          "reason": "Network/proxy/TLS access failed",
+          "error_type": "URLError",
+          "detail": "<urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+        },
+        {
+          "url": "https://data.ghg.center/api/stac/collections/emit-ch4plume-v2/items?limit=1",
+          "attempted_at_utc": "2026-11-13T06:39:12Z",
+          "authentication": "public_no_credentials",
+          "status": "blocked",
+          "reason": "Network/proxy/TLS access failed",
+          "error_type": "URLError",
+          "detail": "<urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+        }
+      ],
+      "candidates": [],
+      "numeric_cogs_acquired": 0,
+      "reason": "No paired numeric ENH/UNCERT/SENS/PLM COG case acquired by metadata discovery",
+      "authentication_note": "Earthdata account/token may be required for protected NASA data; GHGC OIDC is separate. No token value is logged.",
+      "limitations": [
+        "Metadata accessibility is not numeric data acquisition",
+        "No acquired UTC inferred from filenames or filesystem times"
+      ]
+    }
+  },
+  "limitations": [
+    "No paired numeric ENH/UNCERT/SENS COGs: discovery/access must precede observation validation"
+  ]
+}

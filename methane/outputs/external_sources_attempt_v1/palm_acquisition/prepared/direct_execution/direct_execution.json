@@ -1,0 +1,8 @@
+{
+  "status": "blocked",
+  "actual_run_attempted": false,
+  "actual_run_completed": false,
+  "checked_at_utc": "2026-11-13T05:54:48.306710+00:00",
+  "output_files": [],
+  "reason": "No accessible Linux PALM palmrun runtime; execution was not attempted."
+}

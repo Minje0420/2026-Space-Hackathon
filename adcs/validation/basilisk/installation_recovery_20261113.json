@@ -1,0 +1,59 @@
+{
+  "attempt_utc": "2026-11-13T06:08:54.021679+00:00",
+  "status": "blocked",
+  "distribution": "bsk==2.12.2",
+  "import_namespace": "Basilisk",
+  "official_install": "https://avslab.github.io/basilisk/Install.html",
+  "official_release_metadata": "https://pypi.org/pypi/bsk/2.12.2/json",
+  "host_python": "C:\\SPACE\\methane_project\\adcs\\.venv\\Scripts\\python.exe",
+  "host_python_version": "3.13.9",
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "network_policy": {
+    "online_blocked": true,
+    "blockers": [
+      "CODEX_SANDBOX_NETWORK_DISABLED prevents online installation",
+      "PIP_NO_INDEX prevents package-index access"
+    ],
+    "proxy_variable_names_present": [
+      "HTTP_PROXY",
+      "HTTPS_PROXY",
+      "ALL_PROXY"
+    ],
+    "policy_overridden": false
+  },
+  "install_attempted": false,
+  "external_dynamics_executed": false,
+  "protected_existing_environments_modified": false,
+  "global_python_modified": false,
+  "blockers": [
+    "CODEX_SANDBOX_NETWORK_DISABLED prevents online installation",
+    "PIP_NO_INDEX prevents package-index access",
+    "No verified local official bsk wheelhouse was supplied",
+    "Actual Basilisk spacecraft/reactionWheelStateEffector import failed"
+  ],
+  "environment": "C:\\SPACE\\methane_project\\adcs\\.venv-basilisk-external",
+  "create_environment": {
+    "command": [
+      "C:\\SPACE\\methane_project\\adcs\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "venv",
+      "--without-pip",
+      "C:\\SPACE\\methane_project\\adcs\\.venv-basilisk-external"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "probe": {
+    "command": [
+      "C:\\SPACE\\methane_project\\adcs\\.venv-basilisk-external\\Scripts\\python.exe",
+      "-B",
+      "-c",
+      "import json,sys,Basilisk; from importlib.metadata import version; from Basilisk.simulation import spacecraft,reactionWheelStateEffector; print(json.dumps(dict(python=sys.executable,version=version(\"bsk\"),namespace=Basilisk.__file__,spacecraft=spacecraft.__file__,reactionWheelStateEffector=reactionWheelStateEffector.__file__)))"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,sys,Basilisk; from importlib.metadata import version; from Basilisk.simulation import spacecraft,reactionWheelStateEffector; print(json.dumps(dict(python=sys.executable,version=version(\"bsk\"),namespace=Basilisk.__file__,spacecraft=spacecraft.__file__,reactionWheelStateEffector=reactionWheelStateEffector.__file__)))\n    ^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'Basilisk'\n"
+  }
+}

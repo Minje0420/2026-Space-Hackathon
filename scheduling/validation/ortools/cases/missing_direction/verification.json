@@ -1,0 +1,29 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "missing_direction",
+  "run_id": "synthetic-small_exact",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "1f194d6e7f01dbad78a80849b011277c0d8c034d7215a5efc5868ec9d87b68ab"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "OPTIMAL"
+  },
+  "lineage": {
+    "source_kind": "synthetic",
+    "description": "Only reverse adjacency is evaluated; missing forward cost cannot be supplied by a nonadjacent pair or a dummy arc."
+  }
+}

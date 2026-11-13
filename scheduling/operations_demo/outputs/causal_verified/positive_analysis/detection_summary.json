@@ -1,0 +1,11 @@
+{
+  "scene_id": "causal-synthetic-later-positive",
+  "candidate_count": 1,
+  "metrics": {
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "iou": null
+  },
+  "note": "Synthetic causal operations fixture; not observed methane or repair effectiveness."
+}

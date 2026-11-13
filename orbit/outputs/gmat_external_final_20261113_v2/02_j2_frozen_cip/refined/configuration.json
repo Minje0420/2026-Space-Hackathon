@@ -1,0 +1,136 @@
+{
+  "script_path": "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\02_j2_frozen_cip\\refined\\propagate.script",
+  "gravity_path": "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\02_j2_frozen_cip\\refined\\orbit_j2.cof",
+  "reports": {
+    "sat-A": "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\02_j2_frozen_cip\\refined\\states_1.txt"
+  },
+  "report_columns": {
+    "sat-A": [
+      "Probe1.ElapsedSecs",
+      "Probe1.EarthGCRS.X",
+      "Probe1.EarthGCRS.Y",
+      "Probe1.EarthGCRS.Z",
+      "Probe1.EarthGCRS.VX",
+      "Probe1.EarthGCRS.VY",
+      "Probe1.EarthGCRS.VZ"
+    ]
+  },
+  "report_frame": "EarthGCRS",
+  "report_units": "km,km/s",
+  "report_time": "ElapsedSecs",
+  "report_step_s": 2.5,
+  "report_sampling": "integrator_steps",
+  "max_step_s": 2.5,
+  "integrator": "RungeKutta89",
+  "accuracy": 1e-12,
+  "expected_samples": null,
+  "initial_states": {
+    "sat-A": {
+      "gcrs_m_m_s": [
+        6878137.0,
+        0.0,
+        0.0,
+        -0.0,
+        5831.596188740259,
+        4893.290211146783
+      ],
+      "gmat_icrf_km_km_s": [
+        6878.137,
+        0.0,
+        0.0,
+        -0.0,
+        5.831596188740259,
+        4.893290211146783
+      ]
+    }
+  },
+  "axis_policy": "frozen_cip",
+  "central_body": "FrozenEarth",
+  "fixed_axis": {
+    "pole_gcrs": [
+      0.0024784978098277223,
+      3.426788362809186e-05,
+      0.9999969279324407
+    ],
+    "body_to_icrf_matrix": [
+      [
+        0.9999969285195863,
+        1.3234889800848443e-23,
+        0.0024784978098277223
+      ],
+      [
+        -8.493313539011877e-08,
+        0.9999999994128524,
+        3.426788362809186e-05
+      ],
+      [
+        -0.0024784978083724784,
+        -3.426798888154852e-05,
+        0.9999969279324407
+      ]
+    ],
+    "storage": "NAIF text-kernel column-major",
+    "frame_id": 1890031,
+    "frame_name": "ORBIT_FROZEN_CIP",
+    "relative": "SPICE J2000 (ICRF)",
+    "axis_source": "erfa.c2i06a(epoch.tt.jd1, epoch.tt.jd2)[2], identical to src.dynamics.Propagator.pole"
+  },
+  "supporting_files": [
+    {
+      "role": "fixed_axis_kernel",
+      "path": "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\02_j2_frozen_cip\\refined\\frozen_cip.tf",
+      "sha256": "7914e658a02beb43e8e33176dca11933f8dce792e5e46c0f52e0a6f3aab2b00e"
+    },
+    {
+      "role": "Earth_NAIF399_position_kernel",
+      "path": "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\data\\planetary_ephem\\spk\\DE405AllPlanets.bsp",
+      "sha256": "d047c43e67b32aa842fe3c0014ae174ad6c2f1f73382bd4f46d98fe7a05be953"
+    }
+  ],
+  "conventions": {
+    "input_frame": "GCRS Earth-centred, ICRS-parallel axes",
+    "gmat_frame_name": "EarthGCRS",
+    "gmat_frame_definition": {
+      "Origin": "FrozenEarth",
+      "Axes": "ICRF"
+    },
+    "gmat_internal_frame": "MJ2000Eq/FK5; converted by GMAT CoordinateConverter and installed ICRF rotation data",
+    "frame_conversion_scope": "Earth-centred nonrelativistic dynamics, parallel ICRS axes; no BCRS origin conversion or fitted correction",
+    "input_units": "m,m/s",
+    "gmat_units": "km,km/s",
+    "length_scale": 1000.0,
+    "epoch_utc": "2025-06-21T00:00:00Z",
+    "gmat_date_format": "TAIModJulian",
+    "gmat_epoch": "30847.5004282407407407",
+    "gmat_julian_date_offset": 2430000,
+    "time": "UTC input -> Astropy TAI two-part JD -> GMAT TAI/A1; comparison by ElapsedSecs in SI seconds",
+    "mu_m3_s2": 398600441800000.0,
+    "mu_km3_s2": 398600.4418,
+    "equatorial_radius_m": 6378137.0,
+    "equatorial_radius_km": 6378.137,
+    "j2": 0.001082629821313,
+    "j2_source": "current src.dynamics.J2: WGS84 normal-ellipsoid geometric J2geo, not EGM2008 J2dyn",
+    "normalized_c20": -0.0004841667749848637,
+    "local_j2_axis_gcrs": [
+      0.0024784978098277223,
+      3.426788362809186e-05,
+      0.9999969279324407
+    ],
+    "local_j2_axis_policy": "epoch IAU2006/2000A CIP held constant in GCRS",
+    "axis_policy": "frozen_cip",
+    "gmat_j2_axis_policy": "custom FrozenEarth SPICE fixed TK frame; z equals model epoch CIP in ICRF/GCRS axes",
+    "j2_axis_models_identical": true,
+    "j2_axis_difference": "No intended axis difference: fixed FK is generated directly from the model's epoch CIP before propagation, without outcome fitting. This validates the simplified frozen-axis model, not the physical time-varying Earth field.",
+    "custom_body_origin_scope": "FrozenEarth is a custom central-body alias with Earth NAIF ID399 and DE405 SPK. Both input and output origins are FrozenEarth; no subtraction between GMAT default Earth/DE405 and custom-body SPK origins occurs. Only geocentric isolated-central-body relative states are compared.",
+    "omitted_in_both": [
+      "drag",
+      "degree>2 harmonics",
+      "tesseral terms",
+      "Sun/Moon/other third-body gravity",
+      "SRP",
+      "relativity",
+      "tides"
+    ],
+    "observation_comparison_scope": "GMAT propagated states passed through the existing orbit observation geometry; propagation sensitivity only, not independent geometry verification"
+  }
+}

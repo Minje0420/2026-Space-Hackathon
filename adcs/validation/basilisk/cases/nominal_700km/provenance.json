@@ -1,0 +1,23 @@
+{
+  "source_request_path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\request_nominal.json",
+  "source_request_sha256": "b3623d4026b1beac7d56812681b1327011b4f3d60714b768bd20dd2f1f95e2da",
+  "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+  "parameters_sha256": "e7cae4dd0963cf8ebeaf79754db9346189eeac1643408eb8ca5d72d5eae44c58",
+  "source_run_id": "adcs-physical-nominal-v3",
+  "input_files": {
+    "ephemeris": {
+      "source_path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+      "source_sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+      "local_path": "ephemeris.csv",
+      "local_sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46"
+    },
+    "observation_windows": {
+      "source_path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_nominal.csv",
+      "source_sha256": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+      "local_path": "observation_windows.csv",
+      "local_sha256": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c"
+    }
+  },
+  "local_request_sha256": "a47420c29152771c5004a2b59780a4f02cb50a0d9413f3840d9b719ef51842b8",
+  "only_request_change": "inputs.*.path remapped to local files; no scientific/identity settings changed"
+}

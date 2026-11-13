@@ -1,0 +1,95 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "scheduling",
+  "run_id": "scheduling-external-campaign-20261113",
+  "case_id": "external_validation_and_operations",
+  "status": "blocked",
+  "tool_versions": {
+    "python": "3.13.9",
+    "ortools": "9.15.6755",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "protobuf": "6.33.6",
+    "absl-py": "2.5.1",
+    "typing-extensions": "4.16.0",
+    "immutabledict": "4.3.1",
+    "python-dateutil": "4.0.0",
+    "tzdata": "2026.6"
+  },
+  "input_hashes": {
+    "ortools": "753fb2a3d132d59d370a239dc1f938ff4446306c046f2524b89e32c2bc38b880",
+    "fixture_operations": "3005f065509fa904a16217409e9fb690df4ba8fecfb487db78a12e8c42119341",
+    "physical_replay": "ed970c3cc83b2856430bb1b497932840b684abbcbf3d4785808f40815a572dc7",
+    "src/model.py": "353598381be2c077f34ab9c9e37b0444cf2ed686be8b1ecbb4cf109633564447",
+    "operations_demo/core.py": "7a9403e65d2d4f17f34895bdde65ad65154b978897f84aea116d6e7b37867a55",
+    "operations_demo/schema.py": "f331fb3f0030815923f4daa543fb11ef970de6cafd0132408a8dcb2e695659b4",
+    "operations_demo/external_runner.py": "8df4ce2ba9e99c6e344215b56c9d97f9b53a89dc7879e1595ba6bd3f560ec268",
+    "operations_demo/generate_fixture.py": "9470e63b9a57b53dff34720b3853514d152ebc40ac5dc45e64333058db5b2d2d",
+    "validation/ortools/cp_solver.py": "bdb5d23c68d550246cc97b6ca0b413839b4fda912b4021bf42102e534a975cf3",
+    "validation/ortools/problem.py": "449433e6950756cc4c9b33cb2ff0072acb0aacc28ad7cef216f4531fc32329a4",
+    "validation/ortools/decimal_oracle.py": "cc4c205ccd476132fb5bbc5749379883fd01437a975dffc4a140408d7c652a83",
+    "validation/ortools/requirements.txt": "6eafe352617b952df4457d9d1e59e02a8af0faa66e9557931fc29faa72883ee1"
+  },
+  "criteria": {
+    "regression_passed": true,
+    "original_files_preserved": true,
+    "cp_sat_same_integer_problem": true,
+    "causal_fixture_loop": true,
+    "exact_schedule_new_numeric_power_verify": true,
+    "joint_external_attitude_and_eps_replay": false
+  },
+  "metrics": {
+    "regression_tests": 108,
+    "skips": 0,
+    "ortools_cases": 12,
+    "ortools_status": "passed",
+    "independent_constraint_violations": 0,
+    "fixture_loop_status": "passed",
+    "fixture_states": [
+      "awaiting_reobservation",
+      "post_repair_non_detection",
+      "suspected_recurrence"
+    ],
+    "operations_actual_integration_status": "not_run",
+    "numeric_power_status": "passed",
+    "joint_basilisk_replay_status": "blocked",
+    "validated_summary_files": 18,
+    "svg_files_parsed": 27,
+    "preserved_original_files": 59,
+    "case_lineage_scope": "Separate optimizer, synthetic operations, and numerical replay cases; not one new full mission run."
+  },
+  "artifacts": {
+    "ortools": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\ortools_external_recovered\\validation_summary.json",
+      "sha256": "753fb2a3d132d59d370a239dc1f938ff4446306c046f2524b89e32c2bc38b880"
+    },
+    "fixture_operations": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\validation_summary.json",
+      "sha256": "3005f065509fa904a16217409e9fb690df4ba8fecfb487db78a12e8c42119341"
+    },
+    "physical_replay": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\validation_summary.json",
+      "sha256": "ed970c3cc83b2856430bb1b497932840b684abbcbf3d4785808f40815a572dc7"
+    },
+    "regression.json": {
+      "path": "regression.json",
+      "sha256": "82e678cbbb4ba0b2e80ec35ac82c68d04de5eb84b85e46feb1fb1e53a3f25ab3"
+    },
+    "regression.log": {
+      "path": "regression.log",
+      "sha256": "7953604b0872c5e37f811b484fece1e219821224e5a2f4302501f441d328a9d3"
+    },
+    "preservation.json": {
+      "path": "preservation.json",
+      "sha256": "094affa82ec7073f5bfc839b989750f42eca822bd7caf3e0f8c8ddd5fc11b145"
+    }
+  },
+  "limitations": [
+    "Overall blocked records the pending joint external attitude/EPS stage; optimizer and fixture deliverables passed.",
+    "ADCS/EPS owners must support scheduling-owned output and the exact schedule/hash/invocation protocol.",
+    "Existing power model verification passed; full Basilisk EPS and joint attitude replay were not run.",
+    "Operations analysis/communication/field/repair inputs are synthetic; RF, field effectiveness and actual detection are unverified.",
+    "CP-SAT OPTIMAL applies only to the declared conservative integer problem, separate from original Decimal and continuous physics.",
+    "Initial acquisition, in-progress observations, actual SOC and continuous wheel state are not automatically inherited."
+  ]
+}

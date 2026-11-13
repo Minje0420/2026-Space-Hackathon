@@ -1,0 +1,5 @@
+observation_id,satellite_id,facility_id,window_id,start_s,end_s,mode,priority_score
+observation-qualified:sat-A:handoff-syn-1:000001:1,sat-A,handoff-syn-1,qualified:sat-A:handoff-syn-1:000001:1,6941.592197151401,7046.592197151401,quantification,1.0
+observation-qualified:sat-A:handoff-syn-1:000002:1,sat-A,handoff-syn-1,qualified:sat-A:handoff-syn-1:000002:1,19316.54095906132,19421.54095906132,quantification,1.0
+observation-qualified:sat-B:handoff-syn-2:000007:1,sat-B,handoff-syn-2,qualified:sat-B:handoff-syn-2:000007:1,6940.548809368007,7045.548809368007,quantification,1.0
+observation-qualified:sat-B:handoff-syn-2:000008:1,sat-B,handoff-syn-2,qualified:sat-B:handoff-syn-2:000008:1,19313.057113724495,19418.057113724495,quantification,1.0

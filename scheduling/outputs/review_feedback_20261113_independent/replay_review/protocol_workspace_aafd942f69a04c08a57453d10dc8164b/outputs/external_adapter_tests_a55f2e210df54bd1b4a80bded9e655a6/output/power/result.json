@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "unit-adapter-test",
+  "module": "power",
+  "operation": "verify",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T09:30:34.089742Z",
+  "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "ephemeris",
+      "artifact_type": "ephemeris",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_a55f2e210df54bd1b4a80bded9e655a6\\output\\inputs\\ephemeris.csv",
+      "sha256": "508029a355695d75f1ab1ec83903719bd4dc4e0756fe0c2f160f1df4b6bacf31",
+      "source_kind": "fixture"
+    },
+    {
+      "name": "observation_windows",
+      "artifact_type": "observation_windows",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_a55f2e210df54bd1b4a80bded9e655a6\\output\\inputs\\observation_windows.csv",
+      "sha256": "222ebf178f8a040b2c8ad7e2d972630a4ba84c61cc2df911ac3125f10c00c6a3",
+      "source_kind": "fixture"
+    },
+    {
+      "name": "maneuver_estimates",
+      "artifact_type": "maneuver_estimates",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_a55f2e210df54bd1b4a80bded9e655a6\\output\\inputs\\maneuver_estimates.csv",
+      "sha256": "b04f3e55c20f316a019747e7ce340117bdb35915700ad887a2c8cbf437514956",
+      "source_kind": "fixture"
+    },
+    {
+      "name": "observation_schedule",
+      "artifact_type": "observation_schedule",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_a55f2e210df54bd1b4a80bded9e655a6\\output\\observation_schedule.csv",
+      "sha256": "a2e9f97c779707747dc9082070aff44e3cbee852423e93509965dc26a4378ca7",
+      "source_kind": "fixture"
+    }
+  ],
+  "artifacts": {
+    "power_assessment": {
+      "path": "power_assessment.json",
+      "artifact_type": "power_assessment",
+      "sha256": "0fd30dbbb6c060a825bac13614dc79e2e7a626e3824894a61dc985c8fb615990",
+      "source_kind": "fixture"
+    }
+  },
+  "summary": "SIMULATED UNIT TEST RESULT, not a numerical validation.",
+  "parameters": {
+    "solar_pointing_model": "ideal_sun_tracking",
+    "attitude_power_coupling": "not_modelled",
+    "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+    "usable_energy_basis": "deliverable_bus_wh_above_soc_floor",
+    "unit_test_only": true
+  },
+  "parameters_sha256": "a9c69ae3ebaff32f4ff2d1eaf1a26f10727a39a02303e3012749fd8e3e0dfc42"
+}

@@ -1,0 +1,24 @@
+{
+  "decisions": [
+    {
+      "window_id": "ops-initial",
+      "decision": "rejected",
+      "reason": "elapsed_window: only a future candidate suffix is planned"
+    },
+    {
+      "window_id": "ops-monitor",
+      "decision": "selected",
+      "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=2,risk=0,age=0.000578704,repair=True; beam_search; optimality_not_claimed; nodes=4; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+    },
+    {
+      "window_id": "ops-negative",
+      "decision": "rejected",
+      "reason": "elapsed_window: only a future candidate suffix is planned"
+    },
+    {
+      "window_id": "ops-positive",
+      "decision": "selected",
+      "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=2,risk=0,age=0.000578704,repair=True; beam_search; optimality_not_claimed; nodes=4; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+    }
+  ]
+}

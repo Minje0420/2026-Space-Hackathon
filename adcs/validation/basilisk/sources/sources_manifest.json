@@ -1,0 +1,114 @@
+{
+  "manifest_schema_version": "1.0",
+  "recorded_utc": "2026-11-13T06:16:22.184936+00:00",
+  "repository": "https://github.com/AVSLab/basilisk",
+  "tag": "v2.12.2",
+  "tag_object_sha": "343d3d7dd2eddef6ce18eed99a33c3aca29e820e",
+  "commit": "dad700e8af0c0219c5cf0f46666f792c0e7af8a0",
+  "notes": [
+    "Read-only connector/web response snapshots; not proof of local runtime installation or simulation.",
+    "SHA256 hashes protect local response snapshots; git_blob_sha identifies official source content.",
+    "No paper-era experiment commit or full experiment code reproduction was established."
+  ],
+  "files": [
+    {
+      "path": "validation/basilisk/sources/api_verification_20261113.json",
+      "sha256": "a84f9e51d60c5c294fb051c558c9b3d81e5ad09e61bdbcb3e385800ed6348626",
+      "bytes": 173930
+    },
+    {
+      "path": "validation/basilisk/sources/basilisk_annotated_tag_v2_12_2.json",
+      "sha256": "fe34eb051b4e16744fffcb163247edefd0eb48437c3d0169f49fd302317814ba",
+      "bytes": 2208,
+      "content_sha256": "6acd90b16a956896c4a9e63ac0296f8ee696727d87cd4b7aead579ce4c47f858",
+      "url": "https://api.github.com/repos/AVSLab/basilisk/git/tags/343d3d7dd2eddef6ce18eed99a33c3aca29e820e"
+    },
+    {
+      "path": "validation/basilisk/sources/basilisk_tag_v2_12_2.json",
+      "sha256": "141ff85127e5f4a0311bb6b2a5300b5cf40b4ab11491aaf8567ace507051fb59",
+      "bytes": 1131,
+      "content_sha256": "5cdee9a67333b3ddad50d0e8d4b80b97d0968aa070e93b252b82fda9c16da672",
+      "url": "https://api.github.com/repos/AVSLab/basilisk/git/ref/tags/v2.12.2"
+    },
+    {
+      "path": "validation/basilisk/sources/distribution_web_access_20261113.json",
+      "sha256": "720677a07479b46f925fbbb83b0514fe585ed39f34817df4bf6b2966e3b37cd4",
+      "bytes": 26090
+    },
+    {
+      "path": "validation/basilisk/sources/notion_adcs_20261113.json",
+      "sha256": "96410f3cd48eebcda84d99b0a8313f937f249babaa6a51d6a2503419b5585bb9",
+      "bytes": 21607
+    },
+    {
+      "path": "validation/basilisk/sources/notion_interface_20261113.json",
+      "sha256": "081d2caac820a890cbb276ae9ca8c056dcfd8b16a76663d75b9ed1a4934e757d",
+      "bytes": 14382
+    },
+    {
+      "path": "validation/basilisk/sources/notion_plan_20261113.json",
+      "sha256": "72f62487c50952d84ba00046283cd7cb9e98f9f9f915d071083711d20dd6875f",
+      "bytes": 26014
+    },
+    {
+      "path": "validation/basilisk/sources/papers_sections_20261113.json",
+      "sha256": "51f070b7a3e06c9961e948f5c9ccd1edd2468709579595b5db3d83c9f9eed27f",
+      "bytes": 22793
+    },
+    {
+      "path": "validation/basilisk/sources/papers_web_access_20261113.json",
+      "sha256": "771d2a8bc5d17ea9cbdbc488bb8de6a52a8b16c1c7855f30b32a8f728a842753",
+      "bytes": 30790
+    },
+    {
+      "path": "validation/basilisk/sources/reactionWheel_documentation_web_20261113.json",
+      "sha256": "3a24f8135e92fb721cecf9846a9ec3fa52abe35b6336e4b2f6b324dcbd98534b",
+      "bytes": 16203
+    },
+    {
+      "path": "validation/basilisk/sources/reactionWheel_technical_memorandum_web_20261113.json",
+      "sha256": "3dd600aa98823d47af37e7707484b8316a4441b5be6d72fb6e8985ba457e4f5e",
+      "bytes": 17353
+    },
+    {
+      "path": "validation/basilisk/sources/reactionWheelStateEffector_header_v2_12_2.json",
+      "sha256": "d85cae3ede317ffb3df044cacb915488973cf66eae1688431e63d90b4f9710cb",
+      "bytes": 6924,
+      "content_sha256": "fcbb6a707212174bd6c74157004737acb4c3bdd308ea9cdf679f00f3cfe3a3c1",
+      "git_blob_sha": "95eae342a708bc6945e0d4689b42079716fad172",
+      "url": "https://github.com/AVSLab/basilisk/blob/v2.12.2/src/simulation/dynamics/reactionWheels/reactionWheelStateEffector.h"
+    },
+    {
+      "path": "validation/basilisk/sources/reactionWheelStateEffector_v2_12_2.json",
+      "sha256": "be809545c670c139255491e935d8881830ffbf8c27de6bb06e532d5045ef8e5f",
+      "bytes": 31399,
+      "content_sha256": "51ecff8617df124635959cfca86a69e1458fc4803972ce17cf34a170bab6d8bc",
+      "git_blob_sha": "0c6e44291ead7fd141f93582b265efbec4686227",
+      "url": "https://github.com/AVSLab/basilisk/blob/v2.12.2/src/simulation/dynamics/reactionWheels/reactionWheelStateEffector.cpp"
+    },
+    {
+      "path": "validation/basilisk/sources/scenarioAttitudeFeedbackRW_v2_12_2.json",
+      "sha256": "ad826ceadf392fc11372c573e2308c99934f585ed473266605a145c3decca643",
+      "bytes": 34488,
+      "content_sha256": "aed4ac66131236f406aea65636329b97760e34c25b8de0b2e306602cd6574252",
+      "git_blob_sha": "43fca5bdabebfb00a8ef429c846a442af127eacd",
+      "url": "https://github.com/AVSLab/basilisk/blob/v2.12.2/examples/scenarioAttitudeFeedbackRW.py"
+    },
+    {
+      "path": "validation/basilisk/sources/simIncludeRW_v2_12_2.json",
+      "sha256": "ddca4167e8949680b19bf3f7bdeab68578d0e781490c4417749c1d3cfb09d4da",
+      "bytes": 23161,
+      "content_sha256": "1724e3c67f13d1a664150bc81bfa5642dc802bdf37ddc84216bf9ad7bce0ab81",
+      "git_blob_sha": "f5b0913a343871b979bd4756b6e4d0c23e5745ab",
+      "url": "https://github.com/AVSLab/basilisk/blob/v2.12.2/src/utilities/simIncludeRW.py"
+    },
+    {
+      "path": "validation/basilisk/sources/spacecraft_v2_12_2.json",
+      "sha256": "d0f749c504db24f3717ee15abac56a283f853eabc107408a66cd9d5b08e6f0ce",
+      "bytes": 37981,
+      "content_sha256": "aa874d1b6d6ca93b170295ecb341915500c4058bdbc35a0d6699761481047262",
+      "git_blob_sha": "5c7328c9cc00cd18aa7d5eb109094d08b34c8568",
+      "url": "https://github.com/AVSLab/basilisk/blob/v2.12.2/src/simulation/dynamics/spacecraft/spacecraft.cpp"
+    }
+  ]
+}

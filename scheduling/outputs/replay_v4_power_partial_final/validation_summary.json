@@ -1,0 +1,94 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "scheduling",
+  "run_id": "qualified-20261112T143329213752Z",
+  "case_id": "v4_cp_sat_exact_power_replay",
+  "status": "blocked",
+  "tool_versions": {
+    "python": "3.13.9"
+  },
+  "input_hashes": {
+    "observation_windows": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d",
+    "tracking_capability": "a01cf30632b8645ca17331e1425560a92c350e9f7a730e5f36a7fcf8d1a4756c",
+    "maneuver_estimates": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c",
+    "energy_budget": "798cdcafc9d8c3f3260a8a33f0b5259c729266b91ab952c3dbcf627a0b1bc717",
+    "ephemeris": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+    "scheduling_request": "f8b762c91d5f12428cd9154d38d63e5b7b07418d51460e28d5540dc6bc873128",
+    "observation_schedule": "b9ebf14920c255a3a18134452631b02208195b6e4bdb7d51fe26bf4a37fc6dea",
+    "power_parameters": "1e5a348da62bc217f2da53a210ebf44b11ade3dae52d3d7a5273585b04e384ce",
+    "power_parameters_file": "aab6509615c06494227a23646180cbe9ecc2a1b5daa4b536a137da4175ffb3f2",
+    "mission": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+    "contract": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+  },
+  "criteria": {
+    "input_lineage": true,
+    "power_replay": true
+  },
+  "metrics": {
+    "external_validation_passed": false,
+    "candidate_status": "pending_external_validation",
+    "power_feasible": true,
+    "freshness_required": false,
+    "fresh_after_failure": null,
+    "elapsed_s": 15.43398229999002
+  },
+  "artifacts": {
+    "power.power_timeline": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\power\\power_timeline.csv",
+      "sha256": "8d8eeb77ee9e9f081a311193daff5c20c5ec618338e7eea82fd725857439e6c5"
+    },
+    "power.power_assessment": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\power\\power_assessment.json",
+      "sha256": "27eb0dfdd09e592506858e37245c068232c9374136676aca2af4a05813fad868"
+    }
+  },
+  "limitations": [
+    "Numerical model replay is not flight or image-success validation.",
+    "Unavailable validators: adcs"
+  ],
+  "adapter_results": {
+    "adcs": {
+      "status": "not_run",
+      "reason": "Existing ADCS external CLI restricts outputs to its own folder and does not yet implement the scheduling invocation/hash echo protocol. No outside scheduling writes are authorized."
+    },
+    "power": {
+      "status": "passed",
+      "assessment": {
+        "feasible": true,
+        "requires_replan": false,
+        "violations": [],
+        "note": "Evaluated every mission satellite over [0,86400] s using full ephemeris. Feasible means reserve-protected Wh demand was served and any assumed segment bus limit passed. Timeline unserved_energy_wh is cumulative per satellite. Ideal Sun tracking (incidence 1), low-order Sun, spherical point-Sun eclipse; actual attitude/panel/self-shadow coupling, current peaks and voltage stability unverified. Maneuver Wh is incremental above baseline, uniformly spread immediately before next observation; initial acquisition uses explicit parameters (zero if omitted). Component ratings are scenario assumptions."
+      }
+    }
+  },
+  "source_results": {
+    "adcs": {
+      "path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\adcs\\result.json",
+      "sha256": "1ef384d1105d8b7d319d3f1ee06732d744a16f46668446a72d699773206a390b",
+      "module": "adcs",
+      "operation": "analyze",
+      "parameters_sha256": "27415738cf1ad179ad8799d19e5024cc1435d05296de5438ef5c21091dcc890a",
+      "input_hashes": {
+        "ephemeris": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+        "observation_windows": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d"
+      },
+      "artifact_hashes": {
+        "maneuver_estimates": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c",
+        "tracking_capability": "a01cf30632b8645ca17331e1425560a92c350e9f7a730e5f36a7fcf8d1a4756c"
+      }
+    },
+    "power_budget": {
+      "path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\power_budget\\result.json",
+      "sha256": "a63ee4baca0e01957bbb172301c42c01c0eb66aa1628750f6ac653c5fb562b87",
+      "module": "power",
+      "operation": "budget",
+      "parameters_sha256": "1e5a348da62bc217f2da53a210ebf44b11ade3dae52d3d7a5273585b04e384ce",
+      "input_hashes": {
+        "ephemeris": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14"
+      },
+      "artifact_hashes": {
+        "energy_budget": "798cdcafc9d8c3f3260a8a33f0b5259c729266b91ab952c3dbcf627a0b1bc717"
+      }
+    }
+  }
+}

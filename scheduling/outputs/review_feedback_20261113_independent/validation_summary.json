@@ -1,0 +1,69 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "scheduling",
+  "run_id": "scheduling-review-feedback-independent-20261113",
+  "case_id": "original_external_review_recheck",
+  "status": "passed",
+  "tool_versions": {
+    "python": "3.13.9"
+  },
+  "input_hashes": {
+    "operations_demo/core.py": "7e6f1aaa35a110ff0a0d28fb26a6d42dc67d40ef1680b5ca047e4bac54c236ec",
+    "operations_demo/external_runner.py": "2019d01b667dd8d70bc2b075fe0d5f20953405c2748b56d66e5ed664de93177f"
+  },
+  "criteria": {
+    "same_54_operations_checks_pass": true,
+    "all_unsafe_mock_approvals_denied": true,
+    "valid_mock_control_retained": true,
+    "unassessed_exit2_is_pending": true,
+    "operations_current_import_and_stable_hash": true,
+    "replay_current_import_and_stable_hash": true,
+    "original_checker_sources_preserved": true,
+    "mock_protocol_not_counted_as_simulation": true,
+    "production_optimizer_contract_examples_preserved": true
+  },
+  "metrics": {
+    "operations_checks": 54,
+    "previous_normal_cases": 49,
+    "corrected_previously_failing_cases": 5,
+    "operations_cli_calls": 6,
+    "protocol_mock_probes": 12,
+    "unsafe_probes_denied": 10,
+    "protocol_mock_control_passed": 1,
+    "exit2_pending_checks": 1,
+    "operations_remaining_reproduced_defects": 0,
+    "audit_errors": 0,
+    "protected_files_checked": 125,
+    "protected_files_changed": [],
+    "other_field_numerical_simulations": 0,
+    "actual_integration_status": "not_run"
+  },
+  "artifacts": {
+    "operations_cases": {
+      "path": "operations_review\\operations_audit_report.json",
+      "sha256": "628c166f97d4bf6b346db57cd00f9b5bca7b0e2ec6bfa891c3f76582b979fbee"
+    },
+    "protocol_probes": {
+      "path": "replay_review\\lineage_protocol_probe_results_20261113T093034481607Z.json",
+      "sha256": "8a31c2b45240a7c28c23d782c2c3ff078bd6e26fd63114750d35c88ae438afbb"
+    },
+    "routing": {
+      "path": "routing_manifest.json",
+      "sha256": "cb49391ff5a09b40621b91d0ebdf0a3a1c9aaf4c10be14d823c629ecddae05aa"
+    },
+    "operations_import": {
+      "path": "operations_review\\current_import.json",
+      "sha256": "fb6514c8f841d1706d589cd709ba4c28bfb7462d4bb9fd13267ecc4d4b77d8d4"
+    },
+    "operations_completion_import": {
+      "path": "operations_review\\current_import_completion.json",
+      "sha256": "fb6514c8f841d1706d589cd709ba4c28bfb7462d4bb9fd13267ecc4d4b77d8d4"
+    }
+  },
+  "limitations": [
+    "The original independent predicates and case data were retained; only current-module/output routing and historical finding metadata were changed.",
+    "Operations CLI checks use controlled synthetic observation/repair evidence; protocol subprocess responses are mocked.",
+    "Six local operations CLI calls calculate schedules; no orbit, ADCS, power, methane, RF or physical field simulation is executed here.",
+    "These passing cases close the reported reproductions, not a universal correctness or actual-operation proof."
+  ]
+}

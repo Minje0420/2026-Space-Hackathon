@@ -1,0 +1,80 @@
+{
+  "problem_version": "1.0",
+  "time_step_s": "0.1",
+  "energy_step_wh": "0.0001",
+  "reward_scale": 1000000,
+  "now": 0,
+  "candidates": [
+    {
+      "window_id": "p0",
+      "satellite_id": "sat-A",
+      "facility_id": "f0",
+      "earliest": 1000,
+      "latest_end": 1600,
+      "duration": 600,
+      "tracking": 600,
+      "observation_energy": 10000,
+      "reward": 1000000,
+      "original_reward": "1",
+      "mode": "inspection"
+    },
+    {
+      "window_id": "p1",
+      "satellite_id": "sat-A",
+      "facility_id": "f1",
+      "earliest": 2000,
+      "latest_end": 2600,
+      "duration": 600,
+      "tracking": 600,
+      "observation_energy": 10000,
+      "reward": 1000000,
+      "original_reward": "1",
+      "mode": "inspection"
+    }
+  ],
+  "costs": [
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "p0",
+      "to_window_id": "p1",
+      "duration": 200,
+      "energy": 1000
+    },
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "p1",
+      "to_window_id": "p0",
+      "duration": 200,
+      "energy": 1000
+    }
+  ],
+  "capacity": {
+    "sat-A": 5000
+  },
+  "decisions": [
+    {
+      "window_id": "p0",
+      "decision": "eligible",
+      "reason": "eligible_quantized_candidate"
+    },
+    {
+      "window_id": "p1",
+      "decision": "eligible",
+      "reason": "eligible_quantized_candidate"
+    }
+  ],
+  "mandatory_window_ids": [],
+  "duplicate_policy": "At most once per window; distinct accesses to the same facility are allowed.",
+  "rounding": {
+    "start": "ceil",
+    "end": "floor",
+    "duration": "ceil",
+    "tracking": "floor",
+    "maneuver_and_settling": "ceil_combined",
+    "observation_energy": "ceil_power_times_quantized_duration",
+    "maneuver_energy": "ceil",
+    "capacity": "floor_min_snapshot_minus_reserve",
+    "reward": "floor_original_reward_times_scale"
+  },
+  "scope": "Conservative sampled-budget integer problem, separate from original Decimal exact-duration problem; initial acquisition and continuous attitude/power remain unassessed."
+}

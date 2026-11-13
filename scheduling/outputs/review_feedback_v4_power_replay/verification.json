@@ -1,0 +1,178 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "v4_cp_sat_exact_power_replay",
+  "run_id": "qualified-20261112T143329213752Z",
+  "invocation_id": "92f9c517f33345c18735c63a131d7fdd",
+  "mission": {
+    "mission_id": "qualified-design-650km-parallel_transport-v3",
+    "epoch_utc": "2025-06-21T00:00:00Z",
+    "duration_s": 86400.0,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 650000.0,
+        "inclination_deg": 40,
+        "raan_deg": 0.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 650000.0,
+        "inclination_deg": 40,
+        "raan_deg": 1.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 650000.0,
+        "inclination_deg": 40,
+        "raan_deg": 2.0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "handoff-syn-1",
+        "name": "Synthetic handoff target 1; not a real facility",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "handoff-syn-2",
+        "name": "Synthetic handoff target 2; not a real facility",
+        "latitude_deg": 36.5,
+        "longitude_deg": 128,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "targets": "Two synthetic point targets, latitude36/36.5deg longitude127/128deg; no actual facilities.",
+      "orbit": "3 circular osculating500km states, GCRS inclination40deg, RAAN0/120/240deg, u0/0/0deg; Cartesian J2 about frozen epoch CIP.",
+      "weather": "cloud_fraction=0 is a clear-sky assumption, not measured meteorology.",
+      "scope": "Actual orbit/ADCS/budget/plan/verify numerical operations; synthetic facilities,clear sky,illustrative hardware,pre-acquired tracking entries; not image or methane success.",
+      "hardware": "ADCS and power scenario parameters are copied from their declared illustrative model cases, not selected flight hardware.",
+      "design_change": "Explicit altitude 650km and RAAN degrees [0.0, 1.0, 2.0];3sat count,40deg,u0 retained. Any changed altitude/node spacing is a redesign, not original500km/120deg target fulfillment.",
+      "tasking": "sat-A assigned first facility,sat-B second facility,sat-C reserve",
+      "payload_roll": "Roll is free for point-target tracking; images need geometric rotation correction; fixed-north sensor compatibility not established.",
+      "resolution": "If optics unchanged,25m at500km scales to 32.5m at this altitude;25m remains an unverified optical design target."
+    }
+  },
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "input_hashes": {
+    "observation_windows": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d",
+    "tracking_capability": "a01cf30632b8645ca17331e1425560a92c350e9f7a730e5f36a7fcf8d1a4756c",
+    "maneuver_estimates": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c",
+    "energy_budget": "798cdcafc9d8c3f3260a8a33f0b5259c729266b91ab952c3dbcf627a0b1bc717",
+    "ephemeris": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+    "scheduling_request": "f8b762c91d5f12428cd9154d38d63e5b7b07418d51460e28d5540dc6bc873128",
+    "observation_schedule": "b9ebf14920c255a3a18134452631b02208195b6e4bdb7d51fe26bf4a37fc6dea",
+    "power_parameters": "1e5a348da62bc217f2da53a210ebf44b11ade3dae52d3d7a5273585b04e384ce",
+    "power_parameters_file": "aab6509615c06494227a23646180cbe9ecc2a1b5daa4b536a137da4175ffb3f2",
+    "mission": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+    "contract": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_v4_power_replay\\inputs\\observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "sha256": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143329213752Z",
+      "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    },
+    "tracking_capability": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_v4_power_replay\\inputs\\tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "sha256": "a01cf30632b8645ca17331e1425560a92c350e9f7a730e5f36a7fcf8d1a4756c",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143329213752Z",
+      "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    },
+    "maneuver_estimates": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_v4_power_replay\\inputs\\maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "sha256": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143329213752Z",
+      "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    },
+    "energy_budget": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_v4_power_replay\\inputs\\energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "sha256": "798cdcafc9d8c3f3260a8a33f0b5259c729266b91ab952c3dbcf627a0b1bc717",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143329213752Z",
+      "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    },
+    "ephemeris": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_v4_power_replay\\inputs\\ephemeris.csv",
+      "artifact_type": "ephemeris",
+      "sha256": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+      "source_kind": "derived",
+      "source_run_id": "qualified-20261112T143329213752Z",
+      "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+    }
+  },
+  "source_results": {
+    "adcs": {
+      "path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\adcs\\result.json",
+      "sha256": "1ef384d1105d8b7d319d3f1ee06732d744a16f46668446a72d699773206a390b",
+      "module": "adcs",
+      "operation": "analyze",
+      "parameters_sha256": "27415738cf1ad179ad8799d19e5024cc1435d05296de5438ef5c21091dcc890a",
+      "input_hashes": {
+        "ephemeris": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+        "observation_windows": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d"
+      },
+      "artifact_hashes": {
+        "maneuver_estimates": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c",
+        "tracking_capability": "a01cf30632b8645ca17331e1425560a92c350e9f7a730e5f36a7fcf8d1a4756c"
+      }
+    },
+    "power_budget": {
+      "path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\power_budget\\result.json",
+      "sha256": "a63ee4baca0e01957bbb172301c42c01c0eb66aa1628750f6ac653c5fb562b87",
+      "module": "power",
+      "operation": "budget",
+      "parameters_sha256": "1e5a348da62bc217f2da53a210ebf44b11ade3dae52d3d7a5273585b04e384ce",
+      "input_hashes": {
+        "ephemeris": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14"
+      },
+      "artifact_hashes": {
+        "energy_budget": "798cdcafc9d8c3f3260a8a33f0b5259c729266b91ab952c3dbcf627a0b1bc717"
+      }
+    }
+  },
+  "observation_schedule": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_v4_power_replay\\observation_schedule.csv",
+    "sha256": "b9ebf14920c255a3a18134452631b02208195b6e4bdb7d51fe26bf4a37fc6dea"
+  },
+  "power_parameters": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_v4_power_replay\\power_parameters.json",
+    "sha256": "aab6509615c06494227a23646180cbe9ecc2a1b5daa4b536a137da4175ffb3f2",
+    "parameters_sha256": "1e5a348da62bc217f2da53a210ebf44b11ade3dae52d3d7a5273585b04e384ce"
+  }
+}

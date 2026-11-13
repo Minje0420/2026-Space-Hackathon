@@ -1,0 +1,43 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "methane",
+  "run_id": "palm-direct-emit-recheck-v2",
+  "case_id": "emit_acquisition",
+  "status": "blocked",
+  "tool_versions": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": null,
+    "rasterio": null,
+    "xarray": null,
+    "scipy": null,
+    "h5netcdf": null,
+    "jsonschema": null
+  },
+  "input_hashes": {
+    "validation_request": "22d19b5d1310d32264d6d8b2790219cbf68d8fe5885a1c5adf994ebe2232a4c0"
+  },
+  "criteria": {
+    "require_complete_reference": true
+  },
+  "metrics": null,
+  "artifacts": {
+    "preparation": {
+      "path": "preparation.json",
+      "sha256": "ccf54e7c1c3f32a5a80819e49d61f7a1af7bf66a848f4c65f6c43d0959f127fa",
+      "source": "adapter provenance and acquisition log locations; role=artifact"
+    },
+    "observation_evidence": {
+      "path": "methane_observation_evidence.json",
+      "sha256": "f6dad01d74b19a58f109feaf529d6863d05b3d8b48ddcafd3890cb48d96d483e",
+      "source": "observation assessment with quality gate; role=artifact"
+    }
+  },
+  "limitations": [
+    "No paired numeric ENH/UNCERT/SENS COGs: discovery/access must precede observation validation",
+    "No detector result: external source/runtime was not prepared."
+  ],
+  "scope": "external_validation",
+  "external_kind": "emit",
+  "split": "evaluation"
+}

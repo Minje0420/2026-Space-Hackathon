@@ -1,0 +1,520 @@
+{
+  "methods": {
+    "cp_sat": {
+      "status": "OPTIMAL",
+      "objective": 4000000,
+      "bound": 4000000.0,
+      "absolute_gap": 0.0,
+      "gap": 0.0,
+      "schedule": [
+        {
+          "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+          "satellite_id": "sat-A",
+          "start_tick": 69416,
+          "end_tick": 70466
+        },
+        {
+          "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+          "satellite_id": "sat-A",
+          "start_tick": 193166,
+          "end_tick": 194216
+        },
+        {
+          "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+          "satellite_id": "sat-B",
+          "start_tick": 69406,
+          "end_tick": 70456
+        },
+        {
+          "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+          "satellite_id": "sat-B",
+          "start_tick": 193131,
+          "end_tick": 194181
+        }
+      ],
+      "optimality_claim": true,
+      "ortools_version": "9.15.6755",
+      "wall_time_s": 0.21420560000000002,
+      "elapsed_s": 0.6109685999981593,
+      "conflicts": 0,
+      "branches": 28,
+      "response_stats": "CpSolverResponse summary:\nstatus: OPTIMAL\nobjective: 4000000\nbest_bound: 4000000\nintegers: 15\nbooleans: 12\nconflicts: 0\nbranches: 28\npropagations: 64\ninteger_propagations: 93\nrestarts: 0\nlp_iterations: 4\nwalltime: 0.214206\nusertime: 0.214206\ndeterministic_time: 4.79202e-05\ngap_integral: 0\nsolution_fingerprint: 0x993f2d40edecccc3\n",
+      "model_stats": "optimization model '': (model_fingerprint: 0x845e4d9e1de68798)\n#Variables: 24 (#bools: 4 in objective) (24 primary variables)\n  - 16 Booleans in [0,1]\n  - 1 in [69406,69480]\n  - 1 in [69416,69422]\n  - 1 in [70456,70530]\n  - 1 in [70466,70472]\n  - 1 in [193131,193252]\n  - 1 in [193166,193273]\n  - 1 in [194181,194302]\n  - 1 in [194216,194323]\n#kCircuit: 2\n#kInterval: 4 (#enforced: 4)\n#kLinear2: 6 (#enforced: 6)\n#kLinear3: 2\n#kNoOverlap: 2 (#intervals: 4, #optional: 4)",
+      "directed_adjacency_arc_count": 2,
+      "initial_acquisition": "Unassessed; dummy first/last arcs carry no invented physical acquisition cost."
+    },
+    "integer_exact": {
+      "status": "OPTIMAL",
+      "objective": 4000000,
+      "schedule": [
+        {
+          "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+          "satellite_id": "sat-A",
+          "start_tick": 69416,
+          "end_tick": 70466
+        },
+        {
+          "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+          "satellite_id": "sat-A",
+          "start_tick": 193166,
+          "end_tick": 194216
+        },
+        {
+          "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+          "satellite_id": "sat-B",
+          "start_tick": 69406,
+          "end_tick": 70456
+        },
+        {
+          "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+          "satellite_id": "sat-B",
+          "start_tick": 193131,
+          "end_tick": 194181
+        }
+      ],
+      "nodes": 8,
+      "elapsed_s": 0.011981499992543831,
+      "optimality_claim": true
+    },
+    "integer_beam": {
+      "status": "FEASIBLE",
+      "objective": 4000000,
+      "schedule": [
+        {
+          "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+          "satellite_id": "sat-A",
+          "start_tick": 69416,
+          "end_tick": 70466
+        },
+        {
+          "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+          "satellite_id": "sat-A",
+          "start_tick": 193166,
+          "end_tick": 194216
+        },
+        {
+          "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+          "satellite_id": "sat-B",
+          "start_tick": 69406,
+          "end_tick": 70456
+        },
+        {
+          "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+          "satellite_id": "sat-B",
+          "start_tick": 193131,
+          "end_tick": 194181
+        }
+      ],
+      "nodes": 8,
+      "elapsed_s": 0.00043030000233557075,
+      "optimality_claim": false
+    }
+  },
+  "audits": {
+    "cp_sat": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 4000000,
+      "energy_units": {
+        "sat-A": 32085,
+        "sat-B": 32085
+      },
+      "observation_count": 4
+    },
+    "integer_exact": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 4000000,
+      "energy_units": {
+        "sat-A": 32085,
+        "sat-B": 32085
+      },
+      "observation_count": 4
+    },
+    "integer_beam": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 4000000,
+      "energy_units": {
+        "sat-A": 32085,
+        "sat-B": 32085
+      },
+      "observation_count": 4
+    }
+  },
+  "raw_source_audits": {
+    "cp_sat": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "4.0",
+      "additional_energy_wh": {
+        "sat-A": "3.208341555809927398278333334",
+        "sat-B": "3.208341974064000215034333334"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    },
+    "integer_exact": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "4.0",
+      "additional_energy_wh": {
+        "sat-A": "3.208341555809927398278333334",
+        "sat-B": "3.208341974064000215034333334"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    },
+    "integer_beam": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "4.0",
+      "additional_energy_wh": {
+        "sat-A": "3.208341555809927398278333334",
+        "sat-B": "3.208341974064000215034333334"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    }
+  },
+  "original_production": {
+    "fixed_order": {
+      "status": "completed",
+      "elapsed_s": 4.578071800002363,
+      "objective": 4.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-qualified:sat-A:handoff-syn-1:000001:1",
+            "satellite_id": "sat-A",
+            "facility_id": "handoff-syn-1",
+            "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+            "start_s": 6941.592197151401,
+            "end_s": 7046.592197151401,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-A:handoff-syn-1:000002:1",
+            "satellite_id": "sat-A",
+            "facility_id": "handoff-syn-1",
+            "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+            "start_s": 19316.54095906132,
+            "end_s": 19421.54095906132,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-B:handoff-syn-2:000007:1",
+            "satellite_id": "sat-B",
+            "facility_id": "handoff-syn-2",
+            "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+            "start_s": 6940.548809368007,
+            "end_s": 7045.548809368007,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-B:handoff-syn-2:000008:1",
+            "satellite_id": "sat-B",
+            "facility_id": "handoff-syn-2",
+            "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+            "start_s": 19313.057113724495,
+            "end_s": 19418.057113724495,
+            "mode": "quantification",
+            "priority_score": 1.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; baseline; optimality_not_claimed"
+            }
+          ]
+        }
+      }
+    },
+    "greedy": {
+      "status": "completed",
+      "elapsed_s": 5.60264329999336,
+      "objective": 4.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-qualified:sat-A:handoff-syn-1:000001:1",
+            "satellite_id": "sat-A",
+            "facility_id": "handoff-syn-1",
+            "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+            "start_s": 6941.592197151401,
+            "end_s": 7046.592197151401,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-A:handoff-syn-1:000002:1",
+            "satellite_id": "sat-A",
+            "facility_id": "handoff-syn-1",
+            "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+            "start_s": 19316.54095906132,
+            "end_s": 19421.54095906132,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-B:handoff-syn-2:000007:1",
+            "satellite_id": "sat-B",
+            "facility_id": "handoff-syn-2",
+            "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+            "start_s": 6940.548809368007,
+            "end_s": 7045.548809368007,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-B:handoff-syn-2:000008:1",
+            "satellite_id": "sat-B",
+            "facility_id": "handoff-syn-2",
+            "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+            "start_s": 19313.057113724495,
+            "end_s": 19418.057113724495,
+            "mode": "quantification",
+            "priority_score": 1.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; baseline; optimality_not_claimed"
+            }
+          ]
+        }
+      }
+    },
+    "transition_aware": {
+      "status": "completed",
+      "elapsed_s": 5.945366400002968,
+      "objective": 4.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-qualified:sat-A:handoff-syn-1:000001:1",
+            "satellite_id": "sat-A",
+            "facility_id": "handoff-syn-1",
+            "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+            "start_s": 6941.592197151401,
+            "end_s": 7046.592197151401,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-A:handoff-syn-1:000002:1",
+            "satellite_id": "sat-A",
+            "facility_id": "handoff-syn-1",
+            "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+            "start_s": 19316.54095906132,
+            "end_s": 19421.54095906132,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-B:handoff-syn-2:000007:1",
+            "satellite_id": "sat-B",
+            "facility_id": "handoff-syn-2",
+            "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+            "start_s": 6940.548809368007,
+            "end_s": 7045.548809368007,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-B:handoff-syn-2:000008:1",
+            "satellite_id": "sat-B",
+            "facility_id": "handoff-syn-2",
+            "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+            "start_s": 19313.057113724495,
+            "end_s": 19418.057113724495,
+            "mode": "quantification",
+            "priority_score": 1.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; beam_search; optimality_not_claimed; nodes=4; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+            },
+            {
+              "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; beam_search; optimality_not_claimed; nodes=4; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+            },
+            {
+              "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; beam_search; optimality_not_claimed; nodes=4; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+            },
+            {
+              "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; beam_search; optimality_not_claimed; nodes=4; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+            }
+          ]
+        }
+      }
+    },
+    "exact": {
+      "status": "completed",
+      "elapsed_s": 10.843442500001402,
+      "objective": 4.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-qualified:sat-A:handoff-syn-1:000001:1",
+            "satellite_id": "sat-A",
+            "facility_id": "handoff-syn-1",
+            "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+            "start_s": 6941.592197151401,
+            "end_s": 7046.592197151401,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-A:handoff-syn-1:000002:1",
+            "satellite_id": "sat-A",
+            "facility_id": "handoff-syn-1",
+            "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+            "start_s": 19316.54095906132,
+            "end_s": 19421.54095906132,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-B:handoff-syn-2:000007:1",
+            "satellite_id": "sat-B",
+            "facility_id": "handoff-syn-2",
+            "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+            "start_s": 6940.548809368007,
+            "end_s": 7045.548809368007,
+            "mode": "quantification",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-qualified:sat-B:handoff-syn-2:000008:1",
+            "satellite_id": "sat-B",
+            "facility_id": "handoff-syn-2",
+            "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+            "start_s": 19313.057113724495,
+            "end_s": 19418.057113724495,
+            "mode": "quantification",
+            "priority_score": 1.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; optimal_within_documented_model; nodes=4"
+            },
+            {
+              "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; optimal_within_documented_model; nodes=4"
+            },
+            {
+              "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; optimal_within_documented_model; nodes=4"
+            },
+            {
+              "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; synthetic_defaults=base_priority,last_observed_s,repair_confirmation,risk_score; optimal_within_documented_model; nodes=4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "original_decimal": {
+    "status": "OPTIMAL",
+    "objective": "4.0",
+    "schedule": {
+      "sat-A": [
+        {
+          "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+          "start_s": "6941.592197151401",
+          "end_s": "7046.592197151401"
+        },
+        {
+          "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+          "start_s": "19316.54095906132",
+          "end_s": "19421.54095906132"
+        }
+      ],
+      "sat-B": [
+        {
+          "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+          "start_s": "6940.548809368007",
+          "end_s": "7045.548809368007"
+        },
+        {
+          "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+          "start_s": "19313.057113724495",
+          "end_s": "19418.057113724495"
+        }
+      ]
+    },
+    "permutations": 8,
+    "elapsed_s": 0.3820438000111608,
+    "scope": "Original Decimal exact-duration problem; no quantization and no validation-only mandatory constraints."
+  },
+  "csv_export_checks": {
+    "cp_sat": {
+      "interface_relations_passed": true
+    },
+    "integer_exact": {
+      "interface_relations_passed": true
+    },
+    "integer_beam": {
+      "interface_relations_passed": true
+    }
+  },
+  "quantized_objective_in_original_scale": {
+    "cp_sat": 4.0,
+    "integer_exact": 4.0,
+    "integer_beam": 4.0
+  }
+}

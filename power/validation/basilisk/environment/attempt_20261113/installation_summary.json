@@ -1,0 +1,59 @@
+{
+  "status": "blocked",
+  "scope": "installation and imports only; not runtime validation",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "environment": "C:\\SPACE\\methane_project\\power\\.venv-basilisk\\Scripts\\python.exe",
+  "requested_basilisk_version": "2.12.2",
+  "commands": [
+    {
+      "tag": "install",
+      "command": [
+        "C:\\Users\\hee30\\anaconda4\\python.exe",
+        "-m",
+        "pip",
+        "--python",
+        "C:\\SPACE\\methane_project\\power\\.venv-basilisk\\Scripts\\python.exe",
+        "install",
+        "--no-index",
+        "--find-links",
+        "C:\\SPACE\\methane_project\\power\\validation\\basilisk\\vendor",
+        "-r",
+        "C:\\SPACE\\methane_project\\power\\validation\\basilisk\\requirements.txt"
+      ],
+      "returncode": 1,
+      "stdout": "install.stdout.txt",
+      "stderr": "install.stderr.txt"
+    },
+    {
+      "tag": "probe",
+      "command": [
+        "C:\\SPACE\\methane_project\\power\\.venv-basilisk\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import Basilisk; from Basilisk.simulation import eclipse,simpleSolarPanel,simplePowerSink,simpleBattery; print(Basilisk.__version__); print(Basilisk.__file__)"
+      ],
+      "returncode": 1,
+      "stdout": "probe.stdout.txt",
+      "stderr": "probe.stderr.txt"
+    },
+    {
+      "tag": "freeze",
+      "command": [
+        "C:\\Users\\hee30\\anaconda4\\python.exe",
+        "-m",
+        "pip",
+        "--python",
+        "C:\\SPACE\\methane_project\\power\\.venv-basilisk\\Scripts\\python.exe",
+        "freeze",
+        "--all"
+      ],
+      "returncode": 0,
+      "stdout": "freeze.stdout.txt",
+      "stderr": "freeze.stderr.txt"
+    }
+  ],
+  "downloads": [],
+  "pip_no_index": "1",
+  "global_environment_modified": false
+}

@@ -1,0 +1,27 @@
+{
+  "source": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\fixtures\\seven_stage_v2",
+  "destination": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+  "normalized_result_inputs": [
+    {
+      "from": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\fixtures\\seven_stage_v2\\observation_windows.csv",
+      "to": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\observation_windows.csv",
+      "sha256": "414a3faa67c68c47786c35c021ceb65cd8372fb3711de072e14812b0a45e0563"
+    },
+    {
+      "from": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\fixtures\\seven_stage_v2\\tracking_capability.csv",
+      "to": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\tracking_capability.csv",
+      "sha256": "58722d7dadb97448022c8220681846619d954d0eade4283c751d60e4f4244e8e"
+    },
+    {
+      "from": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\fixtures\\seven_stage_v2\\maneuver_estimates.csv",
+      "to": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\maneuver_estimates.csv",
+      "sha256": "2c15fea0190ef0d8daa7645ec65ff2786b6f872d9d4e2bf4b6cc60252bffa581"
+    },
+    {
+      "from": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\fixtures\\seven_stage_v2\\energy_budget.csv",
+      "to": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\energy_budget.csv",
+      "sha256": "2c556085efc171c17b418b909330d308aafc47a2ab62fd9a311115763bed64d8"
+    }
+  ],
+  "scope": "Audit fixture copy only. Production source and copied production files were not edited."
+}

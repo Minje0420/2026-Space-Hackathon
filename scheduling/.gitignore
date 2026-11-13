@@ -2,4 +2,8 @@ outputs/
 __pycache__/
 *.py[cod]
 .venv/
+.venv_ortools/
+validation/ortools/.pip_cache/
+validation/ortools/.tmp/
+validation/ortools/.tmp_inherited/
 .pytest_cache/

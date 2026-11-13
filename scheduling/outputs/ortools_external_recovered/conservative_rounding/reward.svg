@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240"><rect width="100%" height="100%" fill="white"/>
+<text x="20" y="26" font-family="Arial" font-size="18">Identical quantized problem: integer reward</text>
+<text x="20" y="71" font-family="Arial">cp_sat</text>
+<rect x="160" y="55" width="550.0000" height="24" fill="#267bb9"/>
+<text x="720.0000" y="72" font-family="Arial">OPTIMAL; reward=1000000</text>
+<text x="20" y="123" font-family="Arial">integer_exact</text>
+<rect x="160" y="107" width="550.0000" height="24" fill="#248b62"/>
+<text x="720.0000" y="124" font-family="Arial">OPTIMAL; reward=1000000</text>
+<text x="20" y="175" font-family="Arial">integer_beam</text>
+<rect x="160" y="159" width="550.0000" height="24" fill="#ce8a24"/>
+<text x="720.0000" y="176" font-family="Arial">FEASIBLE; reward=1000000</text>
+</svg>

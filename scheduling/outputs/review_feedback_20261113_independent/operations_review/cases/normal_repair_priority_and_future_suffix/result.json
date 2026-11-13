@@ -1,0 +1,263 @@
+{
+  "name": "normal_repair_priority_and_future_suffix",
+  "status": "passed",
+  "expected": "Received mock completed repair activates repair_confirmation; candidate rows begin at/after replan=320, score 7=base2+repair5; source lineage preserved; actual integration not_run.",
+  "observed": {
+    "returncode": 0,
+    "output": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix",
+    "summary": {
+      "validation_schema_version": "1.0",
+      "module": "operations_demo",
+      "run_id": "operations-synthetic-v1",
+      "case_id": "synthetic-seven-stage",
+      "status": "passed",
+      "tool_versions": {
+        "python": "3.13.9",
+        "runtime": "standard library"
+      },
+      "input_hashes": {
+        "operations_request": "16842eabf57822a93ee710247fadfd3e4991c504b13e561fe47d16a2e5a06308",
+        "scheduling_request": "9c44ff9320d89ef4255ac9b0079d38421137cfcf49204406f333471d229115cb",
+        "baseline_schedule": "94a9aef72411c9cb33632b58cf545d4cc3d08209625fdf29cb35d1bba745e9e7",
+        "events": "b905e7202a1cb280c43eea4a9c2b4bb0111760657ba684ff148edc39971a930b",
+        "mission": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f",
+        "contract": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+        "policy": "23e9f7e3808cc845f5e4c877d5fcc6664296eed66fee4025462c49d1230a2300"
+      },
+      "criteria": {
+        "event_idempotency": "Same event_id and canonical content do not reapply; every receipt is logged and changed content conflicts.",
+        "late_events": "Preserve reception order; older occurred_at cannot roll state back.",
+        "recurrence": {
+          "declared_at_utc": "2026-11-12T00:00:00Z",
+          "minimum_delay_s": 300,
+          "minimum_valid_negative_observations": 1,
+          "delay_reference": "latest_valid_negative"
+        },
+        "quality": {
+          "maximum_cloud_fraction": 0.5,
+          "minimum_valid_pixel_fraction": 0.8
+        }
+      },
+      "metrics": {
+        "fixture_loop_status": "partial",
+        "fixture_stages_applied": [
+          "field_action_reported",
+          "ground_message_received",
+          "observation_requested",
+          "repair_reported",
+          "repair_result_received",
+          "satellite_analysis_completed"
+        ],
+        "actual_integration_status": "not_run",
+        "duplicate_events_ignored": 0,
+        "event_count": 6,
+        "receipt_count": 6,
+        "applied": 6,
+        "pending": 0,
+        "rejected": 0,
+        "late_ignored": 0,
+        "duplicate_ignored": 0,
+        "scheduled_observation_count": 3,
+        "physical_successful_observation_count": null,
+        "external_validation_passed": false
+      },
+      "artifacts": {
+        "history": {
+          "path": "event_history.json",
+          "sha256": "f3b342827f15cbed6ec4e3d808bebc808cb4c6fa67ca5317438b52f8420ed08b"
+        },
+        "states": {
+          "path": "facility_states.json",
+          "sha256": "92dc738e588dc1a286e3e76d7586fe84e8731380cd7f336372c5b8940d920458"
+        },
+        "timeline": {
+          "path": "event_timeline.svg",
+          "sha256": "45dbe51eaa8f04ffbd42d2a8b78e1867801df344b7009b1e80d4fe1628f03818"
+        },
+        "schedule": {
+          "path": "planning\\result\\observation_schedule.csv",
+          "sha256": "0f96af685b80c2788b8b147f3d52d5b33049d8b485536d4c18ce326809ce0799"
+        }
+      },
+      "limitations": [
+        "Communications, field action and repairs are messages; synthetic fixtures do not validate RF or field operations.",
+        "A non-detection is limited to that observation's conditions and does not establish repair success or leak termination.",
+        "A post-repair positive needs confirmation; suspected recurrence is a policy-based history flag, never recurrence confirmation.",
+        "Scheduling creates future candidates; no in-progress observation prefix, real SOC or continuous wheel-state handoff is inferred.",
+        "Fresh power budget and matching external ADCS/power verification are required before operational feasibility claims.",
+        "Evidence provenance and declared quality checks do not validate the methane algorithm or sensor physics."
+      ]
+    },
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "awaiting_reobservation",
+      "repair_reported_at_utc": "2026-11-12T00:04:10Z",
+      "repair_received_at_utc": "2026-11-12T00:05:20Z",
+      "repair_event_id": "stage6-uplink",
+      "repair_report": {
+        "report_id": "synthetic-repair-report-1",
+        "status": "completed",
+        "source_type": "mock_field_message",
+        "description": "Synthetic completed-repair report; effectiveness remains unverified."
+      },
+      "last_observed_at_utc": "2026-11-12T00:02:10Z",
+      "last_observation_end_s": 160.0,
+      "last_received_at_utc": "2026-11-12T00:05:20Z",
+      "last_applied_occurred_at_utc": "2026-11-12T00:05:00Z",
+      "negative_observations": [],
+      "observations": [
+        {
+          "event_id": "stage2-analysis",
+          "valid": true,
+          "assessment": "positive",
+          "reason_codes": [
+            "SYNTHETIC_PRESENTATION_FIXTURE"
+          ],
+          "provenance": {
+            "evidence_document": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\methane_observation_evidence.json",
+              "sha256": "df8b69f9fa0c8cd58eae4483459c7737688725078a76da622fafd975d26c7dd8"
+            },
+            "observation_schedule": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\baseline_result\\observation_schedule.csv",
+              "sha256": "94a9aef72411c9cb33632b58cf545d4cc3d08209625fdf29cb35d1bba745e9e7",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "grid_metadata": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\grid_metadata.json",
+              "sha256": "6a2d4c2446b3d68f5eef7848e19e636c3ef5d56d35e2b56879004653bf0eba9f",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "detection_summary": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\detection_summary.json",
+              "sha256": "2d824075137f7b4558d7b75bc2a42813f4ea024106d1a840664e5d14c5f924b5",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "source_result": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\synthetic_source_result.json",
+              "sha256": "9d74f264138b54768e61d2ff7bf3d917f509352feebaa378fea56878e1d93d8f",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            }
+          },
+          "observation_id": "observation-ops-initial",
+          "scene_id": "operations-synthetic-scene-initial",
+          "observed_at_utc": "2026-11-12T00:02:10Z",
+          "observed_s": 130.0,
+          "observation_end_s": 160.0,
+          "scope": "Synthetic presentation evidence"
+        }
+      ],
+      "pending_reasons": [
+        "FOLLOWUP_REQUIRED"
+      ],
+      "statement": "Repair result message received; a valid post-repair observation is required.",
+      "followup_schedule_status": "candidate_requires_fresh_budget_and_verify"
+    },
+    "planning": {
+      "request_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\request.json",
+      "schedule_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\result\\observation_schedule.csv",
+      "result_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\result\\result.json",
+      "command": [
+        "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\SPACE\\methane_project\\scheduling\\run.py",
+        "--mode",
+        "model",
+        "--input",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\request.json",
+        "--output",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\result"
+      ],
+      "returncode": 0,
+      "schedule_sha256": "0f96af685b80c2788b8b147f3d52d5b33049d8b485536d4c18ce326809ce0799",
+      "scheduled_observation_count": 3,
+      "replan_time_s": 320.0,
+      "schedule_status": "candidate_requires_fresh_budget_and_verify"
+    },
+    "scheduled_rows": [
+      {
+        "observation_id": "observation-ops-negative",
+        "satellite_id": "sat-A",
+        "facility_id": "operations-synthetic-facility",
+        "window_id": "ops-negative",
+        "start_s": 600.0,
+        "end_s": 660.0,
+        "mode": "inspection",
+        "priority_score": 7.0
+      },
+      {
+        "observation_id": "observation-ops-positive",
+        "satellite_id": "sat-A",
+        "facility_id": "operations-synthetic-facility",
+        "window_id": "ops-positive",
+        "start_s": 1000.0,
+        "end_s": 1060.0,
+        "mode": "inspection",
+        "priority_score": 7.0
+      },
+      {
+        "observation_id": "observation-ops-monitor",
+        "satellite_id": "sat-A",
+        "facility_id": "operations-synthetic-facility",
+        "window_id": "ops-monitor",
+        "start_s": 1300.0,
+        "end_s": 1360.0,
+        "mode": "inspection",
+        "priority_score": 7.0
+      }
+    ],
+    "transformed_parameters": {
+      "algorithm": "transition_aware",
+      "requested_duration_s": 60,
+      "observation_mode": "inspection",
+      "observation_extra_power_w": 60,
+      "facility_priorities": {
+        "operations-synthetic-facility": {
+          "base_priority": 2,
+          "risk_score": 0,
+          "last_observed_s": 130.0,
+          "repair_confirmation": true
+        }
+      },
+      "priority_weights": {
+        "base": 1,
+        "risk": 1,
+        "age": 0,
+        "repair": 5
+      },
+      "configuration_status": "Synthetic presentation assumptions; not flight hardware.",
+      "replan_time_s": 320.0,
+      "operations_adapter_assumptions": {
+        "priority_basis": "Synthetic policy assumes priority boost after received completed-repair report; no measured facility risk.",
+        "simulated": true,
+        "source_request_sha256": "9c44ff9320d89ef4255ac9b0079d38421137cfcf49204406f333471d229115cb",
+        "preserved_source_run_id": "operations-synthetic-v1",
+        "handoff": "Copied historical resource inputs are not refreshed measurements; future candidate suffix only, no in-progress prefix, actual SOC or continuous wheel-state handoff."
+      }
+    },
+    "source_lineage_preserved": true
+  },
+  "elapsed_s": 0.8965463000058662,
+  "scope": "Synthetic protocol/fixture case; no RF, field repair, methane, power, ADCS or orbit execution."
+}

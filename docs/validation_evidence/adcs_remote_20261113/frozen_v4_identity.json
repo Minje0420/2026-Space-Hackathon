@@ -1,0 +1,97 @@
+{
+  "all_passed": true,
+  "files": [
+    {
+      "name": "ephemeris",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\orbit\\ephemeris.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\ephemeris.csv",
+      "sha256": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+      "passed": true
+    },
+    {
+      "name": "observation_windows",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\derived\\observation_windows.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\observation_windows.csv",
+      "sha256": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d",
+      "passed": true
+    },
+    {
+      "name": "frozen_adcs_request.json",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\requests\\adcs.json",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_adcs_request.json",
+      "sha256": "ffa5d9be2915879444996ac9a06d8c26a795d26cbc8058dd77bc8a0c7dd5dde4",
+      "passed": true
+    },
+    {
+      "name": "frozen_execution_manifest.json",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_manifest.json",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_execution_manifest.json",
+      "sha256": "b262f112751e879a66c5162d6fcca3e950d8af9dba46f07194687d0d97c76b50",
+      "passed": true
+    },
+    {
+      "name": "frozen_design_result.json",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\qualified_observation_result.json",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_design_result.json",
+      "sha256": "46fa37c2394df26161bbd3671b4041d5932917c5a9da42dea4dd7cb1b1724adb",
+      "passed": true
+    },
+    {
+      "name": "frozen_selected_replay.json",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\selected_observation_validation.json",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_selected_replay.json",
+      "sha256": "9dea39ef1d8371361e82cb032d0fdb59bcd5dca88bac8f3d8801ae9269d415e6",
+      "passed": true
+    },
+    {
+      "name": "frozen_observation_schedule.csv",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\scheduling\\observation_schedule.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_schedule.csv",
+      "sha256": "e15710299b8a782a7d3293da09030911f7a36144c360c121caeabdf97251194e",
+      "passed": true
+    },
+    {
+      "name": "frozen_tracking_capability.csv",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\adcs\\tracking_capability.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_tracking_capability.csv",
+      "sha256": "a01cf30632b8645ca17331e1425560a92c350e9f7a730e5f36a7fcf8d1a4756c",
+      "passed": true
+    },
+    {
+      "name": "frozen_maneuver_estimates.csv",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\adcs\\maneuver_estimates.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_maneuver_estimates.csv",
+      "sha256": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c",
+      "passed": true
+    },
+    {
+      "name": "frozen_observation_001_trace.csv",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\observation_001_trace.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_001_trace.csv",
+      "sha256": "b0d3cc22165afdc7ec2bdbaeec5c9d973a522b7a55455ddac94038f7f46d17eb",
+      "passed": true
+    },
+    {
+      "name": "frozen_observation_002_trace.csv",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\observation_002_trace.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_002_trace.csv",
+      "sha256": "57e277a2876aaa46d33f844028bc2193c6362109b67c39d32aab1f8e5b3c72eb",
+      "passed": true
+    },
+    {
+      "name": "frozen_observation_003_trace.csv",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\observation_003_trace.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_003_trace.csv",
+      "sha256": "9fff16655c2e304f13488887fee2303d8b23b8c0ecbd05a2480a253e32a221e5",
+      "passed": true
+    },
+    {
+      "name": "frozen_observation_004_trace.csv",
+      "source": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\observation_004_trace.csv",
+      "copy": "payload\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_004_trace.csv",
+      "sha256": "234d246bc2f4231d4e90f598ae2b322a98c66fd5140807dbf8c635e5ad24fed4",
+      "passed": true
+    }
+  ],
+  "no_scientific_input_retargeting": true
+}

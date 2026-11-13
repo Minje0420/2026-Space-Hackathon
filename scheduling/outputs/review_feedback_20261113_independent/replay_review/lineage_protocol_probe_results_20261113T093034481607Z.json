@@ -1,0 +1,119 @@
+{
+  "scope": "Mocked subprocess protocol probes only; no physical/numerical integration executed",
+  "source": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\external_runner.py",
+  "imported_module": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\external_runner.py",
+  "fixture_helpers": "C:\\SPACE\\methane_project\\scheduling\\tests\\test_external_runner.py",
+  "subprocess_isolation": true,
+  "source_sha256": "2019d01b667dd8d70bc2b075fe0d5f20953405c2748b56d66e5ed664de93177f",
+  "created_at_utc": "2026-11-13T09:30:34.481587+00:00",
+  "probes": [
+    {
+      "probe": "control_mock_success",
+      "status": "passed",
+      "external_validation_passed": true,
+      "subprocess_mock_calls": 2,
+      "error": null,
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_245ef395e95847f3bf96a02acb656c58\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "budget_wrong_ephemeris_source_hash_accepted",
+      "status": "blocked",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 0,
+      "error": "ReplayError: Source input hash mismatch: ephemeris",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_cb1812b5f4e7407eb88a55cb96367795\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "adcs_wrong_window_source_hash_accepted",
+      "status": "blocked",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 0,
+      "error": "ReplayError: Source input hash mismatch: observation_windows",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_72da2b3fbff94040abe606bbb4dcaaf6\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "source_manifest_fixture_input_accepted",
+      "status": "blocked",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 0,
+      "error": "ReplayError: Source input ephemeris is fixture/synthetic, not derived",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_c072b20e50184e72a1dbb696c976929b\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "budget_mismatches_explicit_expected_ephemeris_accepted",
+      "status": "blocked",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 0,
+      "error": "ReplayError: Source input hash mismatch: ephemeris",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_ebfe30834af04cd094914db884782f29\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "adcs_mismatches_explicit_expected_ephemeris_accepted",
+      "status": "blocked",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 0,
+      "error": "ReplayError: Source input hash mismatch: ephemeris",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_3a1ddb4d6a784449a236ac2b9dd5196e\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "budget_fixture_source_with_explicit_expected_ephemeris_accepted",
+      "status": "blocked",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 0,
+      "error": "ReplayError: Source input ephemeris is fixture/synthetic, not derived",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_b1edd8ca65494fd2a241d6fa6b60c70b\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "budget_fixture_source_with_matching_ephemeris_hash_accepted",
+      "status": "blocked",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 0,
+      "error": "ReplayError: Source input ephemeris is fixture/synthetic, not derived",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_48ca5ad9a0f94dee8c885c656f20c1e7\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "documented_blocked_exit2_is_classified_failed",
+      "status": "blocked",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 2,
+      "error": null,
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_4d3f782b7a91477cbf8b826412b9bd0d\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "fresh_plan_wrong_parameters_and_no_input_lineage_accepted",
+      "status": "failed",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 2,
+      "error": "ReplayError: Source result requested parameters mismatch",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_4ed77dc9eb4f40fbae4b589b77df6097\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "power_verify_fixture_artifact_and_input_metadata_accepted",
+      "status": "failed",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 2,
+      "error": "ReplayError: Source input ephemeris is fixture/synthetic, not derived",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_a55f2e210df54bd1b4a80bded9e655a6\\output\\validation_summary.json",
+      "simulation_executed": false
+    },
+    {
+      "probe": "future_timestamp_satisfies_freshness_check",
+      "status": "failed",
+      "external_validation_passed": false,
+      "subprocess_mock_calls": 2,
+      "error": "ReplayError: External CLI returned a future result timestamp",
+      "summary_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_50dc764f41c84f37b31a8883c3b92962\\output\\validation_summary.json",
+      "simulation_executed": false
+    }
+  ]
+}

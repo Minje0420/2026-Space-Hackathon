@@ -1,0 +1,26 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "scheduling",
+  "run_id": "unavailable",
+  "case_id": "adapter-unit-case",
+  "status": "blocked",
+  "tool_versions": {
+    "python": "3.13.9"
+  },
+  "input_hashes": {},
+  "criteria": {
+    "evidence_integrity": false
+  },
+  "metrics": {
+    "external_validation_passed": false,
+    "candidate_status": "pending_external_validation",
+    "power_feasible": null,
+    "elapsed_s": 0.11930339998798445
+  },
+  "artifacts": {},
+  "limitations": [
+    "Numerical model replay is not flight or image-success validation."
+  ],
+  "adapter_results": {},
+  "error": "ReplayError: Source input ephemeris is fixture/synthetic, not derived"
+}

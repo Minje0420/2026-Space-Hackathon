@@ -1,0 +1,53 @@
+{
+  "case_id": "v4_observation_002",
+  "type": "tracking",
+  "status": "blocked",
+  "requested_interval_s": [
+    19316.54095906132,
+    19421.54095906132
+  ],
+  "external_runtime_executed": false,
+  "local_causal": {
+    "duration_s": 105.0,
+    "pointing_error_rad": 1.9737962052885136e-06,
+    "attitude_error_rad": 1.973796214080151e-06,
+    "peak_rate_rad_s": 0.011046738166136641,
+    "peak_torque_nm": 8.811167635203294e-05,
+    "peak_momentum_nms": 0.003655497708498758,
+    "peak_relative_speed_rad_s": 36.56307344510828,
+    "settling_s_including_hold": 2.0
+  },
+  "local_native_midpoint": {
+    "duration_s": 105.0,
+    "energy_wh": 4.944757753824637e-05,
+    "pointing_error_rad": 1.9723996941766994e-06,
+    "attitude_error_rad": 1.972399697116569e-06,
+    "peak_rate_rad_s": 0.011046732861889258,
+    "peak_torque_nm": 8.80840173008017e-05,
+    "peak_momentum_nms": 0.0036554921295591566,
+    "peak_speed_rad_s": 36.55492129559156,
+    "peak_power_w": 0.004529771834908771,
+    "peak_rate_error_rad_s": 1.4077837682930487e-07,
+    "saturation_fraction": 0.0,
+    "saturated": false,
+    "peak_unmet_body_torque_nm": 4.0657581468206416e-20,
+    "quaternion_norm_error": 2.220446049250313e-16,
+    "settling_s_including_hold": 2.0
+  },
+  "local_qualification": {
+    "mission_qualified": true,
+    "checks": {
+      "geometry": true,
+      "attitude": true,
+      "tracking_rate": true,
+      "wheel_momentum": true,
+      "wheel_torque": true,
+      "relative_wheel_speed": true
+    },
+    "conservative_peak_body_rate_rad_s": 0.012703748891057137,
+    "safety_factor": 1.15,
+    "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+  },
+  "blocker": "ModuleNotFoundError: No module named 'Basilisk'",
+  "external_metrics": null
+}

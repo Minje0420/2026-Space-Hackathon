@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "validation_schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "module": {
+      "type": "string",
+      "const": "operations_demo"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed",
+        "blocked",
+        "not_run"
+      ]
+    },
+    "tool_versions": {
+      "type": "object"
+    },
+    "input_hashes": {
+      "type": "object"
+    },
+    "criteria": {
+      "type": "object"
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "artifacts": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "validation_schema_version",
+    "module",
+    "run_id",
+    "case_id",
+    "status",
+    "tool_versions",
+    "input_hashes",
+    "criteria",
+    "metrics",
+    "artifacts",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

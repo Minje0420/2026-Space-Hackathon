@@ -1,0 +1,118 @@
+{
+  "problem_version": "1.0",
+  "time_step_s": "0.1",
+  "energy_step_wh": "0.0001",
+  "reward_scale": 1000000,
+  "now": 0,
+  "candidates": [
+    {
+      "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+      "satellite_id": "sat-A",
+      "facility_id": "handoff-syn-1",
+      "earliest": 69416,
+      "latest_end": 70472,
+      "duration": 1050,
+      "tracking": 1056,
+      "observation_energy": 16042,
+      "reward": 1000000,
+      "original_reward": "1.0",
+      "mode": "quantification"
+    },
+    {
+      "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+      "satellite_id": "sat-A",
+      "facility_id": "handoff-syn-1",
+      "earliest": 193166,
+      "latest_end": 194323,
+      "duration": 1050,
+      "tracking": 1157,
+      "observation_energy": 16042,
+      "reward": 1000000,
+      "original_reward": "1.0",
+      "mode": "quantification"
+    },
+    {
+      "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+      "satellite_id": "sat-B",
+      "facility_id": "handoff-syn-2",
+      "earliest": 69406,
+      "latest_end": 70530,
+      "duration": 1050,
+      "tracking": 1125,
+      "observation_energy": 16042,
+      "reward": 1000000,
+      "original_reward": "1.0",
+      "mode": "quantification"
+    },
+    {
+      "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+      "satellite_id": "sat-B",
+      "facility_id": "handoff-syn-2",
+      "earliest": 193131,
+      "latest_end": 194302,
+      "duration": 1050,
+      "tracking": 1172,
+      "observation_energy": 16042,
+      "reward": 1000000,
+      "original_reward": "1.0",
+      "mode": "quantification"
+    }
+  ],
+  "costs": [
+    {
+      "satellite_id": "sat-B",
+      "from_window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+      "to_window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+      "duration": 24,
+      "energy": 1
+    },
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+      "to_window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+      "duration": 24,
+      "energy": 1
+    }
+  ],
+  "capacity": {
+    "sat-A": 540000,
+    "sat-B": 540000,
+    "sat-C": 540000
+  },
+  "decisions": [
+    {
+      "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+      "decision": "eligible",
+      "reason": "eligible_quantized_candidate"
+    },
+    {
+      "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+      "decision": "eligible",
+      "reason": "eligible_quantized_candidate"
+    },
+    {
+      "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+      "decision": "eligible",
+      "reason": "eligible_quantized_candidate"
+    },
+    {
+      "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+      "decision": "eligible",
+      "reason": "eligible_quantized_candidate"
+    }
+  ],
+  "mandatory_window_ids": [],
+  "duplicate_policy": "At most once per window; distinct accesses to the same facility are allowed.",
+  "rounding": {
+    "start": "ceil",
+    "end": "floor",
+    "duration": "ceil",
+    "tracking": "floor",
+    "maneuver_and_settling": "ceil_combined",
+    "observation_energy": "ceil_power_times_quantized_duration",
+    "maneuver_energy": "ceil",
+    "capacity": "floor_min_snapshot_minus_reserve",
+    "reward": "floor_original_reward_times_scale"
+  },
+  "scope": "Conservative sampled-budget integer problem, separate from original Decimal exact-duration problem; initial acquisition and continuous attitude/power remain unassessed."
+}

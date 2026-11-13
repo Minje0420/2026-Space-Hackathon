@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "operations-synthetic-v1",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "operations-synthetic-seven-stage-v1",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 1800,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "operations-synthetic-facility",
+        "name": "Synthetic presentation facility; not a real target",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "operations_fixture": "Entire geometry/resources/analysis/messages are synthetic; only scheduling CLI calculation is actual local execution."
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "requested_duration_s": 60,
+    "observation_mode": "inspection",
+    "observation_extra_power_w": 60,
+    "facility_priorities": {
+      "operations-synthetic-facility": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      }
+    },
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "configuration_status": "Synthetic presentation assumptions; not flight hardware."
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "sha256": "414a3faa67c68c47786c35c021ceb65cd8372fb3711de072e14812b0a45e0563",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "operations-synthetic-v1"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "sha256": "58722d7dadb97448022c8220681846619d954d0eade4283c751d60e4f4244e8e",
+      "artifact_type": "tracking_capability",
+      "source_kind": "synthetic",
+      "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "operations-synthetic-v1"
+    },
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "sha256": "2c15fea0190ef0d8daa7645ec65ff2786b6f872d9d4e2bf4b6cc60252bffa581",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "operations-synthetic-v1"
+    },
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "sha256": "2c556085efc171c17b418b909330d308aafc47a2ab62fd9a311115763bed64d8",
+      "artifact_type": "energy_budget",
+      "source_kind": "synthetic",
+      "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "operations-synthetic-v1"
+    }
+  }
+}

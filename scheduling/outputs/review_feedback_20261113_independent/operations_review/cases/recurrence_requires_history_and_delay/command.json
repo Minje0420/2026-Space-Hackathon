@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+    "--input",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\request.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\recurrence_requires_history_and_delay"
+  ],
+  "returncode": 0,
+  "elapsed_s": 1.3779221000004327,
+  "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\stdout.log",
+  "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\stderr.log"
+}

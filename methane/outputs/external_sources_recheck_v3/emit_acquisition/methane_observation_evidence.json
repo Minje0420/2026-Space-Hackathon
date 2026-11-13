@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "facility_id": "unlinked-validation-target",
+  "observation_id": "requested-emit-unlinked",
+  "scene_id": "unacquired-emit-source",
+  "observed_at_utc": null,
+  "assessment": "unknown",
+  "reason_codes": [
+    "timestamp_missing",
+    "timestamp_source_unverified",
+    "coordinate_grid_invalid_or_missing",
+    "source_scope_unverified_or_unsupported",
+    "processing_not_completed",
+    "coordinate_registration_unknown",
+    "valid_pixels_unknown",
+    "cloud_or_quality_unknown",
+    "noise_background_unknown",
+    "no_valid_observed_pixels",
+    "detection_outputs_missing_or_inconsistent"
+  ],
+  "quality": {
+    "source_scope": "unacquired_external_request",
+    "processing_status": "blocked",
+    "timestamp": {
+      "status": "unknown",
+      "source": "unknown",
+      "evidence_ref": "../../../examples/external_validation/external_recheck.json",
+      "raw_value": null
+    },
+    "coordinate_registration": {
+      "status": "unknown",
+      "evidence_ref": null,
+      "detail": ""
+    },
+    "valid_pixels": {
+      "status": "unknown",
+      "valid_pixel_count": 0,
+      "total_pixel_count": 0,
+      "valid_fraction": null,
+      "minimum_fraction": null,
+      "complete_indexed_grid": false,
+      "coverage_sha256": null
+    },
+    "cloud_or_quality": {
+      "status": "unknown",
+      "evidence_ref": null,
+      "detail": ""
+    },
+    "noise_background": {
+      "status": "unknown",
+      "evidence_ref": null,
+      "detail": ""
+    },
+    "evidence_integrity": {
+      "status": "passed",
+      "detail": "Every referenced file matches its SHA256"
+    },
+    "all_gates_passed": false,
+    "comparison_geometry": {
+      "grid_footprint": null,
+      "shared_geometry": null
+    }
+  },
+  "detection": {
+    "candidate_count": null,
+    "selected_pixel_count": null,
+    "outputs_consistent": false
+  },
+  "evidence_refs": [
+    {
+      "path": "../../../examples/external_validation/external_recheck.json",
+      "sha256": "22d19b5d1310d32264d6d8b2790219cbf68d8fe5885a1c5adf994ebe2232a4c0",
+      "source": "explicit validation request and declared quality; role=request"
+    },
+    {
+      "path": "preparation.json",
+      "sha256": "ccf54e7c1c3f32a5a80819e49d61f7a1af7bf66a848f4c65f6c43d0959f127fa",
+      "source": "external adapter preparation/provenance; role=preparation"
+    }
+  ],
+  "interpretation": "Evidence is insufficient for a positive or conditional negative observation assessment. False mask cells, missing data, or unavailable quality evidence are not evidence of absence."
+}

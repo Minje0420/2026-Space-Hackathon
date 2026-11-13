@@ -1,0 +1,86 @@
+[
+  {
+    "topic": "외부 plant·제어 연결",
+    "reference": "R04 Fig.7; official scenarioAttitudeFeedbackRW.run, spacecraft.equationsOfMotion, RW.computeDerivatives",
+    "our_mapping": "plant.run_plant/read_state→dynamics.control→ArrayMotorTorqueMsg→ExecuteSimulation",
+    "classification": "① 실제 native 실행 확인",
+    "scope": "기본 MRP 제어기와 자체 step/rhs는 external plant에 사용하지 않음"
+  },
+  {
+    "topic": "목표 자세·기준 속도",
+    "reference": "R03§2.5–2.6, T02 locationPointing",
+    "our_mapping": "geometry.Reference/rotation_minimizing_quaternions, model._reference_map",
+    "classification": "④ 공식 유도기 동등성 미평가",
+    "scope": "동일한 우리 reference를 두 plant에 공급. LOS/EOP/궤도를 독립 검증한 것은 아님"
+  },
+  {
+    "topic": "회전 운동·휠 결합",
+    "reference": "Balanced: I_locked ωdot+A D Ωdot=−ω×(I_lockedω+A DΩ), DΩdot=u−D Aᵀωdot",
+    "our_mapping": "Jωdot=−Au−ω×(Jω+Ah), hdot=u; J=I_locked−A D Aᵀ, h=D(Ω+Aᵀω)",
+    "classification": "① 대수·실행 동등",
+    "scope": "무마찰 균형 고정축 조건. 원본 관성을 성능 맞춤용으로 조정하지 않음"
+  },
+  {
+    "topic": "관성·초기 휠·RPM",
+    "reference": "RW.updateContributions/updateEffectorMassProps; simIncludeRW.create",
+    "our_mapping": "IHub=J+A D Aᵀ; Ω0=h0/Js−Aᵀω0; RPM=Ω·60/(2π)",
+    "classification": "① 원리·실제 매핑 검증",
+    "scope": "native h복원 오차≤1.734723e-18Nms; 축 body가속도 항이 상태변환에 포함"
+  },
+  {
+    "topic": "쿼터니언·오차 방향",
+    "reference": "BSK passive C_BN; Hamilton wxyz active body→GCRS",
+    "our_mapping": "σ=qv/(1+qw), C_BN=R(q)ᵀ; qe=q*⊗qr; ωref는 R_BR로 body에 운반",
+    "classification": "① installed103회전 검사 통과",
+    "scope": "+Z90°에서 body+X→GCRS+Y; q/−q 같은 회전. native q는 MRPs로부터 변환/정규화된 출력"
+  },
+  {
+    "topic": "PD/피드포워드",
+    "reference": "R03 비선형 추적; T03 mrpFeedback는 −Kσ 기반",
+    "our_mapping": "τ=2Kp qe_v−Kd(ω−R_BRωr)+ω×(Jω+Ah)+J(R_BRαr−ω×R_BRωr)",
+    "classification": "② 우리 full_ff의 시험 동작 확인",
+    "scope": "기준 각속도/각가속도/gyro항 포함. MEKF 생략·완전 상태 가정 허용"
+  },
+  {
+    "topic": "MRP·Grøtte 원법 동등성",
+    "reference": "R03 Eq.(16),§3의 orbit/body 좌표·휠PI·자기토커; T03의 유한각 MRP 항",
+    "our_mapping": "우리 쿼터니언PD와 별도 제어법",
+    "classification": "④ 전체 원코드 동등성 미평가",
+    "scope": "소각도 gain 대응만으로 유한각 제어법이 같아지지 않음.6U 성능 재현 아님"
+  },
+  {
+    "topic": "분배·포화",
+    "reference": "native torque u_max>0; 상대Ω speed gate. 축 h와 DΩ는 서로 다른 상태",
+    "our_mapping": "u_raw=−pinv(A)τ; u 및 다음 h 범위 clip. 추가 weak u/h 및60°J2배에서 실제 검증",
+    "classification": "② 시험한 경계 동작 검증",
+    "scope": "미달 두 추적 거부;60° 토크 포화0.05Nm. redundant nullspace 최적화·native 상대속도 gate 활성은 미평가"
+  },
+  {
+    "topic": "샘플링",
+    "reference": "외부 causal현재상태/ZOH vs production midpoint",
+    "our_mapping": "control0.1s, native0.01s; 대표2사례0.005/0.0025s",
+    "classification": "② 정책 차이·수렴 검사 통과",
+    "scope": "8° 정착16.11s(native) vs16.2s(local causal)/16.1s(midpoint).60°는33.51/33.6/33.9s"
+  },
+  {
+    "topic": "실제 적용 토크",
+    "reference": "native rwOutMsgs.u_current; interval-ending 정렬",
+    "our_mapping": "원 실행기의 명령 비교와 별도로 native applied_u를 독립 검사",
+    "classification": "② 이번17사례 진단 통과",
+    "scope": "applied−command=0, applied−local≤1.689038e-15Nm. 내부 acceleration clamp 경계는 미실험"
+  },
+  {
+    "topic": "기동 energy_wh",
+    "reference": "baseline 위 추가 bus 전기에너지; T08은 하드웨어 입력 근거",
+    "our_mapping": "bus_power: 양의 축 일/효율 + 토크² 손실 + 초기유지 이상 속도손실 + driver, /3600적분",
+    "classification": "④ 실제 전기소비 미교정",
+    "scope": "BSK 기계 동역학·attitude 파일 검사로 전력 실측/버스 공급을 검증하지 않음. h/Js 상대속도 근사 유지"
+  },
+  {
+    "topic": "전력 자세 metadata",
+    "reference": "문서의 limitations[] 및 초기조건 설명",
+    "our_mapping": "실제 CSV8열·epoch/id/sha/q/ω는 통과. limitations/frame 누락·고정 entry문구",
+    "classification": "③ 기록/문서 결함 잔존",
+    "scope": "raw파일 수정 안 함. 시나리오별 초기조건·제한·omega_BN_B를 별도 명시하도록 최소 수정 제안"
+  }
+]

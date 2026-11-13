@@ -1,0 +1,7 @@
+{
+  "url": "https://pypi.org/pypi/bsk/2.12.2/json",
+  "status": "blocked",
+  "error_type": "URLError",
+  "error": "URLError(ConnectionRefusedError(10061, '대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다', None, 10061, None))",
+  "reason": "ConnectionRefusedError(10061, '대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다', None, 10061, None)"
+}

@@ -1,0 +1,53 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "adcs",
+  "run_id": "unit-adapter-test",
+  "invocation_id": "9bb0eafe6ae948de8fc3c1b4fe0728ec",
+  "case_id": "adapter-unit-case",
+  "status": "passed",
+  "validation_kind": "numerical_replay",
+  "tool_versions": {
+    "unit_test_simulator": "1"
+  },
+  "input_hashes": {
+    "observation_windows": "222ebf178f8a040b2c8ad7e2d972630a4ba84c61cc2df911ac3125f10c00c6a3",
+    "maneuver_estimates": "b04f3e55c20f316a019747e7ce340117bdb35915700ad887a2c8cbf437514956",
+    "tracking_capability": "18c7832ccf0eefb19bd06c68b672615155202a4c61ddf93477676be8a82c8d8a",
+    "energy_budget": "507e05f1411d104dff2d64b65aa6842d36c298fbc837e59a5edf80112518f93e",
+    "ephemeris": "508029a355695d75f1ab1ec83903719bd4dc4e0756fe0c2f160f1df4b6bacf31",
+    "scheduling_request": "e243a941e0d0ebd7fdd9a77667b1a52b13b653bbe38f2a8cdf34989bfa52e2fb",
+    "observation_schedule": "a2e9f97c779707747dc9082070aff44e3cbee852423e93509965dc26a4378ca7",
+    "power_parameters": "a9c69ae3ebaff32f4ff2d1eaf1a26f10727a39a02303e3012749fd8e3e0dfc42",
+    "power_parameters_file": "2a623695c59c946b9027a05391c44a0cba81895daee500025725042d0fd44cec",
+    "mission": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+    "contract": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+  },
+  "criteria": {
+    "unit_test_assertion": true
+  },
+  "metrics": {
+    "exact_schedule_replayed": true,
+    "observations": [
+      {
+        "observation_id": "test-observation-A1",
+        "satellite_id": "sat-A",
+        "facility_id": "fixture-facility-001",
+        "window_id": "window-A1",
+        "start_s": 100.0,
+        "end_s": 180.0,
+        "mode": "inspection",
+        "priority_score": 1.0,
+        "passed": true
+      }
+    ]
+  },
+  "artifacts": {
+    "trace": {
+      "path": "unit_evidence.json",
+      "sha256": "c54c8304ebb8b01d9ad95473e1d2926f681a7d1fad985aed92494281616ed982"
+    }
+  },
+  "limitations": [
+    "This is a mocked unit test, not numerical evidence."
+  ]
+}

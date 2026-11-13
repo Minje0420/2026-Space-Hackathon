@@ -1,0 +1,502 @@
+{
+  "schema_version": "1.0",
+  "review": "independent_operations_workflow",
+  "production_module": "C:\\SPACE\\methane_project\\scheduling",
+  "source_module": "C:\\SPACE\\methane_project\\scheduling",
+  "scope": "Scheduling-only execution and simulated protocol/evidence mutation cases.",
+  "actual_integration_status": "not_run",
+  "actual_rf_field_repair_observation_executed": false,
+  "other_field_simulations_executed": [],
+  "production_code_modified": false,
+  "counts": {
+    "passed": 54,
+    "defect_reproduced": 0,
+    "audit_error": 0
+  },
+  "findings": [],
+  "cases": [
+    {
+      "name": "normal_repair_priority_and_future_suffix",
+      "status": "passed",
+      "expected": "Received mock completed repair activates repair_confirmation; candidate rows begin at/after replan=320, score 7=base2+repair5; source lineage preserved; actual integration not_run.",
+      "elapsed_s": 0.8965463000058662
+    },
+    {
+      "name": "seven_stage_negative_is_limited",
+      "status": "passed",
+      "expected": "Seven synthetic stages complete fixture protocol; negative means condition-limited non-detection, with no physical success count.",
+      "elapsed_s": 0.8579186999995727
+    },
+    {
+      "name": "recurrence_requires_history_and_delay",
+      "status": "passed",
+      "expected": "Valid prior negative at630 followed by positive1030 with >=300s delay permits suspicion only.",
+      "elapsed_s": 1.4278218999970704
+    },
+    {
+      "name": "no_future_window",
+      "status": "passed",
+      "expected": "No feasible future window leaves followup pending without fabricated observation.",
+      "elapsed_s": 1.2526673000102164
+    },
+    {
+      "name": "same_event_redelivery",
+      "status": "passed",
+      "expected": "Same immutable event content with another receipt applies once and logs both receipts.",
+      "elapsed_s": 0.05661320000945125
+    },
+    {
+      "name": "same_id_changed_content",
+      "status": "passed",
+      "expected": "Changed immutable content with same ID raises EVENT_ID_CONFLICT before state change.",
+      "elapsed_s": 0.03119219999643974
+    },
+    {
+      "name": "older_event_cannot_rollback",
+      "status": "passed",
+      "expected": "Older occurred_at cannot roll applied state backward.",
+      "elapsed_s": 0.035001500000362284
+    },
+    {
+      "name": "unknown_facility",
+      "status": "passed",
+      "expected": "Invalid facility/time rejected without applied state; expected code=UNKNOWN_FACILITY",
+      "elapsed_s": 0.004169799998635426
+    },
+    {
+      "name": "future_event",
+      "status": "passed",
+      "expected": "Invalid facility/time rejected without applied state; expected code=INVALID_EVENT_TIME",
+      "elapsed_s": 0.005126799995196052
+    },
+    {
+      "name": "bad_time",
+      "status": "passed",
+      "expected": "Invalid facility/time rejected without applied state; expected code=None",
+      "elapsed_s": 0.0039951999933691695
+    },
+    {
+      "name": "receipt_before_occurrence",
+      "status": "passed",
+      "expected": "Invalid facility/time rejected without applied state; expected code=INVALID_EVENT_TIME",
+      "elapsed_s": 0.009321900011855178
+    },
+    {
+      "name": "utc_offset_not_Z",
+      "status": "passed",
+      "expected": "A non-Z UTC offset is rejected by schema validation as CONTRACT_INVALID without state change.",
+      "elapsed_s": 0.0037985999952070415
+    },
+    {
+      "name": "outside_mission",
+      "status": "passed",
+      "expected": "Invalid facility/time rejected without applied state; expected code=EVENT_TIME_OUTSIDE_MISSION",
+      "elapsed_s": 0.004792799998540431
+    },
+    {
+      "name": "bad_observation_id",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=OBSERVATION_ID_MISMATCH",
+      "elapsed_s": 0.04690159999881871
+    },
+    {
+      "name": "bad_scene_id",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=SCENE_BINDING_MISMATCH",
+      "elapsed_s": 0.06777409999631345
+    },
+    {
+      "name": "bad_evidence_facility",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=FACILITY_ID_MISMATCH",
+      "elapsed_s": 0.053082200000062585
+    },
+    {
+      "name": "time_outside_schedule",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=FUTURE_OBSERVATION",
+      "elapsed_s": 0.3701731000037398
+    },
+    {
+      "name": "evidence_after_event",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=FUTURE_OBSERVATION",
+      "elapsed_s": 0.056583199999295175
+    },
+    {
+      "name": "cloudy_evidence",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=CLOUD_LIMIT",
+      "elapsed_s": 0.05883449999964796
+    },
+    {
+      "name": "low_valid_pixel_quality",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=POOR_QUALITY",
+      "elapsed_s": 0.05458349999389611
+    },
+    {
+      "name": "analysis_invalid",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=POOR_QUALITY",
+      "elapsed_s": 0.048317900000256486
+    },
+    {
+      "name": "quality_failed",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=POOR_QUALITY",
+      "elapsed_s": 0.0625819999986561
+    },
+    {
+      "name": "quality_missing",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=QUALITY_MISSING",
+      "elapsed_s": 0.05277689998911228
+    },
+    {
+      "name": "unknown_assessment",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=ASSESSMENT_UNKNOWN",
+      "elapsed_s": 0.05761019999044947
+    },
+    {
+      "name": "assessment_conflicts_source",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=ASSESSMENT_SOURCE_MISMATCH",
+      "elapsed_s": 0.048078899999381974
+    },
+    {
+      "name": "source_hash_mismatch",
+      "status": "passed",
+      "expected": "Invalid evidence remains pending and contributes no valid negative; expected code=REFERENCE_HASH_MISMATCH",
+      "elapsed_s": 0.04499829999986105
+    },
+    {
+      "name": "run_lineage_observation_schedule",
+      "status": "passed",
+      "expected": "Every evidence role must retain the operations run lineage.",
+      "elapsed_s": 0.037057900000945665
+    },
+    {
+      "name": "mission_lineage_observation_schedule",
+      "status": "passed",
+      "expected": "Every evidence role must retain mission identity.",
+      "elapsed_s": 0.03541739999491256
+    },
+    {
+      "name": "run_lineage_grid_metadata",
+      "status": "passed",
+      "expected": "Every evidence role must retain the operations run lineage.",
+      "elapsed_s": 0.03333659999771044
+    },
+    {
+      "name": "mission_lineage_grid_metadata",
+      "status": "passed",
+      "expected": "Every evidence role must retain mission identity.",
+      "elapsed_s": 0.03949189999548253
+    },
+    {
+      "name": "run_lineage_detection_summary",
+      "status": "passed",
+      "expected": "Every evidence role must retain the operations run lineage.",
+      "elapsed_s": 0.04471360000025015
+    },
+    {
+      "name": "mission_lineage_detection_summary",
+      "status": "passed",
+      "expected": "Every evidence role must retain mission identity.",
+      "elapsed_s": 0.04589470000064466
+    },
+    {
+      "name": "run_lineage_source_result",
+      "status": "passed",
+      "expected": "Every evidence role must retain the operations run lineage.",
+      "elapsed_s": 0.049316500007989816
+    },
+    {
+      "name": "mission_lineage_source_result",
+      "status": "passed",
+      "expected": "Every evidence role must retain mission identity.",
+      "elapsed_s": 0.04481980000855401
+    },
+    {
+      "name": "missing_evidence",
+      "status": "passed",
+      "expected": "Missing evidence stays awaiting reobservation.",
+      "elapsed_s": 0.01946229999884963
+    },
+    {
+      "name": "positive_without_prior_negative",
+      "status": "passed",
+      "expected": "A first post-repair positive cannot distinguish residual leak from recurrence.",
+      "elapsed_s": 0.04508399999758694
+    },
+    {
+      "name": "insufficient_delay",
+      "status": "passed",
+      "expected": "A positive lacking the predeclared delay or distinct negative count stays confirmation_needed.",
+      "elapsed_s": 0.05134130000078585
+    },
+    {
+      "name": "insufficient_negative_count",
+      "status": "passed",
+      "expected": "A positive lacking the predeclared delay or distinct negative count stays confirmation_needed.",
+      "elapsed_s": 0.05345179999130778
+    },
+    {
+      "name": "same_observation_new_event_id",
+      "status": "passed",
+      "expected": "Redelivery under another event ID cannot inflate distinct prior negative observations.",
+      "elapsed_s": 0.06114720000186935
+    },
+    {
+      "name": "replay_valid_prior_history",
+      "status": "passed",
+      "expected": "Unchanged valid history replays and supplies recurrence evidence.",
+      "elapsed_s": 0.07774020000942983
+    },
+    {
+      "name": "replay_policy_changed",
+      "status": "passed",
+      "expected": "A recurrence policy cannot be changed on historical replay.",
+      "elapsed_s": 0.037750299990875646
+    },
+    {
+      "name": "replay_event_tampered",
+      "status": "passed",
+      "expected": "Historical event content tampering breaks hash-chain replay.",
+      "elapsed_s": 0.033793300011893734
+    },
+    {
+      "name": "older_observation_later_event_regresses_state",
+      "status": "passed",
+      "expected": "Delayed analysis of older observation must not replace the most recent positive state or regress last_observed_at.",
+      "elapsed_s": 0.04931849999411497
+    },
+    {
+      "name": "explicitly_failed_source_result_is_not_evidence",
+      "status": "passed",
+      "expected": "An explicitly failed/not_implemented source result must not establish a valid negative, even in protocol fixtures.",
+      "elapsed_s": 0.06495289999293163
+    },
+    {
+      "name": "policy_must_precede_repair_reception",
+      "status": "passed",
+      "expected": "Late-declared recurrence policy cannot authorize earlier repair reception.",
+      "elapsed_s": 0.0021638000034727156
+    },
+    {
+      "name": "observation_before_repair_cannot_followup",
+      "status": "passed",
+      "expected": "Evidence observed130 before repair reception320 cannot establish post-repair non-detection.",
+      "elapsed_s": 0.030210500000976026
+    },
+    {
+      "name": "observation_time_must_fit_schedule_interval",
+      "status": "passed",
+      "expected": "Observation timestamp500 outside the bound600-660 schedule interval is pending.",
+      "elapsed_s": 0.0451597000064794
+    },
+    {
+      "name": "repair_status_failed_does_not_trigger_followup",
+      "status": "passed",
+      "expected": "Only a report declaring completed can trigger completed-repair followup.",
+      "elapsed_s": 0.0028909999964525923
+    },
+    {
+      "name": "repair_status_partial_does_not_trigger_followup",
+      "status": "passed",
+      "expected": "Only a report declaring completed can trigger completed-repair followup.",
+      "elapsed_s": 0.001865199999883771
+    },
+    {
+      "name": "repair_status_unknown_does_not_trigger_followup",
+      "status": "passed",
+      "expected": "Only a report declaring completed can trigger completed-repair followup.",
+      "elapsed_s": 0.0031605000112904236
+    },
+    {
+      "name": "recurrence_policy_precedes_observation",
+      "status": "passed",
+      "expected": "Policy declared640 cannot retrospectively authorize observation630, even if receipt680 is later.",
+      "elapsed_s": 0.016811699999379925
+    },
+    {
+      "name": "failed_model_result_actual_branch_rejected",
+      "status": "passed",
+      "expected": "The actual-event validation branch must reject a self-declared model result explicitly marked failed/unimplemented/nonpassing.",
+      "elapsed_s": 0.07703429998946376
+    },
+    {
+      "name": "cli_older_observation_state_regression",
+      "status": "passed",
+      "expected": "CLI must retain latest positive when older scene analysis arrives in a later event.",
+      "elapsed_s": 0.8679249999986496
+    },
+    {
+      "name": "cli_failed_model_result_acceptance",
+      "status": "passed",
+      "expected": "CLI must not establish a valid post-repair negative from an explicitly failed model result packet.",
+      "elapsed_s": 0.9964771999948425
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+        "--input",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\request.json",
+        "--output",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.8520021000003908,
+      "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\stdout.log",
+      "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\stderr.log"
+    },
+    {
+      "command": [
+        "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+        "--input",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\request.json",
+        "--output",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\seven_stage_negative_is_limited"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.8070359999983339,
+      "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\stdout.log",
+      "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\stderr.log"
+    },
+    {
+      "command": [
+        "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+        "--input",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\request.json",
+        "--output",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\recurrence_requires_history_and_delay"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.3779221000004327,
+      "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\stdout.log",
+      "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\stderr.log"
+    },
+    {
+      "command": [
+        "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+        "--input",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\no_future_window\\request.json",
+        "--output",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\no_future_window"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.1837807999982033,
+      "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\no_future_window\\stdout.log",
+      "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\no_future_window\\stderr.log"
+    },
+    {
+      "command": [
+        "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+        "--input",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\request.json",
+        "--output",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\cli_older_observation_state_regression"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.847993100003805,
+      "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\stdout.log",
+      "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\stderr.log"
+    },
+    {
+      "command": [
+        "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+        "--input",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\request.json",
+        "--output",
+        "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\cli_failed_model_result_acceptance"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.9783954000013182,
+      "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\stdout.log",
+      "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\stderr.log"
+    }
+  ],
+  "limitations": [
+    "All evidence, observation outcomes, communications and field repair messages are synthetic controlled cases.",
+    "Successful local scheduling verifies protocol translation and candidate scheduling only; fresh external ADCS/power, RF and physical execution remain unverified.",
+    "No methane/ADCS/power/orbit simulation or parallel solver job was run."
+  ],
+  "original_findings": [
+    {
+      "id": "OPS-01",
+      "severity": "high",
+      "title": "Later analysis event can regress latest observation and outcome state",
+      "case": "older_observation_later_event_regresses_state",
+      "source": "operations_demo/core.py",
+      "lines": [
+        216,
+        217,
+        290,
+        291,
+        295,
+        298
+      ],
+      "reproduction": "Apply repair then positive observed1030/event1070, followed by negative observed630 but event1090/received1095. The latter passes event watermark and overwrites status and latest observation with older evidence.",
+      "impact": "A more recent positive needing confirmation is hidden by an older delayed non-detection; historical planning state also regresses.",
+      "expected": "Retain observation chronology separately from event occurrence chronology and preserve newest observation outcome while recording older evidence.",
+      "cli_case": "cli_older_observation_state_regression"
+    },
+    {
+      "id": "OPS-02",
+      "severity": "medium",
+      "title": "Explicitly failed source result is accepted as valid observation evidence",
+      "case": "explicitly_failed_source_result_is_not_evidence",
+      "source": "operations_demo/core.py",
+      "lines": [
+        132,
+        133,
+        135,
+        136,
+        137,
+        168,
+        169
+      ],
+      "reproduction": "Keep bound detection/grid/schedule artifacts but set synthetic source_result status=failed, implementation_status=not_implemented, validation.interface=failed/science=failed; recompute the evidence source hash.",
+      "impact": "Failed producer output is counted as a valid post-repair negative and can supply a recurrence history basis.",
+      "expected": "Validate producer result envelope and explicitly reject failed/unimplemented/nonpassing producer results; if abbreviated fixtures are allowed, define a distinct validated fixture envelope.",
+      "additional_case": "failed_model_result_actual_branch_rejected",
+      "actual_branch_reproduction": "Controlled adversarial packet labels metadata observed and source mode model/inputs derived, with event.simulated=false, while source status/implementation/validation are explicitly failed. Accepted valid=True. The packet is synthetic; no actual numerical integration executed.",
+      "cli_case": "cli_failed_model_result_acceptance"
+    }
+  ],
+  "unique_defect_count": 0,
+  "artifacts": {
+    "timeline_csv": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\event_timeline.csv",
+    "timeline_html": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\event_timeline.html",
+    "case_results": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases",
+    "cli_outputs": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs"
+  }
+}

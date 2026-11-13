@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "synthetic-conservative-rounding",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "synthetic-maneuver_boundary",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 1200,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "same-facility",
+        "name": "Synthetic facility same-facility",
+        "latitude_deg": 36.0,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 60,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "data": "All geometry, capability, energy and risk rows are synthetic, not physical predictions.",
+      "acquisition": "Initial acquisition is unassessed; future suffix assumes acquisition is handled externally.",
+      "energy": "Budget snapshots represent baseline-only usable bus Wh; sampled minimum is used without recharge credit."
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "beam_width": 128,
+    "requested_duration_s": 0.2,
+    "observation_mode": "inspection",
+    "observation_extra_power_w": 20,
+    "max_cloud_fraction": 0.5,
+    "replan_time_s": 0,
+    "age_scale_s": 86400,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "facility_priorities": {
+      "same-facility": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      }
+    },
+    "configuration_status": "Synthetic durations, bus additional power and priorities; not validated hardware or risk data."
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "ddf3a0f9ad89fca937252407c8b6a26ad3a64a66a6fcf7fbf506af6f38ddf7bc",
+      "mission_sha256": "c4ec14e25998b0b01e0054b5d4b2d0cca7ccbb618421844228b8489d4a3d7708",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-conservative-rounding"
+    },
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "sha256": "da1d83c8c71026f81f7724e7bc0074035426ddecc99dc1b6d8bba84e6421be10",
+      "mission_sha256": "c4ec14e25998b0b01e0054b5d4b2d0cca7ccbb618421844228b8489d4a3d7708",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-conservative-rounding"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "source_kind": "synthetic",
+      "sha256": "4b07f81bef160229abbcd564e5559189f6146cb327c4ad1ed90e7d62dd5ecf11",
+      "mission_sha256": "c4ec14e25998b0b01e0054b5d4b2d0cca7ccbb618421844228b8489d4a3d7708",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-conservative-rounding"
+    },
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "source_kind": "synthetic",
+      "sha256": "7c85dd48bd820e5a9a4d6e4cdfb84c298094f9d9104bf0dc338c2a37cab2ab52",
+      "mission_sha256": "c4ec14e25998b0b01e0054b5d4b2d0cca7ccbb618421844228b8489d4a3d7708",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-conservative-rounding"
+    }
+  }
+}

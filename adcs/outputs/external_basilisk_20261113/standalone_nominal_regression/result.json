@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "adcs-physical-nominal-v3",
+  "module": "adcs",
+  "operation": "analyze",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T06:06:23Z",
+  "mission_sha256": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "ephemeris",
+      "artifact_type": "ephemeris",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+      "sha256": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "observation_windows",
+      "artifact_type": "observation_windows",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_nominal.csv",
+      "sha256": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+      "source_kind": "synthetic"
+    }
+  ],
+  "artifacts": {
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "sha256": "11797445ce68e535f46cb3226bd46e4cda5126a59e49024bfefef216a68569d9",
+      "source_kind": "derived"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "sha256": "c08f4e24fd374b6fcf9643eeea723d0bd5f21084e72482c74e8508633253e546",
+      "source_kind": "derived"
+    }
+  },
+  "parameters": {
+    "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+    "earth_rotation_model": "iau2006_2000a",
+    "frame_interpolation_step_s": 60.0,
+    "inertia_diagonal_kg_m2": [
+      2.0,
+      2.5,
+      3.0
+    ],
+    "wheel_axes_body": [
+      [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      [
+        0.5773502691896258,
+        -0.5773502691896258,
+        -0.5773502691896258
+      ],
+      [
+        -0.5773502691896258,
+        0.5773502691896258,
+        -0.5773502691896258
+      ],
+      [
+        -0.5773502691896258,
+        -0.5773502691896258,
+        0.5773502691896258
+      ]
+    ],
+    "wheel_inertia_kg_m2": 0.0001,
+    "wheel_torque_limit_nm": 0.05,
+    "wheel_momentum_limit_nms": 0.4,
+    "wheel_speed_limit_rad_s": 6000,
+    "initial_quaternion_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "initial_body_rate_rad_s": [
+      0,
+      0,
+      0
+    ],
+    "initial_wheel_momentum_nms": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kp_nm_rad": [
+      0.5,
+      0.625,
+      0.75
+    ],
+    "kd_nms_rad": [
+      2.0,
+      2.5,
+      3.0
+    ],
+    "controller_mode": "full_ff",
+    "integration_step_s": 0.1,
+    "motor_efficiency": 0.8,
+    "torque_loss_w_per_nm2": 50.0,
+    "speed_loss_w_per_rad_s2": 1e-07,
+    "pointing_tolerance_rad": 0.001,
+    "rate_tolerance_rad_s": 0.0005,
+    "settling_hold_s": 2.0,
+    "transition_max_s": 60.0,
+    "transition_sample_step_s": 20.0,
+    "cost_safety_factor": 1.15,
+    "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only"
+  },
+  "parameters_sha256": "e7cae4dd0963cf8ebeaf79754db9346189eeac1643408eb8ca5d72d5eae44c58",
+  "summary": "Model executed; scientific validity requires separate evidence."
+}

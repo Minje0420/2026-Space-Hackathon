@@ -1,0 +1,29 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "cloud_exclusion",
+  "run_id": "synthetic-small_exact",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "a02537db7cc71f543427a1b1629cbc04812728c3bc51e7c1d58e685bfeadbeb8"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "OPTIMAL"
+  },
+  "lineage": {
+    "source_kind": "synthetic",
+    "description": "High-reward window excluded by the same available cloud information for every method."
+  }
+}

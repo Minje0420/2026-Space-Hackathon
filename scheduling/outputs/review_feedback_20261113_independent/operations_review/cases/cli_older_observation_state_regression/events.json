@@ -1,0 +1,98 @@
+[
+  {
+    "event_id": "stage1-request",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:00:20Z",
+    "received_at_utc": "2026-11-12T00:00:21Z",
+    "kind": "observation_requested",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true
+  },
+  {
+    "event_id": "stage2-analysis",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:02:50Z",
+    "received_at_utc": "2026-11-12T00:02:51Z",
+    "kind": "satellite_analysis_completed",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true,
+    "evidence": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\methane_observation_evidence.json",
+      "sha256": "df8b69f9fa0c8cd58eae4483459c7737688725078a76da622fafd975d26c7dd8"
+    }
+  },
+  {
+    "event_id": "stage3-ground",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:03:00Z",
+    "received_at_utc": "2026-11-12T00:03:01Z",
+    "kind": "ground_message_received",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true
+  },
+  {
+    "event_id": "stage4-field",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:03:20Z",
+    "received_at_utc": "2026-11-12T00:03:21Z",
+    "kind": "field_action_reported",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true
+  },
+  {
+    "event_id": "stage5-repair",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:04:10Z",
+    "received_at_utc": "2026-11-12T00:04:11Z",
+    "kind": "repair_reported",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true,
+    "repair_report": {
+      "report_id": "synthetic-repair-report-1",
+      "status": "completed",
+      "source_type": "mock_field_message",
+      "description": "Synthetic completed-repair report; effectiveness remains unverified."
+    }
+  },
+  {
+    "event_id": "stage6-uplink",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:05:00Z",
+    "received_at_utc": "2026-11-12T00:05:20Z",
+    "kind": "repair_result_received",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true,
+    "repair_report": {
+      "report_id": "synthetic-repair-report-1",
+      "status": "completed",
+      "source_type": "mock_field_message",
+      "description": "Synthetic completed-repair report; effectiveness remains unverified."
+    }
+  },
+  {
+    "event_id": "stage8-recurrence-candidate",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:17:50Z",
+    "received_at_utc": "2026-11-12T00:18:00Z",
+    "kind": "methane_observation_received",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true,
+    "evidence": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_positive\\methane_observation_evidence.json",
+      "sha256": "30ad960f8f7c8900e8fbd0c1b66b707f97dc23a2f93e9bfc56212c422378bde2"
+    }
+  },
+  {
+    "event_id": "audit-older-scene-later-analysis-cli",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:18:10Z",
+    "received_at_utc": "2026-11-12T00:18:15Z",
+    "kind": "methane_observation_received",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true,
+    "evidence": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_negative\\methane_observation_evidence.json",
+      "sha256": "43df302106ba88770ddc416116cfde2251a7aa4d61131cdb1d218a323164e5a2"
+    }
+  }
+]

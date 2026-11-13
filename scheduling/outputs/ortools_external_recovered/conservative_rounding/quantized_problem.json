@@ -1,0 +1,60 @@
+{
+  "problem_version": "1.0",
+  "time_step_s": "0.1",
+  "energy_step_wh": "0.0001",
+  "reward_scale": 1000000,
+  "now": 0,
+  "candidates": [
+    {
+      "window_id": "edge-a",
+      "satellite_id": "sat-A",
+      "facility_id": "same-facility",
+      "earliest": 100,
+      "latest_end": 102,
+      "duration": 2,
+      "tracking": 2,
+      "observation_energy": 12,
+      "reward": 1000000,
+      "original_reward": "1",
+      "mode": "inspection"
+    }
+  ],
+  "costs": [
+    {
+      "satellite_id": "sat-A",
+      "from_window_id": "edge-a",
+      "to_window_id": "edge-b",
+      "duration": 3,
+      "energy": 1
+    }
+  ],
+  "capacity": {
+    "sat-A": 100000
+  },
+  "decisions": [
+    {
+      "window_id": "edge-a",
+      "decision": "eligible",
+      "reason": "eligible_quantized_candidate"
+    },
+    {
+      "window_id": "edge-b",
+      "decision": "excluded",
+      "reason": "quantized_window_or_budget_coverage"
+    }
+  ],
+  "mandatory_window_ids": [],
+  "duplicate_policy": "At most once per window; distinct accesses to the same facility are allowed.",
+  "rounding": {
+    "start": "ceil",
+    "end": "floor",
+    "duration": "ceil",
+    "tracking": "floor",
+    "maneuver_and_settling": "ceil_combined",
+    "observation_energy": "ceil_power_times_quantized_duration",
+    "maneuver_energy": "ceil",
+    "capacity": "floor_min_snapshot_minus_reserve",
+    "reward": "floor_original_reward_times_scale"
+  },
+  "scope": "Conservative sampled-budget integer problem, separate from original Decimal exact-duration problem; initial acquisition and continuous attitude/power remain unassessed."
+}

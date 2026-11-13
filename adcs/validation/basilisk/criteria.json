@@ -1,0 +1,11 @@
+{
+  "criteria_schema_version": "1.0",
+  "fixed_before_external_execution": true,
+  "comparison_policy": "Same effective inertia, initial absolute wheel momentum, causal sampled control and reference. Native midpoint simulation reported separately.",
+  "mapping": {"rotation_vector_error_rad": 1e-12, "quaternion_double_cover_rad": 1e-12, "wheel_state_roundtrip_nms": 1e-12, "rpm_roundtrip_rad_s": 1e-12},
+  "conservation": {"angular_momentum_inertial_drift_nms": 1e-8},
+  "matched_causal": {"attitude_difference_rad": 0.0001, "body_rate_difference_rad_s": 0.00001, "wheel_momentum_difference_nms": 0.00001, "wheel_torque_difference_nm": 0.0001, "relative_wheel_speed_difference_rad_s": 0.1, "settling_difference_s": 0.2},
+  "rationale": "Mapping is algebraic double-precision roundtrip. Conservation threshold is much smaller than 0.05Nms example momentum. Matched 0.01s RK4 compared at 0.1s control samples: 1e-4rad is one tenth of existing 0.001rad pointing tolerance; 1e-5rad/s is one fiftieth of 0.0005rad/s rate-settling tolerance; 1e-5Nms is 1e-4 of 0.1Nms scale; 1e-4Nm is 0.2percent of 0.05Nm torque. Speed threshold=1e-5Nms/1e-4kgm2. Settling threshold allows two 0.1s bins. Criteria are fixed before external numerical results, not relaxed after failures.",
+  "mission": "Read original mission/parameters including 0.8deg/s, safety factor, pointing/settling tolerances and wheel limits unchanged.",
+  "scope": "Numerical/model equivalence and specified observation qualification, not hardware, noise, jitter or continuous mission certification. Preserve expected-ineligible cases and failed comparisons."
+}

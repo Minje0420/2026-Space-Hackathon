@@ -58,3 +58,12 @@ python -m venv .venv
 ```powershell
 .venv/Scripts/python.exe tools/audit_outputs.py --study outputs/studies_20261112_final --source-snapshot docs/history/initial_source_snapshot_v1.1.0.zip --output outputs/new_historical_audit
 ```
+
+## GMAT 실제 외부 검증
+
+기존 모델·계약을 유지하는 별도 `validate_external.py`를 추가했다. 공식 GMAT R2026a에서 2체→고정 CIP J2→500 km→650 km v4의 실제 1일 대조를 실행했고 네 사례가 모두 통과했다. native GMAT 지구축을 그대로 쓴 실패 사례와 반복 전파 시계 문제도 보존했다. [실제 수치·설치·범위](docs/EXTERNAL_VALIDATION.md), [레퍼런스 대응](docs/EXTERNAL_REFERENCES.md), [통합 인계](docs/INTEGRATION_HANDOFF.md)를 참조한다. 독립 관측 기하·실제 촬영/메탄 검출 검증과 구분한다.
+
+```powershell
+.venv/Scripts/python.exe tools/run_external_suite.py --output outputs/gmat_suite_NEW
+.venv/Scripts/python.exe validate_external.py --input examples/external_validation/04_changed_650km_v4.json --output outputs/gmat_650_NEW
+```

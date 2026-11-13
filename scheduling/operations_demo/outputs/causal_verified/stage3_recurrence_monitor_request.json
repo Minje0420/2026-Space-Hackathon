@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "operations-synthetic-v1",
+  "case_id": "synthetic-seven-stage",
+  "as_of_utc": "2026-11-12T00:18:00Z",
+  "scheduling_request": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage2_followup_negative\\planning\\request.json",
+    "sha256": "bf4e9f982c8f54e401f5c09ff2150083013f33bf31f1124220e3c24632a14ab4"
+  },
+  "baseline_schedule": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage2_followup_negative\\planning\\result\\observation_schedule.csv",
+    "sha256": "ff66d884c02ccea5a2b789e0616950a46b9bd9b8f02d1adac638694a4a5b0ad4"
+  },
+  "baseline_result": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage2_followup_negative\\planning\\result\\result.json",
+    "sha256": "250551e4d8ad38086b14c1cc100f2f059641fcd88e6684b617cbd9627e17754b"
+  },
+  "events": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage3_recurrence_monitor_events.json",
+    "sha256": "7bd07b6fb1c0e1270f01f6553d08b6facfa451125af44710c4f515044b204366"
+  },
+  "recurrence_policy": {
+    "declared_at_utc": "2026-11-12T00:00:00Z",
+    "minimum_delay_s": 300,
+    "minimum_valid_negative_observations": 1,
+    "delay_reference": "latest_valid_negative"
+  },
+  "quality_policy": {
+    "maximum_cloud_fraction": 0.5,
+    "minimum_valid_pixel_fraction": 0.8
+  },
+  "priority_policy": {
+    "base_priority": 2,
+    "risk_score": 0,
+    "repair_confirmation": true,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "basis": "Synthetic policy assumes priority boost after received completed-repair report; no measured facility risk.",
+    "simulated": true
+  },
+  "history": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage2_followup_negative\\event_history.json",
+    "sha256": "c72a41993fedb79f063a4f3f668b76befd6341880bda23ce3a8bed68579aa435"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "stage7-followup",
+  "facility_id": "operations-synthetic-facility",
+  "occurred_at_utc": "2026-11-12T00:11:10Z",
+  "received_at_utc": "2026-11-12T00:11:20Z",
+  "kind": "methane_observation_received",
+  "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+  "simulated": false,
+  "evidence": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\failed_model_result_actual_branch_rejected\\methane_observation_evidence.json",
+    "sha256": "1248e9ac914ed9be646538fdbfee6c57daf91d8af9a81ece6921506ea23923e6"
+  }
+}

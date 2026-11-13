@@ -1,0 +1,143 @@
+{
+  "validation_schema_version": "1.0",
+  "run_id": "external-wrapper-synthetic-demo-v1",
+  "parameters_path": "../../config/detection_physical_area.json",
+  "baseline_threshold_ppm_m": 100,
+  "cases": [
+    {
+      "case_id": "demo_positive",
+      "kind": "contract_grid",
+      "scope": "synthetic_pipeline_demo",
+      "split": "diagnostic",
+      "request_path": "positive/request.json",
+      "facility_id": "synthetic-evidence-demo-01",
+      "observation_id": "synthetic-observation-positive",
+      "scene_id": "synthetic-scene-positive",
+      "observed_at_utc": "2026-11-12T00:00:00Z",
+      "timestamp_source": "explicit",
+      "quality": {
+        "source_scope": "synthetic_pipeline_demo",
+        "coordinate_registration": {
+          "status": "passed",
+          "evidence_ref": "validation_request"
+        },
+        "valid_pixels": {
+          "status": "passed",
+          "minimum_fraction": 0.9
+        },
+        "cloud_or_quality": {
+          "status": "passed",
+          "evidence_ref": "validation_request"
+        },
+        "noise_background": {
+          "status": "passed",
+          "evidence_ref": "validation_request"
+        },
+        "comparison_geometry": {
+          "crs": "EPSG:32652",
+          "bounds": [
+            320000,
+            3998800,
+            321200,
+            4000000
+          ],
+          "registration_id": "synthetic-fixed-20x20-footprint"
+        }
+      },
+      "criteria": {
+        "scope": "conversion/CLI/evidence-gate regression; no external-performance claim"
+      }
+    },
+    {
+      "case_id": "demo_negative",
+      "kind": "contract_grid",
+      "scope": "synthetic_pipeline_demo",
+      "split": "diagnostic",
+      "request_path": "negative/request.json",
+      "facility_id": "synthetic-evidence-demo-01",
+      "observation_id": "synthetic-observation-negative",
+      "scene_id": "synthetic-scene-negative",
+      "observed_at_utc": "2026-11-12T01:00:00Z",
+      "timestamp_source": "explicit",
+      "quality": {
+        "source_scope": "synthetic_pipeline_demo",
+        "coordinate_registration": {
+          "status": "passed",
+          "evidence_ref": "validation_request"
+        },
+        "valid_pixels": {
+          "status": "passed",
+          "minimum_fraction": 0.9
+        },
+        "cloud_or_quality": {
+          "status": "passed",
+          "evidence_ref": "validation_request"
+        },
+        "noise_background": {
+          "status": "passed",
+          "evidence_ref": "validation_request"
+        },
+        "comparison_geometry": {
+          "crs": "EPSG:32652",
+          "bounds": [
+            320000,
+            3998800,
+            321200,
+            4000000
+          ],
+          "registration_id": "synthetic-fixed-20x20-footprint"
+        }
+      },
+      "criteria": {
+        "scope": "conversion/CLI/evidence-gate regression; no external-performance claim"
+      }
+    },
+    {
+      "case_id": "demo_cloud_unknown",
+      "kind": "contract_grid",
+      "scope": "synthetic_pipeline_demo",
+      "split": "diagnostic",
+      "request_path": "cloud_unknown/request.json",
+      "facility_id": "synthetic-evidence-demo-01",
+      "observation_id": "synthetic-observation-cloud_unknown",
+      "scene_id": "synthetic-scene-cloud_unknown",
+      "observed_at_utc": "2026-11-12T02:00:00Z",
+      "timestamp_source": "explicit",
+      "quality": {
+        "source_scope": "synthetic_pipeline_demo",
+        "coordinate_registration": {
+          "status": "passed",
+          "evidence_ref": "validation_request"
+        },
+        "valid_pixels": {
+          "status": "passed",
+          "minimum_fraction": 0.9
+        },
+        "cloud_or_quality": {
+          "status": "failed",
+          "evidence_ref": "validation_request"
+        },
+        "noise_background": {
+          "status": "passed",
+          "evidence_ref": "validation_request"
+        },
+        "comparison_geometry": {
+          "crs": "EPSG:32652",
+          "bounds": [
+            320000,
+            3998800,
+            321200,
+            4000000
+          ],
+          "registration_id": "synthetic-fixed-20x20-footprint"
+        }
+      },
+      "criteria": {
+        "scope": "conversion/CLI/evidence-gate regression; no external-performance claim"
+      }
+    }
+  ],
+  "criteria": {
+    "scope": "pipeline regression only"
+  }
+}

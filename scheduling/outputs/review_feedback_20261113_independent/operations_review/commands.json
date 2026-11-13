@@ -1,0 +1,104 @@
+[
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.8520021000003908,
+    "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\stdout.log",
+    "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\stderr.log"
+  },
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\seven_stage_negative_is_limited"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.8070359999983339,
+    "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\stdout.log",
+    "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\stderr.log"
+  },
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\recurrence_requires_history_and_delay"
+    ],
+    "returncode": 0,
+    "elapsed_s": 1.3779221000004327,
+    "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\stdout.log",
+    "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\recurrence_requires_history_and_delay\\stderr.log"
+  },
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\no_future_window\\request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\no_future_window"
+    ],
+    "returncode": 0,
+    "elapsed_s": 1.1837807999982033,
+    "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\no_future_window\\stdout.log",
+    "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\no_future_window\\stderr.log"
+  },
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\cli_older_observation_state_regression"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.847993100003805,
+    "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\stdout.log",
+    "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\stderr.log"
+  },
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\cli_failed_model_result_acceptance"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.9783954000013182,
+    "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\stdout.log",
+    "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\stderr.log"
+  }
+]

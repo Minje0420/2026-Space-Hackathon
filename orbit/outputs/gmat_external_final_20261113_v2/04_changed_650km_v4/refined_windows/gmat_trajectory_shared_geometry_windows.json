@@ -1,0 +1,122 @@
+[
+  {
+    "window_id": "sat-C:handoff-syn-1:000009",
+    "satellite_id": "sat-C",
+    "facility_id": "handoff-syn-1",
+    "start_s": 6911.491303811514,
+    "end_s": 7023.929661893364,
+    "off_nadir_max_deg": 30.000000119439058,
+    "sun_elevation_min_deg": 65.29210267866301,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-C:handoff-syn-2:000011",
+    "satellite_id": "sat-C",
+    "facility_id": "handoff-syn-2",
+    "start_s": 6926.099756665023,
+    "end_s": 7040.923890648616,
+    "off_nadir_max_deg": 29.999999999587118,
+    "sun_elevation_min_deg": 65.85676398910047,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-B:handoff-syn-1:000005",
+    "satellite_id": "sat-B",
+    "facility_id": "handoff-syn-1",
+    "start_s": 6926.360346021972,
+    "end_s": 7035.722957448827,
+    "off_nadir_max_deg": 29.99999999879913,
+    "sun_elevation_min_deg": 65.33795904806826,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-B:handoff-syn-2:000007",
+    "satellite_id": "sat-B",
+    "facility_id": "handoff-syn-2",
+    "start_s": 6940.528809402929,
+    "end_s": 7053.072114723232,
+    "off_nadir_max_deg": 29.999999998290416,
+    "sun_elevation_min_deg": 65.900116137706,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-A:handoff-syn-1:000001",
+    "satellite_id": "sat-A",
+    "facility_id": "handoff-syn-1",
+    "start_s": 6941.5721971586045,
+    "end_s": 7047.280975305976,
+    "off_nadir_max_deg": 30.000000000000117,
+    "sun_elevation_min_deg": 65.3848431918391,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-A:handoff-syn-2:000003",
+    "satellite_id": "sat-A",
+    "facility_id": "handoff-syn-2",
+    "start_s": 6955.253212442082,
+    "end_s": 7065.0275403829755,
+    "off_nadir_max_deg": 29.999999958304738,
+    "sun_elevation_min_deg": 65.94432352648387,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-C:handoff-syn-1:000010",
+    "satellite_id": "sat-C",
+    "facility_id": "handoff-syn-1",
+    "start_s": 19292.07575364494,
+    "end_s": 19403.902756574826,
+    "off_nadir_max_deg": 29.999999984840958,
+    "sun_elevation_min_deg": 63.22483973095991,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-C:handoff-syn-2:000012",
+    "satellite_id": "sat-C",
+    "facility_id": "handoff-syn-2",
+    "start_s": 19300.15610443267,
+    "end_s": 19416.974974058612,
+    "off_nadir_max_deg": 29.99999999999404,
+    "sun_elevation_min_deg": 62.25393476004571,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-B:handoff-syn-1:000006",
+    "satellite_id": "sat-B",
+    "facility_id": "handoff-syn-1",
+    "start_s": 19304.173282221524,
+    "end_s": 19418.306610252046,
+    "off_nadir_max_deg": 29.99999999999288,
+    "sun_elevation_min_deg": 63.17932446388825,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-B:handoff-syn-2:000008",
+    "satellite_id": "sat-B",
+    "facility_id": "handoff-syn-2",
+    "start_s": 19313.03711347614,
+    "end_s": 19430.296245317026,
+    "off_nadir_max_deg": 29.99999999999966,
+    "sun_elevation_min_deg": 62.21203322514234,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-A:handoff-syn-1:000002",
+    "satellite_id": "sat-A",
+    "facility_id": "handoff-syn-1",
+    "start_s": 19316.52095894074,
+    "end_s": 19432.347187707972,
+    "off_nadir_max_deg": 30.000000113787415,
+    "sun_elevation_min_deg": 63.13493768461874,
+    "cloud_fraction": 0.0
+  },
+  {
+    "window_id": "sat-A:handoff-syn-2:000004",
+    "satellite_id": "sat-A",
+    "facility_id": "handoff-syn-2",
+    "start_s": 19326.19221529423,
+    "end_s": 19443.229777454388,
+    "off_nadir_max_deg": 29.999999999917296,
+    "sun_elevation_min_deg": 62.171335465081164,
+    "cloud_fraction": 0.0
+  }
+]

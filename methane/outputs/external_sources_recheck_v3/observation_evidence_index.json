@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "observations": [
+    {
+      "case_id": "palm_acquisition",
+      "facility_id": "unlinked-validation-target",
+      "path": "palm_acquisition/methane_observation_evidence.json",
+      "sha256": "a0678ce8f33cddaac4f530529c18c1de4666fbbb12e5f0116a65adb6f54f4358",
+      "source": "per-observation evidence v1.0; role=artifact"
+    },
+    {
+      "case_id": "emit_acquisition",
+      "facility_id": "unlinked-validation-target",
+      "path": "emit_acquisition/methane_observation_evidence.json",
+      "sha256": "f6dad01d74b19a58f109feaf529d6863d05b3d8b48ddcafd3890cb48d96d483e",
+      "source": "per-observation evidence v1.0; role=artifact"
+    }
+  ]
+}

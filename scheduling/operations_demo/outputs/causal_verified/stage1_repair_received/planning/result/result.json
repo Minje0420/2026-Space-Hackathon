@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "operations-synthetic-v1",
+  "module": "scheduling",
+  "operation": "plan",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T06:14:22Z",
+  "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "observation_windows",
+      "artifact_type": "observation_windows",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received\\planning\\00_observation_windows.csv",
+      "sha256": "414a3faa67c68c47786c35c021ceb65cd8372fb3711de072e14812b0a45e0563",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "tracking_capability",
+      "artifact_type": "tracking_capability",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received\\planning\\01_tracking_capability.csv",
+      "sha256": "58722d7dadb97448022c8220681846619d954d0eade4283c751d60e4f4244e8e",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "maneuver_estimates",
+      "artifact_type": "maneuver_estimates",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received\\planning\\02_maneuver_estimates.csv",
+      "sha256": "2c15fea0190ef0d8daa7645ec65ff2786b6f872d9d4e2bf4b6cc60252bffa581",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "energy_budget",
+      "artifact_type": "energy_budget",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received\\planning\\03_energy_budget.csv",
+      "sha256": "2c556085efc171c17b418b909330d308aafc47a2ab62fd9a311115763bed64d8",
+      "source_kind": "synthetic"
+    }
+  ],
+  "artifacts": {
+    "observation_schedule": {
+      "path": "observation_schedule.csv",
+      "artifact_type": "observation_schedule",
+      "sha256": "0f96af685b80c2788b8b147f3d52d5b33049d8b485536d4c18ce326809ce0799",
+      "source_kind": "derived"
+    },
+    "scheduling_decisions": {
+      "path": "scheduling_decisions.json",
+      "artifact_type": "scheduling_decisions",
+      "sha256": "65757c71d5b98307cb394478c5b5d7c06d17c63fdd67d1cc1677f87e144e2a0f",
+      "source_kind": "derived"
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "requested_duration_s": 60,
+    "observation_mode": "inspection",
+    "observation_extra_power_w": 60,
+    "facility_priorities": {
+      "operations-synthetic-facility": {
+        "base_priority": 2,
+        "risk_score": 0,
+        "last_observed_s": 130.0,
+        "repair_confirmation": true
+      }
+    },
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "configuration_status": "Synthetic presentation assumptions; not flight hardware.",
+    "replan_time_s": 320.0,
+    "operations_adapter_assumptions": {
+      "priority_basis": "Synthetic policy assumes priority boost after received completed-repair report; no measured facility risk.",
+      "simulated": true,
+      "source_request_sha256": "9c44ff9320d89ef4255ac9b0079d38421137cfcf49204406f333471d229115cb",
+      "preserved_source_run_id": "operations-synthetic-v1",
+      "handoff": "Copied historical resource inputs are not refreshed measurements; future candidate suffix only, no in-progress prefix, actual SOC or continuous wheel-state handoff."
+    }
+  },
+  "parameters_sha256": "1c55eafaa734c6ec2c19829afd3148aa7ce38dbff40b9feac7ce7e683b188b8a",
+  "summary": "Model executed; scientific validity requires separate evidence."
+}

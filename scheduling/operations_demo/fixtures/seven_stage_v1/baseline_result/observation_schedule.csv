@@ -1,0 +1,5 @@
+observation_id,satellite_id,facility_id,window_id,start_s,end_s,mode,priority_score
+observation-ops-initial,sat-A,operations-synthetic-facility,ops-initial,100.0,160.0,inspection,1.0
+observation-ops-negative,sat-A,operations-synthetic-facility,ops-negative,600.0,660.0,inspection,1.0
+observation-ops-positive,sat-A,operations-synthetic-facility,ops-positive,1000.0,1060.0,inspection,1.0
+observation-ops-monitor,sat-A,operations-synthetic-facility,ops-monitor,1300.0,1360.0,inspection,1.0

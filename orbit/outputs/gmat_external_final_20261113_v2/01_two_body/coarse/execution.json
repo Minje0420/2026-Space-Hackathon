@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\GmatConsole.exe",
+    "--startup_file",
+    "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\gmat_startup_file.txt",
+    "--logfile",
+    "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\01_two_body\\coarse\\gmat.log",
+    "--run",
+    "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\01_two_body\\coarse\\propagate.script"
+  ],
+  "cwd": "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin",
+  "executable_sha256": "36c880ad6c3f5e69b2e7e90c9d9cec4086eced9c1073fc5b289966d54db15f5f",
+  "startup_sha256": "12481417fc0b6513fefa4e959d1a19422107bbeecdc46b24219074162c6cdd6a",
+  "exit_code": 0,
+  "timeout_s": 300,
+  "elapsed_s": 2.078461099998094
+}

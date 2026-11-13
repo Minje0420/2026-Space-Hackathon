@@ -55,3 +55,14 @@ python scripts/validate_generalization.py --output outputs/generalization_NEW
 ## Notion 구현 문서
 
 [분야별 구현과 레퍼런스](https://app.notion.com/p/41637b33a10d817db257e8598ae3cf91?pvs=204) · [전체 구현 홈](https://app.notion.com/p/41637b33a10d81618bedc02d50abf4ac?pvs=204)
+
+## PALM·EMIT 외부 검증과 반복 관측 근거
+
+`validate_external.py`가 기존 run.py를 호출하고 추가 평가·품질·반복 관측 파일을 따로 작성한다. PALM 수직 적분/단위·픽셀 평균과 EMIT 제품 취득/정렬 adapter를 구현했으나, 현재 환경에서는 PALM·외부 수치 자료·Rasterio를 확보하지 못해 **실제 외부 검증은 blocked**다. 합성 기능 시험을 외부 검증 성공으로 대체하지 않는다.
+
+```powershell
+python validate_external.py --input examples/external_validation/external_sources.json --output outputs/external_NEW
+python validate_external.py --input examples/external_validation/synthetic_pipeline_demo.json --output outputs/protocol_NEW
+```
+
+첫 명령은 실제 환경/자료 접근 결과와 blocked summary를 남기고 nonzero로 끝난다. 둘째는 명시적 합성 positive/negative/unknown 근거 시험이다. 각 관측의 `methane_observation_evidence.json`, 해시 index와 시간순 비교를 제공하며 수리/재발 상태 머신은 구현하지 않는다. [실행·검증 보고서](docs/EXTERNAL_VALIDATION.md), [출처](docs/EXTERNAL_REFERENCES.md), [스케줄링 전달 규약](docs/INTEGRATION_HANDOFF.md)을 참조한다. 이 단계에서는 Notion을 수정하지 않았다.

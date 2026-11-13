@@ -1,0 +1,44 @@
+{
+  "validation_schema_version": "1.0",
+  "run_id": "palm-direct-emit-recheck-v2",
+  "parameters_path": "../../config/detection_physical_area.json",
+  "baseline_threshold_ppm_m": 100,
+  "cases": [
+    {
+      "case_id": "palm_acquisition",
+      "kind": "palm",
+      "acquire": true,
+      "facility_id": "unlinked-validation-target",
+      "observation_id": "requested-palm-unlinked",
+      "scene_id": "unacquired-palm-source",
+      "quality": {
+        "source_scope": "unacquired_external_request"
+      },
+      "criteria": {
+        "require_complete_reference": true,
+        "require_direct_execution": true
+      },
+      "split": "evaluation",
+      "execution_mode": "direct_execution",
+      "allow_public_fallback": false
+    },
+    {
+      "case_id": "emit_acquisition",
+      "kind": "emit",
+      "acquire": true,
+      "facility_id": "unlinked-validation-target",
+      "observation_id": "requested-emit-unlinked",
+      "scene_id": "unacquired-emit-source",
+      "quality": {
+        "source_scope": "unacquired_external_request"
+      },
+      "criteria": {
+        "require_complete_reference": true
+      },
+      "split": "evaluation"
+    }
+  ],
+  "criteria": {
+    "scope": "actual external source required; synthetic success is not a substitute"
+  }
+}

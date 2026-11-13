@@ -1,0 +1,89 @@
+{
+  "name": "repair_status_partial_does_not_trigger_followup",
+  "status": "passed",
+  "expected": "Only a report declaring completed can trigger completed-repair followup.",
+  "observed": {
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "repair_reported",
+      "repair_reported_at_utc": "2026-11-12T00:04:10Z",
+      "repair_received_at_utc": null,
+      "repair_event_id": null,
+      "repair_report": {
+        "report_id": "synthetic-repair-report-1",
+        "status": "partial",
+        "source_type": "mock_field_message",
+        "description": "Synthetic completed-repair report; effectiveness remains unverified."
+      },
+      "last_observed_at_utc": null,
+      "last_observation_end_s": null,
+      "last_received_at_utc": "2026-11-12T00:04:11Z",
+      "last_applied_occurred_at_utc": "2026-11-12T00:04:10Z",
+      "negative_observations": [],
+      "observations": [],
+      "pending_reasons": [],
+      "statement": "Repair was reported; repair effectiveness is unverified."
+    },
+    "entries": [
+      {
+        "sequence": 1,
+        "event_sha256": "1834fbff7d373fa28b55e954269a6b394379cc3feccf7596524d9d3e0427ca71",
+        "event": {
+          "event_id": "stage5-repair",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:04:10Z",
+          "received_at_utc": "2026-11-12T00:04:11Z",
+          "kind": "repair_reported",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "repair_report": {
+            "report_id": "synthetic-repair-report-1",
+            "status": "partial",
+            "source_type": "mock_field_message",
+            "description": "Synthetic completed-repair report; effectiveness remains unverified."
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "applied",
+        "validation": {
+          "valid": true,
+          "reason_codes": []
+        },
+        "previous_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "d777df94aeb46e36e979aa540914e9d9567d8259531ed8f99e66d78293c6b9ab"
+      },
+      {
+        "sequence": 2,
+        "event_sha256": "79815c342f4c101419e52c72ce901a990ee391a3d5db76b1fd500cbb8ac665c7",
+        "event": {
+          "event_id": "stage6-uplink",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:05:00Z",
+          "received_at_utc": "2026-11-12T00:05:20Z",
+          "kind": "repair_result_received",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "repair_report": {
+            "report_id": "synthetic-repair-report-1",
+            "status": "partial",
+            "source_type": "mock_field_message",
+            "description": "Synthetic completed-repair report; effectiveness remains unverified."
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "rejected",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "REPAIR_NOT_REPORTED_COMPLETED"
+          ],
+          "detail": "Failed or partial repair reports cannot trigger completed-repair followup"
+        },
+        "previous_entry_sha256": "d777df94aeb46e36e979aa540914e9d9567d8259531ed8f99e66d78293c6b9ab",
+        "entry_sha256": "4a303e20c65b51480e98326a4b4ac828bee4f1537d8d25dba83476544cc6914a"
+      }
+    ]
+  },
+  "elapsed_s": 0.001865199999883771,
+  "scope": "Synthetic adversarial protocol payload; no actual integration or sensor/field execution."
+}

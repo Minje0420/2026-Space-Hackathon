@@ -1,0 +1,22 @@
+{
+  "case_id": "torque_free_conservation",
+  "type": "coast",
+  "status": "blocked",
+  "requested_interval_s": [
+    0.0,
+    30.0
+  ],
+  "external_runtime_executed": false,
+  "local_causal": {
+    "duration_s": 30.0,
+    "pointing_error_rad": 0.8849822218160596,
+    "attitude_error_rad": 1.5185102131275634,
+    "peak_rate_rad_s": 0.053851648071345036,
+    "peak_torque_nm": 0.0,
+    "peak_momentum_nms": 0.03,
+    "peak_relative_speed_rad_s": 299.9942264973081,
+    "settling_s_including_hold": null
+  },
+  "blocker": "ModuleNotFoundError: No module named 'Basilisk'",
+  "external_metrics": null
+}

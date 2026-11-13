@@ -1,0 +1,8 @@
+ERROR: Could not find a version that satisfies the requirement bsk==2.12.2 (from versions: none)
+ERROR: No matching distribution found for bsk==2.12.2
+WARNING: Failed to remove contents in a temporary directory 'C:\SPACE\methane_project\power\.cache\basilisk\tmp\pip-build-tracker-sfm2rf6t'.
+You can safely remove it manually.
+WARNING: Failed to remove contents in a temporary directory 'C:\SPACE\methane_project\power\.cache\basilisk\tmp\pip-ephem-wheel-cache-lf0u7wy8'.
+You can safely remove it manually.
+WARNING: Failed to remove contents in a temporary directory 'C:\SPACE\methane_project\power\.cache\basilisk\tmp\pip-install-aynh517y'.
+You can safely remove it manually.

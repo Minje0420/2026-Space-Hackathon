@@ -1,0 +1,229 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "power",
+  "run_id": "power-basilisk-capacity_shortage-v1",
+  "case_id": "capacity_shortage",
+  "status": "blocked",
+  "created_at_utc": "2026-11-13T06:00:44.168588+00:00",
+  "tool_versions": {
+    "driver_python": "3.13.9",
+    "basilisk": "not_executed",
+    "requested_basilisk": "2.12.2"
+  },
+  "input_hashes": {
+    "validation_request": "6cdc3d83f17c63664a59ba2a8f54adb78615296c514165388420099f9d21851d",
+    "model_request": "1daf6cca47912687c413d70ac6c94bd223da13b2d013e5ab180516c8f8be3760",
+    "criteria": "dcc8e81f91cea58c7c13eb65f5263273dace6c7bc0c6e15e642765cebd2ba3fe",
+    "parameters": "9fdf9d36ef6ae9a8b09aff20f4041f8185fbfc2c33ce6ca09fe707dc7873d632",
+    "mission": "7669f7f3cb7c9863f9f7ce0abb430d5952201211545c7eabb9ac3c6831ba97fb",
+    "input_ephemeris": "c5ba7086f1e5b4bb09772643f6efa8a80ac536add8848e85fe1246150c29b9ea",
+    "input_observation_windows": "648bd36296bcca8f60b04c62371db29d9f1fa4eafb02f3b234645c7c36af914d",
+    "input_maneuver_estimates": "c8e3088fb512deae17852224e224dd4ce889cefd6eaf4bb0d190198b0d208dca",
+    "input_observation_schedule": "21b6d9a580190df949fcc47285d1aae0dc24dfc987cd4a4a6f1d142facd626ed"
+  },
+  "criteria": {
+    "criteria_schema_version": "1.0",
+    "criteria_id": "basilisk-power-runtime-20261113-v1",
+    "frozen_before_main_runs": true,
+    "frozen_date_utc": "2026-11-13",
+    "purpose": "Predeclared numerical and policy checks; not a flight-hardware requirement or a posteriori fit to results.",
+    "required_external_modules": [
+      "eclipse.Eclipse",
+      "simpleSolarPanel.SimpleSolarPanel",
+      "simplePowerSink.SimplePowerSink",
+      "simpleBattery.SimpleBattery"
+    ],
+    "common_model": {
+      "charge_efficiency": 1.0,
+      "discharge_efficiency": 1.0,
+      "battery_mapping": "reserve_window",
+      "reserve_mapping_wh": "E_BSK=E_actual-C_nominal*soc_floor; capacity_BSK=C_nominal*(soc_ceiling-soc_floor); SOC_nominal=(E_BSK+C_nominal*soc_floor)/C_nominal",
+      "initial_below_floor": "not_run for reserve-window equivalence; retain the original-model result and explicit reason; never raise initial energy to the floor",
+      "attitude_policy": "ideal Sun tracking for common comparisons; attitude-trace experiment is separate",
+      "solar_forcing": "same epoch, Cartesian spacecraft/Sun inputs and effective panel area/efficiency; no generation or storage CSV injection",
+      "eclipse_comparison": "Basilisk finite solar disk and unchanged project point Sun differ physically in the penumbra band"
+    },
+    "tolerances": {
+      "outside_penumbra_power_absolute_w": 1e-06,
+      "load_energy_absolute_wh": 1e-06,
+      "energy_balance_absolute_wh": 1e-06,
+      "aligned_storage_energy_absolute_wh": 1e-06,
+      "aligned_soc_absolute": 1e-08,
+      "initial_energy_absolute_wh": 1e-06,
+      "load_transition_time_absolute_s": 1e-06,
+      "unserved_detection_threshold_wh": 1e-06,
+      "sun_distance_relative": 2e-10
+    },
+    "point_vs_finite_sun": {
+      "classification": "physical-model difference, not silently treated as numerical equality",
+      "penumbra_band_definition": "abs(c-b)<=a, where a=asin(695000000/d_sun), b=asin(R_earth/r), c=angle(spacecraft_to_sun,spacecraft_to_earth)",
+      "precomputed_penumbra_energy_bound_wh": "Integrate P_unocculted over the geometry-defined band, including any time cell touching its boundary. Compute from inputs before comparing measured outputs.",
+      "quadrature_energy_bound_wh": "0.000001 + P_max_w * N_transition_cells * max_step_s / 3600",
+      "total_energy_bound_wh": "precomputed_penumbra_energy_bound_wh + quadrature_energy_bound_wh",
+      "storage_energy_difference_bound_wh": "total_energy_bound_wh",
+      "minimum_soc_difference_bound": "total_energy_bound_wh / C_nominal_wh",
+      "unserved_and_curtailed_difference_bound_wh": "2 * total_energy_bound_wh",
+      "rationale": "Outside the finite-disk contact band the two ideal illumination laws agree. Inside it their power difference cannot exceed unocculted panel power. Event-aligned integration removes load-step aliasing; remaining transition cells receive a conservative power-times-duration budget. A common one-dimensional clipped energy state cannot amplify the L1 input-energy difference.",
+      "required_report": "Report signed and absolute generation/storage differences, bound components, number/duration of transition cells and raw finite-disk shadow factors. Passing this bound does not certify either eclipse physics approximation."
+    },
+    "convergence": {
+      "minimum_resolutions": 2,
+      "step_ratio": 2,
+      "same_input_and_policy_required": true,
+      "energy_difference_bound_wh": "0.000001 + P_max_w * N_transition_cells * finest_step_s / 3600",
+      "load_integral_must_remain_within_absolute_tolerance": true,
+      "required_metrics": [
+        "generated_wh",
+        "load_wh",
+        "final_energy_wh",
+        "minimum_soc_fraction",
+        "unserved_wh",
+        "curtailed_wh"
+      ],
+      "rationale": "Prescribed nonsmooth contacts are resolved by grid refinement; tolerance scales with the number of affected cells, declared maximum power and finest time step rather than a fitted percentage of result energy."
+    },
+    "decision_rules": {
+      "normal_and_shortage_cases_required": true,
+      "deficit_classification": "Compare reserve-protected unserved totals using the fixed detection threshold. If a point/finite difference is small enough to change a marginal decision, report the decision as unresolved by this physical-model comparison, not as a universal agreement.",
+      "runtime_success": "A real task/process simulation must execute all required modules and produce their native messages. Import, skip, isolated function execution or replayed own-model generation/storage are not success.",
+      "installation_or_runtime_block": "blocked or not_run with original logs, no runtime-success substitution",
+      "efficiency_policy": "Native simpleBattery validates only the eta=1 common storage policy. Original eta<1 losses must be reported separately and remain outside the native battery-equivalence claim.",
+      "attitude_experiment": "Validate input convention, range and hashes; report generation changes without changing the 1.1.0 ideal_sun_tracking/not_modelled contract claim."
+    },
+    "basis_urls": [
+      "https://avslab.github.io/basilisk/examples/scenarioPowerDemo.html",
+      "https://avslab.github.io/basilisk/Documentation/simulation/environment/eclipse/eclipse.html",
+      "https://avslab.github.io/basilisk/Documentation/simulation/power/simpleSolarPanel/simpleSolarPanel.html",
+      "https://avslab.github.io/basilisk/Documentation/simulation/power/simpleBattery/simpleBattery.html"
+    ],
+    "snapshot_sha256": "dcc8e81f91cea58c7c13eb65f5263273dace6c7bc0c6e15e642765cebd2ba3fe"
+  },
+  "metrics": {
+    "original_model": {
+      "generated_wh": 71.97037465906176,
+      "load_wh": 43.63456964254027,
+      "unserved_wh": 3.527623030781355,
+      "curtailed_wh": 30.984200781465763,
+      "charge_loss_wh": 0.0,
+      "discharge_loss_wh": 0.0,
+      "imaging_wh": 0.7777777777777778,
+      "maneuver_wh": 0.1,
+      "communication_wh": 3.333333333333329,
+      "auxiliary_wh": 0.0,
+      "baseline_wh": 39.423458531429084,
+      "peak_load_w": 60.0,
+      "initial_energy_wh": 16.0,
+      "minimum_soc_fraction": 0.3,
+      "interval_start_s": 0,
+      "interval_end_s": 5676.9780285258585,
+      "final_energy_wh": 16.879227265836718,
+      "energy_balance_residual_wh": 3.659295089164516e-13
+    },
+    "external": null
+  },
+  "artifacts": {
+    "comparison.csv": {
+      "path": "comparison.csv",
+      "sha256": "f87a87b19a9ef91dcf52790a4be32797ff15dd8d33df623af7cc40c10b61b102"
+    },
+    "comparison.json": {
+      "path": "comparison.json",
+      "sha256": "eaeaa9b152032ef3b0bd61c72660d3369ca70babaa1721edbafeb75997fb9460"
+    },
+    "criteria_snapshot.json": {
+      "path": "criteria_snapshot.json",
+      "sha256": "961daf3e7735424f2479b999e1c4034c5561d7962ae9b1531ecc401e7bcd8de3"
+    },
+    "external_request_snapshot.json": {
+      "path": "external_request_snapshot.json",
+      "sha256": "769d529eb9ce43efc8f4fce68a40b257a2fd0164fb13e499e2a2858282d0ea5a"
+    },
+    "model_request_snapshot.json": {
+      "path": "model_request_snapshot.json",
+      "sha256": "eadeb3b3a955638118138d2607e1614f67e40a3bf2f02c4ad19997b2d0b2a09d"
+    },
+    "original_model_diagnostics.json": {
+      "path": "original_model_diagnostics.json",
+      "sha256": "655e78495ef0a9187337aac4694c638b27b4a0d336ee09d2503811930ab619b8"
+    },
+    "original_model_trace.csv": {
+      "path": "original_model_trace.csv",
+      "sha256": "e1fdfa2987757d4dd37a083cc2af64319832180a9c95040419ae87e9cfb8ea6e"
+    },
+    "power_comparison.png": {
+      "path": "power_comparison.png",
+      "sha256": "869a946a6029c1708b7d3615073af38350a648a13455f42345054f27b06d853f"
+    },
+    "power_comparison.svg": {
+      "path": "power_comparison.svg",
+      "sha256": "5419887a8cf02013115acf39ec03b9fb9d3e7c4e7dc8ab1275f7bfd521223a79"
+    },
+    "runtime.stderr.log": {
+      "path": "runtime.stderr.log",
+      "sha256": "cf8ac206b37d5b34f5b96b52bdee13b0130cf3248909fc9ca4d5fd39f53a668c"
+    },
+    "runtime.stdout.log": {
+      "path": "runtime.stdout.log",
+      "sha256": "aab5546ef0cf620ed55899a0d9293068ddf1ee13d42137a632c6c06b732b7026"
+    },
+    "runtime_context.json": {
+      "path": "runtime_context.json",
+      "sha256": "1cadce19a8d4bd1a4036521a19b88b05122c4c63c90cfeb4ccb5a51e6b7ea4c0"
+    }
+  },
+  "limitations": [
+    "The unchanged contract remains ideal_sun_tracking / attitude_power_coupling=not_modelled.",
+    "Shared prescribed spacecraft and low-order Sun geometry is controlled forcing, not independent orbit/Sun ephemeris certification.",
+    "Basilisk finite solar disk differs from the project point-Sun eclipse; penumbra changes are separately bounded.",
+    "Native SimpleBattery does not validate eta<1 losses, voltage/current/thermal dynamics, hardware degradation, or flight hardware."
+  ],
+  "comparison_settings": {
+    "step_s": 2.0,
+    "attitude_mode": "ideal",
+    "battery_mapping": "reserve_window",
+    "eclipse_model": "finite_sun"
+  },
+  "source_hashes": {
+    "src/model.py": "3173fc041c313e8ace3105050eecbc0a0ffd6443b4be5f23d5a9cf6b97eec79d",
+    "validation/basilisk/runtime.py": "a7c0da3fd056eaab26fe81cda1ab60ea05f7374946a2567ca86c274aaf4607e7",
+    "validation/basilisk/comparison.py": "d81f39c39da11ed704c61e44e7944b2109ee47d02c6ae9370f57bf8b94c238fc",
+    "validation/basilisk/mapping.py": "276a59dab880ee80aebf895ad0c18949329aa4d8c5a1ec43b8957eb2779697a7",
+    "validate_external.py": "f8c1274d5dc46929900c1631294d870dcf47f52dc4501457ff2f720588100d43"
+  },
+  "original_model_assessment": {
+    "feasible": false,
+    "requires_replan": true,
+    "violations": [
+      {
+        "satellite_id": "sat-model-A",
+        "time_s": 1320.0,
+        "code": "UNSERVED_ENERGY",
+        "message": "Reserve-protected bus demand unserved in [1310.000000000,1320.000000000) s; first deficit step ends here."
+      }
+    ],
+    "note": "Evaluated every mission satellite over [0,5676.98] s using full ephemeris. Feasible means reserve-protected Wh demand was served and any assumed segment bus limit passed. Timeline unserved_energy_wh is cumulative per satellite. Ideal Sun tracking (incidence 1), low-order Sun, spherical point-Sun eclipse; actual attitude/panel/self-shadow coupling, current peaks and voltage stability unverified. Maneuver Wh is incremental above baseline, uniformly spread immediately before next observation; initial acquisition uses explicit parameters (zero if omitted). Component ratings are scenario assumptions."
+  },
+  "battery_mapping": {
+    "nominal_capacity_wh": 20.0,
+    "floor_wh": 6.0,
+    "ceiling_wh": 19.0,
+    "bsk_initial_j": 36000.0,
+    "bsk_capacity_j": 46800.0,
+    "initial_actual_wh": 16.0,
+    "policy": "reserve_window"
+  },
+  "execution": {
+    "command": [
+      "C:\\SPACE\\methane_project\\power\\.venv-basilisk\\Scripts\\python.exe",
+      "-B",
+      "C:\\SPACE\\methane_project\\power\\validation\\basilisk\\worker.py",
+      "--context",
+      "C:\\SPACE\\methane_project\\power\\outputs\\basilisk_external_20261113_final\\case_04_capacity_shortage\\runtime_context.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\power\\outputs\\basilisk_external_20261113_final\\case_04_capacity_shortage"
+    ],
+    "external_python": "C:\\SPACE\\methane_project\\power\\.venv-basilisk\\Scripts\\python.exe",
+    "returncode": 2
+  },
+  "reason": "Actual Basilisk runtime did not complete; see original runtime.stderr.log"
+}

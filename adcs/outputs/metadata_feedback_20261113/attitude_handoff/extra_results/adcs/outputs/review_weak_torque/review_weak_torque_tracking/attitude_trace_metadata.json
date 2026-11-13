@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "epoch_utc": "2025-06-21T00:00:00Z",
+  "satellite_id": "sat-validation",
+  "quaternion_convention": "Hamilton_wxyz_body_to_GCRS",
+  "time_unit": "s",
+  "angular_rate_unit": "rad/s",
+  "input_hashes": {
+    "validation_request": "6bce5d4beb81e97211508a747ed302f9f7f6b4f7904ad4a28f56920d7e3da911",
+    "adcs_request": "2bcb4c5be4ee4c700a3a590fa69417bc177bfcf430de0f23ba69ed05784c844d",
+    "criteria": "18c9ea9a3486859acb25cc83425289852e1166073901512d4f84025e0eaf04d2",
+    "mission": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+    "parameters": "6775a3753572d4f571c83a77b7a3efa9532e2e966ac699c09ae66f5c314de883",
+    "input:ephemeris": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+    "input:observation_windows": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+    "source:dynamics.py": "44a356811b0f6601109ec48acb813bb2f7c1d641a5e1ae61529d4d1e41453db2",
+    "source:geometry.py": "48c91a10b8da6503485f63560818f34cff7a3c6a0ae84ef70dd0785097759e43",
+    "source:frames.py": "ef90081b394d8e403300f85493c5088227a037e1b29d44bb1ff0b7f01c083558",
+    "source:qualification.py": "b90cbd2fdd8a3cd870eb75a951c717b8420613bfe559a68239884a9ccb031485",
+    "source:model.py": "ebb0e31cf332d8b7f1c8182517fe408688878c96a832f278a8c17c665f4578d9",
+    "adapter:__init__.py": "b708deadb381000710493d234faa0e505f83b798b94d8fd4744345468cc435f9",
+    "adapter:artifacts.py": "a7ed5e63731a801179c0e78aec8f92c289f3928c6c5c3e4a921271f47dabbe61",
+    "adapter:comparison.py": "410c13fcef6cd90b8abeb2b4cdbe1e170ed83ad9ff37cb4a3ab91714d603b78a",
+    "adapter:plant.py": "16c3a0729f59df760b9471a789eb99b909b78a4ac5059a48009ae46be86bbea4",
+    "adapter:runner.py": "116462fe1e77e5a5e92e954e9fc271e616b952dbeaa7a4ff8c245e6639134eed",
+    "adapter:validate_external.py": "48251876a41f8699a376f26f3ad5ac7c8bfc9878c813395d9f53477c7e70ca82"
+  },
+  "file_hashes": {
+    "attitude_trace.csv": "ab5c1bb01851c748e62dc3a30dc56e165fff61e3931a440168fdf9fa4e5a0d05"
+  },
+  "backend": "Basilisk spacecraft + reactionWheelStateEffector",
+  "observation_id": null,
+  "start_s": 130.0,
+  "end_s": 210.0,
+  "entry_assumption": "Independently pre-acquired reference attitude/rate with configured initial wheel momentum",
+  "continuous_operation_validated": false,
+  "contract": "Separate exchange artifact, not contract1.1.0 output",
+  "angular_rate_frame": "body",
+  "angular_rate_reference_frame": "GCRS",
+  "angular_rate_definition": "omega_BN_B: angular velocity of body relative to GCRS, expressed in body coordinates",
+  "scenario_type": "tracking",
+  "initial_state": {
+    "quaternion_wxyz": [
+      -0.3688036405949327,
+      0.6032335839514535,
+      0.3686530996001577,
+      0.6034799168424784
+    ],
+    "body_rate_rad_s": [
+      0.008316392467154285,
+      8.480164592674505e-09,
+      3.3953391233385727e-06
+    ],
+    "absolute_wheel_momentum_nms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "limitations": [
+    "Each scenario starts independently from its recorded initial state; continuous wheel history, inter-observation acquisition and momentum dumping are not validated",
+    "Perfect state knowledge; sensor accuracy, estimator/noise and exposure jitter are not assessed",
+    "Rigid body and balanced wheels; friction, imbalance and flexible-body effects are not assessed",
+    "Shared reference guidance does not independently validate orbit, LOS or Earth orientation inputs",
+    "This kinematic exchange file does not validate hardware-calibrated electrical power, energy or bus supply"
+  ],
+  "metadata_correction": {
+    "metadata_only": true,
+    "external_physics_rerun": false,
+    "source_paths": {
+      "attitude_trace": "extra_results/adcs/outputs/review_weak_torque/review_weak_torque_tracking/attitude_trace.csv",
+      "metadata": "extra_results/adcs/outputs/review_weak_torque/review_weak_torque_tracking/attitude_trace_metadata.json",
+      "initial_state": "extra_results/adcs/outputs/review_weak_torque/review_weak_torque_tracking/initial_state.json",
+      "scenario_summary": "extra_results/adcs/outputs/review_weak_torque/review_weak_torque_tracking/scenario_summary.json",
+      "validation_request": "extra_results/adcs/outputs/review_weak_torque/validation_request.json"
+    },
+    "source_sha256": {
+      "attitude_trace": "ab5c1bb01851c748e62dc3a30dc56e165fff61e3931a440168fdf9fa4e5a0d05",
+      "metadata": "061cee1e39e0396fcc7deeb12c4092a74275b69fab81be95e859f972e8a865fa",
+      "initial_state": "16434c8fe5165f275173d3e55f4249c26bc089ac1a9f7038438fe09da281a939",
+      "scenario_summary": "c8483f7334a3e968c65ad332b56cf6bc51006555b5eedbb50d98d8ed6ce5b1ae",
+      "validation_request": "16436b664760a4050c5930255f15f0c5588e090e84b33232b8576668c67b2cd3"
+    },
+    "original_case_verdict_unchanged": true
+  }
+}

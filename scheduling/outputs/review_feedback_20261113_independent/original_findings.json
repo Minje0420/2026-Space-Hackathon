@@ -1,0 +1,44 @@
+[
+  {
+    "id": "OPS-01",
+    "severity": "high",
+    "title": "Later analysis event can regress latest observation and outcome state",
+    "case": "older_observation_later_event_regresses_state",
+    "source": "operations_demo/core.py",
+    "lines": [
+      215,
+      219,
+      290,
+      291,
+      295,
+      298
+    ],
+    "reproduction": "Apply repair then positive observed1030/event1070, followed by negative observed630 but event1090/received1095. The latter passes event watermark and overwrites status and latest observation with older evidence.",
+    "impact": "A more recent positive needing confirmation is hidden by an older delayed non-detection; historical planning state also regresses.",
+    "expected": "Retain observation chronology separately from event occurrence chronology and preserve newest observation outcome while recording older evidence.",
+    "cli_case": "cli_older_observation_state_regression"
+  },
+  {
+    "id": "OPS-02",
+    "severity": "medium",
+    "title": "Explicitly failed source result is accepted as valid observation evidence",
+    "case": "explicitly_failed_source_result_is_not_evidence",
+    "source": "operations_demo/core.py",
+    "lines": [
+      134,
+      135,
+      136,
+      138,
+      139,
+      140,
+      141,
+      168
+    ],
+    "reproduction": "Keep bound detection/grid/schedule artifacts but set synthetic source_result status=failed, implementation_status=not_implemented, validation.interface=failed/science=failed; recompute the evidence source hash.",
+    "impact": "Failed producer output is counted as a valid post-repair negative and can supply a recurrence history basis.",
+    "expected": "Validate producer result envelope and explicitly reject failed/unimplemented/nonpassing producer results; if abbreviated fixtures are allowed, define a distinct validated fixture envelope.",
+    "additional_case": "failed_model_result_actual_branch_rejected",
+    "actual_branch_reproduction": "Controlled adversarial packet labels metadata observed and source mode model/inputs derived, with event.simulated=false, while source status/implementation/validation are explicitly failed. Accepted valid=True. The packet is synthetic; no actual numerical integration executed.",
+    "cli_case": "cli_failed_model_result_acceptance"
+  }
+]

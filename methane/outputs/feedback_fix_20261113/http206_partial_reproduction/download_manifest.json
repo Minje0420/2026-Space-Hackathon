@@ -1,0 +1,31 @@
+{
+  "status": "blocked",
+  "created_at_utc": "2026-11-13T08:32:15Z",
+  "artifacts": {},
+  "attempts": [
+    {
+      "role": "enhancement",
+      "url": "https://example.invalid/audit-14-byte-fixture.tif",
+      "attempted_at_utc": "2026-11-13T08:32:15Z",
+      "http_status": 206,
+      "content_length": 14,
+      "content_range": "bytes 0-13/1000000",
+      "range_start": 0,
+      "range_end": 13,
+      "source_total_bytes": 1000000,
+      "full_object_range": false,
+      "status": "partial",
+      "reason": "HTTP 206 contains only part of the source object; no reassembly performed",
+      "error_type": "_IncompleteDownload",
+      "downloaded_body_complete": false,
+      "bytes": 14,
+      "saved_partial_path": "C:\\SPACE\\methane_project\\methane\\outputs\\feedback_fix_20261113\\http206_partial_reproduction\\enhancement.tif.partial",
+      "partial_bytes_sha256": "a91517f5334568918b09ee0ccf2c225e2d8a187bdc38e92d2e505b5163916647",
+      "hash_scope": "downloaded_partial_bytes"
+    }
+  ],
+  "limitations": [
+    "No numeric COG artifact acquired",
+    "TIFF signature only checks container; numeric geospatial and identity checks run in adapter"
+  ]
+}

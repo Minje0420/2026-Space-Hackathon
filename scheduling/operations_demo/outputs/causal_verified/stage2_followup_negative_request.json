@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "operations-synthetic-v1",
+  "case_id": "synthetic-seven-stage",
+  "as_of_utc": "2026-11-12T00:11:20Z",
+  "scheduling_request": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received\\planning\\request.json",
+    "sha256": "285f6b6cc9ab2a5eab7f912efc528172cbb85a6e4d33f8cd9c1ad1b4c65fdfa8"
+  },
+  "baseline_schedule": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received\\planning\\result\\observation_schedule.csv",
+    "sha256": "0f96af685b80c2788b8b147f3d52d5b33049d8b485536d4c18ce326809ce0799"
+  },
+  "baseline_result": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received\\planning\\result\\result.json",
+    "sha256": "55b8141dede47b1f8c50715c1678ce832667fa755d08df1d434b2e794501675e"
+  },
+  "events": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage2_followup_negative_events.json",
+    "sha256": "e6b7c411d32bca7bca57860dc9295e4b9b6f8430c89962192d9b0b4f647297ab"
+  },
+  "recurrence_policy": {
+    "declared_at_utc": "2026-11-12T00:00:00Z",
+    "minimum_delay_s": 300,
+    "minimum_valid_negative_observations": 1,
+    "delay_reference": "latest_valid_negative"
+  },
+  "quality_policy": {
+    "maximum_cloud_fraction": 0.5,
+    "minimum_valid_pixel_fraction": 0.8
+  },
+  "priority_policy": {
+    "base_priority": 2,
+    "risk_score": 0,
+    "repair_confirmation": true,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "basis": "Synthetic policy assumes priority boost after received completed-repair report; no measured facility risk.",
+    "simulated": true
+  },
+  "history": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received\\event_history.json",
+    "sha256": "4dbd3b905dad642c7be664d678ac55fead59847f70da84f696c2157075a41e95"
+  }
+}

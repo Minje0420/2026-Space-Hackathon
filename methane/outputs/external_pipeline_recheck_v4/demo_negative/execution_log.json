@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\methane\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\methane\\run.py",
+    "--mode",
+    "model",
+    "--input",
+    "C:\\SPACE\\methane_project\\methane\\outputs\\external_pipeline_recheck_v4\\demo_negative\\model_request.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\methane\\outputs\\external_pipeline_recheck_v4\\demo_negative\\model"
+  ],
+  "returncode": 0,
+  "stdout": "{\"status\": \"completed\", \"module\": \"methane\", \"mode\": \"model\", \"validation\": {\"interface\": \"passed\", \"science\": \"not_assessed\"}, \"result\": \"C:\\\\SPACE\\\\methane_project\\\\methane\\\\outputs\\\\external_pipeline_recheck_v4\\\\demo_negative\\\\model\\\\result.json\"}\n",
+  "stderr": ""
+}

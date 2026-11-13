@@ -1,0 +1,9 @@
+metric,project_value,basilisk_value,difference,external_status
+generated_wh,71.97037465906176,,,blocked
+load_wh,46.967902975873336,,,blocked
+final_energy_wh,111.87922726583672,,,blocked
+minimum_soc_fraction,0.631714252521268,,,blocked
+unserved_wh,0.0,,,blocked
+curtailed_wh,9.123244417351213,,,blocked
+charge_loss_wh,0.0,,,blocked
+discharge_loss_wh,0.0,,,blocked

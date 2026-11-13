@@ -1,0 +1,16 @@
+{
+  "preserved_source_examples": 249,
+  "changed": [],
+  "current_artifacts": {
+    "summaries": 10,
+    "evidence": 7,
+    "svg": 10
+  },
+  "legacy_evidence_still_valid": 5,
+  "preserved_prior_zip_sha256": "1f17b77b6960e20736d5b0188d21246bf8a60bd5e9432186c0539496fea82ce3",
+  "folders": [
+    "outputs/external_sources_recheck_v3",
+    "outputs/external_pipeline_recheck_v4",
+    "outputs/external_coverage_recheck_v1"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "blocked",
+  "case_id": "palm_acquisition",
+  "request_path": null,
+  "metadata": null,
+  "enhancement": null,
+  "reference_mask": null,
+  "reference_kind": "none",
+  "provenance": {
+    "execution_origin": {
+      "requested_mode": "direct_execution",
+      "effective_mode": null,
+      "actual_run_completed": false,
+      "direct_execution_status": "blocked",
+      "public_fallback_used": false,
+      "mode_inferred": false
+    },
+    "mode_selection": {
+      "requested": "direct_execution",
+      "effective": "direct_execution",
+      "inferred": false,
+      "allow_public_fallback": false,
+      "public_fallback_used": false
+    },
+    "direct_execution": {
+      "status": "blocked",
+      "actual_run_attempted": false,
+      "actual_run_completed": false,
+      "checked_at_utc": "2026-11-13T06:48:59.483495+00:00",
+      "output_files": [],
+      "reason": "No accessible Linux PALM palmrun runtime; execution was not attempted."
+    }
+  },
+  "evidence_refs": [],
+  "limitations": [
+    "PALM LES is external simulated transport, not independent field truth or a sensor detection-limit test.",
+    "Passive dilute methane proxy omits chemistry and radiative transfer; no emission-rate retrieval is performed."
+  ],
+  "requested_execution_mode": "direct_execution",
+  "effective_execution_mode": "direct_execution",
+  "execution_origin": null,
+  "public_fallback_used": false,
+  "reason": "No accessible Linux PALM palmrun runtime; execution was not attempted."
+}

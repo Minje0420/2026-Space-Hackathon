@@ -1,0 +1,64 @@
+{
+  "criteria_schema_version": "1.0",
+  "criteria_id": "basilisk-power-runtime-20261113-v1",
+  "frozen_before_main_runs": true,
+  "frozen_date_utc": "2026-11-13",
+  "purpose": "Predeclared numerical and policy checks; not a flight-hardware requirement or a posteriori fit to results.",
+  "required_external_modules": ["eclipse.Eclipse", "simpleSolarPanel.SimpleSolarPanel", "simplePowerSink.SimplePowerSink", "simpleBattery.SimpleBattery"],
+  "common_model": {
+    "charge_efficiency": 1.0,
+    "discharge_efficiency": 1.0,
+    "battery_mapping": "reserve_window",
+    "reserve_mapping_wh": "E_BSK=E_actual-C_nominal*soc_floor; capacity_BSK=C_nominal*(soc_ceiling-soc_floor); SOC_nominal=(E_BSK+C_nominal*soc_floor)/C_nominal",
+    "initial_below_floor": "not_run for reserve-window equivalence; retain the original-model result and explicit reason; never raise initial energy to the floor",
+    "attitude_policy": "ideal Sun tracking for common comparisons; attitude-trace experiment is separate",
+    "solar_forcing": "same epoch, Cartesian spacecraft/Sun inputs and effective panel area/efficiency; no generation or storage CSV injection",
+    "eclipse_comparison": "Basilisk finite solar disk and unchanged project point Sun differ physically in the penumbra band"
+  },
+  "tolerances": {
+    "outside_penumbra_power_absolute_w": 0.000001,
+    "load_energy_absolute_wh": 0.000001,
+    "energy_balance_absolute_wh": 0.000001,
+    "aligned_storage_energy_absolute_wh": 0.000001,
+    "aligned_soc_absolute": 0.00000001,
+    "initial_energy_absolute_wh": 0.000001,
+    "load_transition_time_absolute_s": 0.000001,
+    "unserved_detection_threshold_wh": 0.000001,
+    "sun_distance_relative": 0.0000000002
+  },
+  "point_vs_finite_sun": {
+    "classification": "physical-model difference, not silently treated as numerical equality",
+    "penumbra_band_definition": "abs(c-b)<=a, where a=asin(695000000/d_sun), b=asin(R_earth/r), c=angle(spacecraft_to_sun,spacecraft_to_earth)",
+    "precomputed_penumbra_energy_bound_wh": "Integrate P_unocculted over the geometry-defined band, including any time cell touching its boundary. Compute from inputs before comparing measured outputs.",
+    "quadrature_energy_bound_wh": "0.000001 + P_max_w * N_transition_cells * max_step_s / 3600",
+    "total_energy_bound_wh": "precomputed_penumbra_energy_bound_wh + quadrature_energy_bound_wh",
+    "storage_energy_difference_bound_wh": "total_energy_bound_wh",
+    "minimum_soc_difference_bound": "total_energy_bound_wh / C_nominal_wh",
+    "unserved_and_curtailed_difference_bound_wh": "2 * total_energy_bound_wh",
+    "rationale": "Outside the finite-disk contact band the two ideal illumination laws agree. Inside it their power difference cannot exceed unocculted panel power. Event-aligned integration removes load-step aliasing; remaining transition cells receive a conservative power-times-duration budget. A common one-dimensional clipped energy state cannot amplify the L1 input-energy difference.",
+    "required_report": "Report signed and absolute generation/storage differences, bound components, number/duration of transition cells and raw finite-disk shadow factors. Passing this bound does not certify either eclipse physics approximation."
+  },
+  "convergence": {
+    "minimum_resolutions": 2,
+    "step_ratio": 2,
+    "same_input_and_policy_required": true,
+    "energy_difference_bound_wh": "0.000001 + P_max_w * N_transition_cells * finest_step_s / 3600",
+    "load_integral_must_remain_within_absolute_tolerance": true,
+    "required_metrics": ["generated_wh", "load_wh", "final_energy_wh", "minimum_soc_fraction", "unserved_wh", "curtailed_wh"],
+    "rationale": "Prescribed nonsmooth contacts are resolved by grid refinement; tolerance scales with the number of affected cells, declared maximum power and finest time step rather than a fitted percentage of result energy."
+  },
+  "decision_rules": {
+    "normal_and_shortage_cases_required": true,
+    "deficit_classification": "Compare reserve-protected unserved totals using the fixed detection threshold. If a point/finite difference is small enough to change a marginal decision, report the decision as unresolved by this physical-model comparison, not as a universal agreement.",
+    "runtime_success": "A real task/process simulation must execute all required modules and produce their native messages. Import, skip, isolated function execution or replayed own-model generation/storage are not success.",
+    "installation_or_runtime_block": "blocked or not_run with original logs, no runtime-success substitution",
+    "efficiency_policy": "Native simpleBattery validates only the eta=1 common storage policy. Original eta<1 losses must be reported separately and remain outside the native battery-equivalence claim.",
+    "attitude_experiment": "Validate input convention, range and hashes; report generation changes without changing the 1.1.0 ideal_sun_tracking/not_modelled contract claim."
+  },
+  "basis_urls": [
+    "https://avslab.github.io/basilisk/examples/scenarioPowerDemo.html",
+    "https://avslab.github.io/basilisk/Documentation/simulation/environment/eclipse/eclipse.html",
+    "https://avslab.github.io/basilisk/Documentation/simulation/power/simpleSolarPanel/simpleSolarPanel.html",
+    "https://avslab.github.io/basilisk/Documentation/simulation/power/simpleBattery/simpleBattery.html"
+  ]
+}

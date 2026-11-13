@@ -1,0 +1,110 @@
+{
+  "case_id": "review_large60deg_heavierJ",
+  "type": "static",
+  "status": "failed",
+  "requested_interval_s": [
+    0.0,
+    60.0
+  ],
+  "external_runtime_executed": true,
+  "local_causal": {
+    "duration_s": 60.0,
+    "pointing_error_rad": 1.0471975511965976,
+    "attitude_error_rad": 1.0471975511965976,
+    "peak_rate_rad_s": 0.1384733391248964,
+    "peak_torque_nm": 0.05,
+    "peak_momentum_nms": 0.29980357357254234,
+    "peak_relative_speed_rad_s": 2998.1156833450427,
+    "settling_s_including_hold": 33.6
+  },
+  "local_native_midpoint": {
+    "duration_s": 60.0,
+    "energy_wh": 0.6244590298108299,
+    "pointing_error_rad": 1.0471975511965976,
+    "attitude_error_rad": 1.0471975511965976,
+    "peak_rate_rad_s": 0.1376070549071796,
+    "peak_torque_nm": 0.05,
+    "peak_momentum_nms": 0.297928013223944,
+    "peak_speed_rad_s": 2979.2801322394403,
+    "peak_power_w": 691.025,
+    "peak_rate_error_rad_s": 0.1376070549071796,
+    "saturation_fraction": 0.09166666666666666,
+    "saturated": true,
+    "peak_unmet_body_torque_nm": 0.5066275697510229,
+    "quaternion_norm_error": 1.1102230246251565e-16,
+    "settling_s_including_hold": 33.900000000000006
+  },
+  "local_midpoint_vs_causal": {
+    "metrics": {
+      "attitude_difference_rad": 0.0027794501210665363,
+      "body_rate_difference_rad_s": 0.0009647975880836268,
+      "wheel_momentum_difference_nms": 0.002088848051973513,
+      "wheel_torque_difference_nm": 0.002812213842029933,
+      "relative_wheel_speed_difference_rad_s": 20.88903754588182
+    },
+    "checks": {
+      "attitude_difference_rad": false,
+      "body_rate_difference_rad_s": false,
+      "wheel_momentum_difference_nms": false,
+      "wheel_torque_difference_nm": false,
+      "relative_wheel_speed_difference_rad_s": false
+    },
+    "passed": false,
+    "scope": "Different control sampling policies; diagnostic only, excluded from external verdict"
+  },
+  "external_metrics": {
+    "duration_s": 60.0,
+    "pointing_error_rad": 1.0471975511965976,
+    "attitude_error_rad": 1.0471975511965976,
+    "peak_rate_rad_s": 0.13847333912489584,
+    "peak_torque_nm": 0.05,
+    "peak_momentum_nms": 0.299803573572541,
+    "peak_relative_speed_rad_s": 2998.1156833450295,
+    "settling_s_including_hold": 33.510000000000005,
+    "peak_speed_rad_s": 2998.1156833450295,
+    "peak_rate_error_rad_s": 0.13847333912489584,
+    "saturated": true,
+    "quaternion_norm_error": 2.220446049250313e-16,
+    "max_inertial_momentum_drift_nms": 8.826273046255993e-15,
+    "native_state_samples": 6001,
+    "controller_samples": 601
+  },
+  "comparison": {
+    "metrics": {
+      "attitude_difference_rad": 5.1070259132766636e-15,
+      "body_rate_difference_rad_s": 1.0547000149332294e-15,
+      "wheel_momentum_difference_nms": 2.7846402958562992e-15,
+      "wheel_torque_difference_nm": 8.903112486613116e-16,
+      "relative_wheel_speed_difference_rad_s": 2.78470094206007e-11
+    },
+    "checks": {
+      "attitude_difference_rad": true,
+      "body_rate_difference_rad_s": true,
+      "wheel_momentum_difference_nms": true,
+      "wheel_torque_difference_nm": true,
+      "relative_wheel_speed_difference_rad_s": true
+    },
+    "passed": true,
+    "settling_difference_s": 0.0899999999999963,
+    "settling_comparison_pass": true
+  },
+  "external_vs_existing_midpoint": {
+    "metrics": {
+      "attitude_difference_rad": 0.0027794501210676465,
+      "body_rate_difference_rad_s": 0.0009647975880830717,
+      "wheel_momentum_difference_nms": 0.002088848051972625,
+      "wheel_torque_difference_nm": 0.0028122138420293985,
+      "relative_wheel_speed_difference_rad_s": 20.889037545872725
+    },
+    "checks": {
+      "attitude_difference_rad": false,
+      "body_rate_difference_rad_s": false,
+      "wheel_momentum_difference_nms": false,
+      "wheel_torque_difference_nm": false,
+      "relative_wheel_speed_difference_rad_s": false
+    },
+    "passed": false,
+    "scope": "External causal versus existing midpoint policy; diagnostic only, excluded from external verdict"
+  },
+  "transition_20s_goal_pass": false
+}

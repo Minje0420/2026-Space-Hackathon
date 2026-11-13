@@ -1,0 +1,13 @@
+transition_id,satellite_id,from_window_id,to_window_id,reference_time_s,duration_s,energy_wh,peak_torque_nm,peak_momentum_nms
+ops-initial--ops-negative,sat-A,ops-initial,ops-negative,0,20,0.1,0.01,0.03
+ops-initial--ops-positive,sat-A,ops-initial,ops-positive,0,20,0.1,0.01,0.03
+ops-initial--ops-monitor,sat-A,ops-initial,ops-monitor,0,20,0.1,0.01,0.03
+ops-negative--ops-initial,sat-A,ops-negative,ops-initial,0,20,0.1,0.01,0.03
+ops-negative--ops-positive,sat-A,ops-negative,ops-positive,0,20,0.1,0.01,0.03
+ops-negative--ops-monitor,sat-A,ops-negative,ops-monitor,0,20,0.1,0.01,0.03
+ops-positive--ops-initial,sat-A,ops-positive,ops-initial,0,20,0.1,0.01,0.03
+ops-positive--ops-negative,sat-A,ops-positive,ops-negative,0,20,0.1,0.01,0.03
+ops-positive--ops-monitor,sat-A,ops-positive,ops-monitor,0,20,0.1,0.01,0.03
+ops-monitor--ops-initial,sat-A,ops-monitor,ops-initial,0,20,0.1,0.01,0.03
+ops-monitor--ops-negative,sat-A,ops-monitor,ops-negative,0,20,0.1,0.01,0.03
+ops-monitor--ops-positive,sat-A,ops-monitor,ops-positive,0,20,0.1,0.01,0.03

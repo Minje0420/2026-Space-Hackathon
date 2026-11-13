@@ -1,0 +1,22 @@
+{
+  "sat-model-A": {
+    "generated_wh": 71.97037465906176,
+    "load_wh": 43.63456964254027,
+    "unserved_wh": 12.32762303078134,
+    "curtailed_wh": 0.0,
+    "charge_loss_wh": 0.0,
+    "discharge_loss_wh": 0.0,
+    "imaging_wh": 0.7777777777777778,
+    "maneuver_wh": 0.1,
+    "communication_wh": 3.333333333333329,
+    "auxiliary_wh": 0.0,
+    "baseline_wh": 39.423458531429084,
+    "peak_load_w": 60.0,
+    "initial_energy_wh": 37.2,
+    "minimum_soc_fraction": 0.3,
+    "interval_start_s": 0,
+    "interval_end_s": 5676.9780285258585,
+    "final_energy_wh": 77.86342804730255,
+    "energy_balance_residual_wh": 2.8421709430404007e-13
+  }
+}

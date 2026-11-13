@@ -1,0 +1,26 @@
+
+********************************************
+***  GMAT Console Application
+********************************************
+
+General Mission Analysis Tool
+Console Based Version
+Build Date: Mar 26 2026  15:02:55
+
+
+Moderator is updating data files...
+Moderator is creating core engine...
+*** Library "..\plugins\libPythonInterface_py312" did not open.
+*** Library "..\plugins\libMatlabInterface" did not open.
+*** Library "..\plugins\libFminconOptimizer" did not open.
+Successfully set Planetary Source to use: DE405
+Successfully set Planetary Source to use: DE405
+Successfully set Planetary Source to use: DE405
+Setting nutation file to C:\SPACE\methane_project\orbit\validation\gmat\vendor\bin\..\data\planetary_coeff\NUTATION.DAT
+Setting leap seconds file to C:\SPACE\methane_project\orbit\validation\gmat\vendor\bin\..\data\time\tai-utc.dat
+2026-11-13 14:47:03 GMAT Moderator successfully created core engine
+
+
+Build Date: Mar 26 2026  15:02:55
+
+Moderator is deleting core engine...

@@ -1,0 +1,439 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "methane",
+  "run_id": "external-wrapper-synthetic-demo-v1",
+  "case_id": "all_cases",
+  "status": "passed",
+  "tool_versions": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": null,
+    "rasterio": null,
+    "xarray": null,
+    "scipy": null,
+    "h5netcdf": null,
+    "jsonschema": null
+  },
+  "input_hashes": {
+    "validation_request": "c6b1a3fa4ca462f6409a749823ff0077a580f1215fbf5f97873f07f3d0691d13",
+    "parameters": "b9213b3ac5323a1ad8a8eb6799ab8ab9fb29b46f08da33fba4ad9a35d56806ce"
+  },
+  "criteria": {
+    "scope": "pipeline regression only"
+  },
+  "metrics": {
+    "case_statuses": {
+      "demo_positive": "passed",
+      "demo_negative": "passed",
+      "demo_cloud_unknown": "passed"
+    },
+    "complete_external_evaluation_cases": 0,
+    "external_pixel_counts": null,
+    "external_micro_metrics": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+    }
+  },
+  "artifacts": {
+    "validation_lock.json": {
+      "path": "validation_lock.json",
+      "sha256": "9d4a28f26ce1e6f9c9eaee471422ccc6da9150c5437ee4ad4ea2b5314c9b20ac",
+      "source": "wrapper output; role=artifact"
+    },
+    "observation_evidence_index.json": {
+      "path": "observation_evidence_index.json",
+      "sha256": "13cd4b3df2333a6da4ec2589c9df14b3c9025b8137b7db51e413078cede10fb9",
+      "source": "wrapper output; role=artifact"
+    },
+    "repeated_observation_comparison.json": {
+      "path": "repeated_observation_comparison.json",
+      "sha256": "742bb01157b31120962355941ccc81427136d511100feb43fbbc7f2af32906a5",
+      "source": "wrapper output; role=artifact"
+    }
+  },
+  "limitations": [
+    "Synthetic demonstrations cannot replace PALM execution or EMIT acquisition.",
+    "No field, sensor-resolution, emission-rate, repair-success or recurrence certification."
+  ],
+  "cases": [
+    {
+      "validation_schema_version": "1.0",
+      "module": "methane",
+      "run_id": "external-wrapper-synthetic-demo-v1",
+      "case_id": "demo_positive",
+      "status": "passed",
+      "tool_versions": {
+        "python": "3.13.9",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "numpy": null,
+        "rasterio": null,
+        "xarray": null,
+        "scipy": null,
+        "h5netcdf": null,
+        "jsonschema": null
+      },
+      "input_hashes": {
+        "validation_request": "c6b1a3fa4ca462f6409a749823ff0077a580f1215fbf5f97873f07f3d0691d13",
+        "enhancement_grid": "a04d5636d9d3e8ea9d36698afb0e6796bb337cdd236dbe00bd489a1611692f54",
+        "grid_metadata": "a22d2dae1caa3452c5d548fa0843ca7a12f66ff80fe813698933eced25c8ea56",
+        "reference_mask": "a4fddef4f0e839551c41d7c3404b73182ab1dfe6e665c69bf21c293dcd05e337"
+      },
+      "criteria": {
+        "declared": {
+          "scope": "conversion/CLI/evidence-gate regression; no external-performance claim"
+        },
+        "checks": {
+          "cli_and_interface": true,
+          "reference_independence": true
+        },
+        "interpretation": "passed means only the listed checks; never automatic scientific or sensor certification"
+      },
+      "metrics": {
+        "valid_pixels": 400,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 380,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "iou": 1.0
+        },
+        "truth_pixels": 20,
+        "predicted_pixels": 20,
+        "truth_components": 1,
+        "predicted_components": 1,
+        "matched_components": 1,
+        "unmatched_truth_components": 0,
+        "unmatched_predicted_components": 0,
+        "component_matches": [
+          {
+            "truth_component": 0,
+            "predicted_component": 0,
+            "iou": 1.0,
+            "area_error_m2": 0.0,
+            "centroid_distance_m": 0.0
+          }
+        ],
+        "scene_has_truth": true,
+        "scene_has_prediction": true,
+        "total_area_error_m2": 0.0,
+        "baseline": {
+          "valid_pixels": 400,
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "tn": 380,
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "iou": 1.0
+          },
+          "truth_pixels": 20,
+          "predicted_pixels": 20,
+          "truth_components": 1,
+          "predicted_components": 1,
+          "matched_components": 1,
+          "unmatched_truth_components": 0,
+          "unmatched_predicted_components": 0,
+          "component_matches": [
+            {
+              "truth_component": 0,
+              "predicted_component": 0,
+              "iou": 1.0,
+              "area_error_m2": 0.0,
+              "centroid_distance_m": 0.0
+            }
+          ],
+          "scene_has_truth": true,
+          "scene_has_prediction": true,
+          "total_area_error_m2": 0.0
+        },
+        "reference_kind": "complete_synthetic_truth"
+      },
+      "artifacts": {
+        "preparation": {
+          "path": "preparation.json",
+          "sha256": "a0a1ee77447b5e9b1c0419c7984135885569fb739c9c660cd96ec56ee077b00d",
+          "source": "adapter provenance and acquisition log locations; role=artifact"
+        },
+        "model_result": {
+          "path": "model/result.json",
+          "sha256": "866354f0ebf9741ba8791065fe10703388373d3e5926a372af630f0bd192a7a5",
+          "source": "unchanged runner manifest; role=artifact"
+        },
+        "panels": {
+          "path": "analysis/panels.svg",
+          "sha256": "0061cb9ba34681288b3275bc6969c63daff2d79732a31f1e60eb577f538c116d",
+          "source": "separate SVG diagnostic; role=artifact"
+        },
+        "external_comparison": {
+          "path": "external_comparison.svg",
+          "sha256": "1d3708cbafb9b72a17164ccc239bf10beaa3dc12fecf62050d15c99dfe43e3e8",
+          "source": "reference-aware baseline comparison; role=artifact"
+        },
+        "observation_evidence": {
+          "path": "methane_observation_evidence.json",
+          "sha256": "24ff0eaa2fe973f7bae8084e4be8cb8fec79a4f47443f705c0714067cf67b91b",
+          "source": "observation assessment with quality gate; role=artifact"
+        }
+      },
+      "limitations": [
+        "Pipeline demonstration only; neither PALM output nor an EMIT observation."
+      ],
+      "scope": "synthetic_pipeline_demo",
+      "external_kind": "contract_grid",
+      "split": "diagnostic"
+    },
+    {
+      "validation_schema_version": "1.0",
+      "module": "methane",
+      "run_id": "external-wrapper-synthetic-demo-v1",
+      "case_id": "demo_negative",
+      "status": "passed",
+      "tool_versions": {
+        "python": "3.13.9",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "numpy": null,
+        "rasterio": null,
+        "xarray": null,
+        "scipy": null,
+        "h5netcdf": null,
+        "jsonschema": null
+      },
+      "input_hashes": {
+        "validation_request": "c6b1a3fa4ca462f6409a749823ff0077a580f1215fbf5f97873f07f3d0691d13",
+        "enhancement_grid": "3ab2e17460dba0c842c69285f65d076e5ada5af4ffd6c9cf49896e5e253fce93",
+        "grid_metadata": "d1455adba9649cf095145e20182fc3d52e940e8240bbcd49dd3e39ae10e3d736",
+        "reference_mask": "770bc9174688393826e7cb652b3d67ba3b47d1efb6cdb1ce8c640ab8748fd040"
+      },
+      "criteria": {
+        "declared": {
+          "scope": "conversion/CLI/evidence-gate regression; no external-performance claim"
+        },
+        "checks": {
+          "cli_and_interface": true,
+          "reference_independence": true
+        },
+        "interpretation": "passed means only the listed checks; never automatic scientific or sensor certification"
+      },
+      "metrics": {
+        "valid_pixels": 400,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 400,
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "iou": null
+        },
+        "truth_pixels": 0,
+        "predicted_pixels": 0,
+        "truth_components": 0,
+        "predicted_components": 0,
+        "matched_components": 0,
+        "unmatched_truth_components": 0,
+        "unmatched_predicted_components": 0,
+        "component_matches": [],
+        "scene_has_truth": false,
+        "scene_has_prediction": false,
+        "total_area_error_m2": 0.0,
+        "baseline": {
+          "valid_pixels": 400,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 400,
+          "metrics": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "iou": null
+          },
+          "truth_pixels": 0,
+          "predicted_pixels": 0,
+          "truth_components": 0,
+          "predicted_components": 0,
+          "matched_components": 0,
+          "unmatched_truth_components": 0,
+          "unmatched_predicted_components": 0,
+          "component_matches": [],
+          "scene_has_truth": false,
+          "scene_has_prediction": false,
+          "total_area_error_m2": 0.0
+        },
+        "reference_kind": "complete_synthetic_truth"
+      },
+      "artifacts": {
+        "preparation": {
+          "path": "preparation.json",
+          "sha256": "95fdfc554017d040358ae3328accd3223dd70941350135c9b558245037312d3e",
+          "source": "adapter provenance and acquisition log locations; role=artifact"
+        },
+        "model_result": {
+          "path": "model/result.json",
+          "sha256": "84df1a620be21e9004a3d57706a636228c7df0e3f00e07a18ae4007d4de5a0b3",
+          "source": "unchanged runner manifest; role=artifact"
+        },
+        "panels": {
+          "path": "analysis/panels.svg",
+          "sha256": "325f2a83dd9a9760439b68a061947b9b8a37278cfe5b384110602b998ac6afe4",
+          "source": "separate SVG diagnostic; role=artifact"
+        },
+        "external_comparison": {
+          "path": "external_comparison.svg",
+          "sha256": "2e37ea3d3f02efe390d90d8e717e1490c8e8ac1803945dcaacdc8a4fd68f7cff",
+          "source": "reference-aware baseline comparison; role=artifact"
+        },
+        "observation_evidence": {
+          "path": "methane_observation_evidence.json",
+          "sha256": "710d28f97a7b30d2baa147c7409e495661b4ff87d82c1f0567220b156c673286",
+          "source": "observation assessment with quality gate; role=artifact"
+        }
+      },
+      "limitations": [
+        "Pipeline demonstration only; neither PALM output nor an EMIT observation."
+      ],
+      "scope": "synthetic_pipeline_demo",
+      "external_kind": "contract_grid",
+      "split": "diagnostic"
+    },
+    {
+      "validation_schema_version": "1.0",
+      "module": "methane",
+      "run_id": "external-wrapper-synthetic-demo-v1",
+      "case_id": "demo_cloud_unknown",
+      "status": "passed",
+      "tool_versions": {
+        "python": "3.13.9",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "numpy": null,
+        "rasterio": null,
+        "xarray": null,
+        "scipy": null,
+        "h5netcdf": null,
+        "jsonschema": null
+      },
+      "input_hashes": {
+        "validation_request": "c6b1a3fa4ca462f6409a749823ff0077a580f1215fbf5f97873f07f3d0691d13",
+        "enhancement_grid": "23cd3446778a7e43008a947b9c2d5911859e914a0a0f473445b21c74cbb605e0",
+        "grid_metadata": "17fea1ebee66e5376f918515560038976afb577d46837d971e73eb7368550127",
+        "reference_mask": "a4fddef4f0e839551c41d7c3404b73182ab1dfe6e665c69bf21c293dcd05e337"
+      },
+      "criteria": {
+        "declared": {
+          "scope": "conversion/CLI/evidence-gate regression; no external-performance claim"
+        },
+        "checks": {
+          "cli_and_interface": true,
+          "reference_independence": true
+        },
+        "interpretation": "passed means only the listed checks; never automatic scientific or sensor certification"
+      },
+      "metrics": {
+        "valid_pixels": 400,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 380,
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "iou": 1.0
+        },
+        "truth_pixels": 20,
+        "predicted_pixels": 20,
+        "truth_components": 1,
+        "predicted_components": 1,
+        "matched_components": 1,
+        "unmatched_truth_components": 0,
+        "unmatched_predicted_components": 0,
+        "component_matches": [
+          {
+            "truth_component": 0,
+            "predicted_component": 0,
+            "iou": 1.0,
+            "area_error_m2": 0.0,
+            "centroid_distance_m": 0.0
+          }
+        ],
+        "scene_has_truth": true,
+        "scene_has_prediction": true,
+        "total_area_error_m2": 0.0,
+        "baseline": {
+          "valid_pixels": 400,
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "tn": 380,
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "iou": 1.0
+          },
+          "truth_pixels": 20,
+          "predicted_pixels": 20,
+          "truth_components": 1,
+          "predicted_components": 1,
+          "matched_components": 1,
+          "unmatched_truth_components": 0,
+          "unmatched_predicted_components": 0,
+          "component_matches": [
+            {
+              "truth_component": 0,
+              "predicted_component": 0,
+              "iou": 1.0,
+              "area_error_m2": 0.0,
+              "centroid_distance_m": 0.0
+            }
+          ],
+          "scene_has_truth": true,
+          "scene_has_prediction": true,
+          "total_area_error_m2": 0.0
+        },
+        "reference_kind": "complete_synthetic_truth"
+      },
+      "artifacts": {
+        "preparation": {
+          "path": "preparation.json",
+          "sha256": "c13ece69cc90d7cebf8933b6db437e8fea7b8763d692e7be56d33d1fd29216a3",
+          "source": "adapter provenance and acquisition log locations; role=artifact"
+        },
+        "model_result": {
+          "path": "model/result.json",
+          "sha256": "9dcb46404240a3e0d1a84d9264892d91a7a2b39864ba5d051c880dd08d2c2142",
+          "source": "unchanged runner manifest; role=artifact"
+        },
+        "panels": {
+          "path": "analysis/panels.svg",
+          "sha256": "f3011754a94097b73bcaeb5cab26584ddc800b63b484c247239589e79df3c0c9",
+          "source": "separate SVG diagnostic; role=artifact"
+        },
+        "external_comparison": {
+          "path": "external_comparison.svg",
+          "sha256": "e68dd8ff609acffb47a10998b13519081783dce582525a93e91d60bc71980d4f",
+          "source": "reference-aware baseline comparison; role=artifact"
+        },
+        "observation_evidence": {
+          "path": "methane_observation_evidence.json",
+          "sha256": "3d92700b96ac0eab60784166b597b70e869330880f2c7d2252fb49de2dfdebae",
+          "source": "observation assessment with quality gate; role=artifact"
+        }
+      },
+      "limitations": [
+        "Pipeline demonstration only; neither PALM output nor an EMIT observation."
+      ],
+      "scope": "synthetic_pipeline_demo",
+      "external_kind": "contract_grid",
+      "split": "diagnostic"
+    }
+  ]
+}

@@ -24,7 +24,8 @@ def build(output):
         if not path.is_file():
             continue
         rel = path.relative_to(ROOT)
-        if any(part in {'.venv', '__pycache__', 'dist', '.git', '.pytest_cache'} for part in rel.parts):
+        if any(part in {'.venv', '.venv_ortools', '__pycache__', 'dist', '.git',
+                        '.pytest_cache', '.pip_cache', '.tmp', '.tmp_inherited'} for part in rel.parts):
             continue
         # Preserve comparison evidence, not local CLI/test runs or extractions.
         if rel.parts[0] == 'outputs' and (len(rel.parts) < 3 or rel.parts[1] not in {

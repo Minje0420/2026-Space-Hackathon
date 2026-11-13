@@ -1,0 +1,46 @@
+[
+  {
+    "case_id": "v4_observation_001",
+    "frozen_trace_sha256": "b0d3cc22165afdc7ec2bdbaeec5c9d973a522b7a55455ddac94038f7f46d17eb",
+    "samples": 1051,
+    "time_max_difference_s": 0.0,
+    "attitude_max_difference_rad": 7.850462293418876e-17,
+    "body_rate_max_difference_rad_s": 0.0,
+    "wheel_momentum_max_difference_nms": 0.0,
+    "wheel_torque_max_difference_nm": 0.0,
+    "scope": "Current local native midpoint against frozen v4 traces; no external dynamics involved"
+  },
+  {
+    "case_id": "v4_observation_002",
+    "frozen_trace_sha256": "57e277a2876aaa46d33f844028bc2193c6362109b67c39d32aab1f8e5b3c72eb",
+    "samples": 1051,
+    "time_max_difference_s": 0.0,
+    "attitude_max_difference_rad": 7.850462293418877e-17,
+    "body_rate_max_difference_rad_s": 0.0,
+    "wheel_momentum_max_difference_nms": 0.0,
+    "wheel_torque_max_difference_nm": 0.0,
+    "scope": "Current local native midpoint against frozen v4 traces; no external dynamics involved"
+  },
+  {
+    "case_id": "v4_observation_003",
+    "frozen_trace_sha256": "9fff16655c2e304f13488887fee2303d8b23b8c0ecbd05a2480a253e32a221e5",
+    "samples": 1051,
+    "time_max_difference_s": 0.0,
+    "attitude_max_difference_rad": 7.850462293418876e-17,
+    "body_rate_max_difference_rad_s": 0.0,
+    "wheel_momentum_max_difference_nms": 0.0,
+    "wheel_torque_max_difference_nm": 0.0,
+    "scope": "Current local native midpoint against frozen v4 traces; no external dynamics involved"
+  },
+  {
+    "case_id": "v4_observation_004",
+    "frozen_trace_sha256": "234d246bc2f4231d4e90f598ae2b322a98c66fd5140807dbf8c635e5ad24fed4",
+    "samples": 1051,
+    "time_max_difference_s": 0.0,
+    "attitude_max_difference_rad": 7.850462293418876e-17,
+    "body_rate_max_difference_rad_s": 0.0,
+    "wheel_momentum_max_difference_nms": 0.0,
+    "wheel_torque_max_difference_nm": 0.0,
+    "scope": "Current local native midpoint against frozen v4 traces; no external dynamics involved"
+  }
+]

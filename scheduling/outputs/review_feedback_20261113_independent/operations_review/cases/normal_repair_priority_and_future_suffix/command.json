@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+    "--input",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\request.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix"
+  ],
+  "returncode": 0,
+  "elapsed_s": 0.8520021000003908,
+  "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\stdout.log",
+  "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\normal_repair_priority_and_future_suffix\\stderr.log"
+}

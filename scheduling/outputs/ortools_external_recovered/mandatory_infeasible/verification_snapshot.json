@@ -1,0 +1,32 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "mandatory_infeasible",
+  "run_id": "synthetic-small_exact",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "b92cc913febbbe7d5a16b7da34804b49b9a23c124fef21782e191de3cf19ed53"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "INFEASIBLE",
+    "mandatory_window_ids": [
+      "a"
+    ]
+  },
+  "lineage": {
+    "source_kind": "synthetic",
+    "description": "Validation-only mandatory window a has zero tracking; genuinely INFEASIBLE, production has no mandatory constraint."
+  }
+}

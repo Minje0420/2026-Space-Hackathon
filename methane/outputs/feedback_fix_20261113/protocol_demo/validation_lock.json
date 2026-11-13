@@ -1,0 +1,35 @@
+{
+  "validation_schema_version": "1.0",
+  "run_id": "external-wrapper-synthetic-demo-v1",
+  "parameters": {
+    "threshold_method": "robust_plane_mad",
+    "threshold_sigma": 2.5,
+    "min_enhancement_ppm_m": 0.0,
+    "min_pixels": 1,
+    "min_area_m2": 14400.0,
+    "connectivity": 8,
+    "background_clip_sigma": 3.0,
+    "background_iterations": 8,
+    "noise_floor_ppm_m": 1e-06
+  },
+  "parameters_sha256": "ae62c198d3868bdfb72f801d680c95c21aeefb554642c38b6b249ea94ba66d63",
+  "input_request": {
+    "path": "../../../examples/external_validation/synthetic_pipeline_demo.json",
+    "sha256": "c6b1a3fa4ca462f6409a749823ff0077a580f1215fbf5f97873f07f3d0691d13",
+    "source": "explicit validation request; role=artifact"
+  },
+  "parameter_source": {
+    "path": "../../../config/detection_physical_area.json",
+    "sha256": "b9213b3ac5323a1ad8a8eb6799ab8ab9fb29b46f08da33fba4ad9a35d56806ce",
+    "source": "frozen detector profile; role=artifact"
+  },
+  "raw_threshold_ppm_m": 100,
+  "criteria": {
+    "scope": "pipeline regression only"
+  },
+  "split_audit": {
+    "new_tuning": false,
+    "violations": []
+  },
+  "no_new_parameter_selection": true
+}

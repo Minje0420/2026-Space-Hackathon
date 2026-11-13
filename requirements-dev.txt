@@ -1,0 +1,2 @@
+# Optional independent schema checks; not required for running the scaffold.
+jsonschema>=4.18,<5

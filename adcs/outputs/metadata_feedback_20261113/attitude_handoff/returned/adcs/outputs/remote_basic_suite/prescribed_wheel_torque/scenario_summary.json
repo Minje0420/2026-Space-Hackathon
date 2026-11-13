@@ -1,0 +1,57 @@
+{
+  "case_id": "prescribed_wheel_torque",
+  "type": "constant_torque",
+  "status": "passed",
+  "requested_interval_s": [
+    0.0,
+    10.0
+  ],
+  "external_runtime_executed": true,
+  "local_causal": {
+    "duration_s": 10.0,
+    "pointing_error_rad": 0.08210480005798913,
+    "attitude_error_rad": 0.08703447592764697,
+    "peak_rate_rad_s": 0.017406895185529448,
+    "peak_torque_nm": 0.003,
+    "peak_momentum_nms": 0.02999999999999951,
+    "peak_relative_speed_rad_s": 300.0143333333284,
+    "settling_s_including_hold": null
+  },
+  "external_metrics": {
+    "duration_s": 10.0,
+    "pointing_error_rad": 0.08210480005798887,
+    "attitude_error_rad": 0.0870344759276467,
+    "peak_rate_rad_s": 0.017406895185529448,
+    "peak_torque_nm": 0.003,
+    "peak_momentum_nms": 0.029999999999999832,
+    "peak_relative_speed_rad_s": 300.01433333333165,
+    "settling_s_including_hold": null,
+    "peak_speed_rad_s": 300.01433333333165,
+    "peak_rate_error_rad_s": 0.017406895185529448,
+    "saturated": false,
+    "quaternion_norm_error": 1.1102230246251565e-16,
+    "max_inertial_momentum_drift_nms": 8.86986691866188e-16,
+    "native_state_samples": 1001,
+    "controller_samples": 101
+  },
+  "comparison": {
+    "metrics": {
+      "attitude_difference_rad": 2.8924379537926973e-16,
+      "body_rate_difference_rad_s": 2.1736918542720467e-19,
+      "wheel_momentum_difference_nms": 5.030698080332741e-16,
+      "wheel_torque_difference_nm": 0.0,
+      "relative_wheel_speed_difference_rad_s": 5.002220859751105e-12
+    },
+    "checks": {
+      "attitude_difference_rad": true,
+      "body_rate_difference_rad_s": true,
+      "wheel_momentum_difference_nms": true,
+      "wheel_torque_difference_nm": true,
+      "relative_wheel_speed_difference_rad_s": true
+    },
+    "passed": true,
+    "settling_difference_s": null,
+    "settling_comparison_pass": true
+  },
+  "conservation_pass": true
+}

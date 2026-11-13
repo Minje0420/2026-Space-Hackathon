@@ -2,6 +2,7 @@ outputs/
 __pycache__/
 *.py[cod]
 .venv/
+.venv_external/
 .pytest_cache/
 .tmp/
 dist/

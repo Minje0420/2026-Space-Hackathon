@@ -1,0 +1,23 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "power",
+  "run_id": "power-basilisk-suite-v1",
+  "case_id": "suite",
+  "cases": [
+    "normal_budget.json",
+    "normal_verify.json",
+    "eclipse_load.json",
+    "imaging_maneuver_concentrated.json",
+    "capacity_shortage.json",
+    "initial_low_soc.json",
+    "initial_below_floor.json",
+    "native_efficiency.json",
+    "attitude_independent.json",
+    "normal_step4.json",
+    "normal_step1.json",
+    "shortage_step4.json",
+    "shortage_step1.json"
+  ],
+  "criteria_path": "../criteria.json",
+  "criteria_sha256": "dcc8e81f91cea58c7c13eb65f5263273dace6c7bc0c6e15e642765cebd2ba3fe"
+}

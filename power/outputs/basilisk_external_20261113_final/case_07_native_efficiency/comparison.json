@@ -1,0 +1,63 @@
+{
+  "status": "not_run",
+  "external_values_available": false,
+  "note": "Own-model diagnostics only; external module output does not exist.",
+  "metrics": [
+    {
+      "metric": "generated_wh",
+      "project_value": 71.97037465906176,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "not_run"
+    },
+    {
+      "metric": "load_wh",
+      "project_value": 43.63456964254027,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "not_run"
+    },
+    {
+      "metric": "final_energy_wh",
+      "project_value": 111.6435858509295,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "not_run"
+    },
+    {
+      "metric": "minimum_soc_fraction",
+      "project_value": 0.6747442311964621,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "not_run"
+    },
+    {
+      "metric": "unserved_wh",
+      "project_value": 0.0,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "not_run"
+    },
+    {
+      "metric": "curtailed_wh",
+      "project_value": 7.283431607660708,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "not_run"
+    },
+    {
+      "metric": "charge_loss_wh",
+      "project_value": 3.6700769173805035,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "not_run"
+    },
+    {
+      "metric": "discharge_loss_wh",
+      "project_value": 1.7387106405494006,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "not_run"
+    }
+  ]
+}

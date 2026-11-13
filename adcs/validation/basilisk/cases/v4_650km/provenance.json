@@ -1,0 +1,71 @@
+{
+  "source_request_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\requests\\adcs.json",
+  "source_request_sha256": "ffa5d9be2915879444996ac9a06d8c26a795d26cbc8058dd77bc8a0c7dd5dde4",
+  "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+  "parameters_sha256": "27415738cf1ad179ad8799d19e5024cc1435d05296de5438ef5c21091dcc890a",
+  "source_run_id": "qualified-20261112T143329213752Z",
+  "input_files": {
+    "ephemeris": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\orbit\\ephemeris.csv",
+      "source_sha256": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+      "local_path": "ephemeris.csv",
+      "local_sha256": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14"
+    },
+    "observation_windows": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\derived\\observation_windows.csv",
+      "source_sha256": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d",
+      "local_path": "observation_windows.csv",
+      "local_sha256": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d"
+    }
+  },
+  "local_request_sha256": "5d5a8060732433606c5def20fa3f6c70df65cbc30fb0c4f80f6e7b7c55aa6712",
+  "only_request_change": "inputs.*.path remapped to local files; no scientific/identity settings changed",
+  "frozen_evidence_files": {
+    "frozen_adcs_request.json": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\requests\\adcs.json",
+      "sha256": "ffa5d9be2915879444996ac9a06d8c26a795d26cbc8058dd77bc8a0c7dd5dde4"
+    },
+    "frozen_execution_manifest.json": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_manifest.json",
+      "sha256": "b262f112751e879a66c5162d6fcca3e950d8af9dba46f07194687d0d97c76b50"
+    },
+    "frozen_design_result.json": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\qualified_observation_result.json",
+      "sha256": "46fa37c2394df26161bbd3671b4041d5932917c5a9da42dea4dd7cb1b1724adb"
+    },
+    "frozen_selected_replay.json": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\selected_observation_validation.json",
+      "sha256": "9dea39ef1d8371361e82cb032d0fdb59bcd5dca88bac8f3d8801ae9269d415e6"
+    },
+    "frozen_observation_schedule.csv": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\scheduling\\observation_schedule.csv",
+      "sha256": "e15710299b8a782a7d3293da09030911f7a36144c360c121caeabdf97251194e"
+    },
+    "frozen_tracking_capability.csv": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\adcs\\tracking_capability.csv",
+      "sha256": "a01cf30632b8645ca17331e1425560a92c350e9f7a730e5f36a7fcf8d1a4756c"
+    },
+    "frozen_maneuver_estimates.csv": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\design_650km\\steps\\adcs\\maneuver_estimates.csv",
+      "sha256": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c"
+    },
+    "frozen_observation_001_trace.csv": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\observation_001_trace.csv",
+      "sha256": "b0d3cc22165afdc7ec2bdbaeec5c9d973a522b7a55455ddac94038f7f46d17eb"
+    },
+    "frozen_observation_002_trace.csv": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\observation_002_trace.csv",
+      "sha256": "57e277a2876aaa46d33f844028bc2193c6362109b67c39d32aab1f8e5b3c72eb"
+    },
+    "frozen_observation_003_trace.csv": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\observation_003_trace.csv",
+      "sha256": "9fff16655c2e304f13488887fee2303d8b23b8c0ecbd05a2480a253e32a221e5"
+    },
+    "frozen_observation_004_trace.csv": {
+      "source_path": "C:\\SPACE\\methane_project\\outputs\\qualified_design_isolated_v4\\execution_snapshot_1\\methane_project\\outputs\\exact_selected_replay\\observation_004_trace.csv",
+      "sha256": "234d246bc2f4231d4e90f598ae2b322a98c66fd5140807dbf8c635e5ad24fed4"
+    }
+  },
+  "frozen_source_manifest_sha256": "b262f112751e879a66c5162d6fcca3e950d8af9dba46f07194687d0d97c76b50",
+  "reference_scope": "Use all original parent windows and the full original ephemeris to construct _reference_map; then evaluate the exact scheduled start/end. No reference horizon, roll origin, inertia, gain, constraint, safety factor or pre-acquired/reset-wheel assumption changed."
+}

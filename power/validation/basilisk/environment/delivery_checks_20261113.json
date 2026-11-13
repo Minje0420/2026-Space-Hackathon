@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "report_count": 14,
+  "artifact_hash_checks": 318,
+  "preserved_original_files": 57,
+  "external_runtime_completed": 0,
+  "external_comparison": "blocked/not_run; not validated",
+  "criteria_sha256": "dcc8e81f91cea58c7c13eb65f5263273dace6c7bc0c6e15e642765cebd2ba3fe"
+}

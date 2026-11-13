@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "observations": [
+    {
+      "case_id": "demo_positive",
+      "facility_id": "synthetic-evidence-demo-01",
+      "path": "demo_positive/methane_observation_evidence.json",
+      "sha256": "24ff0eaa2fe973f7bae8084e4be8cb8fec79a4f47443f705c0714067cf67b91b",
+      "source": "per-observation evidence v1.0; role=artifact"
+    },
+    {
+      "case_id": "demo_negative",
+      "facility_id": "synthetic-evidence-demo-01",
+      "path": "demo_negative/methane_observation_evidence.json",
+      "sha256": "710d28f97a7b30d2baa147c7409e495661b4ff87d82c1f0567220b156c673286",
+      "source": "per-observation evidence v1.0; role=artifact"
+    },
+    {
+      "case_id": "demo_cloud_unknown",
+      "facility_id": "synthetic-evidence-demo-01",
+      "path": "demo_cloud_unknown/methane_observation_evidence.json",
+      "sha256": "3d92700b96ac0eab60784166b597b70e869330880f2c7d2252fb49de2dfdebae",
+      "source": "per-observation evidence v1.0; role=artifact"
+    }
+  ]
+}

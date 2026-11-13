@@ -1,0 +1,23 @@
+{
+  "source_request_path": "C:\\SPACE\\methane_project\\adcs\\examples\\feedback_cases\\request_rate_exceeded.json",
+  "source_request_sha256": "3a455b4fdf9fc64f05028519dd1f3389d14e9144afdcec6e316fc7301b2842f1",
+  "mission_sha256": "8f7e8ae688793741ba16e953f59e78d49a1fb1a8ac4b2655a30d69f0daf9e8c1",
+  "parameters_sha256": "e7cae4dd0963cf8ebeaf79754db9346189eeac1643408eb8ca5d72d5eae44c58",
+  "source_run_id": "adcs-feedback-rate500-v1",
+  "input_files": {
+    "ephemeris": {
+      "source_path": "C:\\SPACE\\methane_project\\adcs\\examples\\feedback_cases\\ephemeris.csv",
+      "source_sha256": "98c61c29773a40cedb5a504ba170c645590ac65c99b9ccdce1069039d21ba801",
+      "local_path": "ephemeris.csv",
+      "local_sha256": "98c61c29773a40cedb5a504ba170c645590ac65c99b9ccdce1069039d21ba801"
+    },
+    "observation_windows": {
+      "source_path": "C:\\SPACE\\methane_project\\adcs\\examples\\feedback_cases\\observation_windows.csv",
+      "source_sha256": "853f26e2f7ef888806f308baf0be4c8b35b50ad64da6c8828675bdb6dccae323",
+      "local_path": "observation_windows.csv",
+      "local_sha256": "853f26e2f7ef888806f308baf0be4c8b35b50ad64da6c8828675bdb6dccae323"
+    }
+  },
+  "local_request_sha256": "3a455b4fdf9fc64f05028519dd1f3389d14e9144afdcec6e316fc7301b2842f1",
+  "only_request_change": "inputs.*.path remapped to local files; no scientific/identity settings changed"
+}

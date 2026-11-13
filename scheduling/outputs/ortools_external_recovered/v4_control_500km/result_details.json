@@ -1,0 +1,178 @@
+{
+  "methods": {
+    "cp_sat": {
+      "status": "OPTIMAL",
+      "objective": 0,
+      "bound": 0.0,
+      "absolute_gap": 0.0,
+      "gap": 0.0,
+      "schedule": [],
+      "optimality_claim": true,
+      "ortools_version": "9.15.6755",
+      "wall_time_s": 0.004708400000000001,
+      "elapsed_s": 0.018451900003128685,
+      "conflicts": 0,
+      "branches": 0,
+      "response_stats": "CpSolverResponse summary:\nstatus: OPTIMAL\nobjective: 0\nbest_bound: 0\nintegers: 1\nbooleans: 0\nconflicts: 0\nbranches: 0\npropagations: 0\ninteger_propagations: 1\nrestarts: 0\nlp_iterations: 0\nwalltime: 0.0047084\nusertime: 0.0047086\ndeterministic_time: 1e-08\ngap_integral: 0\n",
+      "model_stats": "optimization model '': (model_fingerprint: 0x4b2c2bf297646ffd)\n#Variables: 0 ( in objective) (0 primary variables)\n",
+      "directed_adjacency_arc_count": 0,
+      "initial_acquisition": "Unassessed; dummy first/last arcs carry no invented physical acquisition cost."
+    },
+    "integer_exact": {
+      "status": "OPTIMAL",
+      "objective": 0,
+      "schedule": [],
+      "nodes": 0,
+      "elapsed_s": 4.769999941345304e-05,
+      "optimality_claim": true
+    },
+    "integer_beam": {
+      "status": "FEASIBLE",
+      "objective": 0,
+      "schedule": [],
+      "nodes": 0,
+      "elapsed_s": 7.300011930055916e-06,
+      "optimality_claim": false
+    }
+  },
+  "audits": {
+    "cp_sat": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 0,
+      "energy_units": {},
+      "observation_count": 0
+    },
+    "integer_exact": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 0,
+      "energy_units": {},
+      "observation_count": 0
+    },
+    "integer_beam": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 0,
+      "energy_units": {},
+      "observation_count": 0
+    }
+  },
+  "raw_source_audits": {
+    "cp_sat": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "0",
+      "additional_energy_wh": {},
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    },
+    "integer_exact": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "0",
+      "additional_energy_wh": {},
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    },
+    "integer_beam": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "0",
+      "additional_energy_wh": {},
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    }
+  },
+  "original_production": {
+    "fixed_order": {
+      "status": "completed",
+      "elapsed_s": 2.5265887999994447,
+      "objective": 0,
+      "outputs": {
+        "observation_schedule": [],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "qualified:sat-A:handoff-syn-2:000004:1",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            }
+          ]
+        }
+      }
+    },
+    "greedy": {
+      "status": "completed",
+      "elapsed_s": 1.8110974000010174,
+      "objective": 0,
+      "outputs": {
+        "observation_schedule": [],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "qualified:sat-A:handoff-syn-2:000004:1",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            }
+          ]
+        }
+      }
+    },
+    "transition_aware": {
+      "status": "completed",
+      "elapsed_s": 3.0973384999961127,
+      "objective": 0,
+      "outputs": {
+        "observation_schedule": [],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "qualified:sat-A:handoff-syn-2:000004:1",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            }
+          ]
+        }
+      }
+    },
+    "exact": {
+      "status": "completed",
+      "elapsed_s": 2.8510242000047583,
+      "objective": 0,
+      "outputs": {
+        "observation_schedule": [],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "qualified:sat-A:handoff-syn-2:000004:1",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "original_decimal": {
+    "status": "OPTIMAL",
+    "objective": "0",
+    "schedule": {},
+    "permutations": 0,
+    "elapsed_s": 0.00538639999285806,
+    "scope": "Original Decimal exact-duration problem; no quantization and no validation-only mandatory constraints."
+  },
+  "csv_export_checks": {
+    "cp_sat": {
+      "interface_relations_passed": true
+    },
+    "integer_exact": {
+      "interface_relations_passed": true
+    },
+    "integer_beam": {
+      "interface_relations_passed": true
+    }
+  },
+  "quantized_objective_in_original_scale": {
+    "cp_sat": 0.0,
+    "integer_exact": 0.0,
+    "integer_beam": 0.0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Methane external validation summary (separate from contract 1.1.0)",
+  "type": "object",
+  "required": ["validation_schema_version", "module", "run_id", "case_id", "status", "tool_versions", "input_hashes", "criteria", "metrics", "artifacts", "limitations"],
+  "properties": {
+    "validation_schema_version": {"const": "1.0"},
+    "module": {"const": "methane"},
+    "run_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["passed", "failed", "blocked", "not_run"]},
+    "tool_versions": {"type": "object"},
+    "input_hashes": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+    "criteria": {"type": "object"},
+    "metrics": {"type": ["object", "null"]},
+    "artifacts": {"type": "object"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "cases": {"type": "array"},
+    "scope": {"type": "string"},
+    "external_kind": {"enum": ["palm", "emit", "contract_grid"]},
+    "split": {"enum": ["evaluation", "tuning", "diagnostic"]}
+  },
+  "additionalProperties": false
+}

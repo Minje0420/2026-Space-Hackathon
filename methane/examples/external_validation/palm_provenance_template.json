@@ -1,0 +1,18 @@
+{
+  "template_only": true,
+  "model": "PALM",
+  "data_origin": "external_simulation",
+  "version": "__ACTUAL_EXECUTED_PALM_VERSION__",
+  "source_url": "__ACTUAL_HTTPS_SOURCE__",
+  "original_file": {"path": "native_scalar.nc", "sha256": "__ACTUAL_NATIVE_SHA256__"},
+  "config_file": {"path": "case_p3d", "sha256": "__ACTUAL_CONFIGURATION_SHA256__"},
+  "simulation": {
+    "case_id": "__ACTUAL_EXTERNAL_CASE__",
+    "emission": {"definition": "__ACTUAL_SOURCE_LOCATION_AND_RELEASE_WITH_UNITS__"},
+    "wind": {"definition": "__ACTUAL_WIND_SPEED_AND_DIRECTION_WITH_UNITS__"},
+    "turbulence": "__ACTUAL_TURBULENCE_SETUP__",
+    "boundary_conditions": "__ACTUAL_LATERAL_AND_VERTICAL_BOUNDARIES__",
+    "time_s": 0,
+    "native_grid": {"shape_zyx": [2, 100, 100], "dx_m": 1, "dy_m": 1, "z_edges_m": [0, 10, 20]}
+  }
+}

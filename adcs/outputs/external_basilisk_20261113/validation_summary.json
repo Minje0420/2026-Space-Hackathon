@@ -1,0 +1,423 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "adcs",
+  "run_id": "external-basilisk-20261113-v1",
+  "case_id": "all_requested_scenarios",
+  "status": "blocked",
+  "external_runtime_executed": false,
+  "tool_versions": {
+    "python": "3.13.9",
+    "interpreter": "C:\\SPACE\\methane_project\\adcs\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "criteria_sha256_before_execution": "18c9ea9a3486859acb25cc83425289852e1166073901512d4f84025e0eaf04d2",
+    "scipy": "1.16.3",
+    "astropy": "7.1.1",
+    "pyerfa": "2.0.1.5",
+    "bsk": null,
+    "Basilisk_runtime": {
+      "distribution": "bsk",
+      "requested_version": "2.12.2",
+      "installed_version": null,
+      "namespace_path": null,
+      "spacecraft_module_path": null,
+      "wheel_module_path": null,
+      "status": "not installed/importable; actual runtime unexecuted"
+    }
+  },
+  "input_hashes": {
+    "basic_suite": {
+      "validation_request": "a66d5fcef4ac3abc5076d6ec28e36f19b1562119fb98233c99b21afe3c569004",
+      "adcs_request": "a47420c29152771c5004a2b59780a4f02cb50a0d9413f3840d9b719ef51842b8",
+      "criteria": "18c9ea9a3486859acb25cc83425289852e1166073901512d4f84025e0eaf04d2",
+      "mission": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+      "parameters": "e7cae4dd0963cf8ebeaf79754db9346189eeac1643408eb8ca5d72d5eae44c58",
+      "input:ephemeris": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+      "input:observation_windows": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+      "source:dynamics.py": "44a356811b0f6601109ec48acb813bb2f7c1d641a5e1ae61529d4d1e41453db2",
+      "source:geometry.py": "48c91a10b8da6503485f63560818f34cff7a3c6a0ae84ef70dd0785097759e43",
+      "source:frames.py": "ef90081b394d8e403300f85493c5088227a037e1b29d44bb1ff0b7f01c083558",
+      "source:model.py": "ebb0e31cf332d8b7f1c8182517fe408688878c96a832f278a8c17c665f4578d9"
+    },
+    "original_500km": {
+      "validation_request": "fc85e312ed24c92ffd102a23bad69b552d5465e217f4cd45aebbb1d79ead2ddf",
+      "adcs_request": "3a455b4fdf9fc64f05028519dd1f3389d14e9144afdcec6e316fc7301b2842f1",
+      "criteria": "18c9ea9a3486859acb25cc83425289852e1166073901512d4f84025e0eaf04d2",
+      "mission": "8f7e8ae688793741ba16e953f59e78d49a1fb1a8ac4b2655a30d69f0daf9e8c1",
+      "parameters": "e7cae4dd0963cf8ebeaf79754db9346189eeac1643408eb8ca5d72d5eae44c58",
+      "input:ephemeris": "98c61c29773a40cedb5a504ba170c645590ac65c99b9ccdce1069039d21ba801",
+      "input:observation_windows": "853f26e2f7ef888806f308baf0be4c8b35b50ad64da6c8828675bdb6dccae323",
+      "source:dynamics.py": "44a356811b0f6601109ec48acb813bb2f7c1d641a5e1ae61529d4d1e41453db2",
+      "source:geometry.py": "48c91a10b8da6503485f63560818f34cff7a3c6a0ae84ef70dd0785097759e43",
+      "source:frames.py": "ef90081b394d8e403300f85493c5088227a037e1b29d44bb1ff0b7f01c083558",
+      "source:model.py": "ebb0e31cf332d8b7f1c8182517fe408688878c96a832f278a8c17c665f4578d9"
+    },
+    "frozen_v4_650km": {
+      "validation_request": "ca219866a44818a8d6853be2c384852c1904e4a620bd3943fb67ae2982c6b872",
+      "adcs_request": "5d5a8060732433606c5def20fa3f6c70df65cbc30fb0c4f80f6e7b7c55aa6712",
+      "criteria": "18c9ea9a3486859acb25cc83425289852e1166073901512d4f84025e0eaf04d2",
+      "mission": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+      "parameters": "27415738cf1ad179ad8799d19e5024cc1435d05296de5438ef5c21091dcc890a",
+      "input:ephemeris": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+      "input:observation_windows": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d",
+      "source:dynamics.py": "44a356811b0f6601109ec48acb813bb2f7c1d641a5e1ae61529d4d1e41453db2",
+      "source:geometry.py": "48c91a10b8da6503485f63560818f34cff7a3c6a0ae84ef70dd0785097759e43",
+      "source:frames.py": "ef90081b394d8e403300f85493c5088227a037e1b29d44bb1ff0b7f01c083558",
+      "source:model.py": "ebb0e31cf332d8b7f1c8182517fe408688878c96a832f278a8c17c665f4578d9",
+      "frozen:v4_observation_001": "b0d3cc22165afdc7ec2bdbaeec5c9d973a522b7a55455ddac94038f7f46d17eb",
+      "frozen:v4_observation_002": "57e277a2876aaa46d33f844028bc2193c6362109b67c39d32aab1f8e5b3c72eb",
+      "frozen:v4_observation_003": "9fff16655c2e304f13488887fee2303d8b23b8c0ecbd05a2480a253e32a221e5",
+      "frozen:v4_observation_004": "234d246bc2f4231d4e90f598ae2b322a98c66fd5140807dbf8c635e5ad24fed4"
+    }
+  },
+  "criteria": {
+    "criteria_schema_version": "1.0",
+    "fixed_before_external_execution": true,
+    "comparison_policy": "Same effective inertia, initial absolute wheel momentum, causal sampled control and reference. Native midpoint simulation reported separately.",
+    "mapping": {
+      "rotation_vector_error_rad": 1e-12,
+      "quaternion_double_cover_rad": 1e-12,
+      "wheel_state_roundtrip_nms": 1e-12,
+      "rpm_roundtrip_rad_s": 1e-12
+    },
+    "conservation": {
+      "angular_momentum_inertial_drift_nms": 1e-08
+    },
+    "matched_causal": {
+      "attitude_difference_rad": 0.0001,
+      "body_rate_difference_rad_s": 1e-05,
+      "wheel_momentum_difference_nms": 1e-05,
+      "wheel_torque_difference_nm": 0.0001,
+      "relative_wheel_speed_difference_rad_s": 0.1,
+      "settling_difference_s": 0.2
+    },
+    "rationale": "Mapping is algebraic double-precision roundtrip. Conservation threshold is much smaller than 0.05Nms example momentum. Matched 0.01s RK4 compared at 0.1s control samples: 1e-4rad is one tenth of existing 0.001rad pointing tolerance; 1e-5rad/s is one fiftieth of 0.0005rad/s rate-settling tolerance; 1e-5Nms is 1e-4 of 0.1Nms scale; 1e-4Nm is 0.2percent of 0.05Nm torque. Speed threshold=1e-5Nms/1e-4kgm2. Settling threshold allows two 0.1s bins. Criteria are fixed before external numerical results, not relaxed after failures.",
+    "mission": "Read original mission/parameters including 0.8deg/s, safety factor, pointing/settling tolerances and wheel limits unchanged.",
+    "scope": "Numerical/model equivalence and specified observation qualification, not hardware, noise, jitter or continuous mission certification. Preserve expected-ineligible cases and failed comparisons."
+  },
+  "metrics": {
+    "scenario_count": 9,
+    "external_scenarios_executed": 0,
+    "local_preparation_scenarios": 9,
+    "regression_tests": {
+      "count": 50,
+      "status": "passed",
+      "scope": "Regression and preparation-unit tests; not an external runtime validation"
+    },
+    "v4_local_frozen_replay": [
+      {
+        "case_id": "v4_observation_001",
+        "frozen_trace_sha256": "b0d3cc22165afdc7ec2bdbaeec5c9d973a522b7a55455ddac94038f7f46d17eb",
+        "samples": 1051,
+        "time_max_difference_s": 0.0,
+        "attitude_max_difference_rad": 7.850462293418876e-17,
+        "body_rate_max_difference_rad_s": 0.0,
+        "wheel_momentum_max_difference_nms": 0.0,
+        "wheel_torque_max_difference_nm": 0.0,
+        "scope": "Current local native midpoint against frozen v4 traces; no external dynamics involved"
+      },
+      {
+        "case_id": "v4_observation_002",
+        "frozen_trace_sha256": "57e277a2876aaa46d33f844028bc2193c6362109b67c39d32aab1f8e5b3c72eb",
+        "samples": 1051,
+        "time_max_difference_s": 0.0,
+        "attitude_max_difference_rad": 7.850462293418877e-17,
+        "body_rate_max_difference_rad_s": 0.0,
+        "wheel_momentum_max_difference_nms": 0.0,
+        "wheel_torque_max_difference_nm": 0.0,
+        "scope": "Current local native midpoint against frozen v4 traces; no external dynamics involved"
+      },
+      {
+        "case_id": "v4_observation_003",
+        "frozen_trace_sha256": "9fff16655c2e304f13488887fee2303d8b23b8c0ecbd05a2480a253e32a221e5",
+        "samples": 1051,
+        "time_max_difference_s": 0.0,
+        "attitude_max_difference_rad": 7.850462293418876e-17,
+        "body_rate_max_difference_rad_s": 0.0,
+        "wheel_momentum_max_difference_nms": 0.0,
+        "wheel_torque_max_difference_nm": 0.0,
+        "scope": "Current local native midpoint against frozen v4 traces; no external dynamics involved"
+      },
+      {
+        "case_id": "v4_observation_004",
+        "frozen_trace_sha256": "234d246bc2f4231d4e90f598ae2b322a98c66fd5140807dbf8c635e5ad24fed4",
+        "samples": 1051,
+        "time_max_difference_s": 0.0,
+        "attitude_max_difference_rad": 7.850462293418876e-17,
+        "body_rate_max_difference_rad_s": 0.0,
+        "wheel_momentum_max_difference_nms": 0.0,
+        "wheel_torque_max_difference_nm": 0.0,
+        "scope": "Current local native midpoint against frozen v4 traces; no external dynamics involved"
+      }
+    ],
+    "protected_source_check": {
+      "compared_to": "frozen v4 execution manifest",
+      "count": 36,
+      "differences": []
+    }
+  },
+  "suites": [
+    {
+      "case_id": "basic_suite",
+      "status": "blocked",
+      "scenario_count": 4
+    },
+    {
+      "case_id": "original_500km",
+      "status": "blocked",
+      "scenario_count": 1
+    },
+    {
+      "case_id": "frozen_v4_650km",
+      "status": "blocked",
+      "scenario_count": 4
+    }
+  ],
+  "artifacts": {
+    "frozen_v4_local_replay_comparison.json": {
+      "sha256": "d712cd64abfc54cff15fefe5657d15f9332e83d7bd4ae873301b917909389a1e",
+      "bytes": 1997
+    },
+    "protected_source_check.json": {
+      "sha256": "672945b1839aee537b28d26e44783e3ae2161bc0af336631527039c1fd90c65e",
+      "bytes": 91
+    },
+    "regression_tests.log": {
+      "sha256": "a936fc1781ee08591ff6dda107058e18929e4d33d3885cf2730f2fcd9269285f",
+      "bytes": 16368
+    },
+    "basic/criteria_frozen.json": {
+      "sha256": "a039cfb7bdf8b74b9a1b031ec5e508012b87b25bb02901e7e33c7b41cda60ca0",
+      "bytes": 1695
+    },
+    "basic/runtime_error.log": {
+      "sha256": "697010206ba67e30f6899c20af98a21608e4e71ed1b18fb3d1927ed216cbdf6a",
+      "bytes": 585
+    },
+    "basic/validation_request.json": {
+      "sha256": "a66d5fcef4ac3abc5076d6ec28e36f19b1562119fb98233c99b21afe3c569004",
+      "bytes": 2201
+    },
+    "basic/validation_summary.json": {
+      "sha256": "8ebff07ffe93c5fcbacb03b6568daad6a296dcf2753bb7a71b22c966f7595189",
+      "bytes": 11900
+    },
+    "original_500km/criteria_frozen.json": {
+      "sha256": "a039cfb7bdf8b74b9a1b031ec5e508012b87b25bb02901e7e33c7b41cda60ca0",
+      "bytes": 1695
+    },
+    "original_500km/runtime_error.log": {
+      "sha256": "697010206ba67e30f6899c20af98a21608e4e71ed1b18fb3d1927ed216cbdf6a",
+      "bytes": 585
+    },
+    "original_500km/validation_request.json": {
+      "sha256": "fc85e312ed24c92ffd102a23bad69b552d5465e217f4cd45aebbb1d79ead2ddf",
+      "bytes": 716
+    },
+    "original_500km/validation_summary.json": {
+      "sha256": "5a25d1af4e68d368fef72c4b3ec7250af169264cc84b0e172da233b25cd774e8",
+      "bytes": 7602
+    },
+    "standalone_nominal_regression/maneuver_estimates.csv": {
+      "sha256": "11797445ce68e535f46cb3226bd46e4cda5126a59e49024bfefef216a68569d9",
+      "bytes": 280
+    },
+    "standalone_nominal_regression/result.json": {
+      "sha256": "118fcae077a862fed81582002cbfd8065bb3c021a70d50197bba34f611e1f49f",
+      "bytes": 3594
+    },
+    "standalone_nominal_regression/tracking_capability.csv": {
+      "sha256": "c08f4e24fd374b6fcf9643eeea723d0bd5f21084e72482c74e8508633253e546",
+      "bytes": 295
+    },
+    "v4_650km/criteria_frozen.json": {
+      "sha256": "a039cfb7bdf8b74b9a1b031ec5e508012b87b25bb02901e7e33c7b41cda60ca0",
+      "bytes": 1695
+    },
+    "v4_650km/runtime_error.log": {
+      "sha256": "697010206ba67e30f6899c20af98a21608e4e71ed1b18fb3d1927ed216cbdf6a",
+      "bytes": 585
+    },
+    "v4_650km/validation_request.json": {
+      "sha256": "ca219866a44818a8d6853be2c384852c1904e4a620bd3943fb67ae2982c6b872",
+      "bytes": 2577
+    },
+    "v4_650km/validation_summary.json": {
+      "sha256": "5c7ed98771cc502ce36bbd27462888742056ba2c3bc13a909aac45994872b21d",
+      "bytes": 16286
+    },
+    "v4_650km/v4_observation_001/local_matched_causal_trace.csv": {
+      "sha256": "a82a111efd621b001740b67f7448de2ae9c1d7778d28ad1c30cba3c13533c221",
+      "bytes": 520422
+    },
+    "v4_650km/v4_observation_001/local_native_midpoint_trace.csv": {
+      "sha256": "f0aae32d5ed6893bc4085ed6c5c7471841f214321e5232fde9c70698c753a4f8",
+      "bytes": 533777
+    },
+    "v4_650km/v4_observation_001/local_sampling_only.png": {
+      "sha256": "cf9626c3b12d05d44839c7d0eb57a363dc301dd69a30e7c3c7d5eefe8800cf55",
+      "bytes": 298230
+    },
+    "v4_650km/v4_observation_001/scenario_summary.json": {
+      "sha256": "87df5d4d8e4cf543520bcecd5ac9a5725413815c7f08c021fd5ec3b038e5a854",
+      "bytes": 1860
+    },
+    "v4_650km/v4_observation_002/local_matched_causal_trace.csv": {
+      "sha256": "60e4ef655fbd6de2c3bcce072ef8e83b288ccd489ee51dbdc8149e81ae2e17e9",
+      "bytes": 518031
+    },
+    "v4_650km/v4_observation_002/local_native_midpoint_trace.csv": {
+      "sha256": "98609ea15641866d46922b549503997461a3308aeae9c0149938676af3223666",
+      "bytes": 531786
+    },
+    "v4_650km/v4_observation_002/local_sampling_only.png": {
+      "sha256": "99d5a4eeebca2e9f845d8b6fb16a266d7f264a2f6d2e110cd5bad53e75966b21",
+      "bytes": 306957
+    },
+    "v4_650km/v4_observation_002/scenario_summary.json": {
+      "sha256": "eaf7a93fe858eabd4e7e2fd95bb815e5ea1972d17a89d93d289940278f0bc96f",
+      "bytes": 1858
+    },
+    "v4_650km/v4_observation_003/local_matched_causal_trace.csv": {
+      "sha256": "073678af305d090297aa9a2e84eb3e08dd5ae690536272e6f83c58bf0f985557",
+      "bytes": 521589
+    },
+    "v4_650km/v4_observation_003/local_native_midpoint_trace.csv": {
+      "sha256": "53259bf199828e66d32ed7069ebe4e30c19ba7e249528be39e258fda29a772d9",
+      "bytes": 534214
+    },
+    "v4_650km/v4_observation_003/local_sampling_only.png": {
+      "sha256": "b10cd3e7a5b6e59667c4e5488e686e25b90a37168ef5ea35549b256ff1e99e48",
+      "bytes": 294304
+    },
+    "v4_650km/v4_observation_003/scenario_summary.json": {
+      "sha256": "f4b2caf4a455a24daadfcc7cde034b2d22b4d388a9c2285d0423c8d4e46814c7",
+      "bytes": 1855
+    },
+    "v4_650km/v4_observation_004/local_matched_causal_trace.csv": {
+      "sha256": "2e3221e8d4a58a4cf0a298b7027df9fdf7c85687f216d912f13d77c4bdd2f15b",
+      "bytes": 517069
+    },
+    "v4_650km/v4_observation_004/local_native_midpoint_trace.csv": {
+      "sha256": "ccb8da347d2c63e3910212756d6fd264fea269987a24e599fcde4a18bbf544bf",
+      "bytes": 530082
+    },
+    "v4_650km/v4_observation_004/local_sampling_only.png": {
+      "sha256": "b861b72a557b294eb09a73a2cd8c5c6cd4aa67e7a50145ed2c0560be1671f36c",
+      "bytes": 307163
+    },
+    "v4_650km/v4_observation_004/scenario_summary.json": {
+      "sha256": "8e29ec7542b8688d200b6aaf4d10553f57c5bb61d1a4c02192d5adbbfe4d662e",
+      "bytes": 1865
+    },
+    "original_500km/original_500km_rejected/local_matched_causal_trace.csv": {
+      "sha256": "b4cbbd694565e82d3f7d414458b1cae45afd623b66f7bb61d04ce50d51c4e2f4",
+      "bytes": 384285
+    },
+    "original_500km/original_500km_rejected/local_native_midpoint_trace.csv": {
+      "sha256": "fd78404d5f07f0206c2eb16f329ee9f7ed5eeb6b8d71ba287df386e29878ec69",
+      "bytes": 391831
+    },
+    "original_500km/original_500km_rejected/local_sampling_only.png": {
+      "sha256": "030f89289cea0b8738b5098656c55c0684ea0fc8f7eb758e19949423ca2bc513",
+      "bytes": 221679
+    },
+    "original_500km/original_500km_rejected/scenario_summary.json": {
+      "sha256": "dd6449f0316fa0b5a85b6e51c4e2849f065f91d5087de891bd224f433a13e6ba",
+      "bytes": 1845
+    },
+    "basic/nominal_700km_tracking/local_matched_causal_trace.csv": {
+      "sha256": "4243cc62279a57a924915851bc9ae48af3d2850ce5df789906132522244d30db",
+      "bytes": 385997
+    },
+    "basic/nominal_700km_tracking/local_native_midpoint_trace.csv": {
+      "sha256": "31a9875288126ee9b1c8b3c7ad225890febe1c6d13d09f609bd2f0cae02c10be",
+      "bytes": 396085
+    },
+    "basic/nominal_700km_tracking/local_sampling_only.png": {
+      "sha256": "c5e0831149f58b47088916e1d2bc571db4573f8e86352bec3297ba0c178c200f",
+      "bytes": 173252
+    },
+    "basic/nominal_700km_tracking/scenario_summary.json": {
+      "sha256": "19c5843a93328963cbb983a6394b456e2edef61aee3750cecc0e3e6331d3e0de",
+      "bytes": 1839
+    },
+    "basic/prescribed_wheel_torque/local_matched_causal_trace.csv": {
+      "sha256": "098a5f55625e812c25b7d773902635edffb5d3bea12844529224601c164e82a7",
+      "bytes": 41645
+    },
+    "basic/prescribed_wheel_torque/scenario_summary.json": {
+      "sha256": "630da512ddb6bb6880c9af59ade39cf34248debd25efb668de3419d2b1912cf0",
+      "bytes": 650
+    },
+    "basic/static_8deg_slew/local_matched_causal_trace.csv": {
+      "sha256": "797728885716e0646e49408512fa5b2ddc5dde6856c7a73f69d9b21640e2e843",
+      "bytes": 146270
+    },
+    "basic/static_8deg_slew/local_native_midpoint_trace.csv": {
+      "sha256": "9a0ea0397321ef65392f441a2597227d54d7e0e7f798f87288b2f5b0cae941b5",
+      "bytes": 150437
+    },
+    "basic/static_8deg_slew/local_sampling_only.png": {
+      "sha256": "dda597fd9df81194bafebda40c7a39276d66d8491c30d8266eb13c6653f5c29a",
+      "bytes": 170257
+    },
+    "basic/static_8deg_slew/scenario_summary.json": {
+      "sha256": "1dba86d36a03f4159a45c59d44c256e7af407217d8877f9f64659e6c337ffc54",
+      "bytes": 1326
+    },
+    "basic/torque_free_conservation/local_matched_causal_trace.csv": {
+      "sha256": "51c92e12e37739b56be060dc6fd3602deea93d37258a69695c9f259321e6d4ca",
+      "bytes": 98614
+    },
+    "basic/torque_free_conservation/local_sampling_only.png": {
+      "sha256": "8bc06889a4e324b6c559a5a2a9fd124f91390d01aafa866895b33296acce2760",
+      "bytes": 121880
+    },
+    "basic/torque_free_conservation/plot_regeneration.json": {
+      "sha256": "4c61a4cc6e3e2f0f212bc6255039d88f11b149b5a466f256f0bbe14e3f258d1c",
+      "bytes": 654
+    },
+    "basic/torque_free_conservation/scenario_summary.json": {
+      "sha256": "87f121c96cd5e69941d1e722019ba6e285522ad3a984432353d33383d941a372",
+      "bytes": 623
+    },
+    "basic/torque_free_conservation/.matplotlib-cache/fontlist-v390.json": {
+      "sha256": "8a8547f0de59b2f437b777dc595ea180a2570ae26fe4574cafe8ca80c8b85beb",
+      "bytes": 128272
+    }
+  },
+  "limitations": [
+    "Actual Basilisk integration has not run if external_scenarios_executed is zero; local traces/import/unit tests cannot substitute.",
+    "No external attitude_trace.csv/metadata handoff is emitted for blocked runs.",
+    "Exact acquired observation starts reset wheel state independently; no continuous operation or inherited-state cost bound.",
+    "No sensor noise, estimation, flexible-body jitter, hardware power maps or real flight performance validation."
+  ],
+  "environment_evidence": {
+    "installation_attempt_20261113.json": {
+      "path": "validation/basilisk/installation_attempt_20261113.json",
+      "sha256": "528cac1e02e22f6eadeec4dc6d9180deeb77741ace570dab80274067cb3fabe8"
+    },
+    "network_diagnostic_20261113.json": {
+      "path": "validation/basilisk/network_diagnostic_20261113.json",
+      "sha256": "52da39d38f0bade7c9307597898f303037e8614b235c4a15e099d6c111ffe031"
+    },
+    "wheelhouse/acquisition.json": {
+      "path": "validation/basilisk/wheelhouse/acquisition.json",
+      "sha256": "fca66b525f5e2fa40bd4e67b4f25e1d054db41696cc423e0875e0c5572976049"
+    }
+  },
+  "adapter_source_sha256": {
+    "validation/basilisk/artifacts.py": "e8227dce32ddf4cb3de1e28296db957fe67e1cf70ff58bb5e3fb8e46bbe24895",
+    "validation/basilisk/comparison.py": "410c13fcef6cd90b8abeb2b4cdbe1e170ed83ad9ff37cb4a3ab91714d603b78a",
+    "validation/basilisk/install_environment.py": "068bbba285642033ad3ed5ce893c777fac606f02520df488dd6f74ade01591a5",
+    "validation/basilisk/plant.py": "16c3a0729f59df760b9471a789eb99b909b78a4ac5059a48009ae46be86bbea4",
+    "validation/basilisk/plot_results.py": "ada3c3a4cf9ee57e2eac3418a5f364c50cac46b4cd56154390e33564fd8eb51a",
+    "validation/basilisk/prepare_cases.py": "9bd8010788f77502ab38b4a52417b85ffeb56c8d7794866bba42cbdc283d0364",
+    "validation/basilisk/render_saved.py": "991467fb12f13b60a07bd07b8a059e0e090f20c3850628a85d004ee80cd1ec9c",
+    "validation/basilisk/runner.py": "8eb2194d0f36f68127817551e71de8311b4ef2a7360046a75e1d2f295450e52c",
+    "validation/basilisk/summarize.py": "ba704837f10ea6141855c995258461ba36bb56a9e3df8b7b30b67700c1a3f7e9",
+    "validation/basilisk/__init__.py": "b708deadb381000710493d234faa0e505f83b798b94d8fd4744345468cc435f9",
+    "validate_external.py": "82b5e57bd5f6b061d3ba8068665fd779d81617d6fc5b327478ed836e47e9a4ba"
+  }
+}

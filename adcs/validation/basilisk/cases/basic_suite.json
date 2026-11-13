@@ -1,0 +1,106 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "adcs",
+  "run_id": "external-basilisk-basic_suite-v1",
+  "case_id": "basic_suite",
+  "adcs_request": "nominal_700km/adcs_request.json",
+  "criteria": "../criteria.json",
+  "settings": {
+    "plant_step_s": 0.01,
+    "control_step_s": 0.1
+  },
+  "scenarios": [
+    {
+      "type": "coast",
+      "case_id": "torque_free_conservation",
+      "start_s": 0.0,
+      "end_s": 30.0,
+      "initial_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_rate_rad_s": [
+        0.04,
+        0.02,
+        -0.03
+      ],
+      "initial_wheel_momentum_nms": [
+        0.02,
+        -0.01,
+        0.03,
+        -0.015
+      ]
+    },
+    {
+      "type": "constant_torque",
+      "case_id": "prescribed_wheel_torque",
+      "start_s": 0.0,
+      "end_s": 10.0,
+      "wheel_torque_nm": [
+        0.003,
+        -0.002,
+        0.001,
+        -0.001
+      ],
+      "initial_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_rate_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_wheel_momentum_nms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "type": "static",
+      "case_id": "static_8deg_slew",
+      "start_s": 0.0,
+      "end_s": 30.0,
+      "reference_quaternion_wxyz": [
+        0.9975640502598242,
+        0.0,
+        0.0697564737441253,
+        0.0
+      ],
+      "initial_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_body_rate_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_wheel_momentum_nms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "type": "tracking",
+      "case_id": "nominal_700km_tracking",
+      "window_id": "window-A",
+      "satellite_id": "sat-validation",
+      "facility_id": "target-A",
+      "start_s": 130.0,
+      "end_s": 210.0,
+      "initial_state": "acquired_reference_with_configured_wheel_state",
+      "expected_mission_qualified": true
+    }
+  ]
+}

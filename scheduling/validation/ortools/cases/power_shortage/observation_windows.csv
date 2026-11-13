@@ -1,0 +1,3 @@
+window_id,satellite_id,facility_id,start_s,end_s,off_nadir_max_deg,sun_elevation_min_deg,cloud_fraction
+p0,sat-A,f0,100,160,20,45,0.1
+p1,sat-A,f1,200,260,20,45,0.1

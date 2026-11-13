@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\methane\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "returncode": 0
+}

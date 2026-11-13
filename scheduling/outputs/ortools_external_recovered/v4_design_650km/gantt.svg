@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330"><rect width="100%" height="100%" fill="white"/>
+<text x="20" y="26" font-family="Arial" font-size="18">Quantized candidate schedules; initial acquisition unassessed</text>
+<text x="20" y="48" font-family="Arial" font-size="12">Time: integer ticks; 0.1 seconds per tick; span [69406,194323]</text>
+<text x="20" y="83" font-family="Arial" font-size="11">cp_sat / sat-A</text>
+<rect x="245.06404" y="66" width="6.72447" height="23" fill="#267bb9"><title>qualified:sat-A:handoff-syn-1:000001:1, ticks 69416–70466</title></rect>
+<rect x="1037.59028" y="66" width="6.72447" height="23" fill="#267bb9"><title>qualified:sat-A:handoff-syn-1:000002:1, ticks 193166–194216</title></rect>
+<text x="20" y="123" font-family="Arial" font-size="11">cp_sat / sat-B</text>
+<rect x="245.00000" y="106" width="6.72447" height="23" fill="#267bb9"><title>qualified:sat-B:handoff-syn-2:000007:1, ticks 69406–70456</title></rect>
+<rect x="1037.36613" y="106" width="6.72447" height="23" fill="#267bb9"><title>qualified:sat-B:handoff-syn-2:000008:1, ticks 193131–194181</title></rect>
+<text x="20" y="163" font-family="Arial" font-size="11">integer_exact / sat-A</text>
+<rect x="245.06404" y="146" width="6.72447" height="23" fill="#248b62"><title>qualified:sat-A:handoff-syn-1:000001:1, ticks 69416–70466</title></rect>
+<rect x="1037.59028" y="146" width="6.72447" height="23" fill="#248b62"><title>qualified:sat-A:handoff-syn-1:000002:1, ticks 193166–194216</title></rect>
+<text x="20" y="203" font-family="Arial" font-size="11">integer_exact / sat-B</text>
+<rect x="245.00000" y="186" width="6.72447" height="23" fill="#248b62"><title>qualified:sat-B:handoff-syn-2:000007:1, ticks 69406–70456</title></rect>
+<rect x="1037.36613" y="186" width="6.72447" height="23" fill="#248b62"><title>qualified:sat-B:handoff-syn-2:000008:1, ticks 193131–194181</title></rect>
+<text x="20" y="243" font-family="Arial" font-size="11">integer_beam / sat-A</text>
+<rect x="245.06404" y="226" width="6.72447" height="23" fill="#ce8a24"><title>qualified:sat-A:handoff-syn-1:000001:1, ticks 69416–70466</title></rect>
+<rect x="1037.59028" y="226" width="6.72447" height="23" fill="#ce8a24"><title>qualified:sat-A:handoff-syn-1:000002:1, ticks 193166–194216</title></rect>
+<text x="20" y="283" font-family="Arial" font-size="11">integer_beam / sat-B</text>
+<rect x="245.00000" y="266" width="6.72447" height="23" fill="#ce8a24"><title>qualified:sat-B:handoff-syn-2:000007:1, ticks 69406–70456</title></rect>
+<rect x="1037.36613" y="266" width="6.72447" height="23" fill="#ce8a24"><title>qualified:sat-B:handoff-syn-2:000008:1, ticks 193131–194181</title></rect>
+</svg>

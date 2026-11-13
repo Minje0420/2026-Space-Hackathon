@@ -1,0 +1,53 @@
+{
+  "name": "utc_offset_not_Z",
+  "status": "passed",
+  "expected": "A non-Z UTC offset is rejected by schema validation as CONTRACT_INVALID without state change.",
+  "observed": {
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "monitoring",
+      "repair_reported_at_utc": null,
+      "repair_received_at_utc": null,
+      "repair_event_id": null,
+      "repair_report": null,
+      "last_observed_at_utc": null,
+      "last_observation_end_s": null,
+      "last_received_at_utc": null,
+      "last_applied_occurred_at_utc": null,
+      "negative_observations": [],
+      "observations": [],
+      "pending_reasons": [],
+      "statement": "No repair or methane outcome has been established."
+    },
+    "entries": [
+      {
+        "sequence": 1,
+        "event_sha256": "40b1a56f062bc0e881d88d8c980a71935d5a4ce5421c48ab1954d3c12c906b8a",
+        "event": {
+          "event_id": "stage1-request",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:00:20+00:00",
+          "received_at_utc": "2026-11-12T00:00:21Z",
+          "kind": "observation_requested",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "rejected",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "CONTRACT_INVALID"
+          ],
+          "detail": "$.occurred_at_utc: use UTC ISO 8601 ending in Z"
+        },
+        "previous_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "cc39a73fb6571cd2fa6dc7dbe27036244b455c081ea7aa3717e629ea3987d328"
+      }
+    ],
+    "seen_count": 1
+  },
+  "elapsed_s": 0.0037985999952070415,
+  "scope": "Synthetic protocol/fixture case; no RF, field repair, methane, power, ADCS or orbit execution.",
+  "audit_expectation_correction": "Original harness expected downstream INVALID_UTC; schema correctly rejected it first. No production defect."
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "external-wrapper-synthetic-demo-v1:demo_positive",
+  "module": "methane",
+  "operation": "detect",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T06:48:59Z",
+  "mission_sha256": "e78d699bf183672c3fa916b35924bd86b0c259468894015c33218be64449a1d9",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "enhancement_grid",
+      "artifact_type": "enhancement_grid",
+      "path": "C:\\SPACE\\methane_project\\methane\\examples\\external_validation\\positive\\enhancement_grid.csv",
+      "sha256": "a04d5636d9d3e8ea9d36698afb0e6796bb337cdd236dbe00bd489a1611692f54",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "grid_metadata",
+      "artifact_type": "grid_metadata",
+      "path": "C:\\SPACE\\methane_project\\methane\\examples\\external_validation\\positive\\grid_metadata.json",
+      "sha256": "a22d2dae1caa3452c5d548fa0843ca7a12f66ff80fe813698933eced25c8ea56",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "reference_mask",
+      "artifact_type": "reference_mask",
+      "path": "C:\\SPACE\\methane_project\\methane\\examples\\external_validation\\positive\\reference_mask.csv",
+      "sha256": "a4fddef4f0e839551c41d7c3404b73182ab1dfe6e665c69bf21c293dcd05e337",
+      "source_kind": "synthetic"
+    }
+  ],
+  "artifacts": {
+    "plume_candidates": {
+      "path": "plume_candidates.csv",
+      "artifact_type": "plume_candidates",
+      "sha256": "6aa3c243702189385f35db79b53ca8f6eccb007b267a4771e3e279cf5cde13a9",
+      "source_kind": "derived"
+    },
+    "plume_mask": {
+      "path": "plume_mask.csv",
+      "artifact_type": "plume_mask",
+      "sha256": "a4fddef4f0e839551c41d7c3404b73182ab1dfe6e665c69bf21c293dcd05e337",
+      "source_kind": "derived"
+    },
+    "detection_summary": {
+      "path": "detection_summary.json",
+      "artifact_type": "detection_summary",
+      "sha256": "f261814ee4721f30f0d216b50285892bbda753db5075122633c60b58843b64b4",
+      "source_kind": "derived"
+    }
+  },
+  "parameters": {
+    "threshold_method": "robust_plane_mad",
+    "threshold_sigma": 2.5,
+    "min_enhancement_ppm_m": 0.0,
+    "min_pixels": 1,
+    "min_area_m2": 14400.0,
+    "connectivity": 8,
+    "background_clip_sigma": 3.0,
+    "background_iterations": 8,
+    "noise_floor_ppm_m": 1e-06
+  },
+  "parameters_sha256": "ae62c198d3868bdfb72f801d680c95c21aeefb554642c38b6b249ea94ba66d63",
+  "summary": "Model executed; scientific validity requires separate evidence."
+}

@@ -1,0 +1,13 @@
+{
+  "event_id": "audit-repeat-observation",
+  "facility_id": "operations-synthetic-facility",
+  "occurred_at_utc": "2026-11-12T00:13:20Z",
+  "received_at_utc": "2026-11-12T00:13:30Z",
+  "kind": "methane_observation_received",
+  "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+  "simulated": true,
+  "evidence": {
+    "path": "synthetic_analysis_negative\\methane_observation_evidence.json",
+    "sha256": "43df302106ba88770ddc416116cfde2251a7aa4d61131cdb1d218a323164e5a2"
+  }
+}

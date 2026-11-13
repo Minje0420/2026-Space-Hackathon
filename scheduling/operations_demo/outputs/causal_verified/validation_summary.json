@@ -1,0 +1,57 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "operations_demo",
+  "run_id": "operations-synthetic-v1",
+  "case_id": "synthetic-causal-repair-followup",
+  "status": "passed",
+  "tool_versions": {
+    "python": "3.13.9",
+    "runtime": "standard library"
+  },
+  "input_hashes": {
+    "initial_operations_request": "ad50c41c62991eb5dee43f5b71bc75cf4b390ea15a2816af27e68529f4d3b1de",
+    "mission": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f",
+    "contract": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+  },
+  "criteria": {
+    "repair_before_new_schedule": true,
+    "negative_bound_to_new_post_repair_schedule": true,
+    "later_positive_bound_to_next_computed_schedule": true,
+    "historical_schedule_registry_replayed": true
+  },
+  "metrics": {
+    "fixture_loop_status": "passed",
+    "actual_integration_status": "not_run",
+    "operations_cli_calls": 3,
+    "states": [
+      "awaiting_reobservation",
+      "post_repair_non_detection",
+      "suspected_recurrence"
+    ],
+    "physical_successful_observation_count": null,
+    "registered_schedule_counts": [
+      1,
+      2,
+      3
+    ]
+  },
+  "artifacts": {
+    "repair": {
+      "path": "stage1_repair_received\\validation_summary.json",
+      "sha256": "98f578b9062ed5bccbeba804ff08b703175ab0d2c32c172c4dbeac2e85364aa4"
+    },
+    "negative": {
+      "path": "stage2_followup_negative\\validation_summary.json",
+      "sha256": "d6be920dbe1c74a54a8d861a79485e655e261029f3a7183e89c1791727204d23"
+    },
+    "monitoring": {
+      "path": "stage3_recurrence_monitor\\validation_summary.json",
+      "sha256": "d7cfb7561f11ad0a4c6ab3f2118fb1144d5965380eea7c60067c58fa4fd16cec"
+    }
+  },
+  "limitations": [
+    "Synthetic analysis, communication, field action and repair messages only; no methane CLI, RF or physical repair executed.",
+    "Each followup is bound to a newly computed schedule; a candidate is not proof of spacecraft execution.",
+    "Fresh numerical ADCS/power validation, actual SOC and continuous execution state remain pending."
+  ]
+}

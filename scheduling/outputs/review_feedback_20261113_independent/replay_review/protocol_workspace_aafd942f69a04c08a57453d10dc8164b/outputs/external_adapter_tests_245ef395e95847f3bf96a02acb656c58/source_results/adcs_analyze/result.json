@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "unit-adapter-test",
+  "module": "adcs",
+  "operation": "analyze",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T09:30:30.953345Z",
+  "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "ephemeris",
+      "artifact_type": "ephemeris",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_245ef395e95847f3bf96a02acb656c58\\test_ephemeris.csv",
+      "sha256": "508029a355695d75f1ab1ec83903719bd4dc4e0756fe0c2f160f1df4b6bacf31",
+      "source_kind": "derived"
+    },
+    {
+      "name": "observation_windows",
+      "artifact_type": "observation_windows",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_245ef395e95847f3bf96a02acb656c58\\observation_windows.csv",
+      "sha256": "222ebf178f8a040b2c8ad7e2d972630a4ba84c61cc2df911ac3125f10c00c6a3",
+      "source_kind": "derived"
+    }
+  ],
+  "artifacts": {
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "sha256": "b04f3e55c20f316a019747e7ce340117bdb35915700ad887a2c8cbf437514956",
+      "source_kind": "derived"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "sha256": "18c7832ccf0eefb19bd06c68b672615155202a4c61ddf93477676be8a82c8d8a",
+      "source_kind": "derived"
+    }
+  },
+  "summary": "SIMULATED UNIT TEST RESULT, not a numerical validation.",
+  "parameters": {},
+  "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+}

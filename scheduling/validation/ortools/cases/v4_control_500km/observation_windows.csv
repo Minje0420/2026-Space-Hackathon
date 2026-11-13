@@ -1,0 +1,2 @@
+window_id,satellite_id,facility_id,start_s,end_s,off_nadir_max_deg,sun_elevation_min_deg,cloud_fraction
+qualified:sat-A:handoff-syn-2:000004:1,sat-A,handoff-syn-2,18773.305887082955,18775.988093688156,29.98901594200174,64.24875170347063,0.0

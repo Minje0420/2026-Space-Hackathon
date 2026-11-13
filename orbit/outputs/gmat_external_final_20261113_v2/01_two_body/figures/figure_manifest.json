@@ -1,0 +1,37 @@
+{
+  "source_validation_directory": "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\01_two_body",
+  "artifacts": [
+    {
+      "path": ".matplotlib/fontlist-v390.json",
+      "sha256": "cceca0a4f5a8a40edcfd0e91acf21516d7e45d84525d952455b56b4b1f831083"
+    },
+    {
+      "path": "captions_ko.md",
+      "sha256": "fe15aa280442b4f6784ba8d17e3dd6b751f22feeda36904f71d7d4c4f28d5426"
+    },
+    {
+      "path": "groundtrack.png",
+      "sha256": "6fc805f423dd8a9a8c8e85f18f6cdcd9d64ceebfcb9c63463f78c6143097ce84"
+    },
+    {
+      "path": "groundtrack.svg",
+      "sha256": "3380b6cb107dba30df20a969c8809a5c031d32997ee1af60ca53c1852a519676"
+    },
+    {
+      "path": "observation_windows.png",
+      "sha256": "ee8c8d8dec1b49d52fc64e698a53d4e1f9cff8794d9c513967118f5acb8dc35d"
+    },
+    {
+      "path": "observation_windows.svg",
+      "sha256": "692b3093923cf48ac4059a51b95d19f1f41669f87bda0ffe3f46f31cf8729ac7"
+    },
+    {
+      "path": "state_errors.png",
+      "sha256": "e0f813fc2c191e7618dcceca3056446e3c905eb486cd4590e04b123c0f7d2bda"
+    },
+    {
+      "path": "state_errors.svg",
+      "sha256": "0ca64dc3eb7f9064fb30b82780792571d2791779457b2be8bd39b34a9974eb3a"
+    }
+  ]
+}

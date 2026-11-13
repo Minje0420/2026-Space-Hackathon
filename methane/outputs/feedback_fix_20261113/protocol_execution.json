@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\methane\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "validate_external.py",
+    "--input",
+    "examples/external_validation/synthetic_pipeline_demo.json",
+    "--output",
+    "outputs/feedback_fix_20261113/protocol_demo"
+  ],
+  "executed_at_utc": "2026-11-13T08:39:30.198794+00:00",
+  "returncode": 0,
+  "stdout": "{\"status\": \"passed\", \"summary\": \"outputs\\\\feedback_fix_20261113\\\\protocol_demo\\\\validation_summary.json\"}\n",
+  "stderr": ""
+}

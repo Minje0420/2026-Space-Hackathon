@@ -1,0 +1,23 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "power",
+  "run_id": "power-basilisk-normal-v1",
+  "case_id": "attitude_independent",
+  "model_request_path": "models/normal_verify.json",
+  "criteria_path": "../criteria.json",
+  "criteria_sha256": "dcc8e81f91cea58c7c13eb65f5263273dace6c7bc0c6e15e642765cebd2ba3fe",
+  "satellite_id": "sat-model-A",
+  "step_s": 2,
+  "battery_mapping": "reserve_window",
+  "attitude_mode": "trace",
+  "eclipse_model": "finite_sun",
+  "panel_normal_body": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "attitude_trace_path": "attitude_independent.csv",
+  "attitude_metadata_path": "attitude_independent.metadata.json",
+  "attitude_trace_sha256": "e5f0867e75142fe78957c2c5562f7f7dcaa1bfa5a0022f53ed4a3f2a4c584fee",
+  "attitude_metadata_sha256": "2f990272daa9da6aefa6a8e4e76299185a4da8e94294661c5730364f90289c74"
+}

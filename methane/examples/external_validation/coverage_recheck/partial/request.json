@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.1.0",
+  "module": "methane",
+  "operation": "detect",
+  "mission": {
+    "mission_id": "synthetic-external-wrapper-demo",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 86400,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 240,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "synthetic-evidence-demo-01",
+        "name": "Synthetic pipeline demonstration only",
+        "latitude_deg": 36,
+        "longitude_deg": 129,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "scope": "Explicit synthetic observations/times/quality, no PALM/EMIT or repair evidence"
+    }
+  },
+  "run_id": "synthetic-coverage-dropout-source",
+  "parameters": {
+    "threshold_method": "robust_plane_mad",
+    "threshold_sigma": 2.5,
+    "min_enhancement_ppm_m": 0.0,
+    "min_pixels": 1,
+    "min_area_m2": 14400.0,
+    "connectivity": 8,
+    "background_clip_sigma": 3.0,
+    "background_iterations": 8,
+    "noise_floor_ppm_m": 1e-06
+  },
+  "inputs": {
+    "enhancement_grid": {
+      "path": "enhancement_grid.csv",
+      "artifact_type": "enhancement_grid",
+      "source_kind": "synthetic",
+      "sha256": "a579d1644cac7762ce00faeb4cb57cf47f510fb2c2c4acc8cac613b36f18f81c",
+      "mission_sha256": "e78d699bf183672c3fa916b35924bd86b0c259468894015c33218be64449a1d9",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-coverage-dropout-source"
+    },
+    "grid_metadata": {
+      "path": "grid_metadata.json",
+      "artifact_type": "grid_metadata",
+      "source_kind": "synthetic",
+      "sha256": "8dc9d8ae33e9a66d8730cc86ecd26522561da85de2f28dcb5eb38a68a33ce051",
+      "mission_sha256": "e78d699bf183672c3fa916b35924bd86b0c259468894015c33218be64449a1d9",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-coverage-dropout-source"
+    }
+  }
+}

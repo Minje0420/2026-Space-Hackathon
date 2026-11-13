@@ -1,0 +1,17 @@
+{
+  "scene_id": "operations-synthetic-scene-negative",
+  "facility_id": "operations-synthetic-facility",
+  "observation_id": "observation-ops-negative",
+  "rows": 1,
+  "columns": 1,
+  "pixel_size_m": 25,
+  "crs": "EPSG:32652",
+  "origin_x_m": 300000,
+  "origin_y_m": 4000000,
+  "source_kind": "observed",
+  "description": "Adversarial synthetic payload self-declaring observed; no sensor observation executed.",
+  "grid_layout": "north_up_square",
+  "origin_reference": "upper_left_pixel_outer_corner",
+  "row_direction": "south",
+  "column_direction": "east"
+}

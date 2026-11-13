@@ -1,0 +1,808 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "adcs",
+  "status": "passed",
+  "scope": "metadata correction only",
+  "metadata_only": true,
+  "external_physics_rerun": false,
+  "original_case_verdicts_unchanged": true,
+  "evidence_root": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X",
+  "output_root": "C:\\SPACE\\methane_project\\adcs\\outputs\\metadata_feedback_20261113\\attitude_handoff",
+  "case_count": 17,
+  "scenario_counts": {
+    "static": 4,
+    "tracking": 10,
+    "constant_torque": 1,
+    "coast": 2
+  },
+  "source_files_checked": 79,
+  "source_files_changed": [],
+  "trace_and_initial_state_tolerance": 1e-12,
+  "time_policy": "Original epoch and epoch-relative time_s preserved without rebasing",
+  "cases": [
+    {
+      "case_id": "review_large60deg_heavierJ",
+      "scenario_type": "static",
+      "source": "extra_results/adcs/outputs/review_large_slew_heavier_inertia/review_large60deg_heavierJ",
+      "destination": "extra_results/adcs/outputs/review_large_slew_heavier_inertia/review_large60deg_heavierJ",
+      "source_sha256": {
+        "attitude_trace": "6926f062bfcdd3c42e6e1bb97ff34aaddd20e460b8e47977d81a8a1e5fa64a5e",
+        "metadata": "ac1feb6dd9e50347bb50cacf84942aef7e19278945e042c1e858155e3712e86c",
+        "initial_state": "f9703157cf4784a36e049b7065ce30cebdc9d7bc87d2f447e035477a2a066ab1",
+        "scenario_summary": "456fa732bf3286ad09e15915abf7dce82dd4fe79f2a07f8756e946223e886e6c",
+        "validation_request": "d845a0a5155ae18ebeb0a4c9ed085182a1431d0c2037946f772a84d41695f611"
+      },
+      "copied_sha256": {
+        "attitude_trace": "6926f062bfcdd3c42e6e1bb97ff34aaddd20e460b8e47977d81a8a1e5fa64a5e",
+        "initial_state": "f9703157cf4784a36e049b7065ce30cebdc9d7bc87d2f447e035477a2a066ab1",
+        "scenario_summary": "456fa732bf3286ad09e15915abf7dce82dd4fe79f2a07f8756e946223e886e6c"
+      },
+      "corrected_metadata_sha256": "9054615ba13b8ae20f214d216f8e5eb0845b5407d2558830f8157f4fb04e561b",
+      "checks": {
+        "sample_count": 6001,
+        "start_s": 0.0,
+        "end_s": 60.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 0.0,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "failed",
+      "existing_performance_and_qualification": {
+        "transition_20s_goal_pass": false
+      }
+    },
+    {
+      "case_id": "review_weak_momentum_tracking",
+      "scenario_type": "tracking",
+      "source": "extra_results/adcs/outputs/review_weak_momentum/review_weak_momentum_tracking",
+      "destination": "extra_results/adcs/outputs/review_weak_momentum/review_weak_momentum_tracking",
+      "source_sha256": {
+        "attitude_trace": "0ae9aeb9041cd19251a30d5785be2019254f8eb1921aa9adc5efd837be5e7035",
+        "metadata": "8d9fa57ebf01a1a4c4c5ae804d1b7ef796717f181bbac7cc1853e51fe127a7d0",
+        "initial_state": "ed102f7c04ac32a7b3a08aa0ca06f6cbde3123faf5501f61077809ba77f8b6b6",
+        "scenario_summary": "7d4e89ac8fa954264500c902da3ad1aaeec6028da1725e119c3ceca86f809fdc",
+        "validation_request": "fbd2bcc0948684a480bb091c8c359e5a79b876424e367ace99ac46feaf542e8a"
+      },
+      "copied_sha256": {
+        "attitude_trace": "0ae9aeb9041cd19251a30d5785be2019254f8eb1921aa9adc5efd837be5e7035",
+        "initial_state": "ed102f7c04ac32a7b3a08aa0ca06f6cbde3123faf5501f61077809ba77f8b6b6",
+        "scenario_summary": "7d4e89ac8fa954264500c902da3ad1aaeec6028da1725e119c3ceca86f809fdc"
+      },
+      "corrected_metadata_sha256": "77d7c5ca870b73e04032cbf10ebe702d6fef988e1edfa9a5c15b4ab5be92ee57",
+      "checks": {
+        "sample_count": 8001,
+        "start_s": 130.0,
+        "end_s": 210.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 1.1102230246251565e-16,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": false,
+            "tracking_rate": true,
+            "wheel_momentum": false,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.009577131189396832,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": false,
+            "tracking_rate": true,
+            "wheel_momentum": false,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.009577131189396834,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "review_weak_torque_tracking",
+      "scenario_type": "tracking",
+      "source": "extra_results/adcs/outputs/review_weak_torque/review_weak_torque_tracking",
+      "destination": "extra_results/adcs/outputs/review_weak_torque/review_weak_torque_tracking",
+      "source_sha256": {
+        "attitude_trace": "ab5c1bb01851c748e62dc3a30dc56e165fff61e3931a440168fdf9fa4e5a0d05",
+        "metadata": "061cee1e39e0396fcc7deeb12c4092a74275b69fab81be95e859f972e8a865fa",
+        "initial_state": "16434c8fe5165f275173d3e55f4249c26bc089ac1a9f7038438fe09da281a939",
+        "scenario_summary": "c8483f7334a3e968c65ad332b56cf6bc51006555b5eedbb50d98d8ed6ce5b1ae",
+        "validation_request": "16436b664760a4050c5930255f15f0c5588e090e84b33232b8576668c67b2cd3"
+      },
+      "copied_sha256": {
+        "attitude_trace": "ab5c1bb01851c748e62dc3a30dc56e165fff61e3931a440168fdf9fa4e5a0d05",
+        "initial_state": "16434c8fe5165f275173d3e55f4249c26bc089ac1a9f7038438fe09da281a939",
+        "scenario_summary": "c8483f7334a3e968c65ad332b56cf6bc51006555b5eedbb50d98d8ed6ce5b1ae"
+      },
+      "corrected_metadata_sha256": "6b356d48e1f198eef3c04a04a2f1f40a5b9fbd028bb4aa999d5dbfd70aff5def",
+      "checks": {
+        "sample_count": 8001,
+        "start_s": 130.0,
+        "end_s": 210.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 1.1102230246251565e-16,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": false,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.009574475376002731,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": false,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.009574475376002731,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "static_8deg_slew",
+      "scenario_type": "static",
+      "source": "returned/adcs/outputs/convergence_static_8deg_slew_0025/static_8deg_slew",
+      "destination": "returned/adcs/outputs/convergence_static_8deg_slew_0025/static_8deg_slew",
+      "source_sha256": {
+        "attitude_trace": "e2a3ffd36dc142adfa65c5f7d90a18ab459a4423552b7cba7b276554412b2dde",
+        "metadata": "576c72b4f79454b3d5fac19e8b25274d50c1405510b29b3df2d31105ed381666",
+        "initial_state": "feb6cb7cfbaa2cbef1824d0771ba92fefa1bf4d27cd7c5174b92ebaee9b7d08c",
+        "scenario_summary": "0e2e59423d7b66dd2241f46f23bc24b0b18f3ed9b0cfd345667d5fe423e0d6e2",
+        "validation_request": "c56a468bfb4dfa5c817f51eddea90cd2d53cc00a82331ba41bbeb80e10027f62"
+      },
+      "copied_sha256": {
+        "attitude_trace": "e2a3ffd36dc142adfa65c5f7d90a18ab459a4423552b7cba7b276554412b2dde",
+        "initial_state": "feb6cb7cfbaa2cbef1824d0771ba92fefa1bf4d27cd7c5174b92ebaee9b7d08c",
+        "scenario_summary": "0e2e59423d7b66dd2241f46f23bc24b0b18f3ed9b0cfd345667d5fe423e0d6e2"
+      },
+      "corrected_metadata_sha256": "e6479e5009d9e29476ec87f1c154e626c161bf879d305128722c217a965f5e14",
+      "checks": {
+        "sample_count": 12001,
+        "start_s": 0.0,
+        "end_s": 30.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 0.0,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "transition_20s_goal_pass": true
+      }
+    },
+    {
+      "case_id": "static_8deg_slew",
+      "scenario_type": "static",
+      "source": "returned/adcs/outputs/convergence_static_8deg_slew_005/static_8deg_slew",
+      "destination": "returned/adcs/outputs/convergence_static_8deg_slew_005/static_8deg_slew",
+      "source_sha256": {
+        "attitude_trace": "042a5164f28a556e10aa7610a2d64ffa53a1d305e208d554dfaeef60dca155ff",
+        "metadata": "7769d2cf5ea06d642a514675672e91e293041244285581f87603be889057a44c",
+        "initial_state": "feb6cb7cfbaa2cbef1824d0771ba92fefa1bf4d27cd7c5174b92ebaee9b7d08c",
+        "scenario_summary": "c0ada7523b6f0d71b39664fac4f895a02d46239eb3d571b345c3fe082faff7e8",
+        "validation_request": "1a0c1c943516c94905ad09cde474384597befe023dbb41cbf2403c85242898ae"
+      },
+      "copied_sha256": {
+        "attitude_trace": "042a5164f28a556e10aa7610a2d64ffa53a1d305e208d554dfaeef60dca155ff",
+        "initial_state": "feb6cb7cfbaa2cbef1824d0771ba92fefa1bf4d27cd7c5174b92ebaee9b7d08c",
+        "scenario_summary": "c0ada7523b6f0d71b39664fac4f895a02d46239eb3d571b345c3fe082faff7e8"
+      },
+      "corrected_metadata_sha256": "706c3f5694302f913bdcaed57ef8d74d36ddc5c921db0a64f91ad499948c26af",
+      "checks": {
+        "sample_count": 6001,
+        "start_s": 0.0,
+        "end_s": 30.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 0.0,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "transition_20s_goal_pass": true
+      }
+    },
+    {
+      "case_id": "v4_observation_001",
+      "scenario_type": "tracking",
+      "source": "returned/adcs/outputs/convergence_v4_observation_001_0025/v4_observation_001",
+      "destination": "returned/adcs/outputs/convergence_v4_observation_001_0025/v4_observation_001",
+      "source_sha256": {
+        "attitude_trace": "90f7ad1767bedaf16ad21bfd9527178b40e313cab781ad183f8bff438b99fb45",
+        "metadata": "9083e38c81bbd1609f731ea4fba39deb19b0a0152457450ce6351104ae6987ba",
+        "initial_state": "f4b07a51e9fd9ccf81e90ee3c6334275e51e1e27388489da1a78cebcc5f95a36",
+        "scenario_summary": "1cc101f17bab8fd5f35f85563d92c5446305fefcbaf69e12e33fa6167ed3bb31",
+        "validation_request": "75d536c82ba52ccc112a66ea0927e8c7feaebe7f4c310e38fd3a64b162c69281"
+      },
+      "copied_sha256": {
+        "attitude_trace": "90f7ad1767bedaf16ad21bfd9527178b40e313cab781ad183f8bff438b99fb45",
+        "initial_state": "f4b07a51e9fd9ccf81e90ee3c6334275e51e1e27388489da1a78cebcc5f95a36",
+        "scenario_summary": "1cc101f17bab8fd5f35f85563d92c5446305fefcbaf69e12e33fa6167ed3bb31"
+      },
+      "corrected_metadata_sha256": "cc42cc135deb1faf3da1389aafebfdfdda12a9c2a6034002fd91b9cc01bc02c0",
+      "checks": {
+        "sample_count": 42001,
+        "start_s": 6941.592197151401,
+        "end_s": 7046.592197151401,
+        "initial_quaternion_max_abs_difference_allowing_sign": 5.551115123125783e-17,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463698781,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463698226,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "v4_observation_001",
+      "scenario_type": "tracking",
+      "source": "returned/adcs/outputs/convergence_v4_observation_001_005/v4_observation_001",
+      "destination": "returned/adcs/outputs/convergence_v4_observation_001_005/v4_observation_001",
+      "source_sha256": {
+        "attitude_trace": "68b426a20ea9af4bac0dacbb869bf39a6469ec5d044b5bb2990925e32637c8c0",
+        "metadata": "aff0274d4e8daf22d577e2c55a403ab9cd92e28c1d1192937c32c03b042ca746",
+        "initial_state": "f4b07a51e9fd9ccf81e90ee3c6334275e51e1e27388489da1a78cebcc5f95a36",
+        "scenario_summary": "3e8dd7e861867a59b4caf99ea3beb937bedb18939758e01b490fd038f968e73b",
+        "validation_request": "4179440b2f67b20eea37863fe2912db695148539d0a107c1143e3f3df7e9780f"
+      },
+      "copied_sha256": {
+        "attitude_trace": "68b426a20ea9af4bac0dacbb869bf39a6469ec5d044b5bb2990925e32637c8c0",
+        "initial_state": "f4b07a51e9fd9ccf81e90ee3c6334275e51e1e27388489da1a78cebcc5f95a36",
+        "scenario_summary": "3e8dd7e861867a59b4caf99ea3beb937bedb18939758e01b490fd038f968e73b"
+      },
+      "corrected_metadata_sha256": "9718b9e7da919db96c198d8ae353800a2b62c7f99a567f5ec998a9d03bcf04b7",
+      "checks": {
+        "sample_count": 21001,
+        "start_s": 6941.592197151401,
+        "end_s": 7046.592197151401,
+        "initial_quaternion_max_abs_difference_allowing_sign": 5.551115123125783e-17,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.01218877246369845,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463697702,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "nominal_700km_tracking",
+      "scenario_type": "tracking",
+      "source": "returned/adcs/outputs/remote_basic_suite/nominal_700km_tracking",
+      "destination": "returned/adcs/outputs/remote_basic_suite/nominal_700km_tracking",
+      "source_sha256": {
+        "attitude_trace": "9a22a5f7fa47ff92a49b1af11f16fef699554d1e021a4aa45d20e22e7d9049b3",
+        "metadata": "6f95443274d3818d70a5dcc72e38026273a700f654fdb41eba395de454334244",
+        "initial_state": "d522d549c87b9000f14e809a92331a4408e436caeb02cadbffd868ade96d1d13",
+        "scenario_summary": "67112f4a2975896806235dc4ade49a9102467b8b29554ce5901575ab6880425e",
+        "validation_request": "3138015dcefe19a835137583448539bfa4b3843244b6a07d0694d5d704a1818a"
+      },
+      "copied_sha256": {
+        "attitude_trace": "9a22a5f7fa47ff92a49b1af11f16fef699554d1e021a4aa45d20e22e7d9049b3",
+        "initial_state": "d522d549c87b9000f14e809a92331a4408e436caeb02cadbffd868ade96d1d13",
+        "scenario_summary": "67112f4a2975896806235dc4ade49a9102467b8b29554ce5901575ab6880425e"
+      },
+      "corrected_metadata_sha256": "120d2ff467b33c5506ebe197deb4366f037df8d98cc1577e64b70654af383b24",
+      "checks": {
+        "sample_count": 8001,
+        "start_s": 130.0,
+        "end_s": 210.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 1.1102230246251565e-16,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.011564381647699153,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.011564381647698614,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "prescribed_wheel_torque",
+      "scenario_type": "constant_torque",
+      "source": "returned/adcs/outputs/remote_basic_suite/prescribed_wheel_torque",
+      "destination": "returned/adcs/outputs/remote_basic_suite/prescribed_wheel_torque",
+      "source_sha256": {
+        "attitude_trace": "02e52469753a68043df2878ad7b6c8e5c339798a53f153c227efcb6de9820f53",
+        "metadata": "2962f879d09a5e686d8824020ac57919dfef14712a4f589261acfaa0e7f252fb",
+        "initial_state": "feb6cb7cfbaa2cbef1824d0771ba92fefa1bf4d27cd7c5174b92ebaee9b7d08c",
+        "scenario_summary": "48a261fd5426e4627e14fd57372da3ba34dacde74dbbd2e41e841c7deedcb5bc",
+        "validation_request": "3138015dcefe19a835137583448539bfa4b3843244b6a07d0694d5d704a1818a"
+      },
+      "copied_sha256": {
+        "attitude_trace": "02e52469753a68043df2878ad7b6c8e5c339798a53f153c227efcb6de9820f53",
+        "initial_state": "feb6cb7cfbaa2cbef1824d0771ba92fefa1bf4d27cd7c5174b92ebaee9b7d08c",
+        "scenario_summary": "48a261fd5426e4627e14fd57372da3ba34dacde74dbbd2e41e841c7deedcb5bc"
+      },
+      "corrected_metadata_sha256": "0f675b856fabab71d8a939bb24f971dc946f636f3918cb5542442e70196b2114",
+      "checks": {
+        "sample_count": 1001,
+        "start_s": 0.0,
+        "end_s": 10.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 0.0,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {}
+    },
+    {
+      "case_id": "static_8deg_slew",
+      "scenario_type": "static",
+      "source": "returned/adcs/outputs/remote_basic_suite/static_8deg_slew",
+      "destination": "returned/adcs/outputs/remote_basic_suite/static_8deg_slew",
+      "source_sha256": {
+        "attitude_trace": "512580e09b2f099e158d98b42ff1a889cf2db9a7853860cce80e456f22857f2a",
+        "metadata": "c9ccda5861980c264849b8210708aa0eded5616db33e14cce58017d9c7597830",
+        "initial_state": "feb6cb7cfbaa2cbef1824d0771ba92fefa1bf4d27cd7c5174b92ebaee9b7d08c",
+        "scenario_summary": "0b345925f699639497dbe9d4fe9b9ae53aa1aaf376031f9f1a85986570131f3a",
+        "validation_request": "3138015dcefe19a835137583448539bfa4b3843244b6a07d0694d5d704a1818a"
+      },
+      "copied_sha256": {
+        "attitude_trace": "512580e09b2f099e158d98b42ff1a889cf2db9a7853860cce80e456f22857f2a",
+        "initial_state": "feb6cb7cfbaa2cbef1824d0771ba92fefa1bf4d27cd7c5174b92ebaee9b7d08c",
+        "scenario_summary": "0b345925f699639497dbe9d4fe9b9ae53aa1aaf376031f9f1a85986570131f3a"
+      },
+      "corrected_metadata_sha256": "a51a8e11bfcdebe986a5afb07618e6f7dc0ad42a1b49e73b1304dd7d009ffdaa",
+      "checks": {
+        "sample_count": 3001,
+        "start_s": 0.0,
+        "end_s": 30.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 0.0,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "transition_20s_goal_pass": true
+      }
+    },
+    {
+      "case_id": "torque_free_conservation",
+      "scenario_type": "coast",
+      "source": "returned/adcs/outputs/remote_basic_suite/torque_free_conservation",
+      "destination": "returned/adcs/outputs/remote_basic_suite/torque_free_conservation",
+      "source_sha256": {
+        "attitude_trace": "f154ae7fc78f5ddfec24b888f059c1323d7af9055b70e42ccb189db73a8474fc",
+        "metadata": "9cf3cf4414aac64c185a0b1a9947dcf68a1b1b9aab15107478c70ebac58c3674",
+        "initial_state": "3487eb8c1e47438c48ea2b6c9a789ac3a559180fd5e2d0761c72c54e3ca1ece9",
+        "scenario_summary": "cd13279bbeba99ef647125a0f7666effdf8d3b9bae1c3b8becf2d29e3115d236",
+        "validation_request": "3138015dcefe19a835137583448539bfa4b3843244b6a07d0694d5d704a1818a"
+      },
+      "copied_sha256": {
+        "attitude_trace": "f154ae7fc78f5ddfec24b888f059c1323d7af9055b70e42ccb189db73a8474fc",
+        "initial_state": "3487eb8c1e47438c48ea2b6c9a789ac3a559180fd5e2d0761c72c54e3ca1ece9",
+        "scenario_summary": "cd13279bbeba99ef647125a0f7666effdf8d3b9bae1c3b8becf2d29e3115d236"
+      },
+      "corrected_metadata_sha256": "8be6526f09f2b2ef5e432457168e3988807217b438f5383fba4ea520f46d0a4b",
+      "checks": {
+        "sample_count": 3001,
+        "start_s": 0.0,
+        "end_s": 30.0,
+        "initial_quaternion_max_abs_difference_allowing_sign": 0.0,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {}
+    },
+    {
+      "case_id": "original_500km_rejected",
+      "scenario_type": "tracking",
+      "source": "returned/adcs/outputs/remote_original_500km/original_500km_rejected",
+      "destination": "returned/adcs/outputs/remote_original_500km/original_500km_rejected",
+      "source_sha256": {
+        "attitude_trace": "76e0253bfc076dd552bffd37f0e5459d90298ffb28df61ea974fd7b2b90ffc46",
+        "metadata": "b4b9d07b27506b87fe61b80ac52aa42ca9e8d62b38bd736cf4ccb4efb20e29cb",
+        "initial_state": "37ef4641178132d3123c4384596a8da3820a02f24b0215750c472d13c8257d63",
+        "scenario_summary": "0906a03800c5118442654993d9ac9215b61f5eed424ad2fbe5c87cde0d5ae5fd",
+        "validation_request": "04e6d144e83a4e2cb663908cee8b2369163b20f8a651790351090915a1f87435"
+      },
+      "copied_sha256": {
+        "attitude_trace": "76e0253bfc076dd552bffd37f0e5459d90298ffb28df61ea974fd7b2b90ffc46",
+        "initial_state": "37ef4641178132d3123c4384596a8da3820a02f24b0215750c472d13c8257d63",
+        "scenario_summary": "0906a03800c5118442654993d9ac9215b61f5eed424ad2fbe5c87cde0d5ae5fd"
+      },
+      "corrected_metadata_sha256": "9c167fcaac1ccf7ae323beb438749ac82c4eee64d46d1b000f11033a85b84003",
+      "checks": {
+        "sample_count": 8001,
+        "start_s": 57761.75,
+        "end_s": 57841.75,
+        "initial_quaternion_max_abs_difference_allowing_sign": 0.0,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": false,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.02045756658575199,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": false,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.020457566585751853,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "coast_0p2s",
+      "scenario_type": "coast",
+      "source": "returned/adcs/outputs/remote_smoke/coast_0p2s",
+      "destination": "returned/adcs/outputs/remote_smoke/coast_0p2s",
+      "source_sha256": {
+        "attitude_trace": "7a5b25448e25bd49d643fa650911b68d386c7762fb53f9eca55c9c8945a29f8c",
+        "metadata": "524ff9419de643b67fd1bf246f99c9ea1f8c347929d8cc947187651a41ee7421",
+        "initial_state": "3487eb8c1e47438c48ea2b6c9a789ac3a559180fd5e2d0761c72c54e3ca1ece9",
+        "scenario_summary": "1f39e6c4d45638cedb41830b27a2040a1d904ca4073a1a469f9adac681badaac",
+        "validation_request": "e58956787c5c48050e29074b87a4db76d58a9293797be98c5b620250e9914df6"
+      },
+      "copied_sha256": {
+        "attitude_trace": "7a5b25448e25bd49d643fa650911b68d386c7762fb53f9eca55c9c8945a29f8c",
+        "initial_state": "3487eb8c1e47438c48ea2b6c9a789ac3a559180fd5e2d0761c72c54e3ca1ece9",
+        "scenario_summary": "1f39e6c4d45638cedb41830b27a2040a1d904ca4073a1a469f9adac681badaac"
+      },
+      "corrected_metadata_sha256": "ad3b1b84591526e51ebbeebeddb7d265a479d46f6cd8df69de198d7ee215c87d",
+      "checks": {
+        "sample_count": 21,
+        "start_s": 0.0,
+        "end_s": 0.2,
+        "initial_quaternion_max_abs_difference_allowing_sign": 0.0,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {}
+    },
+    {
+      "case_id": "v4_observation_001",
+      "scenario_type": "tracking",
+      "source": "returned/adcs/outputs/remote_v4_650km/v4_observation_001",
+      "destination": "returned/adcs/outputs/remote_v4_650km/v4_observation_001",
+      "source_sha256": {
+        "attitude_trace": "86fb5a5e9c32c82b2edd0639ed26be9afebfc0a0c6ed1b5de92d5fbba794d2ac",
+        "metadata": "9b3f2d1d76096a40d67638d823bca8b2a7a4a4db694788cc5de99084c1a9c274",
+        "initial_state": "f4b07a51e9fd9ccf81e90ee3c6334275e51e1e27388489da1a78cebcc5f95a36",
+        "scenario_summary": "39e72525fae6b9cc36fb9f3dec797a872cd243493c82795fd9e4f0da6c9f8e3b",
+        "validation_request": "b6c016212505f5e4a502ebf3b41f9d28018ccd9acbc32316077c28ca04f6d965"
+      },
+      "copied_sha256": {
+        "attitude_trace": "86fb5a5e9c32c82b2edd0639ed26be9afebfc0a0c6ed1b5de92d5fbba794d2ac",
+        "initial_state": "f4b07a51e9fd9ccf81e90ee3c6334275e51e1e27388489da1a78cebcc5f95a36",
+        "scenario_summary": "39e72525fae6b9cc36fb9f3dec797a872cd243493c82795fd9e4f0da6c9f8e3b"
+      },
+      "corrected_metadata_sha256": "4726ece6adae987d1c336806ef01fdcb3ac2e19b2ea8c130d1487ac17ba7f4d7",
+      "checks": {
+        "sample_count": 10501,
+        "start_s": 6941.592197151401,
+        "end_s": 7046.592197151401,
+        "initial_quaternion_max_abs_difference_allowing_sign": 5.551115123125783e-17,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463698047,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463697909,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "v4_observation_002",
+      "scenario_type": "tracking",
+      "source": "returned/adcs/outputs/remote_v4_650km/v4_observation_002",
+      "destination": "returned/adcs/outputs/remote_v4_650km/v4_observation_002",
+      "source_sha256": {
+        "attitude_trace": "c4e85548a5180db1cfd28e9fcce48572a07dbb7e4b11324dda90b8b53e57d9b4",
+        "metadata": "54ef5d17390d95749403d94a5fde6d4899497ce541b8a982afc622f3a80bc4b9",
+        "initial_state": "cdbd0fd20a173763dac140a2d370f8eafe7513f44fd9046cc590a67db9157b69",
+        "scenario_summary": "e0bb63ea236ede0a4b2429d5f8b423229a2e8f769418278e28fec326c4eb614e",
+        "validation_request": "b6c016212505f5e4a502ebf3b41f9d28018ccd9acbc32316077c28ca04f6d965"
+      },
+      "copied_sha256": {
+        "attitude_trace": "c4e85548a5180db1cfd28e9fcce48572a07dbb7e4b11324dda90b8b53e57d9b4",
+        "initial_state": "cdbd0fd20a173763dac140a2d370f8eafe7513f44fd9046cc590a67db9157b69",
+        "scenario_summary": "e0bb63ea236ede0a4b2429d5f8b423229a2e8f769418278e28fec326c4eb614e"
+      },
+      "corrected_metadata_sha256": "9cde0b4bf672dd76233a11a78b94178cc7cb2d764acbb89b3188ba1f0c9abc16",
+      "checks": {
+        "sample_count": 10501,
+        "start_s": 19316.54095906132,
+        "end_s": 19421.54095906132,
+        "initial_quaternion_max_abs_difference_allowing_sign": 2.7755575615628914e-17,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012703748891057317,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012703748891057437,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "v4_observation_003",
+      "scenario_type": "tracking",
+      "source": "returned/adcs/outputs/remote_v4_650km/v4_observation_003",
+      "destination": "returned/adcs/outputs/remote_v4_650km/v4_observation_003",
+      "source_sha256": {
+        "attitude_trace": "806f0726a3baf205bf558a0d31fc4416b7e1f2db1ca64ea4e1597022435d4672",
+        "metadata": "a229ec4f8bfc8132d16986e712df548fa47f5cfffbc99746f7af9a59d968efb2",
+        "initial_state": "4656f5c9b2626947eb7ddc163a6106993ac7cdaf95afd24a7362ef266547484e",
+        "scenario_summary": "b48fbbb8a1a2bbeecbebd88a49ac9b9c76bca85a01800acb7387704ce1ac0029",
+        "validation_request": "b6c016212505f5e4a502ebf3b41f9d28018ccd9acbc32316077c28ca04f6d965"
+      },
+      "copied_sha256": {
+        "attitude_trace": "806f0726a3baf205bf558a0d31fc4416b7e1f2db1ca64ea4e1597022435d4672",
+        "initial_state": "4656f5c9b2626947eb7ddc163a6106993ac7cdaf95afd24a7362ef266547484e",
+        "scenario_summary": "b48fbbb8a1a2bbeecbebd88a49ac9b9c76bca85a01800acb7387704ce1ac0029"
+      },
+      "corrected_metadata_sha256": "d394650487389f9d1dee67b4957b1a9e39fce1d33e694352fa33d8f5e3fde567",
+      "checks": {
+        "sample_count": 10501,
+        "start_s": 6940.548809368007,
+        "end_s": 7045.548809368007,
+        "initial_quaternion_max_abs_difference_allowing_sign": 1.1102230246251565e-16,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012426192861960944,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012426192861960618,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "v4_observation_004",
+      "scenario_type": "tracking",
+      "source": "returned/adcs/outputs/remote_v4_650km/v4_observation_004",
+      "destination": "returned/adcs/outputs/remote_v4_650km/v4_observation_004",
+      "source_sha256": {
+        "attitude_trace": "07b520a520cd5d848ee4027c1c38f8d31953ba07f100509ee4f8df3c9f2e3876",
+        "metadata": "06c4bf7c8b4786b4e48b6acfaf7fb60030196fbc5f2d5a2c67d5a0f9c1767982",
+        "initial_state": "08c8fb35a8837f3a29d508937a58b5b0c4005d0319adf4e8228d02261bc5df74",
+        "scenario_summary": "44a01758f6a62d5599818cf4daaae633fb766e5203149950c6038b598891593f",
+        "validation_request": "b6c016212505f5e4a502ebf3b41f9d28018ccd9acbc32316077c28ca04f6d965"
+      },
+      "copied_sha256": {
+        "attitude_trace": "07b520a520cd5d848ee4027c1c38f8d31953ba07f100509ee4f8df3c9f2e3876",
+        "initial_state": "08c8fb35a8837f3a29d508937a58b5b0c4005d0319adf4e8228d02261bc5df74",
+        "scenario_summary": "44a01758f6a62d5599818cf4daaae633fb766e5203149950c6038b598891593f"
+      },
+      "corrected_metadata_sha256": "8fcf7f2bed00c029b256a7658dcd63d07f4cf6fefa0ee513fac1ad38c5cb0e64",
+      "checks": {
+        "sample_count": 10501,
+        "start_s": 19313.057113724495,
+        "end_s": 19418.057113724495,
+        "initial_quaternion_max_abs_difference_allowing_sign": 8.326672684688674e-17,
+        "initial_body_rate_max_abs_difference_rad_s": 0.0
+      },
+      "existing_scenario_status": "passed",
+      "existing_performance_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012762614567111854,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.01276261456711241,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    }
+  ]
+}

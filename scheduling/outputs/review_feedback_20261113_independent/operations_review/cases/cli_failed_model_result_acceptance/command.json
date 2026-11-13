@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+    "--input",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\request.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\cli_failed_model_result_acceptance"
+  ],
+  "returncode": 0,
+  "elapsed_s": 0.9783954000013182,
+  "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\stdout.log",
+  "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_failed_model_result_acceptance\\stderr.log"
+}

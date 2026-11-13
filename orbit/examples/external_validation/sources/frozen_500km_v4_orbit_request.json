@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "qualified-20261112T143212764675Z",
+  "module": "orbit",
+  "operation": "analyze",
+  "mission": {
+    "mission_id": "qualified-design-500km-projected_gcrs_north-v3",
+    "epoch_utc": "2025-06-21T00:00:00Z",
+    "duration_s": 86400.0,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 0.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 120.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 240.0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "handoff-syn-1",
+        "name": "Synthetic handoff target 1; not a real facility",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "handoff-syn-2",
+        "name": "Synthetic handoff target 2; not a real facility",
+        "latitude_deg": 36.5,
+        "longitude_deg": 128,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "targets": "Two synthetic point targets, latitude36/36.5deg longitude127/128deg; no actual facilities.",
+      "orbit": "3 circular osculating500km states, GCRS inclination40deg, RAAN0/120/240deg, u0/0/0deg; Cartesian J2 about frozen epoch CIP.",
+      "weather": "cloud_fraction=0 is a clear-sky assumption, not measured meteorology.",
+      "scope": "Actual orbit/ADCS/budget/plan/verify numerical operations; synthetic facilities,clear sky,illustrative hardware,pre-acquired tracking entries; not image or methane success.",
+      "hardware": "ADCS and power scenario parameters are copied from their declared illustrative model cases, not selected flight hardware.",
+      "design_change": "Explicit altitude 500km and RAAN degrees [0.0, 120.0, 240.0];3sat count,40deg,u0 retained. Any changed altitude/node spacing is a redesign, not original500km/120deg target fulfillment.",
+      "tasking": "All geometric parent windows nominated with equal task priority",
+      "payload_roll": "Original projected GCRS north roll maintained.",
+      "resolution": "If optics unchanged,25m at500km scales to 25m at this altitude;25m remains an unverified optical design target."
+    }
+  },
+  "parameters": {
+    "configuration_status": "Synthetic physical handoff validation; no qualified hardware or actual facilities",
+    "force_model": "j2",
+    "rtol": 1e-10,
+    "atol": 1e-05,
+    "max_step_s": 120.0,
+    "event_step_s": 60.0,
+    "event_tolerance_s": 1e-05,
+    "frame_interpolation_step_s": 10.0,
+    "cloud_fraction": 0.0,
+    "ephemeris_step_s": 5.0
+  },
+  "inputs": {}
+}

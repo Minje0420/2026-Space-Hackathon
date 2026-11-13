@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="210"><rect width="100%" height="100%" fill="white"/>
+<text x="20" y="26" font-family="Arial" font-size="18">Quantized candidate schedules; initial acquisition unassessed</text>
+<text x="20" y="48" font-family="Arial" font-size="12">Time: integer ticks; 0.1 seconds per tick; span [100,107]</text>
+<text x="20" y="83" font-family="Arial" font-size="11">cp_sat / sat-A</text>
+<rect x="245.00000" y="66" width="228.57143" height="23" fill="#267bb9"><title>edge-a, ticks 100–102</title></rect>
+<rect x="816.42857" y="66" width="228.57143" height="23" fill="#267bb9"><title>edge-b, ticks 105–107</title></rect>
+<text x="20" y="123" font-family="Arial" font-size="11">integer_exact / sat-A</text>
+<rect x="245.00000" y="106" width="228.57143" height="23" fill="#248b62"><title>edge-a, ticks 100–102</title></rect>
+<rect x="816.42857" y="106" width="228.57143" height="23" fill="#248b62"><title>edge-b, ticks 105–107</title></rect>
+<text x="20" y="163" font-family="Arial" font-size="11">integer_beam / sat-A</text>
+<rect x="245.00000" y="146" width="228.57143" height="23" fill="#ce8a24"><title>edge-a, ticks 100–102</title></rect>
+<rect x="816.42857" y="146" width="228.57143" height="23" fill="#ce8a24"><title>edge-b, ticks 105–107</title></rect>
+</svg>

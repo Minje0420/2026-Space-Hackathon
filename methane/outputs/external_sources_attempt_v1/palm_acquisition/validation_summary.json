@@ -1,0 +1,44 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "methane",
+  "run_id": "palm-emit-acquisition-attempt-v1",
+  "case_id": "palm_acquisition",
+  "status": "blocked",
+  "tool_versions": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": null,
+    "rasterio": null,
+    "xarray": null,
+    "scipy": null,
+    "h5netcdf": null,
+    "jsonschema": null
+  },
+  "input_hashes": {
+    "validation_request": "757c1296c0c4ae6db63de892711510067a76f73aafcd3531d075e98ebdf5597f"
+  },
+  "criteria": {
+    "require_complete_reference": true
+  },
+  "metrics": null,
+  "artifacts": {
+    "preparation": {
+      "path": "preparation.json",
+      "sha256": "7af8987c57c62ab2799cc96fc4b78460e3bd66d7ea1659ac1b76ccbba43e74da",
+      "source": "adapter provenance and acquisition log locations; role=artifact"
+    },
+    "observation_evidence": {
+      "path": "methane_observation_evidence.json",
+      "sha256": "a2c053f99bb95e05df0feccc5f9adb1aa7156ff72528939f78cbcd151b31ad69",
+      "source": "observation assessment with quality gate; role=artifact"
+    }
+  },
+  "limitations": [
+    "PALM LES is external simulated transport, not independent field truth or a sensor detection-limit test.",
+    "Passive dilute methane proxy omits chemistry and radiative transfer; no emission-rate retrieval is performed.",
+    "No detector result: external source/runtime was not prepared."
+  ],
+  "scope": "external_validation",
+  "external_kind": "palm",
+  "split": "evaluation"
+}

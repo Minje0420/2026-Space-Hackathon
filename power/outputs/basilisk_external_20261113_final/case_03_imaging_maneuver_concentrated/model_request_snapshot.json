@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "power-basilisk-imaging_maneuver_concentrated-v1",
+  "module": "power",
+  "mission": {
+    "mission_id": "power-basilisk-imaging_maneuver_concentrated-v1",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 5676.9780285258585,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-model-A",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "synthetic-electrical-target",
+        "name": "합성 전기부하 표적 (실제 가시성 미검증)",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "orbit": "Analytic 500 km circular two-body orbit, mu=3.986004418e14 m3/s2, spherical equatorial Earth radius 6378137 m; no J2, drag or orbit control.",
+      "ephemeris": "Independent analytic position and velocity at 30 s spacing and an exact endpoint; covers the complete mission; no fixture extrapolation.",
+      "schedules": "Synthetic electrical stress schedules only; visibility, Sun elevation, cloud, tracking feasibility and image science are not independently established.",
+      "hardware": "Assumed panel, battery, efficiencies and mode loads; no selected or qualified hardware.",
+      "external_validation": "Separate native Basilisk comparison input. Original hardware, orbit and load assumptions remain synthetic. Common comparisons explicitly set both battery efficiencies to one. Basilisk finite-Sun eclipse and the unchanged project point-Sun eclipse have a declared physical difference; neither is flight certification."
+    }
+  },
+  "parameters": {
+    "configuration_status": "External common-policy comparison; assumed hardware, unit battery efficiencies, no flight qualification",
+    "panel_area_m2": 0.24,
+    "panel_efficiency": 0.28,
+    "panel_degradation_factor": 0.85,
+    "power_conversion_efficiency": 0.92,
+    "solar_constant_w_m2": 1361,
+    "battery_capacity_wh": 120,
+    "initial_soc_fraction": 0.8,
+    "charge_efficiency": 1.0,
+    "discharge_efficiency": 1.0,
+    "minimum_soc_fraction": 0.3,
+    "maximum_soc_fraction": 0.95,
+    "baseline_load_w": 25,
+    "imaging_incremental_w": {
+      "inspection": 35,
+      "quantification": 55
+    },
+    "communication_incremental_w": 20,
+    "communication_events": [
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 3600.0,
+        "end_s": 4200.0
+      }
+    ],
+    "initial_acquisition_energy_wh": 0.1,
+    "initial_acquisition_duration_s": 15,
+    "integration_step_s": 20,
+    "eclipse_search_step_s": 10,
+    "ephemeris_max_gap_s": 120,
+    "solar_pointing_model": "ideal_sun_tracking",
+    "attitude_power_coupling": "not_modelled",
+    "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+    "usable_energy_basis": "deliverable_bus_wh_above_soc_floor"
+  },
+  "operation": "verify",
+  "inputs": {
+    "ephemeris": {
+      "path": "../../../../examples/model_cases/one_orbit/ephemeris.csv",
+      "artifact_type": "ephemeris",
+      "source_kind": "synthetic",
+      "sha256": "c5ba7086f1e5b4bb09772643f6efa8a80ac536add8848e85fe1246150c29b9ea",
+      "mission_sha256": "9122429ca1cd17f028e517b2de50d69935761f3f35bb241189310e695620fe79",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-basilisk-imaging_maneuver_concentrated-v1"
+    },
+    "observation_windows": {
+      "path": "../../../../examples/model_cases/one_orbit/observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "648bd36296bcca8f60b04c62371db29d9f1fa4eafb02f3b234645c7c36af914d",
+      "mission_sha256": "9122429ca1cd17f028e517b2de50d69935761f3f35bb241189310e695620fe79",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-basilisk-imaging_maneuver_concentrated-v1"
+    },
+    "maneuver_estimates": {
+      "path": "../../../../examples/model_cases/one_orbit/maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "sha256": "c8e3088fb512deae17852224e224dd4ce889cefd6eaf4bb0d190198b0d208dca",
+      "mission_sha256": "9122429ca1cd17f028e517b2de50d69935761f3f35bb241189310e695620fe79",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-basilisk-imaging_maneuver_concentrated-v1"
+    },
+    "observation_schedule": {
+      "path": "../../../../examples/model_cases/one_orbit/schedule_shortage.csv",
+      "artifact_type": "observation_schedule",
+      "source_kind": "synthetic",
+      "sha256": "24757726b46c943f980ea7dbaf5b436bc574daee60efc2d6b4e5b55b82d5166f",
+      "mission_sha256": "9122429ca1cd17f028e517b2de50d69935761f3f35bb241189310e695620fe79",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "power-basilisk-imaging_maneuver_concentrated-v1"
+    }
+  }
+}

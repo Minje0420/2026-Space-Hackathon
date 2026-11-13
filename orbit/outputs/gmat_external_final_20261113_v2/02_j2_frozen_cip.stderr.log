@@ -1,0 +1,1 @@
+WARNING: CacheMissingWarning: Remote data cache could not be accessed due to PermissionError: [WinError 5] 액세스가 거부되었습니다: 'C:\\Users\\hee30\\.astropy' [astropy.utils.data]

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "run_id": "operations-synthetic-v1",
+  "case_id": "synthetic-seven-stage",
+  "as_of_utc": "2026-11-12T00:18:20Z",
+  "scheduling_request": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\scheduling_request.json",
+    "sha256": "9c44ff9320d89ef4255ac9b0079d38421137cfcf49204406f333471d229115cb"
+  },
+  "baseline_schedule": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\baseline_result\\observation_schedule.csv",
+    "sha256": "94a9aef72411c9cb33632b58cf545d4cc3d08209625fdf29cb35d1bba745e9e7"
+  },
+  "baseline_result": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\baseline_result\\result.json",
+    "sha256": "44fe1330c8ea16fafe40d9d52473f33fe5c0d3d0bc7fa8b1931982e81e77a598"
+  },
+  "events": {
+    "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\events.json",
+    "sha256": "2a343f91908088d0d5d8939d6b1d533788806335b3781a1c3da4d0a7ea29a772"
+  },
+  "recurrence_policy": {
+    "declared_at_utc": "2026-11-12T00:00:00Z",
+    "minimum_delay_s": 500,
+    "minimum_valid_negative_observations": 1,
+    "delay_reference": "latest_valid_negative"
+  },
+  "quality_policy": {
+    "maximum_cloud_fraction": 0.5,
+    "minimum_valid_pixel_fraction": 0.8
+  },
+  "priority_policy": {
+    "base_priority": 2,
+    "risk_score": 0,
+    "repair_confirmation": true,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "basis": "Synthetic policy assumes priority boost after received completed-repair report; no measured facility risk.",
+    "simulated": true
+  }
+}

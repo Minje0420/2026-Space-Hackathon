@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "unit-adapter-test",
+  "module": "adcs",
+  "operation": "analyze",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T09:30:31.690312Z",
+  "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "observation_windows",
+      "artifact_type": "observation_windows",
+      "path": "deliberately_missing_source_input.csv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source_kind": "derived"
+    }
+  ],
+  "artifacts": {
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "sha256": "b04f3e55c20f316a019747e7ce340117bdb35915700ad887a2c8cbf437514956",
+      "source_kind": "derived"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "sha256": "18c7832ccf0eefb19bd06c68b672615155202a4c61ddf93477676be8a82c8d8a",
+      "source_kind": "derived"
+    }
+  },
+  "summary": "SIMULATED UNIT TEST RESULT, not a numerical validation.",
+  "parameters": {},
+  "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+}

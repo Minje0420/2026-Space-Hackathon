@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "unit-adapter-test",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "methane-demo-v1",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 86400,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 120,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 240,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "fixture-facility-001",
+        "name": "합성 표적 1 실제 시설 아님",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "fixture-facility-002",
+        "name": "합성 표적 2 실제 시설 아님",
+        "latitude_deg": 36.5,
+        "longitude_deg": 128,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "initial_phase": "All zero for interface examples only; revisit performance not verified.",
+      "payload_band": "Original baseline 1.6-1.7 um; not automatically a dual-band sensor.",
+      "fixtures": "All supplied rows are hand-authored synthetic protocol examples, not physical calculations."
+    }
+  },
+  "parameters": {
+    "configuration_status": "example assumptions only; not verified hardware"
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_ebfe30834af04cd094914db884782f29\\observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "derived",
+      "sha256": "222ebf178f8a040b2c8ad7e2d972630a4ba84c61cc2df911ac3125f10c00c6a3",
+      "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "unit-adapter-test"
+    },
+    "maneuver_estimates": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_ebfe30834af04cd094914db884782f29\\maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "derived",
+      "sha256": "b04f3e55c20f316a019747e7ce340117bdb35915700ad887a2c8cbf437514956",
+      "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "unit-adapter-test"
+    },
+    "tracking_capability": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_ebfe30834af04cd094914db884782f29\\tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "source_kind": "derived",
+      "sha256": "18c7832ccf0eefb19bd06c68b672615155202a4c61ddf93477676be8a82c8d8a",
+      "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "unit-adapter-test"
+    },
+    "energy_budget": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_ebfe30834af04cd094914db884782f29\\energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "source_kind": "derived",
+      "sha256": "507e05f1411d104dff2d64b65aa6842d36c298fbc837e59a5edf80112518f93e",
+      "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "unit-adapter-test"
+    }
+  }
+}

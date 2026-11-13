@@ -1,0 +1,654 @@
+[
+  {
+    "case_id": "01_two_body",
+    "status": "passed",
+    "command": [
+      "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\orbit\\validate_external.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\orbit\\examples\\external_validation\\01_two_body.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\01_two_body"
+    ],
+    "exit_code": 0,
+    "summary_path": "01_two_body/validation_summary.json",
+    "summary_sha256": "ac3611a3df5023b85ab8b137b694fcb7939ea3731045a01223d2366c8a3b102d",
+    "metrics": {
+      "states": {
+        "position_max_m": 0.007870961758322284,
+        "position_rms_m": 0.003702435117426982,
+        "velocity_max_m_s": 8.751749965191237e-06,
+        "velocity_rms_m_s": 4.092064118417411e-06,
+        "initial_position_max_m": 6.668942855434473e-11,
+        "initial_velocity_max_m_s": 9.112331554400025e-13,
+        "samples": 17281
+      },
+      "refined_states": {
+        "position_max_m": 0.007892853531704127,
+        "position_rms_m": 0.003706738442214912,
+        "velocity_max_m_s": 8.750541757254933e-06,
+        "velocity_rms_m_s": 4.096772527250528e-06,
+        "initial_position_max_m": 6.668942855434473e-11,
+        "initial_velocity_max_m_s": 9.112331554400025e-13,
+        "samples": 34561
+      },
+      "frames": {
+        "input_frame": "GCRS Earth-centred, ICRS-parallel axes",
+        "gmat_frame_name": "EarthGCRS",
+        "gmat_frame_definition": {
+          "Origin": "Earth",
+          "Axes": "ICRF"
+        },
+        "gmat_internal_frame": "MJ2000Eq/FK5; converted by GMAT CoordinateConverter and installed ICRF rotation data",
+        "frame_conversion_scope": "Earth-centred nonrelativistic dynamics, parallel ICRS axes; no BCRS origin conversion or fitted correction",
+        "input_units": "m,m/s",
+        "gmat_units": "km,km/s",
+        "length_scale": 1000.0,
+        "epoch_utc": "2025-06-21T00:00:00Z",
+        "gmat_date_format": "TAIModJulian",
+        "gmat_epoch": "30847.5004282407407407",
+        "gmat_julian_date_offset": 2430000,
+        "time": "UTC input -> Astropy TAI two-part JD -> GMAT TAI/A1; comparison by ElapsedSecs in SI seconds",
+        "mu_m3_s2": 398600441800000.0,
+        "mu_km3_s2": 398600.4418,
+        "equatorial_radius_m": 6378137.0,
+        "equatorial_radius_km": 6378.137,
+        "j2": 0.0,
+        "j2_source": "current src.dynamics.J2: WGS84 normal-ellipsoid geometric J2geo, not EGM2008 J2dyn",
+        "normalized_c20": 0.0,
+        "local_j2_axis_gcrs": [
+          0.0024784978098277223,
+          3.426788362809186e-05,
+          0.9999969279324407
+        ],
+        "local_j2_axis_policy": "epoch IAU2006/2000A CIP held constant in GCRS",
+        "axis_policy": "native_earth",
+        "gmat_j2_axis_policy": "native Earth BodyFixed gravity axes, time-dependent GMAT precession/nutation, Earth rotation and polar motion",
+        "j2_axis_models_identical": true,
+        "j2_axis_difference": "For J2, native GMAT Earth axis evolves; current orbit model freezes epoch CIP. Numerical agreement does not prove axis model equivalence.",
+        "custom_body_origin_scope": "GMAT native Earth origin",
+        "omitted_in_both": [
+          "drag",
+          "degree>2 harmonics",
+          "tesseral terms",
+          "Sun/Moon/other third-body gravity",
+          "SRP",
+          "relativity",
+          "tides"
+        ],
+        "observation_comparison_scope": "GMAT propagated states passed through the existing orbit observation geometry; propagation sensitivity only, not independent geometry verification"
+      },
+      "local_model": {
+        "force_model": "two_body",
+        "integrator": "scipy.solve_ivp DOP853, dense output",
+        "rtol": 1e-10,
+        "atol": 1e-05,
+        "max_step_s": 120.0,
+        "mu_m3_s2": 398600441800000.0,
+        "equatorial_radius_m": 6378137.0,
+        "j2": 0.001082629821313,
+        "j2_source": "NGA WGS84 Table 3.5 geometric normal-ellipsoid J2geo; simplified Earth, not measured EGM2008 J2dyn",
+        "initial_elements": "circular osculating; a=WGS84 equatorial radius+altitude; i/RAAN/u referred to GCRS axes",
+        "j2_axis": "frozen mission-epoch IAU 2006/2000A celestial intermediate pole in GCRS",
+        "j2_axis_gcrs": [
+          0.0024784978098277223,
+          3.426788362809186e-05,
+          0.9999969279324407
+        ],
+        "omitted_forces": "drag, J3+, tesseral, Sun/Moon gravity, SRP, relativity; secular pole change",
+        "evaluations": {
+          "sat-A": 10862
+        }
+      },
+      "local_frames": {
+        "frame_model": "ERFA c2t06a: IAU 2006 precession / 2000A nutation, UT1 Earth rotation, polar motion",
+        "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation; ERFA leap seconds",
+        "sun": "Astropy get_sun / ERFA epv00 built-in geocentric GCRS, no refraction",
+        "astropy": "7.1.1",
+        "pyerfa": "2.0.1.5",
+        "astropy_iers_data": "0.2025.11.10.0.38.31",
+        "iers_table": "IERS_Auto",
+        "iers_source": "C:\\Users\\hee30\\anaconda4\\Lib\\site-packages\\astropy_iers_data\\data\\finals2000A.all",
+        "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+        "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+        "iers_mjd_range": [
+          41684.0,
+          61351.0
+        ],
+        "requested_mjd_range": [
+          60847.0,
+          60848.0
+        ],
+        "iers_status_codes_used": [
+          0
+        ],
+        "eop_endpoint_approximation_used": false,
+        "eop_policy": "offline bundled IERS-A; outside range: nearest UT1-UTC and polar-motion endpoint (not precision EOP)",
+        "ground": "ITRS WGS84 ellipsoid, geodetic altitude and surface normal"
+      },
+      "external_execution": true,
+      "external_step_and_interpolation_convergence": {
+        "position_max_m": 0.001251422299608458,
+        "velocity_max_m_s": 1.4085306357016683e-06,
+        "coarse_max_step_s": 5.0,
+        "refined_max_step_s": 2.5,
+        "coarse_report_step_s": 5.0,
+        "refined_report_step_s": 2.5,
+        "evaluation_step_s": 1.0,
+        "method": "Two actual GMAT runs and Hermite interpolation at common times"
+      },
+      "local_step_convergence": {
+        "position_max_m": 0.00011445196274363397,
+        "velocity_max_m_s": 1.2464944963328295e-07
+      },
+      "windows": {
+        "local_count": 4,
+        "external_count": 4,
+        "count_match": true,
+        "boundary_max_s": 2.687520463950932e-07,
+        "duration_max_s": 1.376683940179646e-07,
+        "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+      },
+      "refined_windows": {
+        "local_count": 4,
+        "external_count": 4,
+        "count_match": true,
+        "boundary_max_s": 2.7997157303616405e-07,
+        "duration_max_s": 1.9932940631406382e-07,
+        "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+      }
+    }
+  },
+  {
+    "case_id": "02_j2_frozen_cip",
+    "status": "passed",
+    "command": [
+      "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\orbit\\validate_external.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\orbit\\examples\\external_validation\\02_j2_frozen_cip.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\02_j2_frozen_cip"
+    ],
+    "exit_code": 0,
+    "summary_path": "02_j2_frozen_cip/validation_summary.json",
+    "summary_sha256": "6be731d1edce04eed472388a2c996c27abaf440f7ccc129c304aa4d2203b2d97",
+    "metrics": {
+      "states": {
+        "position_max_m": 0.008056239720518303,
+        "position_rms_m": 0.003814675856369177,
+        "velocity_max_m_s": 9.031701782041298e-06,
+        "velocity_rms_m_s": 4.236502539991423e-06,
+        "initial_position_max_m": 6.668942855434473e-11,
+        "initial_velocity_max_m_s": 9.112331554400025e-13,
+        "samples": 17281
+      },
+      "refined_states": {
+        "position_max_m": 0.008027752308073397,
+        "position_rms_m": 0.0037989579389518208,
+        "velocity_max_m_s": 8.998971275092771e-06,
+        "velocity_rms_m_s": 4.2190178481443405e-06,
+        "initial_position_max_m": 6.668942855434473e-11,
+        "initial_velocity_max_m_s": 9.112331554400025e-13,
+        "samples": 34561
+      },
+      "frames": {
+        "input_frame": "GCRS Earth-centred, ICRS-parallel axes",
+        "gmat_frame_name": "EarthGCRS",
+        "gmat_frame_definition": {
+          "Origin": "FrozenEarth",
+          "Axes": "ICRF"
+        },
+        "gmat_internal_frame": "MJ2000Eq/FK5; converted by GMAT CoordinateConverter and installed ICRF rotation data",
+        "frame_conversion_scope": "Earth-centred nonrelativistic dynamics, parallel ICRS axes; no BCRS origin conversion or fitted correction",
+        "input_units": "m,m/s",
+        "gmat_units": "km,km/s",
+        "length_scale": 1000.0,
+        "epoch_utc": "2025-06-21T00:00:00Z",
+        "gmat_date_format": "TAIModJulian",
+        "gmat_epoch": "30847.5004282407407407",
+        "gmat_julian_date_offset": 2430000,
+        "time": "UTC input -> Astropy TAI two-part JD -> GMAT TAI/A1; comparison by ElapsedSecs in SI seconds",
+        "mu_m3_s2": 398600441800000.0,
+        "mu_km3_s2": 398600.4418,
+        "equatorial_radius_m": 6378137.0,
+        "equatorial_radius_km": 6378.137,
+        "j2": 0.001082629821313,
+        "j2_source": "current src.dynamics.J2: WGS84 normal-ellipsoid geometric J2geo, not EGM2008 J2dyn",
+        "normalized_c20": -0.0004841667749848637,
+        "local_j2_axis_gcrs": [
+          0.0024784978098277223,
+          3.426788362809186e-05,
+          0.9999969279324407
+        ],
+        "local_j2_axis_policy": "epoch IAU2006/2000A CIP held constant in GCRS",
+        "axis_policy": "frozen_cip",
+        "gmat_j2_axis_policy": "custom FrozenEarth SPICE fixed TK frame; z equals model epoch CIP in ICRF/GCRS axes",
+        "j2_axis_models_identical": true,
+        "j2_axis_difference": "No intended axis difference: fixed FK is generated directly from the model's epoch CIP before propagation, without outcome fitting. This validates the simplified frozen-axis model, not the physical time-varying Earth field.",
+        "custom_body_origin_scope": "FrozenEarth is a custom central-body alias with Earth NAIF ID399 and DE405 SPK. Both input and output origins are FrozenEarth; no subtraction between GMAT default Earth/DE405 and custom-body SPK origins occurs. Only geocentric isolated-central-body relative states are compared.",
+        "omitted_in_both": [
+          "drag",
+          "degree>2 harmonics",
+          "tesseral terms",
+          "Sun/Moon/other third-body gravity",
+          "SRP",
+          "relativity",
+          "tides"
+        ],
+        "observation_comparison_scope": "GMAT propagated states passed through the existing orbit observation geometry; propagation sensitivity only, not independent geometry verification"
+      },
+      "local_model": {
+        "force_model": "j2",
+        "integrator": "scipy.solve_ivp DOP853, dense output",
+        "rtol": 1e-10,
+        "atol": 1e-05,
+        "max_step_s": 120.0,
+        "mu_m3_s2": 398600441800000.0,
+        "equatorial_radius_m": 6378137.0,
+        "j2": 0.001082629821313,
+        "j2_source": "NGA WGS84 Table 3.5 geometric normal-ellipsoid J2geo; simplified Earth, not measured EGM2008 J2dyn",
+        "initial_elements": "circular osculating; a=WGS84 equatorial radius+altitude; i/RAAN/u referred to GCRS axes",
+        "j2_axis": "frozen mission-epoch IAU 2006/2000A celestial intermediate pole in GCRS",
+        "j2_axis_gcrs": [
+          0.0024784978098277223,
+          3.426788362809186e-05,
+          0.9999969279324407
+        ],
+        "omitted_forces": "drag, J3+, tesseral, Sun/Moon gravity, SRP, relativity; secular pole change",
+        "evaluations": {
+          "sat-A": 10862
+        }
+      },
+      "local_frames": {
+        "frame_model": "ERFA c2t06a: IAU 2006 precession / 2000A nutation, UT1 Earth rotation, polar motion",
+        "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation; ERFA leap seconds",
+        "sun": "Astropy get_sun / ERFA epv00 built-in geocentric GCRS, no refraction",
+        "astropy": "7.1.1",
+        "pyerfa": "2.0.1.5",
+        "astropy_iers_data": "0.2025.11.10.0.38.31",
+        "iers_table": "IERS_Auto",
+        "iers_source": "C:\\Users\\hee30\\anaconda4\\Lib\\site-packages\\astropy_iers_data\\data\\finals2000A.all",
+        "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+        "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+        "iers_mjd_range": [
+          41684.0,
+          61351.0
+        ],
+        "requested_mjd_range": [
+          60847.0,
+          60848.0
+        ],
+        "iers_status_codes_used": [
+          0
+        ],
+        "eop_endpoint_approximation_used": false,
+        "eop_policy": "offline bundled IERS-A; outside range: nearest UT1-UTC and polar-motion endpoint (not precision EOP)",
+        "ground": "ITRS WGS84 ellipsoid, geodetic altitude and surface normal"
+      },
+      "external_execution": true,
+      "external_step_and_interpolation_convergence": {
+        "position_max_m": 0.0012781289741517774,
+        "velocity_max_m_s": 1.4549135869021381e-06,
+        "coarse_max_step_s": 5.0,
+        "refined_max_step_s": 2.5,
+        "coarse_report_step_s": 5.0,
+        "refined_report_step_s": 2.5,
+        "evaluation_step_s": 1.0,
+        "method": "Two actual GMAT runs and Hermite interpolation at common times"
+      },
+      "local_step_convergence": {
+        "position_max_m": 0.00012039707045829635,
+        "velocity_max_m_s": 1.3061887717619507e-07
+      },
+      "windows": {
+        "local_count": 4,
+        "external_count": 4,
+        "count_match": true,
+        "boundary_max_s": 2.4260225472971797e-07,
+        "duration_max_s": 1.8740774976322427e-07,
+        "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+      },
+      "refined_windows": {
+        "local_count": 4,
+        "external_count": 4,
+        "count_match": true,
+        "boundary_max_s": 2.4558903533034027e-07,
+        "duration_max_s": 2.5716326490510255e-07,
+        "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+      }
+    }
+  },
+  {
+    "case_id": "03_original_500km",
+    "status": "passed",
+    "command": [
+      "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\orbit\\validate_external.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\orbit\\examples\\external_validation\\03_original_500km.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\03_original_500km"
+    ],
+    "exit_code": 0,
+    "summary_path": "03_original_500km/validation_summary.json",
+    "summary_sha256": "c4a92e1d4b20715c4cdaa0f43ddd2c44300398026282edf372f70d553a4fa988",
+    "metrics": {
+      "states": {
+        "position_max_m": 0.008120682381748422,
+        "position_rms_m": 0.0034519924884422386,
+        "velocity_max_m_s": 9.148561772130975e-06,
+        "velocity_rms_m_s": 3.829746473065177e-06,
+        "initial_position_max_m": 1.919971111653541e-09,
+        "initial_velocity_max_m_s": 1.016845989170083e-12,
+        "samples": 51843
+      },
+      "refined_states": {
+        "position_max_m": 0.008146517993757152,
+        "position_rms_m": 0.003448015228246676,
+        "velocity_max_m_s": 9.178603329882928e-06,
+        "velocity_rms_m_s": 3.825352720727998e-06,
+        "initial_position_max_m": 1.919971111653541e-09,
+        "initial_velocity_max_m_s": 1.016845989170083e-12,
+        "samples": 103683
+      },
+      "frames": {
+        "input_frame": "GCRS Earth-centred, ICRS-parallel axes",
+        "gmat_frame_name": "EarthGCRS",
+        "gmat_frame_definition": {
+          "Origin": "FrozenEarth",
+          "Axes": "ICRF"
+        },
+        "gmat_internal_frame": "MJ2000Eq/FK5; converted by GMAT CoordinateConverter and installed ICRF rotation data",
+        "frame_conversion_scope": "Earth-centred nonrelativistic dynamics, parallel ICRS axes; no BCRS origin conversion or fitted correction",
+        "input_units": "m,m/s",
+        "gmat_units": "km,km/s",
+        "length_scale": 1000.0,
+        "epoch_utc": "2025-06-21T00:00:00Z",
+        "gmat_date_format": "TAIModJulian",
+        "gmat_epoch": "30847.5004282407407407",
+        "gmat_julian_date_offset": 2430000,
+        "time": "UTC input -> Astropy TAI two-part JD -> GMAT TAI/A1; comparison by ElapsedSecs in SI seconds",
+        "mu_m3_s2": 398600441800000.0,
+        "mu_km3_s2": 398600.4418,
+        "equatorial_radius_m": 6378137.0,
+        "equatorial_radius_km": 6378.137,
+        "j2": 0.001082629821313,
+        "j2_source": "current src.dynamics.J2: WGS84 normal-ellipsoid geometric J2geo, not EGM2008 J2dyn",
+        "normalized_c20": -0.0004841667749848637,
+        "local_j2_axis_gcrs": [
+          0.0024784978098277223,
+          3.426788362809186e-05,
+          0.9999969279324407
+        ],
+        "local_j2_axis_policy": "epoch IAU2006/2000A CIP held constant in GCRS",
+        "axis_policy": "frozen_cip",
+        "gmat_j2_axis_policy": "custom FrozenEarth SPICE fixed TK frame; z equals model epoch CIP in ICRF/GCRS axes",
+        "j2_axis_models_identical": true,
+        "j2_axis_difference": "No intended axis difference: fixed FK is generated directly from the model's epoch CIP before propagation, without outcome fitting. This validates the simplified frozen-axis model, not the physical time-varying Earth field.",
+        "custom_body_origin_scope": "FrozenEarth is a custom central-body alias with Earth NAIF ID399 and DE405 SPK. Both input and output origins are FrozenEarth; no subtraction between GMAT default Earth/DE405 and custom-body SPK origins occurs. Only geocentric isolated-central-body relative states are compared.",
+        "omitted_in_both": [
+          "drag",
+          "degree>2 harmonics",
+          "tesseral terms",
+          "Sun/Moon/other third-body gravity",
+          "SRP",
+          "relativity",
+          "tides"
+        ],
+        "observation_comparison_scope": "GMAT propagated states passed through the existing orbit observation geometry; propagation sensitivity only, not independent geometry verification"
+      },
+      "local_model": {
+        "force_model": "j2",
+        "integrator": "scipy.solve_ivp DOP853, dense output",
+        "rtol": 1e-10,
+        "atol": 1e-05,
+        "max_step_s": 120.0,
+        "mu_m3_s2": 398600441800000.0,
+        "equatorial_radius_m": 6378137.0,
+        "j2": 0.001082629821313,
+        "j2_source": "NGA WGS84 Table 3.5 geometric normal-ellipsoid J2geo; simplified Earth, not measured EGM2008 J2dyn",
+        "initial_elements": "circular osculating; a=WGS84 equatorial radius+altitude; i/RAAN/u referred to GCRS axes",
+        "j2_axis": "frozen mission-epoch IAU 2006/2000A celestial intermediate pole in GCRS",
+        "j2_axis_gcrs": [
+          0.0024784978098277223,
+          3.426788362809186e-05,
+          0.9999969279324407
+        ],
+        "omitted_forces": "drag, J3+, tesseral, Sun/Moon gravity, SRP, relativity; secular pole change",
+        "evaluations": {
+          "sat-A": 10862,
+          "sat-B": 10862,
+          "sat-C": 10862
+        }
+      },
+      "local_frames": {
+        "frame_model": "ERFA c2t06a: IAU 2006 precession / 2000A nutation, UT1 Earth rotation, polar motion",
+        "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation; ERFA leap seconds",
+        "sun": "Astropy get_sun / ERFA epv00 built-in geocentric GCRS, no refraction",
+        "astropy": "7.1.1",
+        "pyerfa": "2.0.1.5",
+        "astropy_iers_data": "0.2025.11.10.0.38.31",
+        "iers_table": "IERS_Auto",
+        "iers_source": "C:\\Users\\hee30\\anaconda4\\Lib\\site-packages\\astropy_iers_data\\data\\finals2000A.all",
+        "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+        "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+        "iers_mjd_range": [
+          41684.0,
+          61351.0
+        ],
+        "requested_mjd_range": [
+          60847.0,
+          60848.0
+        ],
+        "iers_status_codes_used": [
+          0
+        ],
+        "eop_endpoint_approximation_used": false,
+        "eop_policy": "offline bundled IERS-A; outside range: nearest UT1-UTC and polar-motion endpoint (not precision EOP)",
+        "ground": "ITRS WGS84 ellipsoid, geodetic altitude and surface normal"
+      },
+      "external_execution": true,
+      "external_step_and_interpolation_convergence": {
+        "position_max_m": 0.001286195357798158,
+        "velocity_max_m_s": 1.4638615523540398e-06,
+        "coarse_max_step_s": 5.0,
+        "refined_max_step_s": 2.5,
+        "coarse_report_step_s": 5.0,
+        "refined_report_step_s": 2.5,
+        "evaluation_step_s": 1.0,
+        "method": "Two actual GMAT runs and Hermite interpolation at common times"
+      },
+      "local_step_convergence": {
+        "position_max_m": 0.00012039707045829635,
+        "velocity_max_m_s": 1.3061887717619507e-07
+      },
+      "windows": {
+        "local_count": 4,
+        "external_count": 4,
+        "count_match": true,
+        "boundary_max_s": 2.4260225472971797e-07,
+        "duration_max_s": 1.8740774976322427e-07,
+        "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+      },
+      "refined_windows": {
+        "local_count": 4,
+        "external_count": 4,
+        "count_match": true,
+        "boundary_max_s": 2.4558903533034027e-07,
+        "duration_max_s": 2.5716326490510255e-07,
+        "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+      }
+    }
+  },
+  {
+    "case_id": "04_changed_650km_v4",
+    "status": "passed",
+    "command": [
+      "C:\\SPACE\\methane_project\\orbit\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\orbit\\validate_external.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\orbit\\examples\\external_validation\\04_changed_650km_v4.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\orbit\\outputs\\gmat_external_final_20261113_v2\\04_changed_650km_v4"
+    ],
+    "exit_code": 0,
+    "summary_path": "04_changed_650km_v4/validation_summary.json",
+    "summary_sha256": "975d1154a0e51cd5dd10cbc6cf50a7f16e81be0228fd43937fd79ada3e95918b",
+    "metrics": {
+      "states": {
+        "position_max_m": 0.008150097467615768,
+        "position_rms_m": 0.0038597486957915907,
+        "velocity_max_m_s": 8.868820228813569e-06,
+        "velocity_rms_m_s": 4.155152072837497e-06,
+        "initial_position_max_m": 1.8646904206782595e-09,
+        "initial_velocity_max_m_s": 2.0344862341713998e-12,
+        "samples": 51843
+      },
+      "refined_states": {
+        "position_max_m": 0.00818105756731281,
+        "position_rms_m": 0.003865109349050848,
+        "velocity_max_m_s": 8.899110670715397e-06,
+        "velocity_rms_m_s": 4.160835045318645e-06,
+        "initial_position_max_m": 1.8646904206782595e-09,
+        "initial_velocity_max_m_s": 2.0344862341713998e-12,
+        "samples": 103683
+      },
+      "frames": {
+        "input_frame": "GCRS Earth-centred, ICRS-parallel axes",
+        "gmat_frame_name": "EarthGCRS",
+        "gmat_frame_definition": {
+          "Origin": "FrozenEarth",
+          "Axes": "ICRF"
+        },
+        "gmat_internal_frame": "MJ2000Eq/FK5; converted by GMAT CoordinateConverter and installed ICRF rotation data",
+        "frame_conversion_scope": "Earth-centred nonrelativistic dynamics, parallel ICRS axes; no BCRS origin conversion or fitted correction",
+        "input_units": "m,m/s",
+        "gmat_units": "km,km/s",
+        "length_scale": 1000.0,
+        "epoch_utc": "2025-06-21T00:00:00Z",
+        "gmat_date_format": "TAIModJulian",
+        "gmat_epoch": "30847.5004282407407407",
+        "gmat_julian_date_offset": 2430000,
+        "time": "UTC input -> Astropy TAI two-part JD -> GMAT TAI/A1; comparison by ElapsedSecs in SI seconds",
+        "mu_m3_s2": 398600441800000.0,
+        "mu_km3_s2": 398600.4418,
+        "equatorial_radius_m": 6378137.0,
+        "equatorial_radius_km": 6378.137,
+        "j2": 0.001082629821313,
+        "j2_source": "current src.dynamics.J2: WGS84 normal-ellipsoid geometric J2geo, not EGM2008 J2dyn",
+        "normalized_c20": -0.0004841667749848637,
+        "local_j2_axis_gcrs": [
+          0.0024784978098277223,
+          3.426788362809186e-05,
+          0.9999969279324407
+        ],
+        "local_j2_axis_policy": "epoch IAU2006/2000A CIP held constant in GCRS",
+        "axis_policy": "frozen_cip",
+        "gmat_j2_axis_policy": "custom FrozenEarth SPICE fixed TK frame; z equals model epoch CIP in ICRF/GCRS axes",
+        "j2_axis_models_identical": true,
+        "j2_axis_difference": "No intended axis difference: fixed FK is generated directly from the model's epoch CIP before propagation, without outcome fitting. This validates the simplified frozen-axis model, not the physical time-varying Earth field.",
+        "custom_body_origin_scope": "FrozenEarth is a custom central-body alias with Earth NAIF ID399 and DE405 SPK. Both input and output origins are FrozenEarth; no subtraction between GMAT default Earth/DE405 and custom-body SPK origins occurs. Only geocentric isolated-central-body relative states are compared.",
+        "omitted_in_both": [
+          "drag",
+          "degree>2 harmonics",
+          "tesseral terms",
+          "Sun/Moon/other third-body gravity",
+          "SRP",
+          "relativity",
+          "tides"
+        ],
+        "observation_comparison_scope": "GMAT propagated states passed through the existing orbit observation geometry; propagation sensitivity only, not independent geometry verification"
+      },
+      "local_model": {
+        "force_model": "j2",
+        "integrator": "scipy.solve_ivp DOP853, dense output",
+        "rtol": 1e-10,
+        "atol": 1e-05,
+        "max_step_s": 120.0,
+        "mu_m3_s2": 398600441800000.0,
+        "equatorial_radius_m": 6378137.0,
+        "j2": 0.001082629821313,
+        "j2_source": "NGA WGS84 Table 3.5 geometric normal-ellipsoid J2geo; simplified Earth, not measured EGM2008 J2dyn",
+        "initial_elements": "circular osculating; a=WGS84 equatorial radius+altitude; i/RAAN/u referred to GCRS axes",
+        "j2_axis": "frozen mission-epoch IAU 2006/2000A celestial intermediate pole in GCRS",
+        "j2_axis_gcrs": [
+          0.0024784978098277223,
+          3.426788362809186e-05,
+          0.9999969279324407
+        ],
+        "omitted_forces": "drag, J3+, tesseral, Sun/Moon gravity, SRP, relativity; secular pole change",
+        "evaluations": {
+          "sat-A": 10862,
+          "sat-B": 10862,
+          "sat-C": 10862
+        }
+      },
+      "local_frames": {
+        "frame_model": "ERFA c2t06a: IAU 2006 precession / 2000A nutation, UT1 Earth rotation, polar motion",
+        "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation; ERFA leap seconds",
+        "sun": "Astropy get_sun / ERFA epv00 built-in geocentric GCRS, no refraction",
+        "astropy": "7.1.1",
+        "pyerfa": "2.0.1.5",
+        "astropy_iers_data": "0.2025.11.10.0.38.31",
+        "iers_table": "IERS_Auto",
+        "iers_source": "C:\\Users\\hee30\\anaconda4\\Lib\\site-packages\\astropy_iers_data\\data\\finals2000A.all",
+        "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+        "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+        "iers_mjd_range": [
+          41684.0,
+          61351.0
+        ],
+        "requested_mjd_range": [
+          60847.0,
+          60848.0
+        ],
+        "iers_status_codes_used": [
+          0
+        ],
+        "eop_endpoint_approximation_used": false,
+        "eop_policy": "offline bundled IERS-A; outside range: nearest UT1-UTC and polar-motion endpoint (not precision EOP)",
+        "ground": "ITRS WGS84 ellipsoid, geodetic altitude and surface normal"
+      },
+      "external_execution": true,
+      "external_step_and_interpolation_convergence": {
+        "position_max_m": 0.0012719537779500795,
+        "velocity_max_m_s": 1.389238272889864e-06,
+        "coarse_max_step_s": 5.0,
+        "refined_max_step_s": 2.5,
+        "coarse_report_step_s": 5.0,
+        "refined_report_step_s": 2.5,
+        "evaluation_step_s": 1.0,
+        "method": "Two actual GMAT runs and Hermite interpolation at common times"
+      },
+      "local_step_convergence": {
+        "position_max_m": 9.690850452655702e-05,
+        "velocity_max_m_s": 1.0189904446164614e-07
+      },
+      "windows": {
+        "local_count": 12,
+        "external_count": 12,
+        "count_match": true,
+        "boundary_max_s": 2.5574263418093324e-07,
+        "duration_max_s": 1.635671651456505e-07,
+        "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+      },
+      "refined_windows": {
+        "local_count": 12,
+        "external_count": 12,
+        "count_match": true,
+        "boundary_max_s": 2.4835389922372997e-07,
+        "duration_max_s": 1.7114871297962964e-07,
+        "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+      }
+    }
+  }
+]

@@ -1,0 +1,4 @@
+# Separate environment only. Historical isolated-function audit is unchanged.
+bsk==2.12.2
+numpy==2.3.5
+matplotlib==3.10.6

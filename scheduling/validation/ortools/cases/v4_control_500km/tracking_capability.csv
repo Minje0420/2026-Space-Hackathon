@@ -1,0 +1,2 @@
+window_id,max_tracking_s,pointing_error_rad,peak_rate_rad_s,peak_torque_nm,peak_momentum_nms
+qualified:sat-A:handoff-syn-2:000004:1,2.6822066052009177,2.20902235985317e-06,0.013938980010221867,0.0003964540882959743,0.0010452111624714275

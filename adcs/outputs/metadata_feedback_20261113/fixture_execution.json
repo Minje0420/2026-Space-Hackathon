@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\adcs\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "run.py",
+    "--mode",
+    "fixture",
+    "--output",
+    "outputs\\metadata_feedback_20261113\\fixture"
+  ],
+  "ended_utc": "2026-11-13T09:20:43.541000+00:00",
+  "elapsed_s": 4.632731199992122,
+  "exit_code": 0,
+  "stdout": "fixture.stdout.log",
+  "stderr": "fixture.stderr.log"
+}

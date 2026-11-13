@@ -1,0 +1,4 @@
+transition_id,satellite_id,from_window_id,to_window_id,reference_time_s,duration_s,energy_wh,peak_torque_nm,peak_momentum_nms
+move-a-b,sat-A,a,b,100,10,0.1,0.01,0.03
+move-b-c,sat-A,b,c,170,10,0.1,0.01,0.03
+move-a-c,sat-A,a,c,100,1000,9,0.01,0.03

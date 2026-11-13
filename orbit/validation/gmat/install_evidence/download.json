@@ -1,0 +1,20 @@
+{
+  "version": "R2026a",
+  "source_url": "https://downloads.sourceforge.net/project/gmat/GMAT/GMAT-R2026a/gmat-win-R2026a.zip",
+  "resolved_url": "https://twds.dl.sourceforge.net/project/gmat/GMAT/GMAT-R2026a/gmat-win-R2026a.zip?viasf=1&fid=c52f84d8a732b600&e=1794635108&st=Ji1roW7CdkQ3vKnTCObOtw",
+  "archive": "validation\\gmat\\vendor\\gmat-win-R2026a.zip",
+  "size_bytes": 403517137,
+  "sha256": "f7b00bdeb51e75f5f0a93380a97109f0505e75396f69a43cd5583c21f5fed9fc",
+  "download_elapsed_s": 63.38328146934509,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Fri, 13 Nov 2026 05:45:09 GMT",
+    "Content-Type": "application/octet-stream",
+    "Content-Length": "403517137",
+    "Connection": "close",
+    "last-modified": "Fri, 03 Apr 2026 17:10:22 GMT",
+    "etag": "\"69cff47e-180d2ed1\"",
+    "X-Cache-Status": "HIT",
+    "Accept-Ranges": "bytes"
+  }
+}

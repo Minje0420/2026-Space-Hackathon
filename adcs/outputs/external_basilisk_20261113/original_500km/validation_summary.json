@@ -1,0 +1,156 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "adcs",
+  "run_id": "external-basilisk-original_500km-v1",
+  "case_id": "original_500km",
+  "status": "blocked",
+  "tool_versions": {
+    "python": "3.13.9",
+    "interpreter": "C:\\SPACE\\methane_project\\adcs\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "criteria_sha256_before_execution": "18c9ea9a3486859acb25cc83425289852e1166073901512d4f84025e0eaf04d2",
+    "scipy": "1.16.3",
+    "astropy": "7.1.1",
+    "pyerfa": "2.0.1.5",
+    "bsk": null
+  },
+  "input_hashes": {
+    "validation_request": "fc85e312ed24c92ffd102a23bad69b552d5465e217f4cd45aebbb1d79ead2ddf",
+    "adcs_request": "3a455b4fdf9fc64f05028519dd1f3389d14e9144afdcec6e316fc7301b2842f1",
+    "criteria": "18c9ea9a3486859acb25cc83425289852e1166073901512d4f84025e0eaf04d2",
+    "mission": "8f7e8ae688793741ba16e953f59e78d49a1fb1a8ac4b2655a30d69f0daf9e8c1",
+    "parameters": "e7cae4dd0963cf8ebeaf79754db9346189eeac1643408eb8ca5d72d5eae44c58",
+    "input:ephemeris": "98c61c29773a40cedb5a504ba170c645590ac65c99b9ccdce1069039d21ba801",
+    "input:observation_windows": "853f26e2f7ef888806f308baf0be4c8b35b50ad64da6c8828675bdb6dccae323",
+    "source:dynamics.py": "44a356811b0f6601109ec48acb813bb2f7c1d641a5e1ae61529d4d1e41453db2",
+    "source:geometry.py": "48c91a10b8da6503485f63560818f34cff7a3c6a0ae84ef70dd0785097759e43",
+    "source:frames.py": "ef90081b394d8e403300f85493c5088227a037e1b29d44bb1ff0b7f01c083558",
+    "source:model.py": "ebb0e31cf332d8b7f1c8182517fe408688878c96a832f278a8c17c665f4578d9"
+  },
+  "criteria": {
+    "criteria_schema_version": "1.0",
+    "fixed_before_external_execution": true,
+    "comparison_policy": "Same effective inertia, initial absolute wheel momentum, causal sampled control and reference. Native midpoint simulation reported separately.",
+    "mapping": {
+      "rotation_vector_error_rad": 1e-12,
+      "quaternion_double_cover_rad": 1e-12,
+      "wheel_state_roundtrip_nms": 1e-12,
+      "rpm_roundtrip_rad_s": 1e-12
+    },
+    "conservation": {
+      "angular_momentum_inertial_drift_nms": 1e-08
+    },
+    "matched_causal": {
+      "attitude_difference_rad": 0.0001,
+      "body_rate_difference_rad_s": 1e-05,
+      "wheel_momentum_difference_nms": 1e-05,
+      "wheel_torque_difference_nm": 0.0001,
+      "relative_wheel_speed_difference_rad_s": 0.1,
+      "settling_difference_s": 0.2
+    },
+    "rationale": "Mapping is algebraic double-precision roundtrip. Conservation threshold is much smaller than 0.05Nms example momentum. Matched 0.01s RK4 compared at 0.1s control samples: 1e-4rad is one tenth of existing 0.001rad pointing tolerance; 1e-5rad/s is one fiftieth of 0.0005rad/s rate-settling tolerance; 1e-5Nms is 1e-4 of 0.1Nms scale; 1e-4Nm is 0.2percent of 0.05Nm torque. Speed threshold=1e-5Nms/1e-4kgm2. Settling threshold allows two 0.1s bins. Criteria are fixed before external numerical results, not relaxed after failures.",
+    "mission": "Read original mission/parameters including 0.8deg/s, safety factor, pointing/settling tolerances and wheel limits unchanged.",
+    "scope": "Numerical/model equivalence and specified observation qualification, not hardware, noise, jitter or continuous mission certification. Preserve expected-ineligible cases and failed comparisons."
+  },
+  "metrics": {
+    "scenarios_total": 1,
+    "externally_executed": 0
+  },
+  "artifacts": {
+    "criteria_frozen.json": {
+      "sha256": "a039cfb7bdf8b74b9a1b031ec5e508012b87b25bb02901e7e33c7b41cda60ca0",
+      "bytes": 1695
+    },
+    "runtime_error.log": {
+      "sha256": "697010206ba67e30f6899c20af98a21608e4e71ed1b18fb3d1927ed216cbdf6a",
+      "bytes": 585
+    },
+    "validation_request.json": {
+      "sha256": "fc85e312ed24c92ffd102a23bad69b552d5465e217f4cd45aebbb1d79ead2ddf",
+      "bytes": 716
+    },
+    "original_500km_rejected/local_matched_causal_trace.csv": {
+      "sha256": "b4cbbd694565e82d3f7d414458b1cae45afd623b66f7bb61d04ce50d51c4e2f4",
+      "bytes": 384285
+    },
+    "original_500km_rejected/local_native_midpoint_trace.csv": {
+      "sha256": "fd78404d5f07f0206c2eb16f329ee9f7ed5eeb6b8d71ba287df386e29878ec69",
+      "bytes": 391831
+    },
+    "original_500km_rejected/local_sampling_only.png": {
+      "sha256": "030f89289cea0b8738b5098656c55c0684ea0fc8f7eb758e19949423ca2bc513",
+      "bytes": 221679
+    },
+    "original_500km_rejected/scenario_summary.json": {
+      "sha256": "dd6449f0316fa0b5a85b6e51c4e2849f065f91d5087de891bd224f433a13e6ba",
+      "bytes": 1845
+    }
+  },
+  "limitations": [
+    "Independent pre-acquired observation starts and reset configured h0; no continuous wheel-history verification",
+    "Perfect state knowledge, balanced rigid wheels, no friction/imbalance/flexible jitter or hardware certification",
+    "Same existing reference guidance feeds both plants; this does not independently validate orbit/LOS/EOP",
+    "External causal control differs from original midpoint policy; matched local causal comparison is separately identified",
+    "Relative physical wheel speed differs from the reduced h/Js approximation; original inputs are not retuned",
+    "Basilisk was not executed. Local traces are preparation evidence only; no external attitude handoff files exist."
+  ],
+  "external_runtime_executed": false,
+  "generated_utc": "2026-11-13T05:55:26.417813+00:00",
+  "scenarios": [
+    {
+      "case_id": "original_500km_rejected",
+      "type": "tracking",
+      "status": "blocked",
+      "requested_interval_s": [
+        57761.75,
+        57841.75
+      ],
+      "external_runtime_executed": false,
+      "local_causal": {
+        "duration_s": 80.0,
+        "pointing_error_rad": 1.3690318051668505e-06,
+        "attitude_error_rad": 1.9534916999602043e-06,
+        "peak_rate_rad_s": 0.017789188335439698,
+        "peak_torque_nm": 0.0003839539294905063,
+        "peak_momentum_nms": 0.017349382567045053,
+        "peak_relative_speed_rad_s": 173.50687515802719,
+        "settling_s_including_hold": 2.0
+      },
+      "local_native_midpoint": {
+        "duration_s": 80.0,
+        "energy_wh": 0.0014200070631778788,
+        "pointing_error_rad": 2.585040046085291e-07,
+        "attitude_error_rad": 3.187267411294273e-07,
+        "peak_rate_rad_s": 0.01778915837036877,
+        "peak_torque_nm": 0.00038394633928182684,
+        "peak_momentum_nms": 0.017349365346076433,
+        "peak_speed_rad_s": 173.49365346076434,
+        "peak_power_w": 0.11605306934056556,
+        "peak_rate_error_rad_s": 4.5601892319091425e-08,
+        "saturation_fraction": 0.0,
+        "saturated": false,
+        "peak_unmet_body_torque_nm": 1.818262319272905e-19,
+        "quaternion_norm_error": 2.220446049250313e-16,
+        "settling_s_including_hold": 2.0
+      },
+      "local_qualification": {
+        "mission_qualified": false,
+        "checks": {
+          "geometry": true,
+          "attitude": true,
+          "tracking_rate": false,
+          "wheel_momentum": true,
+          "wheel_torque": true,
+          "relative_wheel_speed": true
+        },
+        "conservative_peak_body_rate_rad_s": 0.020457566585755652,
+        "safety_factor": 1.15,
+        "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+      },
+      "blocker": "ModuleNotFoundError: No module named 'Basilisk'",
+      "external_metrics": null
+    }
+  ],
+  "runtime_blocker": "ModuleNotFoundError: No module named 'Basilisk'"
+}

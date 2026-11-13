@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scheduling_request": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "baseline_schedule": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "baseline_result": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "recurrence_policy": {
+      "type": "object",
+      "properties": {
+        "declared_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "minimum_delay_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimum_valid_negative_observations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "delay_reference": {
+          "type": "string",
+          "const": "latest_valid_negative"
+        }
+      },
+      "required": [
+        "declared_at_utc",
+        "minimum_delay_s",
+        "minimum_valid_negative_observations",
+        "delay_reference"
+      ],
+      "additionalProperties": false
+    },
+    "quality_policy": {
+      "type": "object",
+      "properties": {
+        "maximum_cloud_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_valid_pixel_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "maximum_cloud_fraction",
+        "minimum_valid_pixel_fraction"
+      ],
+      "additionalProperties": false
+    },
+    "priority_policy": {
+      "type": "object",
+      "properties": {
+        "base_priority": {
+          "type": "number",
+          "minimum": 0
+        },
+        "risk_score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "repair_confirmation": {
+          "type": "boolean"
+        },
+        "priority_weights": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "risk": {
+              "type": "number",
+              "minimum": 0
+            },
+            "age": {
+              "type": "number",
+              "minimum": 0
+            },
+            "repair": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "base",
+            "risk",
+            "age",
+            "repair"
+          ],
+          "additionalProperties": false
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "simulated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "base_priority",
+        "risk_score",
+        "repair_confirmation",
+        "priority_weights",
+        "basis",
+        "simulated"
+      ],
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "registered_scheduling_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "external": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "case_id",
+    "as_of_utc",
+    "scheduling_request",
+    "baseline_schedule",
+    "baseline_result",
+    "events",
+    "recurrence_policy",
+    "quality_policy",
+    "priority_policy"
+  ],
+  "additionalProperties": false
+}

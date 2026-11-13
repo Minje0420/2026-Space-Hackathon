@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+    "--input",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\request.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\seven_stage_negative_is_limited"
+  ],
+  "returncode": 0,
+  "elapsed_s": 0.8070359999983339,
+  "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\stdout.log",
+  "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\seven_stage_negative_is_limited\\stderr.log"
+}

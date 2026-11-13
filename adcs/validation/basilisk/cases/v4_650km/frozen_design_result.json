@@ -1,0 +1,338 @@
+{
+  "status": "passed",
+  "schema_version": "1.1.0",
+  "run_id": "qualified-20261112T143329213752Z",
+  "mission": {
+    "mission_id": "qualified-design-650km-parallel_transport-v3",
+    "epoch_utc": "2025-06-21T00:00:00Z",
+    "duration_s": 86400.0,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 650000.0,
+        "inclination_deg": 40,
+        "raan_deg": 0.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 650000.0,
+        "inclination_deg": 40,
+        "raan_deg": 1.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 650000.0,
+        "inclination_deg": 40,
+        "raan_deg": 2.0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "handoff-syn-1",
+        "name": "Synthetic handoff target 1; not a real facility",
+        "latitude_deg": 36,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "handoff-syn-2",
+        "name": "Synthetic handoff target 2; not a real facility",
+        "latitude_deg": 36.5,
+        "longitude_deg": 128,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "targets": "Two synthetic point targets, latitude36/36.5deg longitude127/128deg; no actual facilities.",
+      "orbit": "3 circular osculating500km states, GCRS inclination40deg, RAAN0/120/240deg, u0/0/0deg; Cartesian J2 about frozen epoch CIP.",
+      "weather": "cloud_fraction=0 is a clear-sky assumption, not measured meteorology.",
+      "scope": "Actual orbit/ADCS/budget/plan/verify numerical operations; synthetic facilities,clear sky,illustrative hardware,pre-acquired tracking entries; not image or methane success.",
+      "hardware": "ADCS and power scenario parameters are copied from their declared illustrative model cases, not selected flight hardware.",
+      "design_change": "Explicit altitude 650km and RAAN degrees [0.0, 1.0, 2.0];3sat count,40deg,u0 retained. Any changed altitude/node spacing is a redesign, not original500km/120deg target fulfillment.",
+      "tasking": "sat-A assigned first facility,sat-B second facility,sat-C reserve",
+      "payload_roll": "Roll is free for point-target tracking; images need geometric rotation correction; fixed-north sensor compatibility not established.",
+      "resolution": "If optics unchanged,25m at500km scales to 32.5m at this altitude;25m remains an unverified optical design target."
+    }
+  },
+  "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "design": {
+    "altitude_km": 650.0,
+    "raan_deg": [
+      0.0,
+      1.0,
+      2.0
+    ],
+    "balanced_tasking": true,
+    "roll_reference": "parallel_transport",
+    "requested_exposure_s": 105.0,
+    "body_rate_limit_deg_s": 0.8,
+    "cost_safety_factor": 1.15,
+    "fixed_optics_pixel_estimate_m": 32.5
+  },
+  "steps": [
+    {
+      "step": "orbit",
+      "module": "orbit",
+      "operation": "analyze",
+      "elapsed_s": 10.98816110000189,
+      "request_sha256": "de1c27168d6b2de2af879a8e258ddbf200ada53d81378c78591ed55ef0b4c44d",
+      "parameters_sha256": "56320baf4936a5473d34075c60eb28d158d44960d0fbfe99fcd91dc347e8b3e4",
+      "result_sha256": "066c9c9fdb5a9c294f1953409af3dc45e65fdf81abe546baea00369b3794952f",
+      "result_path": "steps/orbit/result.json",
+      "artifact_rows": {
+        "ephemeris": 51843,
+        "observation_windows": 12
+      },
+      "validation": {
+        "interface": "passed",
+        "science": "not_assessed"
+      }
+    },
+    {
+      "step": "adcs",
+      "module": "adcs",
+      "operation": "analyze",
+      "elapsed_s": 32.12722300000314,
+      "request_sha256": "ffa5d9be2915879444996ac9a06d8c26a795d26cbc8058dd77bc8a0c7dd5dde4",
+      "parameters_sha256": "27415738cf1ad179ad8799d19e5024cc1435d05296de5438ef5c21091dcc890a",
+      "result_sha256": "1ef384d1105d8b7d319d3f1ee06732d744a16f46668446a72d699773206a390b",
+      "result_path": "steps/adcs/result.json",
+      "artifact_rows": {
+        "maneuver_estimates": 2,
+        "tracking_capability": 4
+      },
+      "validation": {
+        "interface": "passed",
+        "science": "not_assessed"
+      }
+    },
+    {
+      "step": "power_budget",
+      "module": "power",
+      "operation": "budget",
+      "elapsed_s": 11.90382359999785,
+      "request_sha256": "cc5105f8af72af89ba295f6224bb9339dec7afb3a9176d8504127e2d78ade143",
+      "parameters_sha256": "1e5a348da62bc217f2da53a210ebf44b11ade3dae52d3d7a5273585b04e384ce",
+      "result_sha256": "a63ee4baca0e01957bbb172301c42c01c0eb66aa1628750f6ac653c5fb562b87",
+      "result_path": "steps/power_budget/result.json",
+      "artifact_rows": {
+        "energy_budget": 51930
+      },
+      "validation": {
+        "interface": "passed",
+        "science": "not_assessed"
+      }
+    },
+    {
+      "step": "scheduling",
+      "module": "scheduling",
+      "operation": "plan",
+      "elapsed_s": 4.211560099996859,
+      "request_sha256": "bf141a0ae7544c21857f0be83b316e331f526964a48abd48041067d300a469b6",
+      "parameters_sha256": "a5a5df2944332dc7b5a5b495041e5b9f37943e03a1e528b8114d2bc5ebe7b04e",
+      "result_sha256": "891ae13c11c67c84793d7922e11ab147cfeb09abde8b860c665679b62f79ff0e",
+      "result_path": "steps/scheduling/result.json",
+      "artifact_rows": {
+        "observation_schedule": 4,
+        "scheduling_decisions": 1
+      },
+      "validation": {
+        "interface": "passed",
+        "science": "not_assessed"
+      }
+    },
+    {
+      "step": "power_verify",
+      "module": "power",
+      "operation": "verify",
+      "elapsed_s": 12.363982599999872,
+      "request_sha256": "630ad4b44f12bcd683e6f6d0545bca8cefca0af8e7603177e7f0147d0ec32792",
+      "parameters_sha256": "1e5a348da62bc217f2da53a210ebf44b11ade3dae52d3d7a5273585b04e384ce",
+      "result_sha256": "b570d0b31ac65dbcdcbcd5d26d5beefe3fa6da931b882b5700ea0002030a1021",
+      "result_path": "steps/power_verify/result.json",
+      "artifact_rows": {
+        "power_timeline": 51942,
+        "power_assessment": 4
+      },
+      "validation": {
+        "interface": "passed",
+        "science": "not_assessed"
+      }
+    }
+  ],
+  "scope": "Five real numerical operations; full6stage/methane,actual facilities,weather,sensor/flight performance not established.",
+  "geometric_windows": {
+    "count": 12,
+    "mean_s": 113.1294698888803,
+    "min_s": 105.70877812128492,
+    "max_s": 117.2591317049446,
+    "count_ge80s": 12,
+    "count_ge105s": 12
+  },
+  "tasking_policy": {
+    "nominated_parent_ids": [
+      "sat-B:handoff-syn-2:000007",
+      "sat-A:handoff-syn-1:000001",
+      "sat-B:handoff-syn-2:000008",
+      "sat-A:handoff-syn-1:000002"
+    ],
+    "not_nominated_parent_ids": [
+      "sat-C:handoff-syn-1:000009",
+      "sat-C:handoff-syn-2:000011",
+      "sat-B:handoff-syn-1:000005",
+      "sat-A:handoff-syn-2:000003",
+      "sat-C:handoff-syn-1:000010",
+      "sat-C:handoff-syn-2:000012",
+      "sat-B:handoff-syn-1:000006",
+      "sat-A:handoff-syn-2:000004"
+    ],
+    "reason": "Declared target assignment/reserve policy, before qualification; no feasibility or observation count claimed for untested parents"
+  },
+  "qualified_children": {
+    "count": 4,
+    "mean_s": 112.79436100787484,
+    "min_s": 105.66877812128405,
+    "max_s": 117.21913170494372,
+    "count_ge80s": 4,
+    "count_ge105s": 4
+  },
+  "tracking_rows": [
+    {
+      "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+      "max_tracking_s": 112.50330542397114,
+      "pointing_error_rad": 2.3441992288041368e-06,
+      "peak_rate_rad_s": 0.01242618859785343,
+      "peak_torque_nm": 0.00011663338950648404,
+      "peak_momentum_nms": 0.004635727378679007
+    },
+    {
+      "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+      "max_tracking_s": 105.66877812128405,
+      "pointing_error_rad": 2.245557305771746e-06,
+      "peak_rate_rad_s": 0.012188769851118058,
+      "peak_torque_nm": 0.00011306985195762734,
+      "peak_momentum_nms": 0.004075198994968317
+    },
+    {
+      "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+      "max_tracking_s": 117.21913170494372,
+      "pointing_error_rad": 2.112518019119164e-06,
+      "peak_rate_rad_s": 0.012762618106339316,
+      "peak_torque_nm": 0.0001239213644832262,
+      "peak_momentum_nms": 0.005296095585764888
+    },
+    {
+      "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+      "max_tracking_s": 115.78622878130045,
+      "pointing_error_rad": 2.2689584373706575e-06,
+      "peak_rate_rad_s": 0.012703742304251623,
+      "peak_torque_nm": 0.00010234281533647838,
+      "peak_momentum_nms": 0.004213722918634232
+    }
+  ],
+  "exposure_capable_windows": 4,
+  "schedule": [
+    {
+      "observation_id": "observation-qualified:sat-A:handoff-syn-1:000001:1",
+      "satellite_id": "sat-A",
+      "facility_id": "handoff-syn-1",
+      "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+      "start_s": 6941.592197151401,
+      "end_s": 7046.592197151401,
+      "mode": "quantification",
+      "priority_score": 1.0
+    },
+    {
+      "observation_id": "observation-qualified:sat-A:handoff-syn-1:000002:1",
+      "satellite_id": "sat-A",
+      "facility_id": "handoff-syn-1",
+      "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+      "start_s": 19316.54095906132,
+      "end_s": 19421.54095906132,
+      "mode": "quantification",
+      "priority_score": 1.0
+    },
+    {
+      "observation_id": "observation-qualified:sat-B:handoff-syn-2:000007:1",
+      "satellite_id": "sat-B",
+      "facility_id": "handoff-syn-2",
+      "window_id": "qualified:sat-B:handoff-syn-2:000007:1",
+      "start_s": 6940.548809368007,
+      "end_s": 7045.548809368007,
+      "mode": "quantification",
+      "priority_score": 1.0
+    },
+    {
+      "observation_id": "observation-qualified:sat-B:handoff-syn-2:000008:1",
+      "satellite_id": "sat-B",
+      "facility_id": "handoff-syn-2",
+      "window_id": "qualified:sat-B:handoff-syn-2:000008:1",
+      "start_s": 19313.057113724495,
+      "end_s": 19418.057113724495,
+      "mode": "quantification",
+      "priority_score": 1.0
+    }
+  ],
+  "schedule_count": 4,
+  "facility_scheduled_counts": {
+    "handoff-syn-1": 2,
+    "handoff-syn-2": 2
+  },
+  "facility_scheduled_distinct_accesses": {
+    "handoff-syn-1": 2,
+    "handoff-syn-2": 2
+  },
+  "power_assessment": {
+    "feasible": true,
+    "requires_replan": false,
+    "violations": [],
+    "note": "Evaluated every mission satellite over [0,86400] s using full ephemeris. Feasible means reserve-protected Wh demand was served and any assumed segment bus limit passed. Timeline unserved_energy_wh is cumulative per satellite. Ideal Sun tracking (incidence 1), low-order Sun, spherical point-Sun eclipse; actual attitude/panel/self-shadow coupling, current peaks and voltage stability unverified. Maneuver Wh is incremental above baseline, uniformly spread immediately before next observation; initial acquisition uses explicit parameters (zero if omitted). Component ratings are scenario assumptions."
+  },
+  "source_sha256": {
+    "tools/run_qualified_observations.py": "b897b5998dbf81cc8f944482193a7de30e2438642d452eaa6755d730d7cf9494",
+    "tools/verify_orbit_handoff.py": "93b11235e5c72e214917d5d3659f6bc60ff12e844bc1d369826b2c4a9d5327ab",
+    "orbit/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "orbit/src/dynamics.py": "a5b7425d2e683182ee700b1d770e6355cf6282e893860c39b29d1c8a5a44987f",
+    "orbit/src/frames.py": "8b70fd88798c9487f3a95a7f960157824fa34e78bd7a02d1acd5568b34aa22f6",
+    "orbit/src/metrics.py": "9f5cca30f84341c2cb9e886977b127b37b14cd22e56cfcc3a28c719025de70e5",
+    "orbit/src/model.py": "4e617ecafda286e8043b7a0f355d20aeaa19d55a6591160b623028fe01d88e20",
+    "orbit/requirements.txt": "2cdecfd9fba8950bd6596e563165fa37da20528c372279dafb17d57f95325c4d",
+    "adcs/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adcs/src/dynamics.py": "44a356811b0f6601109ec48acb813bb2f7c1d641a5e1ae61529d4d1e41453db2",
+    "adcs/src/frames.py": "ef90081b394d8e403300f85493c5088227a037e1b29d44bb1ff0b7f01c083558",
+    "adcs/src/geometry.py": "48c91a10b8da6503485f63560818f34cff7a3c6a0ae84ef70dd0785097759e43",
+    "adcs/src/model.py": "ebb0e31cf332d8b7f1c8182517fe408688878c96a832f278a8c17c665f4578d9",
+    "adcs/src/qualification.py": "b90cbd2fdd8a3cd870eb75a951c717b8420613bfe559a68239884a9ccb031485",
+    "adcs/requirements.txt": "33fa3bebf72f91d98f6f50971123dc539ac523d3b6c3536e05089fc02eb975ce",
+    "power/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "power/src/model.py": "3173fc041c313e8ace3105050eecbc0a0ffd6443b4be5f23d5a9cf6b97eec79d",
+    "power/requirements.txt": "17fed740f0937423fb5934cd1e3b3a95d8611a074a2cf0e1b2872cffe93f0133",
+    "scheduling/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scheduling/src/audit.py": "221efb80eabba34a4d8dbe93dd45067733fe1e14285e37c4c37866fef38614e5",
+    "scheduling/src/model.py": "353598381be2c077f34ab9c9e37b0444cf2ed686be8b1ecbb4cf109633564447",
+    "scheduling/requirements.txt": "4bff485dcb9977e2034bd4c1c200b65b77aeea1c828e2672292cd3105803ff12"
+  },
+  "constraints_satisfied": true,
+  "elapsed_s": 103.32716770000116
+}

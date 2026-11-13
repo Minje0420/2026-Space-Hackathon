@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "synthetic-power_shortage",
+  "module": "scheduling",
+  "operation": "plan",
+  "mission": {
+    "mission_id": "synthetic-power_shortage",
+    "epoch_utc": "2026-11-12T00:00:00Z",
+    "duration_s": 1200,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000,
+        "inclination_deg": 40,
+        "raan_deg": 0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "f0",
+        "name": "Synthetic facility f0",
+        "latitude_deg": 36.0,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "f1",
+        "name": "Synthetic facility f1",
+        "latitude_deg": 36.01,
+        "longitude_deg": 127,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 60,
+      "stare_peak_rate_target_deg_s": 0.8,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "data": "All geometry, capability, energy and risk rows are synthetic, not physical predictions.",
+      "acquisition": "Initial acquisition is unassessed; future suffix assumes acquisition is handled externally.",
+      "energy": "Budget snapshots represent baseline-only usable bus Wh; sampled minimum is used without recharge credit."
+    }
+  },
+  "parameters": {
+    "algorithm": "transition_aware",
+    "beam_width": 128,
+    "requested_duration_s": 60,
+    "observation_mode": "inspection",
+    "observation_extra_power_w": 60,
+    "max_cloud_fraction": 0.5,
+    "replan_time_s": 0,
+    "age_scale_s": 86400,
+    "priority_weights": {
+      "base": 1,
+      "risk": 1,
+      "age": 0,
+      "repair": 5
+    },
+    "facility_priorities": {
+      "f0": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      },
+      "f1": {
+        "base_priority": 1,
+        "risk_score": 0,
+        "last_observed_s": 0,
+        "repair_confirmation": false
+      }
+    },
+    "configuration_status": "Synthetic durations, bus additional power and priorities; not validated hardware or risk data."
+  },
+  "inputs": {
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "source_kind": "synthetic",
+      "sha256": "81438f3cafd5da3e4c72ea07d203baea49dbd32d31357549c521506cf3664587",
+      "mission_sha256": "6c3d014c7bdfa21c2f3a9f83c81190d3743197cee29d93fcb0ed7e472c889be3",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-power_shortage"
+    },
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "source_kind": "synthetic",
+      "sha256": "d8ee98faa4c734440dd6f684af3b2b250a8873723d8357b5ac16fed1c153250d",
+      "mission_sha256": "6c3d014c7bdfa21c2f3a9f83c81190d3743197cee29d93fcb0ed7e472c889be3",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-power_shortage"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "source_kind": "synthetic",
+      "sha256": "35d13d00a87876eeb1ee5c70739b0e6097c3a53e88071a09720c2c59d67d0664",
+      "mission_sha256": "6c3d014c7bdfa21c2f3a9f83c81190d3743197cee29d93fcb0ed7e472c889be3",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-power_shortage"
+    },
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "source_kind": "synthetic",
+      "sha256": "a02554a0c6fd271cd5036a813d6960bc1f610d3978068905b854d1d69d765a14",
+      "mission_sha256": "6c3d014c7bdfa21c2f3a9f83c81190d3743197cee29d93fcb0ed7e472c889be3",
+      "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+      "source_run_id": "synthetic-power_shortage"
+    }
+  }
+}

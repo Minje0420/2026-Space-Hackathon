@@ -1,0 +1,33 @@
+{
+  "attempt_utc": "2026-11-13T05:57:45.701047+00:00",
+  "environment": "C:\\SPACE\\methane_project\\adcs\\.venv-basilisk",
+  "distribution": "bsk==2.12.2",
+  "official_install": "https://avslab.github.io/basilisk/Install.html",
+  "command": [
+    "C:\\SPACE\\methane_project\\adcs\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "--python",
+    "C:\\SPACE\\methane_project\\adcs\\.venv-basilisk\\Scripts\\python.exe",
+    "install",
+    "--only-binary=:all:",
+    "--disable-pip-version-check",
+    "--no-cache-dir",
+    "--retries",
+    "0",
+    "--timeout",
+    "15",
+    "-r",
+    "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\requirements.txt",
+    "--index-url",
+    "https://pypi.org/simple"
+  ],
+  "install_exit_code": 1,
+  "stdout": "",
+  "stderr": "ERROR: Could not find a version that satisfies the requirement bsk==2.12.2 (from versions: none)\nERROR: No matching distribution found for bsk==2.12.2\nWARNING: Failed to remove contents in a temporary directory 'C:\\SPACE\\methane_project\\adcs\\.tmp\\basilisk_install\\pip-build-tracker-_ctao820'.\nYou can safely remove it manually.\nWARNING: Failed to remove contents in a temporary directory 'C:\\SPACE\\methane_project\\adcs\\.tmp\\basilisk_install\\pip-ephem-wheel-cache-7tead8kc'.\nYou can safely remove it manually.\nWARNING: Failed to remove contents in a temporary directory 'C:\\SPACE\\methane_project\\adcs\\.tmp\\basilisk_install\\pip-install-brw1npji'.\nYou can safely remove it manually.\n",
+  "probe_exit_code": 1,
+  "probe_stdout": "",
+  "probe_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,sys,Basilisk; from importlib.metadata import version; from Basilisk.simulation import spacecraft,reactionWheelStateEffector; print(json.dumps(dict(python=sys.executable,version=version(\"bsk\"),namespace=Basilisk.__file__,spacecraft=spacecraft.__file__,reactionWheelStateEffector=reactionWheelStateEffector.__file__)))\n    ^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'Basilisk'\n",
+  "status": "blocked",
+  "external_dynamics_executed": false
+}

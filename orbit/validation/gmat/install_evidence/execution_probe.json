@@ -1,0 +1,28 @@
+{
+  "executable": "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\GmatConsole.exe",
+  "sha256": "36c880ad6c3f5e69b2e7e90c9d9cec4086eced9c1073fc5b289966d54db15f5f",
+  "runs": [
+    {
+      "command": [
+        "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\GmatConsole.exe",
+        "--help"
+      ],
+      "cwd": "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin",
+      "exit_code": 0,
+      "elapsed_s": 2.9277219772338867,
+      "stdout": "\r\n********************************************\r\n***  GMAT Console Application\r\n********************************************\r\n\r\nGeneral Mission Analysis Tool\r\nConsole Based Version\r\nBuild Date: Mar 26 2026  15:02:55\r\n\r\n\r\nModerator is updating data files...\r\nModerator is creating core engine...\r\n*** Library \"..\\plugins\\libPythonInterface_py312\" did not open.\r\n*** Library \"..\\plugins\\libMatlabInterface\" did not open.\r\n*** Library \"..\\plugins\\libFminconOptimizer\" did not open.\r\nSuccessfully set Planetary Source to use: DE405\r\nSuccessfully set Planetary Source to use: DE405\r\nSuccessfully set Planetary Source to use: DE405\r\nSetting nutation file to C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\..\\data\\planetary_coeff\\NUTATION.DAT\r\nSetting leap seconds file to C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\..\\data\\time\\tai-utc.dat\r\n2026-11-13 14:47:02 GMAT Moderator successfully created core engine\r\nUsage: One of the following\r\n   GmatConsole\r\n   GmatConsole ScriptFileName\r\n   GmatConsole <option> <string>\r\n\r\nThe first selection runs an interactive session.\r\nThe second runs the input script once and then exits.\r\nThe third selection executes specific testing scenarios.\r\n\r\nValid options are:\r\n   --help, -h                    Shows available options\r\n   --version, -v                 Show version and build information\r\n   --batch, -b <filename>        Runs multiple scripts listed in specified file\r\n   --run, -r <filename>          Runs the input script once, then exits\r\n   --logfile, -l <filename>      Specify the log file (ignored in Console interactive mode)\r\n   --startup_file, -s <filename> Specify the startup file (ignored in Console interactive mode)\r\n   --minimize, -m                Opens with GUI minimized (ignored for Console)\r\n   --start-server                Starts GMAT Server on start-up (ignored for Console)\r\n   --save                        Saves current script (interactive mode only)\r\n   --summary                     Writes command summary (interactive mode only)\r\n   --verbose <on/off>            Dump info messages to screen during run (default is on)\r\n   --exit, -x                    Exit after run (default)\r\n\r\n\r\nModerator is deleting core engine...\r\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\GmatConsole.exe",
+        "--version"
+      ],
+      "cwd": "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin",
+      "exit_code": 0,
+      "elapsed_s": 0.4198009967803955,
+      "stdout": "\r\n********************************************\r\n***  GMAT Console Application\r\n********************************************\r\n\r\nGeneral Mission Analysis Tool\r\nConsole Based Version\r\nBuild Date: Mar 26 2026  15:02:55\r\n\r\n\r\nModerator is updating data files...\r\nModerator is creating core engine...\r\n*** Library \"..\\plugins\\libPythonInterface_py312\" did not open.\r\n*** Library \"..\\plugins\\libMatlabInterface\" did not open.\r\n*** Library \"..\\plugins\\libFminconOptimizer\" did not open.\r\nSuccessfully set Planetary Source to use: DE405\r\nSuccessfully set Planetary Source to use: DE405\r\nSuccessfully set Planetary Source to use: DE405\r\nSetting nutation file to C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\..\\data\\planetary_coeff\\NUTATION.DAT\r\nSetting leap seconds file to C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\..\\data\\time\\tai-utc.dat\r\n2026-11-13 14:47:03 GMAT Moderator successfully created core engine\r\n\r\n\r\nBuild Date: Mar 26 2026  15:02:55\r\n\r\nModerator is deleting core engine...\r\n",
+      "stderr": ""
+    }
+  ]
+}

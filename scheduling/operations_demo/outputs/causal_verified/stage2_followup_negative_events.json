@@ -1,0 +1,15 @@
+[
+  {
+    "event_id": "causal-followup-negative",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:11:10Z",
+    "received_at_utc": "2026-11-12T00:11:20Z",
+    "kind": "methane_observation_received",
+    "basis": "Synthetic analysis of an observation selected by the post-repair scheduling CLI; no physical observation.",
+    "simulated": true,
+    "evidence": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\negative_analysis\\methane_observation_evidence.json",
+      "sha256": "e553f2d1c5d977114cf17a8934f8de7f535e155b31a3745414bd5f85f96d9ca7"
+    }
+  }
+]

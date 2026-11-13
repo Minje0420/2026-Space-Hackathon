@@ -510,5 +510,10 @@
     "status": "passed",
     "scope": "interface contracts, I/O and consistency; not sensor or flight certification"
   },
-  "documentation_encoding": "UTF-8 with LF line endings"
+  "documentation_encoding": "UTF-8 with LF line endings",
+  "updates_2026_11_13": {
+    "manifest": "docs/publication_update_20261113.json",
+    "source_and_evidence_file_count": 1489,
+    "historical_v4_archive_unchanged": true
+  }
 }

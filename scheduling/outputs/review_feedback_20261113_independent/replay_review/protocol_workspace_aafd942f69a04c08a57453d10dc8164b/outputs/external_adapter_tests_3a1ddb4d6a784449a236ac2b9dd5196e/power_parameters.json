@@ -1,0 +1,7 @@
+{
+  "solar_pointing_model": "ideal_sun_tracking",
+  "attitude_power_coupling": "not_modelled",
+  "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+  "usable_energy_basis": "deliverable_bus_wh_above_soc_floor",
+  "unit_test_only": true
+}

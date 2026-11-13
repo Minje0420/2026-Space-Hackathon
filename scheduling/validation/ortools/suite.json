@@ -1,0 +1,67 @@
+{
+  "validation_schema_version": "1.0",
+  "cases": [
+    {
+      "case_id": "small_exact",
+      "path": "cases/small_exact/verification.json",
+      "sha256": "d8a9e44a87ca8d7c73f9512a68f8ea600457a5099640338de6bd0cb2170954d2"
+    },
+    {
+      "case_id": "maneuver_boundary",
+      "path": "cases/maneuver_boundary/verification.json",
+      "sha256": "2ba28bedf3aa65b2b9d73bd5546d4ca6c895e2915bf8b9022b5702a284ed6214"
+    },
+    {
+      "case_id": "conservative_rounding",
+      "path": "cases/conservative_rounding/verification.json",
+      "sha256": "e324f0642129525a8ab8008d7cb24936821307d76881e548c19681d212a30962"
+    },
+    {
+      "case_id": "power_shortage",
+      "path": "cases/power_shortage/verification.json",
+      "sha256": "d3e6ce61c2cd81d0e17793963f96f9f8781e01452b132e1a25904eef5afafdfc"
+    },
+    {
+      "case_id": "cloud_exclusion",
+      "path": "cases/cloud_exclusion/verification.json",
+      "sha256": "1ffd1565db8f57638a754e36e50fdf9aacfe66a109fd38ede1978ad3eec329dc"
+    },
+    {
+      "case_id": "no_eligible",
+      "path": "cases/no_eligible/verification.json",
+      "sha256": "d982c24a6d2a16940179478e41d9634d8a2d8eedc0481ff393025bbefdcc20e1"
+    },
+    {
+      "case_id": "mandatory_infeasible",
+      "path": "cases/mandatory_infeasible/verification.json",
+      "sha256": "a4b2ff13949389ea469b132b1512da96079bfa186842c13669ac54bb56d1f4c4"
+    },
+    {
+      "case_id": "post_repair_priority",
+      "path": "cases/post_repair_priority/verification.json",
+      "sha256": "c9f4aadd37fef590da8aa63e69861b49ec26db5481d93a64d1a7347e40d8eac6"
+    },
+    {
+      "case_id": "missing_direction",
+      "path": "cases/missing_direction/verification.json",
+      "sha256": "1847be27831303b3c5062666d87b809d1beae5f69ff8060ea2dcd77c595eb54d"
+    },
+    {
+      "case_id": "adjacent_cost_only",
+      "path": "cases/adjacent_cost_only/verification.json",
+      "sha256": "61c81e4557fbac6f2de5223c81920efff0d6cc4ef7bc4ba08b5447e2c1dd2a9e"
+    },
+    {
+      "case_id": "v4_control_500km",
+      "path": "cases/v4_control_500km/verification.json",
+      "sha256": "ea4fab3336ff96296660fb54ad898bb55a1e2a650cdf3678075da172d22d9f4a"
+    },
+    {
+      "case_id": "v4_design_650km",
+      "path": "cases/v4_design_650km/verification.json",
+      "sha256": "30b2f12ddccbf1efac32790eb33dbe954b90158f96e4f1ff45af62b3ec467eb0"
+    }
+  ],
+  "generator_sha256": "247972be6a9f3770d81b679c8b26f5668b2565cc00f23ff75d636c44315f3970",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+}

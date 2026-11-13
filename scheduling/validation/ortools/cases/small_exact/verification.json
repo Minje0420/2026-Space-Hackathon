@@ -1,0 +1,29 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "small_exact",
+  "run_id": "synthetic-small_exact",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "9330505ea9d693ebe8f089061a79d216a3c9b6be30e092147ff8a087c4a75e2e"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "OPTIMAL"
+  },
+  "lineage": {
+    "source_kind": "synthetic",
+    "description": "Independent small optional-window selection with overlapping alternatives and a directed transition."
+  }
+}

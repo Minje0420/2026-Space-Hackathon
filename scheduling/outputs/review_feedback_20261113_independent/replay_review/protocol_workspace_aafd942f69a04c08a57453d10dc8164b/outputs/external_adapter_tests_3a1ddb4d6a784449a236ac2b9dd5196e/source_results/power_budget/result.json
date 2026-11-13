@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "unit-adapter-test",
+  "module": "power",
+  "operation": "budget",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T09:30:32.454837Z",
+  "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "ephemeris",
+      "artifact_type": "ephemeris",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_3a1ddb4d6a784449a236ac2b9dd5196e\\test_ephemeris.csv",
+      "sha256": "508029a355695d75f1ab1ec83903719bd4dc4e0756fe0c2f160f1df4b6bacf31",
+      "source_kind": "derived"
+    }
+  ],
+  "artifacts": {
+    "energy_budget": {
+      "path": "energy_budget.csv",
+      "artifact_type": "energy_budget",
+      "sha256": "507e05f1411d104dff2d64b65aa6842d36c298fbc837e59a5edf80112518f93e",
+      "source_kind": "derived"
+    }
+  },
+  "summary": "SIMULATED UNIT TEST RESULT, not a numerical validation.",
+  "parameters": {
+    "solar_pointing_model": "ideal_sun_tracking",
+    "attitude_power_coupling": "not_modelled",
+    "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+    "usable_energy_basis": "deliverable_bus_wh_above_soc_floor",
+    "unit_test_only": true
+  },
+  "parameters_sha256": "a9c69ae3ebaff32f4ff2d1eaf1a26f10727a39a02303e3012749fd8e3e0dfc42"
+}

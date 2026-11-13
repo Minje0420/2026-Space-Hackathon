@@ -1,0 +1,93 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "scheduling",
+  "run_id": "review-feedback-fixes-20261113",
+  "case_id": "OPS-01_OPS-02_REP-01_to_REP-05",
+  "status": "passed",
+  "tool_versions": {
+    "python": "3.13.9",
+    "ortools": "9.15.6755"
+  },
+  "input_hashes": {
+    "operations_demo/core.py": "7e6f1aaa35a110ff0a0d28fb26a6d42dc67d40ef1680b5ca047e4bac54c236ec",
+    "operations_demo/external_runner.py": "2019d01b667dd8d70bc2b075fe0d5f20953405c2748b56d66e5ed664de93177f",
+    "tests/test_operations.py": "4e22091d77cb8d1d0f4542ce5ecf9921fcec378181ee3fb6287d746aecce1b1a",
+    "tests/test_external_runner.py": "0a557082e3bd4a09985cb161a93276b92c25cd8c35ea6308684d6b0351c685bf",
+    "review/review_verdict.json": "416fd19f90c4a9bd741235c640731fc17fde1e355b98dbec14cca70a696a4ffa",
+    "review/execution_evidence.json": "01b3e409fd93f2c96473361950eacad3fae66f985335fc040f839ce9f14332a3",
+    "review/REVIEW_REPORT.html": "c20c4cdc14fdd020cda6ed3e42e3ba8db6a8452e3ecd13e61b12e029a4f2225e"
+  },
+  "criteria": {
+    "all_regressions_passed": true,
+    "original_49_normal_operations_cases_retained": true,
+    "all_54_independent_operations_checks_passed": true,
+    "all_10_unsafe_mock_approval_probes_denied": true,
+    "valid_mock_control_and_pending_preserved": true,
+    "current_code_bindings_verified": true,
+    "protected_production_solver_contract_and_examples_unchanged": true,
+    "original_review_unchanged": true,
+    "normal_numeric_power_replay_retained": true
+  },
+  "metrics": {
+    "regression_tests_passed": 133,
+    "regression_skipped": 0,
+    "operations_checks": 54,
+    "unsafe_probes_denied": 10,
+    "independent_recheck": {
+      "operations_checks": 54,
+      "previous_normal_cases": 49,
+      "corrected_previously_failing_cases": 5,
+      "operations_cli_calls": 6,
+      "protocol_mock_probes": 12,
+      "unsafe_probes_denied": 10,
+      "protocol_mock_control_passed": 1,
+      "exit2_pending_checks": 1,
+      "operations_remaining_reproduced_defects": 0,
+      "audit_errors": 0,
+      "protected_files_checked": 125,
+      "protected_files_changed": [],
+      "other_field_numerical_simulations": 0,
+      "actual_integration_status": "not_run"
+    },
+    "protected_files_unchanged": 125,
+    "actual_power_verify_subprocesses": 1,
+    "numeric_power_feasible": true,
+    "joint_physical_replay_status": "blocked"
+  },
+  "artifacts": {
+    "independent": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\validation_summary.json",
+      "sha256": "83bf16124da9ca009d4ba6d424b14ea334416e040f124651fd08a75f478dd160"
+    },
+    "operations": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\ops_findings_20261113\\validation_summary.json",
+      "sha256": "6005047755ae5a8e5e451ed8525aa90ec8312dbd244a773bad57a9ea5bfa4dfc"
+    },
+    "numeric_power": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_v4_power_replay\\validation_summary.json",
+      "sha256": "84c3ab60f5a8a3b30751db50bcc1ecc7478efd3e41430affff25b28a86eb67d5"
+    },
+    "regression.json": {
+      "path": "regression.json",
+      "sha256": "cdfc12f4b7e1f65914be02c79a65acc43d605be448a6cdcbece810055f7920a9"
+    },
+    "regression.log": {
+      "path": "regression.log",
+      "sha256": "98e435b374c456998b7c74f2612e3de51422b9f0f9ba9b6c6ad6c52d17e580ea"
+    },
+    "preservation.json": {
+      "path": "preservation.json",
+      "sha256": "ca78ac27d2c4c392eacde96d7511ebb66824124a741c837be03dad79b1373a89"
+    },
+    "source_changes.patch": {
+      "path": "source_changes.patch",
+      "sha256": "e8ab96cdae8e1642602681227159f8ddf9964b99b6d23fe082c8fd48640bbf5d"
+    }
+  },
+  "limitations": [
+    "This pass closes the reported state/evidence/protocol reproductions; it is not a universal correctness proof.",
+    "Operations test observations and field/repair/communication inputs are synthetic; protocol responses are mocked.",
+    "The separate actual power.verify call passed the unchanged candidate, but joint ADCS/Basilisk replay remains pending.",
+    "No claim of repair success, leak termination, recurrence confirmation or actual autonomous operations is made."
+  ]
+}

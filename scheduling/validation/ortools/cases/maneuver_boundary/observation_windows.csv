@@ -1,0 +1,3 @@
+window_id,satellite_id,facility_id,start_s,end_s,off_nadir_max_deg,sun_elevation_min_deg,cloud_fraction
+edge-a,sat-A,same-facility,10,10.21,20,45,0.1
+edge-b,sat-A,same-facility,10.5,10.71,20,45,0.1

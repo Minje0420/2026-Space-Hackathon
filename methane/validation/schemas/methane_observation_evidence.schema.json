@@ -1,0 +1,757 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/observation-evidence/1.0/methane_observation_evidence.schema.json",
+  "title": "Methane observation evidence, separate scheduling handoff schema 1.0",
+  "description": "Conditional observation assessment, not leak absence, repair, recurrence, emission rate, or a scheduling-state decision.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "assessment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "negative",
+        "unknown"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "source_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "passed",
+                "failed",
+                "unknown"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "product_metadata",
+                "explicit",
+                "unknown"
+              ]
+            },
+            "evidence_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "raw_value": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "source",
+            "evidence_ref",
+            "raw_value"
+          ],
+          "additionalProperties": false
+        },
+        "coordinate_registration": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "passed",
+                "failed",
+                "unknown"
+              ]
+            },
+            "evidence_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ref",
+            "detail"
+          ],
+          "additionalProperties": false
+        },
+        "valid_pixels": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "passed",
+                "failed",
+                "unknown"
+              ]
+            },
+            "valid_pixel_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total_pixel_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "valid_fraction": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minimum_fraction": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "complete_indexed_grid": {
+              "type": "boolean"
+            },
+            "coverage_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "Optional normalized physical grid and valid row/column set fingerprint; absent in legacy 1.0 artifacts. Required in both observations for partial-coverage comparison."
+            }
+          },
+          "required": [
+            "status",
+            "valid_pixel_count",
+            "total_pixel_count",
+            "valid_fraction",
+            "minimum_fraction",
+            "complete_indexed_grid"
+          ],
+          "additionalProperties": false
+        },
+        "cloud_or_quality": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "passed",
+                "failed",
+                "unknown"
+              ]
+            },
+            "evidence_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ref",
+            "detail"
+          ],
+          "additionalProperties": false
+        },
+        "noise_background": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "passed",
+                "failed",
+                "unknown"
+              ]
+            },
+            "evidence_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ref",
+            "detail"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_integrity": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "passed",
+                "failed",
+                "unknown"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "detail"
+          ],
+          "additionalProperties": false
+        },
+        "all_gates_passed": {
+          "type": "boolean"
+        },
+        "comparison_geometry": {
+          "type": "object",
+          "properties": {
+            "grid_footprint": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "crs": {
+                      "type": "string",
+                      "pattern": "^EPSG:(326|327)(0[1-9]|[1-5][0-9]|60)$"
+                    },
+                    "bounds": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "crs",
+                    "bounds"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "shared_geometry": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "registration_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "crs": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bounds": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "evidence_ref": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "registration_id",
+                    "crs",
+                    "bounds",
+                    "evidence_ref"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "grid_footprint",
+            "shared_geometry"
+          ],
+          "additionalProperties": false
+        },
+        "processing_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_scope",
+        "timestamp",
+        "coordinate_registration",
+        "valid_pixels",
+        "cloud_or_quality",
+        "noise_background",
+        "evidence_integrity",
+        "all_gates_passed",
+        "comparison_geometry",
+        "processing_status"
+      ],
+      "additionalProperties": false
+    },
+    "detection": {
+      "type": "object",
+      "properties": {
+        "candidate_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "selected_pixel_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "outputs_consistent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "candidate_count",
+        "selected_pixel_count",
+        "outputs_consistent"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "facility_id",
+    "observation_id",
+    "scene_id",
+    "observed_at_utc",
+    "assessment",
+    "reason_codes",
+    "quality",
+    "detection",
+    "evidence_refs",
+    "interpretation"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assessment": {
+            "enum": [
+              "positive",
+              "negative"
+            ]
+          }
+        },
+        "required": [
+          "assessment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "quality": {
+            "properties": {
+              "all_gates_passed": {
+                "const": true
+              },
+              "processing_status": {
+                "const": "completed"
+              },
+              "source_scope": {
+                "enum": [
+                  "external_observed_EMIT",
+                  "external_simulation",
+                  "observed",
+                  "observed_product",
+                  "synthetic_adapter_test",
+                  "synthetic_pipeline_demo"
+                ]
+              },
+              "timestamp": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "source": {
+                    "enum": [
+                      "product_metadata",
+                      "explicit"
+                    ]
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "coordinate_registration": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "cloud_or_quality": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "noise_background": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "valid_pixels": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "valid_pixel_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "total_pixel_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "minimum_fraction": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  },
+                  "complete_indexed_grid": {
+                    "const": true
+                  }
+                }
+              },
+              "evidence_integrity": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  }
+                }
+              },
+              "comparison_geometry": {
+                "properties": {
+                  "grid_footprint": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "observed_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "evidence_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assessment": {
+            "const": "positive"
+          }
+        },
+        "required": [
+          "assessment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "detection": {
+            "properties": {
+              "candidate_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "selected_pixel_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "outputs_consistent": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assessment": {
+            "const": "negative"
+          }
+        },
+        "required": [
+          "assessment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "detection": {
+            "properties": {
+              "candidate_count": {
+                "const": 0
+              },
+              "selected_pixel_count": {
+                "const": 0
+              },
+              "outputs_consistent": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality": {
+            "properties": {
+              "all_gates_passed": {
+                "const": true
+              }
+            },
+            "required": [
+              "all_gates_passed"
+            ]
+          }
+        },
+        "required": [
+          "quality"
+        ]
+      },
+      "then": {
+        "properties": {
+          "quality": {
+            "properties": {
+              "all_gates_passed": {
+                "const": true
+              },
+              "processing_status": {
+                "const": "completed"
+              },
+              "source_scope": {
+                "enum": [
+                  "external_observed_EMIT",
+                  "external_simulation",
+                  "observed",
+                  "observed_product",
+                  "synthetic_adapter_test",
+                  "synthetic_pipeline_demo"
+                ]
+              },
+              "timestamp": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "source": {
+                    "enum": [
+                      "product_metadata",
+                      "explicit"
+                    ]
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "coordinate_registration": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "cloud_or_quality": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "noise_background": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "valid_pixels": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "valid_pixel_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "total_pixel_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "minimum_fraction": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  },
+                  "complete_indexed_grid": {
+                    "const": true
+                  }
+                }
+              },
+              "evidence_integrity": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  }
+                }
+              },
+              "comparison_geometry": {
+                "properties": {
+                  "grid_footprint": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

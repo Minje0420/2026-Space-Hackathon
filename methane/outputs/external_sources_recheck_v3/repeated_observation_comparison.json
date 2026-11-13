@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "facilities": [
+    {
+      "facility_id": "unlinked-validation-target",
+      "schema_version": "1.0",
+      "status": "unknown",
+      "reason_codes": [
+        "one_or_more_comparisons_unknown"
+      ],
+      "ordered_observations": [
+        {
+          "facility_id": "unlinked-validation-target",
+          "observation_id": "requested-emit-unlinked",
+          "scene_id": "unacquired-emit-source",
+          "observed_at_utc": null,
+          "assessment": "unknown",
+          "source_scope": "unacquired_external_request"
+        },
+        {
+          "facility_id": "unlinked-validation-target",
+          "observation_id": "requested-palm-unlinked",
+          "scene_id": "unacquired-palm-source",
+          "observed_at_utc": null,
+          "assessment": "unknown",
+          "source_scope": "unacquired_external_request"
+        }
+      ],
+      "comparisons": [
+        {
+          "from_observation_id": "requested-emit-unlinked",
+          "to_observation_id": "requested-palm-unlinked",
+          "status": "unknown",
+          "assessment_pair": "unknown_to_unknown",
+          "reason_codes": [
+            "observation_time_unknown",
+            "observation_assessment_unknown",
+            "coordinate_registration_not_supported",
+            "valid_pixel_coverage_mismatch_or_unknown"
+          ],
+          "interpretation": "Comparison unavailable because temporal, spatial, or quality evidence is incomplete."
+        }
+      ],
+      "note": "Observation-level evidence only; no scheduling state, repair decision, emission rate, or sensor performance claim."
+    }
+  ],
+  "scope": "Observation evidence only; no repair, reobservation request or recurrence state machine"
+}

@@ -1,0 +1,204 @@
+{
+  "methods": {
+    "cp_sat": {
+      "status": "INFEASIBLE",
+      "objective": null,
+      "bound": null,
+      "absolute_gap": null,
+      "gap": null,
+      "schedule": null,
+      "optimality_claim": false,
+      "ortools_version": "9.15.6755",
+      "wall_time_s": 0.0012645,
+      "elapsed_s": 0.00199869999778457,
+      "conflicts": 0,
+      "branches": 0,
+      "response_stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 0\nbooleans: 0\nconflicts: 0\nbranches: 0\npropagations: 0\ninteger_propagations: 0\nrestarts: 0\nlp_iterations: 0\nwalltime: 0.0012645\nusertime: 0.0012648\ndeterministic_time: 0\ngap_integral: 0\n",
+      "model_stats": "optimization model '': (model_fingerprint: 0x4b2c2bf297646ffd)\n#Variables: 0 ( in objective) (0 primary variables)\n#kBoolOr: 1 (#literals: 0)",
+      "directed_adjacency_arc_count": 0,
+      "initial_acquisition": "Unassessed; dummy first/last arcs carry no invented physical acquisition cost."
+    },
+    "integer_exact": {
+      "status": "INFEASIBLE",
+      "reason": "mandatory_window_not_eligible",
+      "schedule": null,
+      "objective": null,
+      "elapsed_s": 1.340000017080456e-05
+    },
+    "integer_beam": {
+      "status": "UNKNOWN",
+      "reason": "mandatory_window_not_eligible",
+      "schedule": null,
+      "objective": null,
+      "elapsed_s": 3.0999945010989904e-06
+    }
+  },
+  "audits": {
+    "cp_sat": {
+      "violations": [],
+      "evaluated": false,
+      "objective": null
+    },
+    "integer_exact": {
+      "violations": [],
+      "evaluated": false,
+      "objective": null
+    },
+    "integer_beam": {
+      "violations": [],
+      "evaluated": false,
+      "objective": null
+    }
+  },
+  "raw_source_audits": {
+    "cp_sat": {
+      "evaluated": false,
+      "violations": [],
+      "original_reward": null
+    },
+    "integer_exact": {
+      "evaluated": false,
+      "violations": [],
+      "original_reward": null
+    },
+    "integer_beam": {
+      "evaluated": false,
+      "violations": [],
+      "original_reward": null
+    }
+  },
+  "original_production": {
+    "fixed_order": {
+      "status": "completed",
+      "elapsed_s": 0.00258689999463968,
+      "objective": 0,
+      "outputs": {
+        "observation_schedule": [],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "a",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            },
+            {
+              "window_id": "b",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            },
+            {
+              "window_id": "c",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            }
+          ]
+        }
+      }
+    },
+    "greedy": {
+      "status": "completed",
+      "elapsed_s": 0.002565699993283488,
+      "objective": 0,
+      "outputs": {
+        "observation_schedule": [],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "a",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            },
+            {
+              "window_id": "b",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            },
+            {
+              "window_id": "c",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            }
+          ]
+        }
+      }
+    },
+    "transition_aware": {
+      "status": "completed",
+      "elapsed_s": 0.003618799994001165,
+      "objective": 0,
+      "outputs": {
+        "observation_schedule": [],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "a",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            },
+            {
+              "window_id": "b",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            },
+            {
+              "window_id": "c",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            }
+          ]
+        }
+      }
+    },
+    "exact": {
+      "status": "completed",
+      "elapsed_s": 0.0036771000013686717,
+      "objective": 0,
+      "outputs": {
+        "observation_schedule": [],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "a",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            },
+            {
+              "window_id": "b",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            },
+            {
+              "window_id": "c",
+              "decision": "rejected",
+              "reason": "tracking_duration: requested duration exceeds tracking capability"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "original_decimal": {
+    "status": "OPTIMAL",
+    "objective": "0",
+    "schedule": {},
+    "permutations": 0,
+    "elapsed_s": 2.9000002541579306e-05,
+    "scope": "Original Decimal exact-duration problem; no quantization and no validation-only mandatory constraints."
+  },
+  "csv_export_checks": {
+    "cp_sat": {
+      "interface_relations_passed": true
+    },
+    "integer_exact": {
+      "interface_relations_passed": true
+    },
+    "integer_beam": {
+      "interface_relations_passed": true
+    }
+  },
+  "quantized_objective_in_original_scale": {
+    "cp_sat": null,
+    "integer_exact": null,
+    "integer_beam": null
+  }
+}

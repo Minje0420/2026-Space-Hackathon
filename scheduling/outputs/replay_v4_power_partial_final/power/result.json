@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "qualified-20261112T143329213752Z",
+  "module": "power",
+  "operation": "verify",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T06:09:03Z",
+  "mission_sha256": "fbf0b19efa0d8a5bd0d4790c6ddaf57d44a1f0916a6f026085797ce35236592c",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "ephemeris",
+      "artifact_type": "ephemeris",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\inputs\\ephemeris.csv",
+      "sha256": "8fd86825f761ec70abb60db41cd47a70c45a941a3fabf21b5c314e6d760c8c14",
+      "source_kind": "derived"
+    },
+    {
+      "name": "observation_windows",
+      "artifact_type": "observation_windows",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\inputs\\observation_windows.csv",
+      "sha256": "614b1d234a6ef394788a4465b4b637658ead7aea900ff2459691d0559d4b453d",
+      "source_kind": "derived"
+    },
+    {
+      "name": "maneuver_estimates",
+      "artifact_type": "maneuver_estimates",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\inputs\\maneuver_estimates.csv",
+      "sha256": "f8ed8c09e149e2fcda30b88ff71495e7014cd49d45b250746b4692a95af4d94c",
+      "source_kind": "derived"
+    },
+    {
+      "name": "observation_schedule",
+      "artifact_type": "observation_schedule",
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\observation_schedule.csv",
+      "sha256": "b9ebf14920c255a3a18134452631b02208195b6e4bdb7d51fe26bf4a37fc6dea",
+      "source_kind": "derived"
+    }
+  ],
+  "artifacts": {
+    "power_timeline": {
+      "path": "power_timeline.csv",
+      "artifact_type": "power_timeline",
+      "sha256": "8d8eeb77ee9e9f081a311193daff5c20c5ec618338e7eea82fd725857439e6c5",
+      "source_kind": "derived"
+    },
+    "power_assessment": {
+      "path": "power_assessment.json",
+      "artifact_type": "power_assessment",
+      "sha256": "27eb0dfdd09e592506858e37245c068232c9374136676aca2af4a05813fad868",
+      "source_kind": "derived"
+    }
+  },
+  "parameters": {
+    "configuration_status": "Illustrative power model-case parameters; baseline-budget handoff only; no qualified hardware",
+    "panel_area_m2": 0.24,
+    "panel_efficiency": 0.28,
+    "panel_degradation_factor": 0.85,
+    "power_conversion_efficiency": 0.92,
+    "solar_constant_w_m2": 1361,
+    "battery_capacity_wh": 120,
+    "initial_soc_fraction": 0.8,
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.9,
+    "minimum_soc_fraction": 0.3,
+    "maximum_soc_fraction": 0.95,
+    "baseline_load_w": 25,
+    "imaging_incremental_w": {
+      "inspection": 35,
+      "quantification": 55
+    },
+    "communication_incremental_w": 20,
+    "communication_events": [],
+    "initial_acquisition_energy_wh": 0.1,
+    "initial_acquisition_duration_s": 15,
+    "integration_step_s": 20,
+    "eclipse_search_step_s": 10,
+    "ephemeris_max_gap_s": 120,
+    "solar_pointing_model": "ideal_sun_tracking",
+    "attitude_power_coupling": "not_modelled",
+    "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+    "usable_energy_basis": "deliverable_bus_wh_above_soc_floor"
+  },
+  "parameters_sha256": "1e5a348da62bc217f2da53a210ebf44b11ade3dae52d3d7a5273585b04e384ce",
+  "summary": "Model executed; scientific validity requires separate evidence."
+}

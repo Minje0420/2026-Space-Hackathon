@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="210"><rect width="100%" height="100%" fill="white"/>
+<text x="20" y="26" font-family="Arial" font-size="18">Quantized candidate schedules; initial acquisition unassessed</text>
+<text x="20" y="48" font-family="Arial" font-size="12">Time: integer ticks; 0.1 seconds per tick; span [0,1]</text>
+<text x="20" y="83" font-family="Arial" font-size="11">cp_sat / no eligible satellite</text>
+<text x="20" y="123" font-family="Arial" font-size="11">integer_exact / no eligible satellite</text>
+<text x="20" y="163" font-family="Arial" font-size="11">integer_beam / no eligible satellite</text>
+</svg>

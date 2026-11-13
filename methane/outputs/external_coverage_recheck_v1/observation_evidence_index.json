@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "observations": [
+    {
+      "case_id": "demo_positive",
+      "facility_id": "synthetic-evidence-demo-01",
+      "path": "demo_positive/methane_observation_evidence.json",
+      "sha256": "7a5dfa175ae3c2bd64b0b076f4320656a5d3882f66d7b11bca8ea39e6a8e276b",
+      "source": "per-observation evidence v1.0; role=artifact"
+    },
+    {
+      "case_id": "demo_partial_negative",
+      "facility_id": "synthetic-evidence-demo-01",
+      "path": "demo_partial_negative/methane_observation_evidence.json",
+      "sha256": "30d43c0a3d3c5d66cf263df0fbe838fbb51230b3f74b27f0fcce8294a23c7cee",
+      "source": "per-observation evidence v1.0; role=artifact"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "scheduling",
+  "run_id": "unit-adapter-test",
+  "case_id": "adapter-unit-case",
+  "status": "blocked",
+  "tool_versions": {
+    "python": "3.13.9",
+    "power": {
+      "unit_test_simulator": "1"
+    }
+  },
+  "input_hashes": {
+    "observation_windows": "222ebf178f8a040b2c8ad7e2d972630a4ba84c61cc2df911ac3125f10c00c6a3",
+    "maneuver_estimates": "b04f3e55c20f316a019747e7ce340117bdb35915700ad887a2c8cbf437514956",
+    "tracking_capability": "18c7832ccf0eefb19bd06c68b672615155202a4c61ddf93477676be8a82c8d8a",
+    "energy_budget": "507e05f1411d104dff2d64b65aa6842d36c298fbc837e59a5edf80112518f93e",
+    "ephemeris": "508029a355695d75f1ab1ec83903719bd4dc4e0756fe0c2f160f1df4b6bacf31",
+    "scheduling_request": "59611e50a62cd9e71bdb7d3cf64ba5298fbea42245735cd14da9b6c9d55de008",
+    "observation_schedule": "a2e9f97c779707747dc9082070aff44e3cbee852423e93509965dc26a4378ca7",
+    "power_parameters": "a9c69ae3ebaff32f4ff2d1eaf1a26f10727a39a02303e3012749fd8e3e0dfc42",
+    "power_parameters_file": "2a623695c59c946b9027a05391c44a0cba81895daee500025725042d0fd44cec",
+    "mission": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+    "contract": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7"
+  },
+  "criteria": {
+    "input_lineage": true,
+    "power_replay": true
+  },
+  "metrics": {
+    "external_validation_passed": false,
+    "candidate_status": "pending_external_validation",
+    "power_feasible": true,
+    "freshness_required": false,
+    "fresh_after_failure": null,
+    "elapsed_s": 0.19203609999385662
+  },
+  "artifacts": {
+    "power.trace": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_4d3f782b7a91477cbf8b826412b9bd0d\\output\\power\\unit_evidence.json",
+      "sha256": "c54c8304ebb8b01d9ad95473e1d2926f681a7d1fad985aed92494281616ed982"
+    }
+  },
+  "limitations": [
+    "Numerical model replay is not flight or image-success validation.",
+    "Unavailable validators: adcs"
+  ],
+  "adapter_results": {
+    "adcs": {
+      "status": "blocked",
+      "reason": "External validator returned unavailable/unassessed exit code 2"
+    },
+    "power": {
+      "status": "passed",
+      "validator_summary": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_4d3f782b7a91477cbf8b826412b9bd0d\\output\\power\\validation_summary.json"
+    }
+  },
+  "source_results": {
+    "adcs": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_4d3f782b7a91477cbf8b826412b9bd0d\\source_results\\adcs_analyze\\result.json",
+      "sha256": "3c28199c0423c2ee0ba2adee6b3056e6a004e48c544d48b1c4ada37dc760df0f",
+      "module": "adcs",
+      "operation": "analyze",
+      "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "input_hashes": {
+        "ephemeris": "508029a355695d75f1ab1ec83903719bd4dc4e0756fe0c2f160f1df4b6bacf31",
+        "observation_windows": "222ebf178f8a040b2c8ad7e2d972630a4ba84c61cc2df911ac3125f10c00c6a3"
+      },
+      "artifact_hashes": {
+        "maneuver_estimates": "b04f3e55c20f316a019747e7ce340117bdb35915700ad887a2c8cbf437514956",
+        "tracking_capability": "18c7832ccf0eefb19bd06c68b672615155202a4c61ddf93477676be8a82c8d8a"
+      }
+    },
+    "power_budget": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_4d3f782b7a91477cbf8b826412b9bd0d\\source_results\\power_budget\\result.json",
+      "sha256": "ef383823d68abfb798de751b3d1df3a8ea4db54bd4f5afb4d439bfa36ec406e2",
+      "module": "power",
+      "operation": "budget",
+      "parameters_sha256": "a9c69ae3ebaff32f4ff2d1eaf1a26f10727a39a02303e3012749fd8e3e0dfc42",
+      "input_hashes": {
+        "ephemeris": "508029a355695d75f1ab1ec83903719bd4dc4e0756fe0c2f160f1df4b6bacf31"
+      },
+      "artifact_hashes": {
+        "energy_budget": "507e05f1411d104dff2d64b65aa6842d36c298fbc837e59a5edf80112518f93e"
+      }
+    }
+  }
+}

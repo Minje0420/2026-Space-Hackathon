@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+    "--input",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\request.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\cli_older_observation_state_regression"
+  ],
+  "returncode": 0,
+  "elapsed_s": 0.847993100003805,
+  "stdout": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\stdout.log",
+  "stderr": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\cli_older_observation_state_regression\\stderr.log"
+}

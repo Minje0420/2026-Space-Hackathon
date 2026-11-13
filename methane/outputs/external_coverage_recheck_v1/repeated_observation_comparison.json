@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "facilities": [
+    {
+      "facility_id": "synthetic-evidence-demo-01",
+      "schema_version": "1.0",
+      "status": "unknown",
+      "reason_codes": [
+        "one_or_more_comparisons_unknown"
+      ],
+      "ordered_observations": [
+        {
+          "facility_id": "synthetic-evidence-demo-01",
+          "observation_id": "synthetic-observation-positive",
+          "scene_id": "synthetic-scene-positive",
+          "observed_at_utc": "2026-11-12T00:00:00Z",
+          "assessment": "positive",
+          "source_scope": "synthetic_pipeline_demo"
+        },
+        {
+          "facility_id": "synthetic-evidence-demo-01",
+          "observation_id": "synthetic-observation-partial-coverage",
+          "scene_id": "synthetic-scene-partial-coverage",
+          "observed_at_utc": "2026-11-12T01:00:00Z",
+          "assessment": "negative",
+          "source_scope": "synthetic_pipeline_demo"
+        }
+      ],
+      "comparisons": [
+        {
+          "from_observation_id": "synthetic-observation-positive",
+          "to_observation_id": "synthetic-observation-partial-coverage",
+          "status": "unknown",
+          "assessment_pair": "positive_to_negative",
+          "reason_codes": [
+            "valid_pixel_coverage_mismatch_or_unknown"
+          ],
+          "interpretation": "Comparison unavailable because temporal, spatial, or quality evidence is incomplete."
+        }
+      ],
+      "note": "Observation-level evidence only; no scheduling state, repair decision, emission rate, or sensor performance claim."
+    }
+  ],
+  "scope": "Observation evidence only; no repair, reobservation request or recurrence state machine"
+}

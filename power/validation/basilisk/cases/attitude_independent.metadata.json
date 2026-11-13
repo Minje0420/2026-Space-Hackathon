@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "epoch_utc": "2026-11-12T00:00:00Z",
+  "satellite_id": "sat-model-A",
+  "quaternion_convention": "Hamilton_wxyz_body_to_GCRS",
+  "time_unit": "s",
+  "angular_rate_unit": "rad/s",
+  "attitude_trace_sha256": "e5f0867e75142fe78957c2c5562f7f7dcaa1bfa5a0022f53ed4a3f2a4c584fee",
+  "input_hashes": {
+    "model_request_sha256": "f5e23c46e381018dccf57383c5c6ffd83b6dcb3d9821c7624c47b0d5dac6fbe7"
+  },
+  "source_kind": "independent_synthetic_not_ADCS",
+  "description": "Analytic constant body-z rate from identity to 45 degrees over one orbit; not an ADCS solver output, not a pointing-performance verification.",
+  "reference_axes": "Right handed; active body-to-GCRS quaternion; omega is body components in rad/s; body/inertial z coincide for this experiment.",
+  "coverage_start_s": 0,
+  "coverage_end_s": 5676.9780285258585,
+  "sampling_interval_s": 30,
+  "samples": 191
+}

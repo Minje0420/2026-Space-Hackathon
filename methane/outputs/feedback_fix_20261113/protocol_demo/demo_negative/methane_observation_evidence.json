@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "facility_id": "synthetic-evidence-demo-01",
+  "observation_id": "synthetic-observation-negative",
+  "scene_id": "synthetic-scene-negative",
+  "observed_at_utc": "2026-11-12T01:00:00Z",
+  "assessment": "negative",
+  "reason_codes": [
+    "no_candidate_in_valid_observed_pixels"
+  ],
+  "quality": {
+    "source_scope": "synthetic_pipeline_demo",
+    "processing_status": "completed",
+    "timestamp": {
+      "status": "passed",
+      "source": "explicit",
+      "evidence_ref": "../../../../examples/external_validation/synthetic_pipeline_demo.json",
+      "raw_value": "2026-11-12T01:00:00Z"
+    },
+    "coordinate_registration": {
+      "status": "passed",
+      "evidence_ref": "../../../../examples/external_validation/synthetic_pipeline_demo.json",
+      "detail": ""
+    },
+    "valid_pixels": {
+      "status": "passed",
+      "valid_pixel_count": 400,
+      "total_pixel_count": 400,
+      "valid_fraction": 1.0,
+      "minimum_fraction": 0.9,
+      "complete_indexed_grid": true,
+      "coverage_sha256": "157bc6d14c5799f0960985c261af9fb227b39f614ab9e06a1f8afe9fd292c1c4"
+    },
+    "cloud_or_quality": {
+      "status": "passed",
+      "evidence_ref": "../../../../examples/external_validation/synthetic_pipeline_demo.json",
+      "detail": ""
+    },
+    "noise_background": {
+      "status": "passed",
+      "evidence_ref": "../../../../examples/external_validation/synthetic_pipeline_demo.json",
+      "detail": ""
+    },
+    "evidence_integrity": {
+      "status": "passed",
+      "detail": "Every referenced file matches its SHA256"
+    },
+    "all_gates_passed": true,
+    "comparison_geometry": {
+      "grid_footprint": {
+        "crs": "EPSG:32652",
+        "bounds": [
+          320000,
+          3998800,
+          321200,
+          4000000
+        ]
+      },
+      "shared_geometry": null
+    }
+  },
+  "detection": {
+    "candidate_count": 0,
+    "selected_pixel_count": 0,
+    "outputs_consistent": true
+  },
+  "evidence_refs": [
+    {
+      "path": "../../../../examples/external_validation/synthetic_pipeline_demo.json",
+      "sha256": "c6b1a3fa4ca462f6409a749823ff0077a580f1215fbf5f97873f07f3d0691d13",
+      "source": "explicit validation request and declared quality; role=request"
+    },
+    {
+      "path": "preparation.json",
+      "sha256": "95fdfc554017d040358ae3328accd3223dd70941350135c9b558245037312d3e",
+      "source": "external adapter preparation/provenance; role=preparation"
+    },
+    {
+      "path": "model_request.json",
+      "sha256": "ff75454c4d7178b6daa0598b76a7e8a021c3edc256e6fc8c88c3f0d039c9c328",
+      "source": "contract 1.1.0 request; role=model_request"
+    },
+    {
+      "path": "../../../../examples/external_validation/negative/enhancement_grid.csv",
+      "sha256": "3ab2e17460dba0c842c69285f65d076e5ada5af4ffd6c9cf49896e5e253fce93",
+      "source": "synthetic; role=enhancement_grid"
+    },
+    {
+      "path": "../../../../examples/external_validation/negative/grid_metadata.json",
+      "sha256": "d1455adba9649cf095145e20182fc3d52e940e8240bbcd49dd3e39ae10e3d736",
+      "source": "synthetic; role=grid_metadata"
+    },
+    {
+      "path": "../../../../examples/external_validation/negative/reference_mask.csv",
+      "sha256": "770bc9174688393826e7cb652b3d67ba3b47d1efb6cdb1ce8c640ab8748fd040",
+      "source": "synthetic; role=reference_mask"
+    },
+    {
+      "path": "model/detection_summary.json",
+      "sha256": "d2960616157b8a3beab372cca87c80c1f714ec65eb76d6b621050528a656c9e2",
+      "source": "existing detector CLI; role=detection_summary"
+    },
+    {
+      "path": "model/plume_candidates.csv",
+      "sha256": "1d3f98837de0c008216aef959176d63c74de1977a279c87ed2893dfa6afc9a78",
+      "source": "existing detector CLI; role=plume_candidates"
+    },
+    {
+      "path": "model/plume_mask.csv",
+      "sha256": "770bc9174688393826e7cb652b3d67ba3b47d1efb6cdb1ce8c640ab8748fd040",
+      "source": "existing detector CLI; role=plume_mask"
+    },
+    {
+      "path": "model/result.json",
+      "sha256": "7dab52a9126c07973a0abc98a3e7f6067a7b757ad4431ecec969329e07e9e88d",
+      "source": "existing detector CLI; role=result"
+    }
+  ],
+  "interpretation": "No retained plume candidate in the valid observed portion under these quality and sensitivity conditions; emissions below sensitivity or in NoData areas remain possible. This does not establish leak absence, repair, or cessation. Synthetic pipeline demonstration only; quality assertions are not field measurements."
+}

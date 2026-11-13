@@ -1,0 +1,15 @@
+[
+  {
+    "event_id": "causal-later-positive",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:17:50Z",
+    "received_at_utc": "2026-11-12T00:18:00Z",
+    "kind": "methane_observation_received",
+    "basis": "Synthetic later analysis; policy suspicion only, not confirmed recurrence.",
+    "simulated": true,
+    "evidence": {
+      "path": "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\positive_analysis\\methane_observation_evidence.json",
+      "sha256": "4de9bfef5d18564f687a0ced2a91b7131ff2d187c49b8118184f3947d1d68205"
+    }
+  }
+]

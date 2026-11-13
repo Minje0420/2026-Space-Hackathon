@@ -1,0 +1,34 @@
+{
+  "status": "blocked",
+  "description": "Official GitHub artifact was downloaded by the connected GitHub service, but the local Windows host could not materialize its returned file reference.",
+  "distribution": "bsk",
+  "import_namespace": "Basilisk",
+  "version": "2.12.2",
+  "repository": "AVSLab/basilisk",
+  "tag": "v2.12.2",
+  "commit": "dad700e8af0c0219c5cf0f46666f792c0e7af8a0",
+  "official_release_url": "https://github.com/AVSLab/basilisk/releases/tag/v2.12.2",
+  "workflow_run_id": 41347436620,
+  "workflow_run_url": "https://github.com/AVSLab/basilisk/actions/runs/41347436620",
+  "workflow_run_name": "Publish Wheels",
+  "workflow_run_conclusion": "success",
+  "artifact_id": 13101667758,
+  "artifact_name": "cibw-wheels-windows-2025-vs2026",
+  "artifact_size_bytes": 66714361,
+  "artifact_digest": "sha256:f6a01a0c80fa1edf351a3e11471bdb9c47056694681c140e7d37397cccb40e28",
+  "artifact_expires_at": "2027-01-30T20:33:11Z",
+  "connector_download_succeeded": true,
+  "connector_file_id": "file_00000000e9308209a860b3f1d95f9a99",
+  "connector_file_name": "basilisk_v2.12.2_official_windows_wheels.zip",
+  "local_materialization_succeeded": false,
+  "local_attempts": [
+    {"method": "PowerShell Invoke-WebRequest returned connector URL, default TLS", "result": "failed: underlying connection closed; unexpected error on receive"},
+    {"method": "PowerShell Invoke-WebRequest returned connector URL, process-local TLS 1.2", "result": "failed: underlying connection closed; unexpected error on receive"}
+  ],
+  "local_cache_search": {
+    "paths": ["user Downloads", "user pip Cache", "user .cache", "C:/SPACE/.review"],
+    "matching_bsk_basilisk_or_wheel_filenames": 0,
+    "matching_pip_http_cache_bsk_markers": 0
+  },
+  "limitations": ["No Basilisk import or runtime execution was obtained by this acquisition step.", "No environment, registry, network proxy, firewall, global Python, other discipline folder, Notion page, or GitHub repository was modified.", "No temporary signed download URL is stored in this provenance file."]
+}

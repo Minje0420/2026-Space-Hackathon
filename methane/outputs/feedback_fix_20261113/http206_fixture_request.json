@@ -1,0 +1,12 @@
+{
+  "data_scope": "synthetic_http_fixture_not_EMIT",
+  "artifacts": {
+    "enhancement": {
+      "url": "https://example.invalid/audit-14-byte-fixture.tif",
+      "product": "CH4ENH",
+      "version": "002",
+      "scene_id": "synthetic-http-not-an-observation",
+      "acquired_utc": "2020-01-01T00:00:00Z"
+    }
+  }
+}

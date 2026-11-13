@@ -1,0 +1,14 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "power",
+  "run_id": "power-basilisk-capacity_shortage-v1",
+  "case_id": "shortage_step4",
+  "model_request_path": "models/capacity_shortage_verify.json",
+  "criteria_path": "../criteria.json",
+  "criteria_sha256": "dcc8e81f91cea58c7c13eb65f5263273dace6c7bc0c6e15e642765cebd2ba3fe",
+  "satellite_id": "sat-model-A",
+  "step_s": 4,
+  "battery_mapping": "reserve_window",
+  "attitude_mode": "ideal",
+  "eclipse_model": "finite_sun"
+}

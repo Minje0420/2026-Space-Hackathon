@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\SPACE\methane_project\power\validation\basilisk\worker.py", line 20, in main
+    result = run_runtime(context, args.output)
+  File "C:\SPACE\methane_project\power\validation\basilisk\runtime.py", line 141, in run_runtime
+    import Basilisk
+ModuleNotFoundError: No module named 'Basilisk'

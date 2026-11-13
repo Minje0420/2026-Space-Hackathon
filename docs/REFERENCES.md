@@ -140,3 +140,15 @@ Google의 [OR-Tools Job Shop 공식 예제](https://developers.google.com/optimi
 | 미입증 사항 | 전국 실제 시설 하루2회·일반적 SSO 대비2.5배·평균105초 | 원래500km 설계 달성·실제25m 영상·탑재체 자유roll 호환·연속휠운용·센서/비행성능 |
 
 판정과 재현 명령은 [QUALIFIED_OBSERVATIONS.md](QUALIFIED_OBSERVATIONS.md), [정확 구간 재실행 자료](../outputs/qualified_design_isolated_v4/execution_snapshot_1/methane_project/outputs/exact_selected_replay/selected_observation_validation.json), [동결 실행 ZIP](../dist/qualified_observation_v4_final.zip)을 따른다. 광학계를 그대로 두면 25m@500km의 표본 크기는 650km에서 약32.5m다. 논문의 방법 근거, 자체 수치 모델의 통과, 실제 관측/운용 성능을 서로 대체하지 않는다.
+
+
+
+## 2026-11-13 external validation references
+
+The earlier references remain applicable. New adapter references, versioned official documentation, code mappings and non-reproduced scope are documented here:
+
+- [orbit](../orbit/docs/EXTERNAL_REFERENCES.md)
+- [adcs](../adcs/docs/EXTERNAL_REFERENCES.md)
+- [power](../power/docs/EXTERNAL_REFERENCES.md)
+- [scheduling](../scheduling/EXTERNAL_REFERENCES.md)
+- [methane](../methane/docs/EXTERNAL_REFERENCES.md)

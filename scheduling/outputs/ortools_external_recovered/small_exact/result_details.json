@@ -1,0 +1,366 @@
+{
+  "methods": {
+    "cp_sat": {
+      "status": "OPTIMAL",
+      "objective": 9000000,
+      "bound": 9000000.0,
+      "absolute_gap": 0.0,
+      "gap": 0.0,
+      "schedule": [
+        {
+          "window_id": "b",
+          "satellite_id": "sat-A",
+          "start_tick": 1000,
+          "end_tick": 1600
+        },
+        {
+          "window_id": "c",
+          "satellite_id": "sat-A",
+          "start_tick": 1800,
+          "end_tick": 2400
+        }
+      ],
+      "optimality_claim": true,
+      "ortools_version": "9.15.6755",
+      "wall_time_s": 0.0599039,
+      "elapsed_s": 2.6869922999903793,
+      "conflicts": 0,
+      "branches": 21,
+      "response_stats": "CpSolverResponse summary:\nstatus: OPTIMAL\nobjective: 9000000\nbest_bound: 9000000\nintegers: 10\nbooleans: 9\nconflicts: 0\nbranches: 21\npropagations: 74\ninteger_propagations: 97\nrestarts: 0\nlp_iterations: 4\nwalltime: 0.0599039\nusertime: 0.059904\ndeterministic_time: 4.8395e-05\ngap_integral: 0\nsolution_fingerprint: 0x8c4e5b813dc161fb\n",
+      "model_stats": "optimization model '': (model_fingerprint: 0xbf8954a48e8e19a7)\n#Variables: 18 (#bools: 3 in objective) (18 primary variables)\n  - 12 Booleans in [0,1]\n  - 6 constants in {1000,1600,1800,2400} \n#kCircuit: 1\n#kInterval: 3 (#enforced: 3)\n#kLinear2: 2 (#enforced: 2)\n#kLinear3: 2 (#enforced: 2)\n#kLinearN: 1 (#terms: 5)\n#kNoOverlap: 1 (#intervals: 3, #optional: 3)",
+      "directed_adjacency_arc_count": 2,
+      "initial_acquisition": "Unassessed; dummy first/last arcs carry no invented physical acquisition cost."
+    },
+    "integer_exact": {
+      "status": "OPTIMAL",
+      "objective": 9000000,
+      "schedule": [
+        {
+          "window_id": "b",
+          "satellite_id": "sat-A",
+          "start_tick": 1000,
+          "end_tick": 1600
+        },
+        {
+          "window_id": "c",
+          "satellite_id": "sat-A",
+          "start_tick": 1800,
+          "end_tick": 2400
+        }
+      ],
+      "nodes": 11,
+      "elapsed_s": 0.0001041999930748716,
+      "optimality_claim": true
+    },
+    "integer_beam": {
+      "status": "FEASIBLE",
+      "objective": 9000000,
+      "schedule": [
+        {
+          "window_id": "b",
+          "satellite_id": "sat-A",
+          "start_tick": 1000,
+          "end_tick": 1600
+        },
+        {
+          "window_id": "c",
+          "satellite_id": "sat-A",
+          "start_tick": 1800,
+          "end_tick": 2400
+        }
+      ],
+      "nodes": 11,
+      "elapsed_s": 5.1399998483248055e-05,
+      "optimality_claim": false
+    }
+  },
+  "audits": {
+    "cp_sat": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 9000000,
+      "energy_units": {
+        "sat-A": 21000
+      },
+      "observation_count": 2
+    },
+    "integer_exact": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 9000000,
+      "energy_units": {
+        "sat-A": 21000
+      },
+      "observation_count": 2
+    },
+    "integer_beam": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 9000000,
+      "energy_units": {
+        "sat-A": 21000
+      },
+      "observation_count": 2
+    }
+  },
+  "raw_source_audits": {
+    "cp_sat": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "9",
+      "additional_energy_wh": {
+        "sat-A": "2.1"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    },
+    "integer_exact": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "9",
+      "additional_energy_wh": {
+        "sat-A": "2.1"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    },
+    "integer_beam": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "9",
+      "additional_energy_wh": {
+        "sat-A": "2.1"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    }
+  },
+  "original_production": {
+    "fixed_order": {
+      "status": "completed",
+      "elapsed_s": 0.004404400009661913,
+      "objective": 7.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-a",
+            "satellite_id": "sat-A",
+            "facility_id": "fa",
+            "window_id": "a",
+            "start_s": 100.0,
+            "end_s": 160.0,
+            "mode": "inspection",
+            "priority_score": 3.0
+          },
+          {
+            "observation_id": "observation-c",
+            "satellite_id": "sat-A",
+            "facility_id": "fc",
+            "window_id": "c",
+            "start_s": 180.0,
+            "end_s": 240.0,
+            "mode": "inspection",
+            "priority_score": 4.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "a",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=3,risk=0,age=0,repair=False; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "b",
+              "decision": "rejected",
+              "reason": "not_selected_by_objective_or_search; baseline; optimality_not_claimed; append_to_final_schedule=window_or_transition_time: no full duration after maneuver and settling"
+            },
+            {
+              "window_id": "c",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=4,risk=0,age=0,repair=False; baseline; optimality_not_claimed"
+            }
+          ]
+        }
+      }
+    },
+    "greedy": {
+      "status": "completed",
+      "elapsed_s": 0.0038874999881954864,
+      "objective": 9.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-b",
+            "satellite_id": "sat-A",
+            "facility_id": "fb",
+            "window_id": "b",
+            "start_s": 100.0,
+            "end_s": 160.0,
+            "mode": "inspection",
+            "priority_score": 5.0
+          },
+          {
+            "observation_id": "observation-c",
+            "satellite_id": "sat-A",
+            "facility_id": "fc",
+            "window_id": "c",
+            "start_s": 180.0,
+            "end_s": 240.0,
+            "mode": "inspection",
+            "priority_score": 4.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "a",
+              "decision": "rejected",
+              "reason": "not_selected_by_objective_or_search; baseline; optimality_not_claimed; append_to_final_schedule=window_or_transition_time: no full duration after maneuver and settling"
+            },
+            {
+              "window_id": "b",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=5,risk=0,age=0,repair=False; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "c",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=4,risk=0,age=0,repair=False; baseline; optimality_not_claimed"
+            }
+          ]
+        }
+      }
+    },
+    "transition_aware": {
+      "status": "completed",
+      "elapsed_s": 0.004557899999781512,
+      "objective": 9.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-b",
+            "satellite_id": "sat-A",
+            "facility_id": "fb",
+            "window_id": "b",
+            "start_s": 100.0,
+            "end_s": 160.0,
+            "mode": "inspection",
+            "priority_score": 5.0
+          },
+          {
+            "observation_id": "observation-c",
+            "satellite_id": "sat-A",
+            "facility_id": "fc",
+            "window_id": "c",
+            "start_s": 180.0,
+            "end_s": 240.0,
+            "mode": "inspection",
+            "priority_score": 4.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "a",
+              "decision": "rejected",
+              "reason": "not_selected_by_objective_or_search; beam_search; optimality_not_claimed; nodes=11; baseline_guard=fixed_order,greedy; retained_strategy=greedy; append_to_final_schedule=window_or_transition_time: no full duration after maneuver and settling"
+            },
+            {
+              "window_id": "b",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=5,risk=0,age=0,repair=False; beam_search; optimality_not_claimed; nodes=11; baseline_guard=fixed_order,greedy; retained_strategy=greedy"
+            },
+            {
+              "window_id": "c",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=4,risk=0,age=0,repair=False; beam_search; optimality_not_claimed; nodes=11; baseline_guard=fixed_order,greedy; retained_strategy=greedy"
+            }
+          ]
+        }
+      }
+    },
+    "exact": {
+      "status": "completed",
+      "elapsed_s": 0.0038478000060422346,
+      "objective": 9.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-b",
+            "satellite_id": "sat-A",
+            "facility_id": "fb",
+            "window_id": "b",
+            "start_s": 100.0,
+            "end_s": 160.0,
+            "mode": "inspection",
+            "priority_score": 5.0
+          },
+          {
+            "observation_id": "observation-c",
+            "satellite_id": "sat-A",
+            "facility_id": "fc",
+            "window_id": "c",
+            "start_s": 180.0,
+            "end_s": 240.0,
+            "mode": "inspection",
+            "priority_score": 4.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "a",
+              "decision": "rejected",
+              "reason": "not_selected_by_objective_or_search; optimal_within_documented_model; nodes=11; append_to_final_schedule=window_or_transition_time: no full duration after maneuver and settling"
+            },
+            {
+              "window_id": "b",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=5,risk=0,age=0,repair=False; optimal_within_documented_model; nodes=11"
+            },
+            {
+              "window_id": "c",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=4,risk=0,age=0,repair=False; optimal_within_documented_model; nodes=11"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "original_decimal": {
+    "status": "OPTIMAL",
+    "objective": "9",
+    "schedule": {
+      "sat-A": [
+        {
+          "window_id": "b",
+          "start_s": "100.0",
+          "end_s": "160.0"
+        },
+        {
+          "window_id": "c",
+          "start_s": "180.0",
+          "end_s": "240.0"
+        }
+      ]
+    },
+    "permutations": 15,
+    "elapsed_s": 0.00018109999655280262,
+    "scope": "Original Decimal exact-duration problem; no quantization and no validation-only mandatory constraints."
+  },
+  "csv_export_checks": {
+    "cp_sat": {
+      "interface_relations_passed": true
+    },
+    "integer_exact": {
+      "interface_relations_passed": true
+    },
+    "integer_beam": {
+      "interface_relations_passed": true
+    }
+  },
+  "quantized_objective_in_original_scale": {
+    "cp_sat": 9.0,
+    "integer_exact": 9.0,
+    "integer_beam": 9.0
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "checked_date_utc": "2026-11-13",
+  "status": "compatible_package_identified_runtime_unavailable",
+  "official_install_documentation": "https://avslab.github.io/basilisk/Install.html",
+  "official_release_metadata": "https://pypi.org/pypi/bsk/2.12.2/json",
+  "official_source_repository": "https://github.com/AVSLab/basilisk",
+  "distribution": "bsk",
+  "import_namespace": "Basilisk",
+  "version": "2.12.2",
+  "requires_python": ">=3.9,<3.15",
+  "host_python_version": "3.13.9",
+  "host_platform": "Windows 11 x86_64",
+  "official_wheel": "bsk-2.12.2-cp39-abi3-win_amd64.whl",
+  "official_wheel_sha256": "db43095b1bf3fdc484289eeca8fa2798cefae54b2200ae2aa5539c3d941027a4",
+  "official_wheel_size_bytes": 59179434,
+  "official_wheel_url": "https://files.pythonhosted.org/packages/3c/8b/cc100717b871b1e9672612fb6e1ee5d428e2db42506329744e43bd632cb4/bsk-2.12.2-cp39-abi3-win_amd64.whl",
+  "selected_package_variant": "core bsk; optional optical-navigation components are unnecessary for spacecraft/reactionWheelStateEffector",
+  "actual_installed_module_paths": null,
+  "external_dynamics_executed": false,
+  "limitation": "Compatibility was checked against official documentation and release metadata. The local runtime could not be installed under managed network restrictions; this is not an import or dynamics validation."
+}

@@ -1,0 +1,51 @@
+{
+  "validation_schema_version": "1.0",
+  "run_id": "replace-with-explicit-external-validation-run",
+  "template_only": true,
+  "parameters_path": "../../config/detection_physical_area.json",
+  "baseline_threshold_ppm_m": 100,
+  "criteria": {"require_complete_reference": true},
+  "cases": [{
+    "case_id": "palm_native_evaluation",
+    "kind": "palm",
+    "split": "evaluation",
+    "scope": "external_simulation",
+    "execution_mode": "public_result",
+    "facility_id": "__EXPLICIT_SIMULATION_FACILITY__",
+    "observation_id": "__EXPLICIT_UNLINKED_OBSERVATION__",
+    "scene_id": "__EXPLICIT_SOURCE_SCENE__",
+    "observed_at_utc": null,
+    "source": {
+      "format": "palm_netcdf",
+      "path": "__REPLACE__/native_scalar.nc",
+      "sha256": "__REPLACE_WITH_NATIVE_SHA256__",
+      "provenance_manifest": "__REPLACE__/provenance.json"
+    },
+    "mapping": {
+      "tracer_variable": "s",
+      "dimensions": {"time": "time", "z": "zu_3d", "y": "y", "x": "x"},
+      "time_index": 0,
+      "units": "ppm",
+      "x_coordinate": "x",
+      "y_coordinate": "y",
+      "z_edges_m": [0, 10, 20],
+      "background_scalar": 0,
+      "x_increases_toward": "east",
+      "y_increases_toward": "north"
+    },
+    "georeference": {
+      "crs": "EPSG:32631",
+      "origin_x_m": 500000,
+      "origin_y_m": 1000,
+      "rotation_deg": 0,
+      "transform": "declared_utm_translation",
+      "anchor_source": "__REPLACE_WITH_GEOGRAPHIC_PLACEMENT_BASIS__",
+      "latitude_deg": 0,
+      "longitude_deg": 3
+    },
+    "coarsening": {"row_factor": 1, "column_factor": 1},
+    "truth_threshold_ppm_m": 50,
+    "noise": {"stddev_ppm_m": 0, "seed": 20261113},
+    "quality": {"source_scope": "external_simulation"}
+  }]
+}

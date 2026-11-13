@@ -1,0 +1,210 @@
+{
+  "status": "passed",
+  "criteria_reused_without_relaxation": {
+    "attitude_difference_rad": 0.0001,
+    "body_rate_difference_rad_s": 1e-05,
+    "wheel_momentum_difference_nms": 1e-05,
+    "wheel_torque_difference_nm": 0.0001,
+    "relative_wheel_speed_difference_rad_s": 0.1,
+    "settling_difference_s": 0.2
+  },
+  "results": [
+    {
+      "case_id": "static_8deg_slew",
+      "scope": "Same causal0.1s feedback, fixed scientific inputs/criteria; only native plant step changed",
+      "steps_s": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "native_settling_s": [
+        16.11,
+        16.105,
+        16.105
+      ],
+      "native_peak_attitude_error_rad": [
+        0.1396263401595464,
+        0.1396263401595464,
+        0.1396263401595464
+      ],
+      "native_peak_body_rate_rad_s": [
+        0.026113435553038626,
+        0.02611343555303872,
+        0.026113435553038713
+      ],
+      "pairs": [
+        {
+          "steps_s": [
+            0.01,
+            0.005
+          ],
+          "metrics": {
+            "attitude_difference_rad": 5.273559368544437e-16,
+            "body_rate_difference_rad_s": 1.283698548826275e-16,
+            "wheel_momentum_difference_nms": 6.365893055748639e-16,
+            "wheel_torque_difference_nm": 1.5655879370690684e-16,
+            "relative_wheel_speed_difference_rad_s": 6.3657967785957226e-12
+          },
+          "settling_difference_s": 0.004999999999999005,
+          "checks": {
+            "attitude_difference_rad": true,
+            "body_rate_difference_rad_s": true,
+            "wheel_momentum_difference_nms": true,
+            "wheel_torque_difference_nm": true,
+            "relative_wheel_speed_difference_rad_s": true,
+            "settling_difference_s": true
+          },
+          "passed": true
+        },
+        {
+          "steps_s": [
+            0.005,
+            0.0025
+          ],
+          "metrics": {
+            "attitude_difference_rad": 6.383782613560272e-16,
+            "body_rate_difference_rad_s": 2.1510576522790165e-16,
+            "wheel_momentum_difference_nms": 1.2173421992667244e-15,
+            "wheel_torque_difference_nm": 3.0097452308197603e-16,
+            "relative_wheel_speed_difference_rad_s": 1.2171597063570516e-11
+          },
+          "settling_difference_s": 0.0,
+          "checks": {
+            "attitude_difference_rad": true,
+            "body_rate_difference_rad_s": true,
+            "wheel_momentum_difference_nms": true,
+            "wheel_torque_difference_nm": true,
+            "relative_wheel_speed_difference_rad_s": true,
+            "settling_difference_s": true
+          },
+          "passed": true
+        },
+        {
+          "steps_s": [
+            0.01,
+            0.0025
+          ],
+          "metrics": {
+            "attitude_difference_rad": 6.106226795394215e-16,
+            "body_rate_difference_rad_s": 1.9081960928533717e-16,
+            "wheel_momentum_difference_nms": 6.622306869541461e-16,
+            "wheel_torque_difference_nm": 2.5240226575462543e-16,
+            "relative_wheel_speed_difference_rad_s": 6.622258297284134e-12
+          },
+          "settling_difference_s": 0.004999999999999005,
+          "checks": {
+            "attitude_difference_rad": true,
+            "body_rate_difference_rad_s": true,
+            "wheel_momentum_difference_nms": true,
+            "wheel_torque_difference_nm": true,
+            "relative_wheel_speed_difference_rad_s": true,
+            "settling_difference_s": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case_id": "v4_observation_001",
+      "scope": "Same causal0.1s feedback, fixed scientific inputs/criteria; only native plant step changed",
+      "steps_s": [
+        0.01,
+        0.005,
+        0.0025
+      ],
+      "native_settling_s": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "native_peak_attitude_error_rad": [
+        2.0353484459453037e-06,
+        2.035348446539358e-06,
+        2.0353484453546435e-06
+      ],
+      "native_peak_body_rate_rad_s": [
+        0.010598932577128618,
+        0.010598932577128437,
+        0.010598932577128893
+      ],
+      "pairs": [
+        {
+          "steps_s": [
+            0.01,
+            0.005
+          ],
+          "metrics": {
+            "attitude_difference_rad": 6.442392120072859e-15,
+            "body_rate_difference_rad_s": 1.3010811882982385e-15,
+            "wheel_momentum_difference_nms": 2.0057740190981832e-15,
+            "wheel_torque_difference_nm": 1.254559979936131e-15,
+            "relative_wheel_speed_difference_rad_s": 2.0059065519717478e-11
+          },
+          "settling_difference_s": 0.0,
+          "checks": {
+            "attitude_difference_rad": true,
+            "body_rate_difference_rad_s": true,
+            "wheel_momentum_difference_nms": true,
+            "wheel_torque_difference_nm": true,
+            "relative_wheel_speed_difference_rad_s": true,
+            "settling_difference_s": true
+          },
+          "passed": true
+        },
+        {
+          "steps_s": [
+            0.005,
+            0.0025
+          ],
+          "metrics": {
+            "attitude_difference_rad": 1.1372557102224067e-14,
+            "body_rate_difference_rad_s": 2.341022417883476e-15,
+            "wheel_momentum_difference_nms": 3.5282107097023285e-15,
+            "wheel_torque_difference_nm": 1.795005116767001e-15,
+            "relative_wheel_speed_difference_rad_s": 3.5281999544167775e-11
+          },
+          "settling_difference_s": 0.0,
+          "checks": {
+            "attitude_difference_rad": true,
+            "body_rate_difference_rad_s": true,
+            "wheel_momentum_difference_nms": true,
+            "wheel_torque_difference_nm": true,
+            "relative_wheel_speed_difference_rad_s": true,
+            "settling_difference_s": true
+          },
+          "passed": true
+        },
+        {
+          "steps_s": [
+            0.01,
+            0.0025
+          ],
+          "metrics": {
+            "attitude_difference_rad": 1.0239710475659178e-14,
+            "body_rate_difference_rad_s": 1.9904488948647845e-15,
+            "wheel_momentum_difference_nms": 3.0142988799441994e-15,
+            "wheel_torque_difference_nm": 1.6995478917432305e-15,
+            "relative_wheel_speed_difference_rad_s": 3.014477556462225e-11
+          },
+          "settling_difference_s": 0.0,
+          "checks": {
+            "attitude_difference_rad": true,
+            "body_rate_difference_rad_s": true,
+            "wheel_momentum_difference_nms": true,
+            "wheel_torque_difference_nm": true,
+            "relative_wheel_speed_difference_rad_s": true,
+            "settling_difference_s": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Two representative cases only; not all mission windows or controller sampling rates",
+    "Agreement is already at floating-point scale; no empirical RK order inferred",
+    "Sampled native maxima, not a rigorous continuous-time bound"
+  ]
+}

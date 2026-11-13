@@ -1,0 +1,56 @@
+{
+  "name": "recurrence_policy_precedes_observation",
+  "status": "passed",
+  "expected": "Policy declared640 cannot retrospectively authorize observation630, even if receipt680 is later.",
+  "observed": {
+    "disposition": "rejected",
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "monitoring",
+      "repair_reported_at_utc": null,
+      "repair_received_at_utc": null,
+      "repair_event_id": null,
+      "repair_report": null,
+      "last_observed_at_utc": null,
+      "last_observation_end_s": null,
+      "last_received_at_utc": null,
+      "last_applied_occurred_at_utc": null,
+      "negative_observations": [],
+      "observations": [],
+      "pending_reasons": [],
+      "statement": "No repair or methane outcome has been established."
+    },
+    "entries": [
+      {
+        "sequence": 1,
+        "event_sha256": "409f26fee78d9d66a24ea017c4b3547521a145781d74962e478399a3370a4836",
+        "event": {
+          "event_id": "stage7-followup",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:11:10Z",
+          "received_at_utc": "2026-11-12T00:11:20Z",
+          "kind": "methane_observation_received",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "evidence": {
+            "path": "synthetic_analysis_negative\\methane_observation_evidence.json",
+            "sha256": "43df302106ba88770ddc416116cfde2251a7aa4d61131cdb1d218a323164e5a2"
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "rejected",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "POLICY_NOT_PREDECLARED"
+          ],
+          "detail": "Policy must precede observation evidence"
+        },
+        "previous_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "1710e6f67e950eb4e5f3838437b55a336acc9aa5cbe7e713391783a7d30023ec"
+      }
+    ]
+  },
+  "elapsed_s": 0.016811699999379925,
+  "scope": "Synthetic adversarial protocol payload; no actual integration or sensor/field execution."
+}

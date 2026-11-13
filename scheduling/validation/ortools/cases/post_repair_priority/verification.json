@@ -1,0 +1,29 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "post_repair_priority",
+  "run_id": "synthetic-small_exact",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "502dd22f4b2030d06a1fc44ac5e98ea7e0dfe84b6b277f59042be5d3076aba1a"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "OPTIMAL"
+  },
+  "lineage": {
+    "source_kind": "synthetic",
+    "description": "Synthetic repair confirmation request revealed at90 s changes choice from base5 to base3+repair5."
+  }
+}

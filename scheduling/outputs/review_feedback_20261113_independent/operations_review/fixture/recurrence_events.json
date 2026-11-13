@@ -1,0 +1,15 @@
+[
+  {
+    "event_id": "stage8-recurrence-candidate",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:17:50Z",
+    "received_at_utc": "2026-11-12T00:18:00Z",
+    "kind": "methane_observation_received",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true,
+    "evidence": {
+      "path": "synthetic_analysis_positive\\methane_observation_evidence.json",
+      "sha256": "30ad960f8f7c8900e8fbd0c1b66b707f97dc23a2f93e9bfc56212c422378bde2"
+    }
+  }
+]

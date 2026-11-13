@@ -1,0 +1,25 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "adcs",
+  "run_id": "external-basilisk-original_500km-v1",
+  "case_id": "original_500km",
+  "adcs_request": "original_500km/adcs_request.json",
+  "criteria": "../criteria.json",
+  "settings": {
+    "plant_step_s": 0.01,
+    "control_step_s": 0.1
+  },
+  "scenarios": [
+    {
+      "type": "tracking",
+      "case_id": "original_500km_rejected",
+      "window_id": "latest-common-80s",
+      "satellite_id": "sat-A",
+      "facility_id": "fixture-facility-001",
+      "start_s": 57761.75,
+      "end_s": 57841.75,
+      "initial_state": "acquired_reference_with_configured_wheel_state",
+      "expected_mission_qualified": false
+    }
+  ]
+}

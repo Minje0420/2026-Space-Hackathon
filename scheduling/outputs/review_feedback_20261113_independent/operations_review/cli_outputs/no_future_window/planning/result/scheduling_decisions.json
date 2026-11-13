@@ -1,0 +1,24 @@
+{
+  "decisions": [
+    {
+      "window_id": "ops-initial",
+      "decision": "rejected",
+      "reason": "elapsed_window: only a future candidate suffix is planned"
+    },
+    {
+      "window_id": "ops-monitor",
+      "decision": "rejected",
+      "reason": "elapsed_window: only a future candidate suffix is planned"
+    },
+    {
+      "window_id": "ops-negative",
+      "decision": "rejected",
+      "reason": "elapsed_window: only a future candidate suffix is planned"
+    },
+    {
+      "window_id": "ops-positive",
+      "decision": "rejected",
+      "reason": "elapsed_window: only a future candidate suffix is planned"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "event_id": "stage1-request",
+    "facility_id": "operations-synthetic-facility",
+    "occurred_at_utc": "2026-11-12T00:19:00Z",
+    "received_at_utc": "2026-11-12T00:00:21Z",
+    "kind": "observation_requested",
+    "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+    "simulated": true
+  }
+]

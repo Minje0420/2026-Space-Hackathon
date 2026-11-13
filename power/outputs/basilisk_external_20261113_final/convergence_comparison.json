@@ -1,0 +1,188 @@
+[
+  {
+    "model_request_sha256": "f5e23c46e381018dccf57383c5c6ffd83b6dcb3d9821c7624c47b0d5dac6fbe7",
+    "attitude_mode": "ideal",
+    "battery_mapping": "reserve_window",
+    "status": "not_run",
+    "cases": [
+      {
+        "case_id": "normal_step1",
+        "status": "blocked",
+        "step_s": 1.0,
+        "metrics": {
+          "original_model": {
+            "generated_wh": 71.97037465906176,
+            "load_wh": 43.63456964254027,
+            "unserved_wh": 0.0,
+            "curtailed_wh": 12.45657775068459,
+            "charge_loss_wh": 0.0,
+            "discharge_loss_wh": 0.0,
+            "imaging_wh": 0.7777777777777778,
+            "maneuver_wh": 0.1,
+            "communication_wh": 3.333333333333329,
+            "auxiliary_wh": 0.0,
+            "baseline_wh": 39.423458531429084,
+            "peak_load_w": 60.0,
+            "initial_energy_wh": 96.0,
+            "minimum_soc_fraction": 0.6872698080768241,
+            "interval_start_s": 0,
+            "interval_end_s": 5676.9780285258585,
+            "final_energy_wh": 111.87922726583672,
+            "energy_balance_residual_wh": 1.7053025658242404e-13
+          },
+          "external": null
+        }
+      },
+      {
+        "case_id": "normal_verify",
+        "status": "blocked",
+        "step_s": 2.0,
+        "metrics": {
+          "original_model": {
+            "generated_wh": 71.97037465906176,
+            "load_wh": 43.63456964254027,
+            "unserved_wh": 0.0,
+            "curtailed_wh": 12.45657775068459,
+            "charge_loss_wh": 0.0,
+            "discharge_loss_wh": 0.0,
+            "imaging_wh": 0.7777777777777778,
+            "maneuver_wh": 0.1,
+            "communication_wh": 3.333333333333329,
+            "auxiliary_wh": 0.0,
+            "baseline_wh": 39.423458531429084,
+            "peak_load_w": 60.0,
+            "initial_energy_wh": 96.0,
+            "minimum_soc_fraction": 0.6872698080768241,
+            "interval_start_s": 0,
+            "interval_end_s": 5676.9780285258585,
+            "final_energy_wh": 111.87922726583672,
+            "energy_balance_residual_wh": 1.7053025658242404e-13
+          },
+          "external": null
+        }
+      },
+      {
+        "case_id": "normal_step4",
+        "status": "blocked",
+        "step_s": 4.0,
+        "metrics": {
+          "original_model": {
+            "generated_wh": 71.97037465906176,
+            "load_wh": 43.63456964254027,
+            "unserved_wh": 0.0,
+            "curtailed_wh": 12.45657775068459,
+            "charge_loss_wh": 0.0,
+            "discharge_loss_wh": 0.0,
+            "imaging_wh": 0.7777777777777778,
+            "maneuver_wh": 0.1,
+            "communication_wh": 3.333333333333329,
+            "auxiliary_wh": 0.0,
+            "baseline_wh": 39.423458531429084,
+            "peak_load_w": 60.0,
+            "initial_energy_wh": 96.0,
+            "minimum_soc_fraction": 0.6872698080768241,
+            "interval_start_s": 0,
+            "interval_end_s": 5676.9780285258585,
+            "final_energy_wh": 111.87922726583672,
+            "energy_balance_residual_wh": 1.7053025658242404e-13
+          },
+          "external": null
+        }
+      }
+    ],
+    "note": "Convergence needs successful external executions at multiple fixed resolutions; no import/skip substitution."
+  },
+  {
+    "model_request_sha256": "1daf6cca47912687c413d70ac6c94bd223da13b2d013e5ab180516c8f8be3760",
+    "attitude_mode": "ideal",
+    "battery_mapping": "reserve_window",
+    "status": "not_run",
+    "cases": [
+      {
+        "case_id": "shortage_step1",
+        "status": "blocked",
+        "step_s": 1.0,
+        "metrics": {
+          "original_model": {
+            "generated_wh": 71.97037465906176,
+            "load_wh": 43.63456964254027,
+            "unserved_wh": 3.527623030781355,
+            "curtailed_wh": 30.984200781465763,
+            "charge_loss_wh": 0.0,
+            "discharge_loss_wh": 0.0,
+            "imaging_wh": 0.7777777777777778,
+            "maneuver_wh": 0.1,
+            "communication_wh": 3.333333333333329,
+            "auxiliary_wh": 0.0,
+            "baseline_wh": 39.423458531429084,
+            "peak_load_w": 60.0,
+            "initial_energy_wh": 16.0,
+            "minimum_soc_fraction": 0.3,
+            "interval_start_s": 0,
+            "interval_end_s": 5676.9780285258585,
+            "final_energy_wh": 16.879227265836718,
+            "energy_balance_residual_wh": 3.659295089164516e-13
+          },
+          "external": null
+        }
+      },
+      {
+        "case_id": "capacity_shortage",
+        "status": "blocked",
+        "step_s": 2.0,
+        "metrics": {
+          "original_model": {
+            "generated_wh": 71.97037465906176,
+            "load_wh": 43.63456964254027,
+            "unserved_wh": 3.527623030781355,
+            "curtailed_wh": 30.984200781465763,
+            "charge_loss_wh": 0.0,
+            "discharge_loss_wh": 0.0,
+            "imaging_wh": 0.7777777777777778,
+            "maneuver_wh": 0.1,
+            "communication_wh": 3.333333333333329,
+            "auxiliary_wh": 0.0,
+            "baseline_wh": 39.423458531429084,
+            "peak_load_w": 60.0,
+            "initial_energy_wh": 16.0,
+            "minimum_soc_fraction": 0.3,
+            "interval_start_s": 0,
+            "interval_end_s": 5676.9780285258585,
+            "final_energy_wh": 16.879227265836718,
+            "energy_balance_residual_wh": 3.659295089164516e-13
+          },
+          "external": null
+        }
+      },
+      {
+        "case_id": "shortage_step4",
+        "status": "blocked",
+        "step_s": 4.0,
+        "metrics": {
+          "original_model": {
+            "generated_wh": 71.97037465906176,
+            "load_wh": 43.63456964254027,
+            "unserved_wh": 3.527623030781355,
+            "curtailed_wh": 30.984200781465763,
+            "charge_loss_wh": 0.0,
+            "discharge_loss_wh": 0.0,
+            "imaging_wh": 0.7777777777777778,
+            "maneuver_wh": 0.1,
+            "communication_wh": 3.333333333333329,
+            "auxiliary_wh": 0.0,
+            "baseline_wh": 39.423458531429084,
+            "peak_load_w": 60.0,
+            "initial_energy_wh": 16.0,
+            "minimum_soc_fraction": 0.3,
+            "interval_start_s": 0,
+            "interval_end_s": 5676.9780285258585,
+            "final_energy_wh": 16.879227265836718,
+            "energy_balance_residual_wh": 3.659295089164516e-13
+          },
+          "external": null
+        }
+      }
+    ],
+    "note": "Convergence needs successful external executions at multiple fixed resolutions; no import/skip substitution."
+  }
+]

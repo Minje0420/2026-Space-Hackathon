@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\methane\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\methane\\run.py",
+    "--mode",
+    "model",
+    "--input",
+    "C:\\SPACE\\methane_project\\methane\\outputs\\feedback_fix_20261113\\protocol_demo\\demo_cloud_unknown\\model_request.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\methane\\outputs\\feedback_fix_20261113\\protocol_demo\\demo_cloud_unknown\\model"
+  ],
+  "returncode": 0,
+  "stdout": "{\"status\": \"completed\", \"module\": \"methane\", \"mode\": \"model\", \"validation\": {\"interface\": \"passed\", \"science\": \"not_assessed\"}, \"result\": \"C:\\\\SPACE\\\\methane_project\\\\methane\\\\outputs\\\\feedback_fix_20261113\\\\protocol_demo\\\\demo_cloud_unknown\\\\model\\\\result.json\"}\n",
+  "stderr": ""
+}

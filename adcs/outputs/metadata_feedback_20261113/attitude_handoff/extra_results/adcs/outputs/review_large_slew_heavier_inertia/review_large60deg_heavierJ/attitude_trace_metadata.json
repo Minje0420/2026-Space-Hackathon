@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "epoch_utc": "2025-06-21T00:00:00Z",
+  "satellite_id": "sat-validation",
+  "quaternion_convention": "Hamilton_wxyz_body_to_GCRS",
+  "time_unit": "s",
+  "angular_rate_unit": "rad/s",
+  "input_hashes": {
+    "validation_request": "4c17a54535283f708ad09e8ad542bda5aa3ceb3fba2fcbadf94765375d450f86",
+    "adcs_request": "e689911c82fb618cc5bc939f94a30df4d901784e276c3baded642cb6e41e7999",
+    "criteria": "18c9ea9a3486859acb25cc83425289852e1166073901512d4f84025e0eaf04d2",
+    "mission": "3516b4c527646409cc65867dd7b8e994e64fad073b29b9a84986b81d68dabf4f",
+    "parameters": "60d35bd8245c33a9449c3bd23459ea400bfb20cfc22bbebb952aac29df567a8a",
+    "input:ephemeris": "51dfbe901cee68dfe2fd4f37cffb51b484aeb69b9269e91829776a9a69276f46",
+    "input:observation_windows": "3442a07c449213d179ff0870901a7d6008a9711a9883722d374be73e410d172c",
+    "source:dynamics.py": "44a356811b0f6601109ec48acb813bb2f7c1d641a5e1ae61529d4d1e41453db2",
+    "source:geometry.py": "48c91a10b8da6503485f63560818f34cff7a3c6a0ae84ef70dd0785097759e43",
+    "source:frames.py": "ef90081b394d8e403300f85493c5088227a037e1b29d44bb1ff0b7f01c083558",
+    "source:qualification.py": "b90cbd2fdd8a3cd870eb75a951c717b8420613bfe559a68239884a9ccb031485",
+    "source:model.py": "ebb0e31cf332d8b7f1c8182517fe408688878c96a832f278a8c17c665f4578d9",
+    "adapter:__init__.py": "b708deadb381000710493d234faa0e505f83b798b94d8fd4744345468cc435f9",
+    "adapter:artifacts.py": "a7ed5e63731a801179c0e78aec8f92c289f3928c6c5c3e4a921271f47dabbe61",
+    "adapter:comparison.py": "410c13fcef6cd90b8abeb2b4cdbe1e170ed83ad9ff37cb4a3ab91714d603b78a",
+    "adapter:plant.py": "16c3a0729f59df760b9471a789eb99b909b78a4ac5059a48009ae46be86bbea4",
+    "adapter:runner.py": "116462fe1e77e5a5e92e954e9fc271e616b952dbeaa7a4ff8c245e6639134eed",
+    "adapter:validate_external.py": "48251876a41f8699a376f26f3ad5ac7c8bfc9878c813395d9f53477c7e70ca82"
+  },
+  "file_hashes": {
+    "attitude_trace.csv": "6926f062bfcdd3c42e6e1bb97ff34aaddd20e460b8e47977d81a8a1e5fa64a5e"
+  },
+  "backend": "Basilisk spacecraft + reactionWheelStateEffector",
+  "observation_id": null,
+  "start_s": 0.0,
+  "end_s": 60.0,
+  "entry_assumption": "Recorded initial attitude, body rate and wheel momentum; closed-loop maneuver to the static reference",
+  "continuous_operation_validated": false,
+  "contract": "Separate exchange artifact, not contract1.1.0 output",
+  "angular_rate_frame": "body",
+  "angular_rate_reference_frame": "GCRS",
+  "angular_rate_definition": "omega_BN_B: angular velocity of body relative to GCRS, expressed in body coordinates",
+  "scenario_type": "static",
+  "initial_state": {
+    "quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "body_rate_rad_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "absolute_wheel_momentum_nms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "limitations": [
+    "Each scenario starts independently from its recorded initial state; continuous wheel history, inter-observation acquisition and momentum dumping are not validated",
+    "Perfect state knowledge; sensor accuracy, estimator/noise and exposure jitter are not assessed",
+    "Rigid body and balanced wheels; friction, imbalance and flexible-body effects are not assessed",
+    "Shared reference guidance does not independently validate orbit, LOS or Earth orientation inputs",
+    "This kinematic exchange file does not validate hardware-calibrated electrical power, energy or bus supply"
+  ],
+  "metadata_correction": {
+    "metadata_only": true,
+    "external_physics_rerun": false,
+    "source_paths": {
+      "attitude_trace": "extra_results/adcs/outputs/review_large_slew_heavier_inertia/review_large60deg_heavierJ/attitude_trace.csv",
+      "metadata": "extra_results/adcs/outputs/review_large_slew_heavier_inertia/review_large60deg_heavierJ/attitude_trace_metadata.json",
+      "initial_state": "extra_results/adcs/outputs/review_large_slew_heavier_inertia/review_large60deg_heavierJ/initial_state.json",
+      "scenario_summary": "extra_results/adcs/outputs/review_large_slew_heavier_inertia/review_large60deg_heavierJ/scenario_summary.json",
+      "validation_request": "extra_results/adcs/outputs/review_large_slew_heavier_inertia/validation_request.json"
+    },
+    "source_sha256": {
+      "attitude_trace": "6926f062bfcdd3c42e6e1bb97ff34aaddd20e460b8e47977d81a8a1e5fa64a5e",
+      "metadata": "ac1feb6dd9e50347bb50cacf84942aef7e19278945e042c1e858155e3712e86c",
+      "initial_state": "f9703157cf4784a36e049b7065ce30cebdc9d7bc87d2f447e035477a2a066ab1",
+      "scenario_summary": "456fa732bf3286ad09e15915abf7dce82dd4fe79f2a07f8756e946223e886e6c",
+      "validation_request": "d845a0a5155ae18ebeb0a4c9ed085182a1431d0c2037946f772a84d41695f611"
+    },
+    "original_case_verdict_unchanged": true
+  }
+}

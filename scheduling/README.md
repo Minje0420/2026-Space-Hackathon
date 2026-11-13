@@ -29,7 +29,7 @@ python run.py --mode model
 
 ## 독립 개발 환경과 비교 검증
 
-모델과 분석 도구는 Python 3.11+ 표준 라이브러리만 사용한다. 추가 패키지 설치 없이 자신의 가상환경으로 실행할 수 있다. 가상환경 자체는 배포하지 않는다.
+기존 모델과 기존 합성 분석 도구는 Python 3.11+ 표준 라이브러리만 사용한다. 추가 패키지 설치 없이 자신의 가상환경으로 실행할 수 있다. 새 OR-Tools 외부 대조만 별도 환경과 고정 의존성을 사용하며 기존 런타임과 분리한다. 가상환경 자체는 배포하지 않는다.
 
 ```powershell
 python -m venv --without-pip .venv
@@ -43,6 +43,24 @@ python -m venv --without-pip .venv
 출력 경로는 새 디렉터리를 사용한다. 비교 보고서는 JSON/CSV와 독립 SVG 그래프이며 모델 반환 키를 확장하지 않는다. 생성기는 기존 예제와 별도로 `synthetic/`에 고정 시드 자료와 실제 내용 기반 입력·mission·계약 해시를 생성한다. 비교 결과와 해석 범위는 [검증 기록](docs/VALIDATION_RESULTS.md), 설정과 에너지 계산은 [구현 문서](docs/IMPLEMENTATION.md)에 있다.
 
 Linux/macOS에서는 `python3 -m venv --without-pip .venv` 후 `.venv/bin/python`으로 같은 명령을 실행한다. 압축을 풀면 포함된 `scheduling` 폴더 안에서 실행한다. 새 ZIP과 SHA-256는 이 폴더의 `dist/`에 생성한다.
+
+## OR-Tools 대조와 운영 환류 추가
+
+기존 `run.py`와 모델은 유지했다. `validate_external.py`는 같은 정수화 문제의 자체 탐색·CP-SAT·독립 검사와 원래 입력의 Decimal 대조를 별도 파일로 저장한다. OR-Tools는 `validation/ortools/requirements.txt`의 고정 버전을 별도 `.venv_ortools`에 설치한다.
+
+```powershell
+python -m venv --without-pip .venv_ortools
+python validation/ortools/install_local.py
+.\.venv_ortools\Scripts\python.exe -B validate_external.py --input validation/ortools/cases/small_exact/verification.json --output outputs/ortools_one_new
+.\.venv_ortools\Scripts\python.exe -B validation/ortools/run_suite.py --output outputs/ortools_suite_new
+python -B operations_demo/generate_fixture.py --output operations_demo/fixtures/my_demo_new
+python -B operations_demo/run.py --input operations_demo/fixtures/my_demo_new/ops_request.json --output operations_demo/fixtures/my_demo_new/outputs/first
+python -B operations_demo/generate_fixture.py --causal --output operations_demo/outputs/causal_demo_new
+```
+
+운영층의 통신·현장 조치·수리와 분석 fixture는 모의 자료이며 실제 통합 성공과 구분한다. 사건 이력·품질·출처를 검증한 뒤 기존 시설 우선순위로 변환해 실제 스케줄러 CLI를 호출한다. 누락 근거는 pending이며 단일 미검출이나 수리 직후 양성으로 수리 성공·재발을 확정하지 않는다.
+
+[외부 검증 보고서](docs/EXTERNAL_VALIDATION.md) · [레퍼런스](EXTERNAL_REFERENCES.md) · [다른 담당 인계 파일·프로토콜](INTEGRATION_HANDOFF.md)
 
 ## 다시 모을 때
 

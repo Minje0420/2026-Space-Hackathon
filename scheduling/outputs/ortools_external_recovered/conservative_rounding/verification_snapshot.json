@@ -1,0 +1,29 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "conservative_rounding",
+  "run_id": "synthetic-conservative-rounding",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "ed7120b34df2c49d517e769e267404105f7ddf1db9d336ccb71ff5e853620aaa"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "OPTIMAL"
+  },
+  "lineage": {
+    "source_kind": "synthetic",
+    "description": "Ceil-start/floor-end removes a near-boundary alternative; original Decimal and quantized optima are reported separately."
+  }
+}

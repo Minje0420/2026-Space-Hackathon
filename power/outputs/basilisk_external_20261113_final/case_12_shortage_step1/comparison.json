@@ -1,0 +1,63 @@
+{
+  "status": "blocked",
+  "external_values_available": false,
+  "note": "Own-model diagnostics only; external module output does not exist.",
+  "metrics": [
+    {
+      "metric": "generated_wh",
+      "project_value": 71.97037465906176,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "blocked"
+    },
+    {
+      "metric": "load_wh",
+      "project_value": 43.63456964254027,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "blocked"
+    },
+    {
+      "metric": "final_energy_wh",
+      "project_value": 16.879227265836718,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "blocked"
+    },
+    {
+      "metric": "minimum_soc_fraction",
+      "project_value": 0.3,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "blocked"
+    },
+    {
+      "metric": "unserved_wh",
+      "project_value": 3.527623030781355,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "blocked"
+    },
+    {
+      "metric": "curtailed_wh",
+      "project_value": 30.984200781465763,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "blocked"
+    },
+    {
+      "metric": "charge_loss_wh",
+      "project_value": 0.0,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "blocked"
+    },
+    {
+      "metric": "discharge_loss_wh",
+      "project_value": 0.0,
+      "basilisk_value": null,
+      "difference": null,
+      "external_status": "blocked"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\adcs\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "validation.basilisk.refresh_metadata",
+    "--evidence",
+    "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X",
+    "--output",
+    "outputs\\metadata_feedback_20261113\\attitude_handoff"
+  ],
+  "ended_utc": "2026-11-13T09:21:32.726618+00:00",
+  "elapsed_s": 3.3907171999890124,
+  "exit_code": 0,
+  "stdout": "metadata_refresh.stdout.log",
+  "stderr": "metadata_refresh.stderr.log",
+  "external_physics_rerun": false
+}

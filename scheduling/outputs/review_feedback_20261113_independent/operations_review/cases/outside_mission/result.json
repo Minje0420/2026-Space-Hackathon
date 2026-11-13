@@ -1,0 +1,52 @@
+{
+  "name": "outside_mission",
+  "status": "passed",
+  "expected": "Invalid facility/time rejected without applied state; expected code=EVENT_TIME_OUTSIDE_MISSION",
+  "observed": {
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "monitoring",
+      "repair_reported_at_utc": null,
+      "repair_received_at_utc": null,
+      "repair_event_id": null,
+      "repair_report": null,
+      "last_observed_at_utc": null,
+      "last_observation_end_s": null,
+      "last_received_at_utc": null,
+      "last_applied_occurred_at_utc": null,
+      "negative_observations": [],
+      "observations": [],
+      "pending_reasons": [],
+      "statement": "No repair or methane outcome has been established."
+    },
+    "entries": [
+      {
+        "sequence": 1,
+        "event_sha256": "7d710bdd3789550ff8c44e30eb65d276192bc1e350b819c7c8e4ab7d395da48c",
+        "event": {
+          "event_id": "stage1-request",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-11T23:59:59Z",
+          "received_at_utc": "2026-11-12T00:00:21Z",
+          "kind": "observation_requested",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "rejected",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "EVENT_TIME_OUTSIDE_MISSION"
+          ],
+          "detail": "Event occurrence is outside mission"
+        },
+        "previous_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "282fa92187f7d5d5ab94261c1587cd1cfac78705e95fac57a1785a54ca5abe7d"
+      }
+    ],
+    "seen_count": 1
+  },
+  "elapsed_s": 0.004792799998540431,
+  "scope": "Synthetic protocol/fixture case; no RF, field repair, methane, power, ADCS or orbit execution."
+}

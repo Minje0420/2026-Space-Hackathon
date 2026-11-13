@@ -1,0 +1,21 @@
+{
+  "plot_schema_version": "1.0",
+  "operation": "Regenerate figures from saved raw CSV; no dynamics execution or qualification change",
+  "cases": [
+    {
+      "case_id": "static_8deg_slew",
+      "graphs": {
+        "local_sampling_only.png": {
+          "sha256": "dda597fd9df81194bafebda40c7a39276d66d8491c30d8266eb13c6653f5c29a",
+          "bytes": 170257
+        }
+      },
+      "input_hashes": {
+        "local_matched_causal_trace.csv": "797728885716e0646e49408512fa5b2ddc5dde6856c7a73f69d9b21640e2e843",
+        "local_native_midpoint_trace.csv": "9a0ea0397321ef65392f441a2597227d54d7e0e7f798f87288b2f5b0cae941b5"
+      },
+      "scope": "local preparation only; Basilisk NOT executed",
+      "status": "rendered"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "standalone-fixture-v1",
+  "module": "adcs",
+  "operation": "analyze",
+  "mode": "fixture",
+  "status": "completed",
+  "implementation_status": "scaffold",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T09:20:43Z",
+  "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "ephemeris",
+      "artifact_type": "ephemeris",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\input\\ephemeris.csv",
+      "sha256": "574d1f5c72a2a0b7adff77254b6002a27b99e648c6efb2666e087197261b5d57",
+      "source_kind": "fixture"
+    },
+    {
+      "name": "observation_windows",
+      "artifact_type": "observation_windows",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\input\\observation_windows.csv",
+      "sha256": "222ebf178f8a040b2c8ad7e2d972630a4ba84c61cc2df911ac3125f10c00c6a3",
+      "source_kind": "fixture"
+    }
+  ],
+  "artifacts": {
+    "maneuver_estimates": {
+      "path": "maneuver_estimates.csv",
+      "artifact_type": "maneuver_estimates",
+      "sha256": "5af147e2245de9130aa9472fcbcca21a7e31fc8acd3820fe7819fcbe9e4a1102",
+      "source_kind": "fixture"
+    },
+    "tracking_capability": {
+      "path": "tracking_capability.csv",
+      "artifact_type": "tracking_capability",
+      "sha256": "988fb51ce1ec191341ae7af9b3cf95282fe5011d76abfc872e007775591fa461",
+      "source_kind": "fixture"
+    }
+  },
+  "parameters": {
+    "configuration_status": "example assumptions only; not verified hardware",
+    "inertia_diagonal_kg_m2": [
+      2,
+      2,
+      2
+    ],
+    "wheel_torque_limit_nm": 0.01,
+    "wheel_momentum_limit_nms": 0.05,
+    "slew_rate_limit_rad_s": null
+  },
+  "parameters_sha256": "d73d1f35d3e88b92237edb0a2e574200f35fac2d0c3625d8626dedb74cdfba5f",
+  "summary": "Static interface example; not a simulation result."
+}

@@ -1,0 +1,110 @@
+{
+  "case_id": "static_8deg_slew",
+  "type": "static",
+  "status": "passed",
+  "requested_interval_s": [
+    0.0,
+    30.0
+  ],
+  "external_runtime_executed": true,
+  "local_causal": {
+    "duration_s": 30.0,
+    "pointing_error_rad": 0.13962634015954642,
+    "attitude_error_rad": 0.1396263401595464,
+    "peak_rate_rad_s": 0.026113435553038713,
+    "peak_torque_nm": 0.0377567989630217,
+    "peak_momentum_nms": 0.02826862321127426,
+    "peak_relative_speed_rad_s": 282.70130871178867,
+    "settling_s_including_hold": 16.2
+  },
+  "local_native_midpoint": {
+    "duration_s": 30.0,
+    "energy_wh": 0.005429514877701597,
+    "pointing_error_rad": 0.13962634015954642,
+    "attitude_error_rad": 0.1396263401595464,
+    "peak_rate_rad_s": 0.025659899303073257,
+    "peak_torque_nm": 0.035857188747994935,
+    "peak_momentum_nms": 0.027777655818765064,
+    "peak_speed_rad_s": 277.7765581876506,
+    "peak_power_w": 17.518320076667614,
+    "peak_rate_error_rad_s": 0.025659899303073257,
+    "saturation_fraction": 0.0,
+    "saturated": false,
+    "peak_unmet_body_torque_nm": 3.5520979666333184e-17,
+    "quaternion_norm_error": 1.1102230246251565e-16,
+    "settling_s_including_hold": 16.1
+  },
+  "local_midpoint_vs_causal": {
+    "metrics": {
+      "attitude_difference_rad": 0.0014034075215077768,
+      "body_rate_difference_rad_s": 0.000737063981914473,
+      "wheel_momentum_difference_nms": 0.0007978951656907249,
+      "wheel_torque_difference_nm": 0.0018996102150267632,
+      "relative_wheel_speed_difference_rad_s": 7.9793772009956
+    },
+    "checks": {
+      "attitude_difference_rad": false,
+      "body_rate_difference_rad_s": false,
+      "wheel_momentum_difference_nms": false,
+      "wheel_torque_difference_nm": false,
+      "relative_wheel_speed_difference_rad_s": false
+    },
+    "passed": false,
+    "scope": "Different control sampling policies; diagnostic only, excluded from external verdict"
+  },
+  "external_metrics": {
+    "duration_s": 30.0,
+    "pointing_error_rad": 0.13962634015954642,
+    "attitude_error_rad": 0.1396263401595464,
+    "peak_rate_rad_s": 0.026113435553038713,
+    "peak_torque_nm": 0.0377567989630217,
+    "peak_momentum_nms": 0.02826862321127414,
+    "peak_relative_speed_rad_s": 282.7013087117874,
+    "settling_s_including_hold": 16.105,
+    "peak_speed_rad_s": 282.7013087117874,
+    "peak_rate_error_rad_s": 0.026113435553038713,
+    "saturated": false,
+    "quaternion_norm_error": 2.220446049250313e-16,
+    "max_inertial_momentum_drift_nms": 1.358288525279937e-15,
+    "native_state_samples": 12001,
+    "controller_samples": 301
+  },
+  "comparison": {
+    "metrics": {
+      "attitude_difference_rad": 2.6367796834847594e-15,
+      "body_rate_difference_rad_s": 5.831946779205657e-16,
+      "wheel_momentum_difference_nms": 6.540355373103423e-16,
+      "wheel_torque_difference_nm": 1.9046822250301586e-16,
+      "relative_wheel_speed_difference_rad_s": 6.540692466805442e-12
+    },
+    "checks": {
+      "attitude_difference_rad": true,
+      "body_rate_difference_rad_s": true,
+      "wheel_momentum_difference_nms": true,
+      "wheel_torque_difference_nm": true,
+      "relative_wheel_speed_difference_rad_s": true
+    },
+    "passed": true,
+    "settling_difference_s": 0.09499999999999886,
+    "settling_comparison_pass": true
+  },
+  "external_vs_existing_midpoint": {
+    "metrics": {
+      "attitude_difference_rad": 0.0014034075215076662,
+      "body_rate_difference_rad_s": 0.000737063981914473,
+      "wheel_momentum_difference_nms": 0.0007978951656906902,
+      "wheel_torque_difference_nm": 0.0018996102150267632,
+      "relative_wheel_speed_difference_rad_s": 7.979377200995259
+    },
+    "checks": {
+      "attitude_difference_rad": false,
+      "body_rate_difference_rad_s": false,
+      "wheel_momentum_difference_nms": false,
+      "wheel_torque_difference_nm": false,
+      "relative_wheel_speed_difference_rad_s": false
+    },
+    "passed": false,
+    "scope": "External causal versus existing midpoint policy; diagnostic only, excluded from external verdict"
+  },
+  "transition_20s_goal_pass": true
+}

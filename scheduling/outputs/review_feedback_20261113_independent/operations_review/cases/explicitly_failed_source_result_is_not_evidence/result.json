@@ -1,0 +1,424 @@
+{
+  "name": "explicitly_failed_source_result_is_not_evidence",
+  "status": "passed",
+  "expected": "An explicitly failed/not_implemented source result must not establish a valid negative, even in protocol fixtures.",
+  "observed": {
+    "disposition": "pending",
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "awaiting_reobservation",
+      "repair_reported_at_utc": "2026-11-12T00:04:10Z",
+      "repair_received_at_utc": "2026-11-12T00:05:20Z",
+      "repair_event_id": "stage6-uplink",
+      "repair_report": {
+        "report_id": "synthetic-repair-report-1",
+        "status": "completed",
+        "source_type": "mock_field_message",
+        "description": "Synthetic completed-repair report; effectiveness remains unverified."
+      },
+      "last_observed_at_utc": "2026-11-12T00:02:10Z",
+      "last_observation_end_s": 160.0,
+      "last_received_at_utc": "2026-11-12T00:11:20Z",
+      "last_applied_occurred_at_utc": "2026-11-12T00:11:10Z",
+      "negative_observations": [],
+      "observations": [
+        {
+          "event_id": "stage2-analysis",
+          "valid": true,
+          "assessment": "positive",
+          "reason_codes": [
+            "SYNTHETIC_PRESENTATION_FIXTURE"
+          ],
+          "provenance": {
+            "evidence_document": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\methane_observation_evidence.json",
+              "sha256": "df8b69f9fa0c8cd58eae4483459c7737688725078a76da622fafd975d26c7dd8"
+            },
+            "observation_schedule": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\baseline_result\\observation_schedule.csv",
+              "sha256": "94a9aef72411c9cb33632b58cf545d4cc3d08209625fdf29cb35d1bba745e9e7",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "grid_metadata": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\grid_metadata.json",
+              "sha256": "6a2d4c2446b3d68f5eef7848e19e636c3ef5d56d35e2b56879004653bf0eba9f",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "detection_summary": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\detection_summary.json",
+              "sha256": "2d824075137f7b4558d7b75bc2a42813f4ea024106d1a840664e5d14c5f924b5",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "source_result": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\synthetic_source_result.json",
+              "sha256": "9d74f264138b54768e61d2ff7bf3d917f509352feebaa378fea56878e1d93d8f",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            }
+          },
+          "observation_id": "observation-ops-initial",
+          "scene_id": "operations-synthetic-scene-initial",
+          "observed_at_utc": "2026-11-12T00:02:10Z",
+          "observed_s": 130.0,
+          "observation_end_s": 160.0,
+          "scope": "Synthetic presentation evidence"
+        },
+        {
+          "event_id": "stage7-followup",
+          "valid": false,
+          "assessment": "unknown",
+          "reason_codes": [
+            "CONTRACT_INVALID"
+          ],
+          "provenance": {
+            "evidence_document": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\explicitly_failed_source_result_is_not_evidence\\methane_observation_evidence.json",
+              "sha256": "4e0c618ac296263f8dd9966a9c52caf589a9b43336f3551d4e9e89f4f5ec4a65"
+            },
+            "observation_schedule": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\baseline_result\\observation_schedule.csv",
+              "sha256": "94a9aef72411c9cb33632b58cf545d4cc3d08209625fdf29cb35d1bba745e9e7",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "grid_metadata": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_negative\\grid_metadata.json",
+              "sha256": "1881fa0f3239598e0c89d630576bd251935b9188765adf0cfd5e9e43025e16c4",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "detection_summary": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_negative\\detection_summary.json",
+              "sha256": "a7ba373ac2a476f43836fc3836b19f28d96bd592e3ff0021822aaa36030cba97",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "source_result": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\explicitly_failed_source_result_is_not_evidence\\explicitly_failed_source_result.json",
+              "sha256": "0dc35d490290f19883a8db4eab3c0d03f1ae83bea8283226adbc374cff6781b0",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            }
+          },
+          "detail": "$.status: expected constant 'completed'"
+        }
+      ],
+      "pending_reasons": [
+        "CONTRACT_INVALID"
+      ],
+      "statement": "Observation evidence is unknown or insufficient; no outcome is established."
+    },
+    "entries": [
+      {
+        "sequence": 1,
+        "event_sha256": "956d28b635c4e3f45f856f0a61817c262e2981652725ae0a098c70fed97a91bf",
+        "event": {
+          "event_id": "stage1-request",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:00:20Z",
+          "received_at_utc": "2026-11-12T00:00:21Z",
+          "kind": "observation_requested",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "applied",
+        "validation": {
+          "valid": true,
+          "reason_codes": []
+        },
+        "previous_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "5cc784eb76619da66da074bdda21438112016be2001a8469b8236e18d50835a5"
+      },
+      {
+        "sequence": 2,
+        "event_sha256": "6d2c976cf88618db796af2980120c0dcb9972655da9a2c089e68212675a1d10d",
+        "event": {
+          "event_id": "stage2-analysis",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:02:50Z",
+          "received_at_utc": "2026-11-12T00:02:51Z",
+          "kind": "satellite_analysis_completed",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "evidence": {
+            "path": "synthetic_analysis_initial\\methane_observation_evidence.json",
+            "sha256": "df8b69f9fa0c8cd58eae4483459c7737688725078a76da622fafd975d26c7dd8"
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "applied",
+        "validation": {
+          "valid": true,
+          "reason_codes": [
+            "SYNTHETIC_PRESENTATION_FIXTURE"
+          ],
+          "assessment": "positive",
+          "provenance": {
+            "evidence_document": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\methane_observation_evidence.json",
+              "sha256": "df8b69f9fa0c8cd58eae4483459c7737688725078a76da622fafd975d26c7dd8"
+            },
+            "observation_schedule": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\baseline_result\\observation_schedule.csv",
+              "sha256": "94a9aef72411c9cb33632b58cf545d4cc3d08209625fdf29cb35d1bba745e9e7",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "grid_metadata": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\grid_metadata.json",
+              "sha256": "6a2d4c2446b3d68f5eef7848e19e636c3ef5d56d35e2b56879004653bf0eba9f",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "detection_summary": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\detection_summary.json",
+              "sha256": "2d824075137f7b4558d7b75bc2a42813f4ea024106d1a840664e5d14c5f924b5",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "source_result": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\synthetic_source_result.json",
+              "sha256": "9d74f264138b54768e61d2ff7bf3d917f509352feebaa378fea56878e1d93d8f",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            }
+          },
+          "observation_id": "observation-ops-initial",
+          "scene_id": "operations-synthetic-scene-initial",
+          "observed_at_utc": "2026-11-12T00:02:10Z",
+          "observed_s": 130.0,
+          "observation_end_s": 160.0,
+          "scope": "Synthetic presentation evidence"
+        },
+        "previous_entry_sha256": "5cc784eb76619da66da074bdda21438112016be2001a8469b8236e18d50835a5",
+        "entry_sha256": "c044534087e939610666c2d6e22b0f1376d503bc4fe6d960eca579205bd604ab"
+      },
+      {
+        "sequence": 3,
+        "event_sha256": "3f8202bb4ccf7a314cd43007659a3e65303224da5159b5971779bf4a726c9a0e",
+        "event": {
+          "event_id": "stage3-ground",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:03:00Z",
+          "received_at_utc": "2026-11-12T00:03:01Z",
+          "kind": "ground_message_received",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "applied",
+        "validation": {
+          "valid": true,
+          "reason_codes": []
+        },
+        "previous_entry_sha256": "c044534087e939610666c2d6e22b0f1376d503bc4fe6d960eca579205bd604ab",
+        "entry_sha256": "7fd393b66ee598205a0577f10564e633e47306a5147c29b47374a6a548289b4f"
+      },
+      {
+        "sequence": 4,
+        "event_sha256": "49d22163942122b3568a7880b2d698f861bef1ad58d98436d431af5603148299",
+        "event": {
+          "event_id": "stage4-field",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:03:20Z",
+          "received_at_utc": "2026-11-12T00:03:21Z",
+          "kind": "field_action_reported",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "applied",
+        "validation": {
+          "valid": true,
+          "reason_codes": []
+        },
+        "previous_entry_sha256": "7fd393b66ee598205a0577f10564e633e47306a5147c29b47374a6a548289b4f",
+        "entry_sha256": "919ba836dfc3877bde7a5d5edb19fe7948616553416f48c7bb85b3d6d9d607e9"
+      },
+      {
+        "sequence": 5,
+        "event_sha256": "74690842bcce9d57780023d68e9a6538c029acddb827e89c4784c57f0f9d2846",
+        "event": {
+          "event_id": "stage5-repair",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:04:10Z",
+          "received_at_utc": "2026-11-12T00:04:11Z",
+          "kind": "repair_reported",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "repair_report": {
+            "report_id": "synthetic-repair-report-1",
+            "status": "completed",
+            "source_type": "mock_field_message",
+            "description": "Synthetic completed-repair report; effectiveness remains unverified."
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "applied",
+        "validation": {
+          "valid": true,
+          "reason_codes": []
+        },
+        "previous_entry_sha256": "919ba836dfc3877bde7a5d5edb19fe7948616553416f48c7bb85b3d6d9d607e9",
+        "entry_sha256": "60c10d22d2919b8c990b16fa4da75944aab79a78f340545cbef0efd39b6e1817"
+      },
+      {
+        "sequence": 6,
+        "event_sha256": "92a4f72d1ffe9affa7b3fc476c0e0387ae5da6b83e4ca542669e750a7ada67a4",
+        "event": {
+          "event_id": "stage6-uplink",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:05:00Z",
+          "received_at_utc": "2026-11-12T00:05:20Z",
+          "kind": "repair_result_received",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "repair_report": {
+            "report_id": "synthetic-repair-report-1",
+            "status": "completed",
+            "source_type": "mock_field_message",
+            "description": "Synthetic completed-repair report; effectiveness remains unverified."
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "applied",
+        "validation": {
+          "valid": true,
+          "reason_codes": []
+        },
+        "previous_entry_sha256": "60c10d22d2919b8c990b16fa4da75944aab79a78f340545cbef0efd39b6e1817",
+        "entry_sha256": "1500ba9f70f9ebf9685a7ff9c73ef91f3fe2b63cc7b7b424936309dbb4ca9fd8"
+      },
+      {
+        "sequence": 7,
+        "event_sha256": "d094ddc3502c3450cdc0e6249416eb64e9fef5a1d9c3864c8236136d5828fd37",
+        "event": {
+          "event_id": "stage7-followup",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:11:10Z",
+          "received_at_utc": "2026-11-12T00:11:20Z",
+          "kind": "methane_observation_received",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "evidence": {
+            "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\explicitly_failed_source_result_is_not_evidence\\methane_observation_evidence.json",
+            "sha256": "4e0c618ac296263f8dd9966a9c52caf589a9b43336f3551d4e9e89f4f5ec4a65"
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "pending",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "CONTRACT_INVALID"
+          ],
+          "assessment": "unknown",
+          "provenance": {
+            "evidence_document": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\explicitly_failed_source_result_is_not_evidence\\methane_observation_evidence.json",
+              "sha256": "4e0c618ac296263f8dd9966a9c52caf589a9b43336f3551d4e9e89f4f5ec4a65"
+            },
+            "observation_schedule": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\baseline_result\\observation_schedule.csv",
+              "sha256": "94a9aef72411c9cb33632b58cf545d4cc3d08209625fdf29cb35d1bba745e9e7",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "grid_metadata": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_negative\\grid_metadata.json",
+              "sha256": "1881fa0f3239598e0c89d630576bd251935b9188765adf0cfd5e9e43025e16c4",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "detection_summary": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_negative\\detection_summary.json",
+              "sha256": "a7ba373ac2a476f43836fc3836b19f28d96bd592e3ff0021822aaa36030cba97",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "source_result": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cases\\explicitly_failed_source_result_is_not_evidence\\explicitly_failed_source_result.json",
+              "sha256": "0dc35d490290f19883a8db4eab3c0d03f1ae83bea8283226adbc374cff6781b0",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            }
+          },
+          "detail": "$.status: expected constant 'completed'"
+        },
+        "previous_entry_sha256": "1500ba9f70f9ebf9685a7ff9c73ef91f3fe2b63cc7b7b424936309dbb4ca9fd8",
+        "entry_sha256": "ea2bda6f271f1773dc1a9a5853234b43ad32a3a992a4ca51f129f0a75371d0f3"
+      }
+    ],
+    "seen_count": 7
+  },
+  "elapsed_s": 0.06495289999293163,
+  "scope": "Synthetic protocol/fixture case; no RF, field repair, methane, power, ADCS or orbit execution."
+}

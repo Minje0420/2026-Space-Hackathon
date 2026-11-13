@@ -1,0 +1,55 @@
+{
+  "module": "adcs",
+  "feedback_status": "accepted",
+  "correction_scope": "attitude exchange metadata only",
+  "external_runtime_executed_in_this_followup": false,
+  "external_runtime_evidence": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\review_verdict.json",
+  "accepted_external_validation": {
+    "version": "2.12.2",
+    "host": "7970X",
+    "formal_case_comparisons_passed": 9,
+    "total_case_comparisons_passed": 17,
+    "scope": "Remote execution already completed; no new physics execution in this follow-up"
+  },
+  "resolved_metadata_issues": [
+    "Explicit omega_BN_B, body expression and GCRS reference frames",
+    "Scenario-specific entry assumption plus exact initial quaternion/body rate/absolute wheel momentum",
+    "Explicit limitations for independent starts, state knowledge, rigid balanced wheels, shared guidance and electrical/hardware scope"
+  ],
+  "verification": {
+    "unit_tests": {
+      "passed": 71,
+      "execution": "unittest_execution.json"
+    },
+    "fixture_cli": {
+      "exit_code": 0,
+      "interface": "passed",
+      "science": "not_assessed",
+      "execution": "fixture_execution.json"
+    },
+    "corrected_real_traces": 17,
+    "csv_bytes_preserved": true,
+    "original_evidence_files_checked": 79,
+    "original_evidence_files_changed": 0,
+    "metadata_audit": "handoff_audit.json",
+    "handoff_manifest": "attitude_handoff/metadata_correction_summary.json"
+  },
+  "performance_results_preserved": {
+    "v4_exact105s_observations_qualified": 4,
+    "original500km_correctly_ineligible": true,
+    "static8deg_settling_including_hold_s": 16.11,
+    "weak_torque_correctly_ineligible": true,
+    "weak_momentum_correctly_ineligible": true,
+    "large60deg_double_inertia_settling_s": 33.510000000000005,
+    "large60deg_20s_goal_passed": false
+  },
+  "remaining_unassessed": [
+    "Continuous wheel history/acquisition/dumping between observations",
+    "Native relative-speed gate and acceleration-clamp boundary activation",
+    "Friction/imbalance/flexible-body jitter",
+    "Sensor accuracy, estimator/noise, exposure jitter",
+    "Hardware-calibrated electrical power/energy or bus supply",
+    "Independent LOS/orbit/EOP validation",
+    "Original Grøtte6U code/conditions and exact MRP-control equivalence"
+  ]
+}

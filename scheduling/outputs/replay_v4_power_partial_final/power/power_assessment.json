@@ -1,0 +1,6 @@
+{
+  "feasible": true,
+  "requires_replan": false,
+  "violations": [],
+  "note": "Evaluated every mission satellite over [0,86400] s using full ephemeris. Feasible means reserve-protected Wh demand was served and any assumed segment bus limit passed. Timeline unserved_energy_wh is cumulative per satellite. Ideal Sun tracking (incidence 1), low-order Sun, spherical point-Sun eclipse; actual attitude/panel/self-shadow coupling, current peaks and voltage stability unverified. Maneuver Wh is incremental above baseline, uniformly spread immediately before next observation; initial acquisition uses explicit parameters (zero if omitted). Component ratings are scenario assumptions."
+}

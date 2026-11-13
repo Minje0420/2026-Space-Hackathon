@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\scheduling\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\power\\run.py",
+    "--mode",
+    "model",
+    "--input",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\power_verify_request.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\replay_v4_power_partial_final\\power"
+  ],
+  "returncode": 0,
+  "stdout": "{\"status\": \"completed\", \"module\": \"power\", \"mode\": \"model\", \"validation\": {\"interface\": \"passed\", \"science\": \"not_assessed\"}, \"result\": \"C:\\\\SPACE\\\\methane_project\\\\scheduling\\\\outputs\\\\replay_v4_power_partial_final\\\\power\\\\result.json\"}\n",
+  "stderr": "",
+  "cli_sha256": "a7046407a06a910f3b11059951ec010d3fc3416d6d92b5a1c4929ac6fc2407b3",
+  "python_path": "C:\\SPACE\\methane_project\\scheduling\\.venv\\Scripts\\python.exe",
+  "invocation_started_utc": "2026-11-13T06:08:50.496043+00:00"
+}

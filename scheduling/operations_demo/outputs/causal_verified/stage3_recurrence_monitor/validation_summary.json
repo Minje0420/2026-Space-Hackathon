@@ -1,0 +1,84 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "operations_demo",
+  "run_id": "operations-synthetic-v1",
+  "case_id": "synthetic-seven-stage",
+  "status": "passed",
+  "tool_versions": {
+    "python": "3.13.9",
+    "runtime": "standard library"
+  },
+  "input_hashes": {
+    "operations_request": "61f2438d638d86ee72af8dba68fcd33e27c1cb327e65b9c69fac597ad60e70e1",
+    "scheduling_request": "bf4e9f982c8f54e401f5c09ff2150083013f33bf31f1124220e3c24632a14ab4",
+    "baseline_schedule": "ff66d884c02ccea5a2b789e0616950a46b9bd9b8f02d1adac638694a4a5b0ad4",
+    "events": "7bd07b6fb1c0e1270f01f6553d08b6facfa451125af44710c4f515044b204366",
+    "mission": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f",
+    "contract": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+    "policy": "23e9f7e3808cc845f5e4c877d5fcc6664296eed66fee4025462c49d1230a2300"
+  },
+  "criteria": {
+    "event_idempotency": "Same event_id and canonical content do not reapply; every receipt is logged and changed content conflicts.",
+    "late_events": "Preserve reception order; older occurred_at cannot roll state back.",
+    "recurrence": {
+      "declared_at_utc": "2026-11-12T00:00:00Z",
+      "minimum_delay_s": 300,
+      "minimum_valid_negative_observations": 1,
+      "delay_reference": "latest_valid_negative"
+    },
+    "quality": {
+      "maximum_cloud_fraction": 0.5,
+      "minimum_valid_pixel_fraction": 0.8
+    }
+  },
+  "metrics": {
+    "fixture_loop_status": "passed",
+    "fixture_stages_applied": [
+      "field_action_reported",
+      "ground_message_received",
+      "methane_observation_received",
+      "observation_requested",
+      "repair_reported",
+      "repair_result_received",
+      "satellite_analysis_completed"
+    ],
+    "actual_integration_status": "not_run",
+    "duplicate_events_ignored": 0,
+    "event_count": 8,
+    "receipt_count": 8,
+    "applied": 8,
+    "pending": 0,
+    "rejected": 0,
+    "late_ignored": 0,
+    "duplicate_ignored": 0,
+    "scheduled_observation_count": 1,
+    "physical_successful_observation_count": null,
+    "external_validation_passed": false
+  },
+  "artifacts": {
+    "history": {
+      "path": "event_history.json",
+      "sha256": "fc9e4544d84709f06863220b9493683dec3376466b4d83f7d211fce86fd989c1"
+    },
+    "states": {
+      "path": "facility_states.json",
+      "sha256": "c1bd8457b9d63467f070ad539f2ad004d07001b21ff7908873f790ea5189cf83"
+    },
+    "timeline": {
+      "path": "event_timeline.svg",
+      "sha256": "6459e61a6a2df4a341ce75e37b6b68492cbac5b1962393812bbe870465b016ea"
+    },
+    "schedule": {
+      "path": "planning\\result\\observation_schedule.csv",
+      "sha256": "44c236c06d5a904a92f3da2fe481034290a9ab3ebaed7646e5c221bc85c37c73"
+    }
+  },
+  "limitations": [
+    "Communications, field action and repairs are messages; synthetic fixtures do not validate RF or field operations.",
+    "A non-detection is limited to that observation's conditions and does not establish repair success or leak termination.",
+    "A post-repair positive needs confirmation; suspected recurrence is a policy-based history flag, never recurrence confirmation.",
+    "Scheduling creates future candidates; no in-progress observation prefix, real SOC or continuous wheel-state handoff is inferred.",
+    "Fresh power budget and matching external ADCS/power verification are required before operational feasibility claims.",
+    "Evidence provenance and declared quality checks do not validate the methane algorithm or sensor physics."
+  ]
+}

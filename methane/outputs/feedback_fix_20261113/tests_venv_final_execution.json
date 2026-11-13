@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\methane\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "started_at_utc": "2026-11-13T08:38:54.313784+00:00",
+  "returncode": 0,
+  "collected": 126,
+  "skipped": 9,
+  "passed": 117
+}

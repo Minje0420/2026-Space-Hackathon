@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "simulated": true,
+  "scope": "Seven-stage synthetic communication/field/repair/analysis messages with actual local scheduling CLI calculation; not actual integration.",
+  "operations_request": {
+    "path": "ops_request.json",
+    "sha256": "16959121d22d8434a287c10d1f8fa8b6a85a459df2e562b69a515b28f4b4a715"
+  },
+  "recurrence_events": {
+    "path": "recurrence_events.json",
+    "sha256": "3d4bb008f5dc590fb5172f69b930a8fcba988ca63545fd5cffd272abb3146c80"
+  }
+}

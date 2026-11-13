@@ -1,0 +1,50 @@
+[
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received_request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage1_repair_received"
+    ],
+    "returncode": 0,
+    "stdout": "operations_demo: passed; actual integration=not_run\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage2_followup_negative_request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage2_followup_negative"
+    ],
+    "returncode": 0,
+    "stdout": "operations_demo: passed; actual integration=not_run\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\run.py",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage3_recurrence_monitor_request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\operations_demo\\outputs\\causal_verified\\stage3_recurrence_monitor"
+    ],
+    "returncode": 0,
+    "stdout": "operations_demo: passed; actual integration=not_run\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,449 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "scheduling",
+  "run_id": "external-ortools-suite",
+  "case_id": "ortools_suite",
+  "status": "passed",
+  "tool_versions": {
+    "python": "3.13.9",
+    "ortools": "9.15.6755",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "protobuf": "6.33.6",
+    "absl-py": "2.5.1",
+    "typing-extensions": "4.16.0",
+    "immutabledict": "4.3.1",
+    "python-dateutil": "4.0.0",
+    "tzdata": "2026.6"
+  },
+  "input_hashes": {
+    "suite_sha256": "de906d1eb887bc42edc3d1772584a86143b08e3a512f9cabeb207756565d920f"
+  },
+  "criteria": [
+    {
+      "name": "all_declared_cases_pass",
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "case_count": 12,
+    "passed_count": 12,
+    "independent_violation_count": 0,
+    "cases": [
+      {
+        "case_id": "small_exact",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 9000000,
+        "cp_sat_bound": 9000000.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.0599039,
+        "independent_violation_count": 0,
+        "eligible_window_count": 3,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 9000000,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 9000000,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "9",
+        "original_production_rewards": {
+          "fixed_order": 7.0,
+          "greedy": 9.0,
+          "transition_aware": 9.0,
+          "exact": 9.0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "small_exact/validation_summary.json"
+      },
+      {
+        "case_id": "maneuver_boundary",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 2000000,
+        "cp_sat_bound": 2000000.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.00175,
+        "independent_violation_count": 0,
+        "eligible_window_count": 2,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 2000000,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 2000000,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "2",
+        "original_production_rewards": {
+          "fixed_order": 2.0,
+          "greedy": 2.0,
+          "transition_aware": 2.0,
+          "exact": 2.0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "maneuver_boundary/validation_summary.json"
+      },
+      {
+        "case_id": "conservative_rounding",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 1000000,
+        "cp_sat_bound": 1000000.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.001603,
+        "independent_violation_count": 0,
+        "eligible_window_count": 1,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 1000000,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 1000000,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "2",
+        "original_production_rewards": {
+          "fixed_order": 2.0,
+          "greedy": 2.0,
+          "transition_aware": 2.0,
+          "exact": 2.0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "conservative_rounding/validation_summary.json"
+      },
+      {
+        "case_id": "power_shortage",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 0,
+        "cp_sat_bound": -0.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.0006014000000000001,
+        "independent_violation_count": 0,
+        "eligible_window_count": 2,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 0,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 0,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "0",
+        "original_production_rewards": {
+          "fixed_order": 0,
+          "greedy": 0,
+          "transition_aware": 0,
+          "exact": 0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "power_shortage/validation_summary.json"
+      },
+      {
+        "case_id": "cloud_exclusion",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 7000000,
+        "cp_sat_bound": 7000000.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.0018621000000000002,
+        "independent_violation_count": 0,
+        "eligible_window_count": 2,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 7000000,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 7000000,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "7",
+        "original_production_rewards": {
+          "fixed_order": 7.0,
+          "greedy": 4.0,
+          "transition_aware": 7.0,
+          "exact": 7.0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "cloud_exclusion/validation_summary.json"
+      },
+      {
+        "case_id": "no_eligible",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 0,
+        "cp_sat_bound": 0.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.000487,
+        "independent_violation_count": 0,
+        "eligible_window_count": 0,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 0,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 0,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "0",
+        "original_production_rewards": {
+          "fixed_order": 0,
+          "greedy": 0,
+          "transition_aware": 0,
+          "exact": 0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "no_eligible/validation_summary.json"
+      },
+      {
+        "case_id": "mandatory_infeasible",
+        "status": "passed",
+        "cp_sat_status": "INFEASIBLE",
+        "cp_sat_objective": null,
+        "cp_sat_bound": null,
+        "cp_sat_gap": null,
+        "cp_sat_wall_time_s": 0.0012645,
+        "independent_violation_count": 0,
+        "eligible_window_count": 0,
+        "integer_exact_status": "INFEASIBLE",
+        "integer_exact_objective": null,
+        "integer_beam_status": "UNKNOWN",
+        "integer_beam_objective": null,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "0",
+        "original_production_rewards": {
+          "fixed_order": 0,
+          "greedy": 0,
+          "transition_aware": 0,
+          "exact": 0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "mandatory_infeasible/validation_summary.json"
+      },
+      {
+        "case_id": "post_repair_priority",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 12000000,
+        "cp_sat_bound": 12000000.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.0030623,
+        "independent_violation_count": 0,
+        "eligible_window_count": 3,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 12000000,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 12000000,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "12.00000000000000000000000000",
+        "original_production_rewards": {
+          "fixed_order": 12.0,
+          "greedy": 12.0,
+          "transition_aware": 12.0,
+          "exact": 12.0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "post_repair_priority/validation_summary.json"
+      },
+      {
+        "case_id": "missing_direction",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 5000000,
+        "cp_sat_bound": 5000000.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.0016704,
+        "independent_violation_count": 0,
+        "eligible_window_count": 3,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 5000000,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 5000000,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "5",
+        "original_production_rewards": {
+          "fixed_order": 3.0,
+          "greedy": 5.0,
+          "transition_aware": 5.0,
+          "exact": 5.0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "missing_direction/validation_summary.json"
+      },
+      {
+        "case_id": "adjacent_cost_only",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 12000000,
+        "cp_sat_bound": 12000000.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.0017150000000000002,
+        "independent_violation_count": 0,
+        "eligible_window_count": 3,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 12000000,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 12000000,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "12",
+        "original_production_rewards": {
+          "fixed_order": 12.0,
+          "greedy": 9.0,
+          "transition_aware": 12.0,
+          "exact": 12.0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "adjacent_cost_only/validation_summary.json"
+      },
+      {
+        "case_id": "v4_control_500km",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 0,
+        "cp_sat_bound": 0.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.004708400000000001,
+        "independent_violation_count": 0,
+        "eligible_window_count": 0,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 0,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 0,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "0",
+        "original_production_rewards": {
+          "fixed_order": 0,
+          "greedy": 0,
+          "transition_aware": 0,
+          "exact": 0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "v4_control_500km/validation_summary.json"
+      },
+      {
+        "case_id": "v4_design_650km",
+        "status": "passed",
+        "cp_sat_status": "OPTIMAL",
+        "cp_sat_objective": 4000000,
+        "cp_sat_bound": 4000000.0,
+        "cp_sat_gap": 0.0,
+        "cp_sat_wall_time_s": 0.21420560000000002,
+        "independent_violation_count": 0,
+        "eligible_window_count": 4,
+        "integer_exact_status": "OPTIMAL",
+        "integer_exact_objective": 4000000,
+        "integer_beam_status": "FEASIBLE",
+        "integer_beam_objective": 4000000,
+        "original_decimal_status": "OPTIMAL",
+        "original_decimal_objective": "4.0",
+        "original_production_rewards": {
+          "fixed_order": 4.0,
+          "greedy": 4.0,
+          "transition_aware": 4.0,
+          "exact": 4.0
+        },
+        "physical_execution_status": "not_run",
+        "quantization": {
+          "time_step_s": 0.1,
+          "energy_step_wh": 0.0001,
+          "reward_scale": 1000000
+        },
+        "summary_path": "v4_design_650km/validation_summary.json"
+      }
+    ]
+  },
+  "artifacts": {
+    "small_exact": {
+      "path": "small_exact/validation_summary.json",
+      "sha256": "62db8d934a4d820c7cf7c696041f97733292a04bd2cd65e825fcfc3c22796b30"
+    },
+    "maneuver_boundary": {
+      "path": "maneuver_boundary/validation_summary.json",
+      "sha256": "2c3b586e90ade299235139c0d271ab45ea4c5d71114c8d1e50d6709346b122cf"
+    },
+    "conservative_rounding": {
+      "path": "conservative_rounding/validation_summary.json",
+      "sha256": "28c84120df406493864c2b201b41b9f2cc2b449366932c8b1313a93404e46e81"
+    },
+    "power_shortage": {
+      "path": "power_shortage/validation_summary.json",
+      "sha256": "c8287571c1217b771ae00c36731d5087fcdfc101c5348760cb259ad0cb830173"
+    },
+    "cloud_exclusion": {
+      "path": "cloud_exclusion/validation_summary.json",
+      "sha256": "9b930edca06a0acf63896e18fec8b4564831cdb8f13d66d20315d1d26b5156e9"
+    },
+    "no_eligible": {
+      "path": "no_eligible/validation_summary.json",
+      "sha256": "e7698062e83a46c0e8e467f2eae179288fc82453ce7ff24697b9bb5a491e9bae"
+    },
+    "mandatory_infeasible": {
+      "path": "mandatory_infeasible/validation_summary.json",
+      "sha256": "42175f671faafc3a95edad6bf4a65e70d47b7ddebf0f612619f598a29618f613"
+    },
+    "post_repair_priority": {
+      "path": "post_repair_priority/validation_summary.json",
+      "sha256": "5f9c2d7d7db35ce2edae41da5044f8cd180e0db4dbd7ebb2c16987b91de09149"
+    },
+    "missing_direction": {
+      "path": "missing_direction/validation_summary.json",
+      "sha256": "3e72f20f975a7f8002b8635962b2190dbf8a243f53053f4c5c48621b161a7d7e"
+    },
+    "adjacent_cost_only": {
+      "path": "adjacent_cost_only/validation_summary.json",
+      "sha256": "304cd9f268e1d974b0949c9f5d31a1b182e8f66eee5f1f189b6f8b5bfbe708bb"
+    },
+    "v4_control_500km": {
+      "path": "v4_control_500km/validation_summary.json",
+      "sha256": "bc76581ebcc53a5b169c549eecc1b337d43584c59eb7dd7c8c4d525d2b47c11c"
+    },
+    "v4_design_650km": {
+      "path": "v4_design_650km/validation_summary.json",
+      "sha256": "e4aa9f25b607c851a3ed76fea9880bc850e9202c52528aa6724d5160dc0f8a9a"
+    }
+  },
+  "limitations": [
+    "Optimizer comparison only. Physical attitude/power replay is a separate validation stage.",
+    "OPTIMAL applies to the conservative integer problem, not to original Decimal or continuous-time physics."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "status": "blocked",
+  "checked_at_utc": "2026-11-13T06:39:05.870715+00:00",
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "C:\\SPACE\\methane_project\\methane\\.venv\\Scripts\\python.exe",
+    "commands": {
+      "palmrun": null,
+      "palmbuild": null,
+      "palmtest": null,
+      "gfortran": null,
+      "g++": "C:\\MinGW\\bin\\g++.EXE",
+      "cmake": null,
+      "make": null,
+      "mpif90": null,
+      "mpifort": null,
+      "mpirun": null,
+      "nf-config": null,
+      "wsl": "C:\\Windows\\system32\\wsl.EXE",
+      "docker": null
+    },
+    "optional_modules": {
+      "xarray": false,
+      "numpy": false,
+      "scipy": false,
+      "netCDF4": false,
+      "h5netcdf": false
+    },
+    "actual_palm_run_attempted": false,
+    "actual_palm_run_completed": false,
+    "wsl_probe": {
+      "command": [
+        "wsl",
+        "--list",
+        "--quiet"
+      ],
+      "exit_code": 4294967295,
+      "stdout": "액세스가 거부되었습니다. \r\n오류 코드: Wsl/EnumerateDistros/Service/E_ACCESSDENIED\r\n",
+      "stderr": ""
+    },
+    "runtime_ready": false,
+    "blocking_reasons": [
+      "PALM is not installed/configured in this environment",
+      "Host is not Linux; WSL enumeration does not provide an accessible Linux runtime"
+    ],
+    "missing_commands": [
+      "palmrun",
+      "gfortran",
+      "mpirun",
+      "nf-config"
+    ]
+  },
+  "access_attempts": [
+    {
+      "url": "https://docs.palm-model.org/25.04/Get_Started/",
+      "role": "official installation requirements, not simulation output",
+      "method": "GET",
+      "timeout_s": 8,
+      "max_bytes": 2097152,
+      "status": "unavailable",
+      "error": "URLError: <urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+    },
+    {
+      "url": "https://gitlab.palm-model.org/releases/palm_model_system/-/archive/v25.04/palm_model_system-v25.04.tar.gz",
+      "role": "official versioned source archive; not simulation output",
+      "method": "GET",
+      "timeout_s": 8,
+      "max_bytes": 2097152,
+      "status": "unavailable",
+      "error": "URLError: <urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+    },
+    {
+      "url": "https://doi.org/10.57707/fmi-b2share.aa26887f3a584d0e965e42fd73e7707f",
+      "role": "published PALM6.0 wind/dispersion dataset candidate, via Etsin/FMI",
+      "method": "GET",
+      "timeout_s": 8,
+      "max_bytes": 2097152,
+      "status": "unavailable",
+      "error": "URLError: <urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+    },
+    {
+      "url": "https://etsin.fairdata.fi/dataset/ddd814f6-6196-4d68-a52d-5ecd01d039de/data",
+      "role": "external dispersion dataset files metadata",
+      "method": "GET",
+      "timeout_s": 8,
+      "max_bytes": 2097152,
+      "status": "unavailable",
+      "error": "URLError: <urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+    }
+  ],
+  "research_sources": [
+    {
+      "url": "https://docs.palm-model.org/25.04/Get_Started/",
+      "finding": "Linux, bash, Fortran/C++ compilers, MPI3 and matching NetCDF required; installation and example_cbl commands documented."
+    },
+    {
+      "url": "https://docs.palm-model.org/25.04/Reference/LES_Model/Output_quantities/",
+      "finding": "Native passive scalar s uses kg m-3 OR ppm; chemistry kc_X units also vary; scalar transport may have numerical nonconservation."
+    },
+    {
+      "url": "https://gitlab.palm-model.org/releases/palm_model_system/-/tags",
+      "finding": "Requested v25.04 release is tagged cf4162a9 (May26 2025); newer versions are not silently substituted."
+    },
+    {
+      "url": "https://gmd.copernicus.org/articles/13/1335/2020/",
+      "finding": "Maronga2020: PALM6.0 core, passive scalar and turbulence model background; not CH4 detection validation."
+    },
+    {
+      "url": "https://gmd.copernicus.org/articles/14/3317/2021/",
+      "finding": "Gronemeier2021 evaluates PALM6.0 r3921 neutral urban winds/turbulence versus wind tunnel, not methane sensor detection; input/measurement DOI10.25835/0015082 and source DOI10.25835/0046914."
+    },
+    {
+      "url": "https://etsin.fairdata.fi/dataset/ddd814f6-6196-4d68-a52d-5ecd01d039de/data",
+      "finding": "FMI catalog identifies external simulated wind/point-source passive scalar dispersion with PALM6.0; candidate is not yet acquired or validated."
+    }
+  ],
+  "external_data_acquired": false,
+  "actual_palm_execution_validated": false,
+  "reason": "No verified native dispersion output with emission/configuration provenance available; runtime details are recorded separately.",
+  "next_step": "Provide a versioned PALM NetCDF scalar output, matching namelist/config, source hashes and external simulation provenance; see adapter case contract."
+}

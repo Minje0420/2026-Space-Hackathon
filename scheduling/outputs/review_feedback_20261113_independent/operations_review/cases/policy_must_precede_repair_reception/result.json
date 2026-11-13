@@ -1,0 +1,89 @@
+{
+  "name": "policy_must_precede_repair_reception",
+  "status": "passed",
+  "expected": "Late-declared recurrence policy cannot authorize earlier repair reception.",
+  "observed": {
+    "disposition": "rejected",
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "monitoring",
+      "repair_reported_at_utc": null,
+      "repair_received_at_utc": null,
+      "repair_event_id": null,
+      "repair_report": null,
+      "last_observed_at_utc": null,
+      "last_observation_end_s": null,
+      "last_received_at_utc": null,
+      "last_applied_occurred_at_utc": null,
+      "negative_observations": [],
+      "observations": [],
+      "pending_reasons": [],
+      "statement": "No repair or methane outcome has been established."
+    },
+    "entries": [
+      {
+        "sequence": 1,
+        "event_sha256": "74690842bcce9d57780023d68e9a6538c029acddb827e89c4784c57f0f9d2846",
+        "event": {
+          "event_id": "stage5-repair",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:04:10Z",
+          "received_at_utc": "2026-11-12T00:04:11Z",
+          "kind": "repair_reported",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "repair_report": {
+            "report_id": "synthetic-repair-report-1",
+            "status": "completed",
+            "source_type": "mock_field_message",
+            "description": "Synthetic completed-repair report; effectiveness remains unverified."
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "rejected",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "POLICY_NOT_PREDECLARED"
+          ],
+          "detail": "Policy was declared after event reception"
+        },
+        "previous_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "abd7212ac914a21ffddca08649f01e04a0ba3aee95d223a19e9f918072d992b8"
+      },
+      {
+        "sequence": 2,
+        "event_sha256": "92a4f72d1ffe9affa7b3fc476c0e0387ae5da6b83e4ca542669e750a7ada67a4",
+        "event": {
+          "event_id": "stage6-uplink",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:05:00Z",
+          "received_at_utc": "2026-11-12T00:05:20Z",
+          "kind": "repair_result_received",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true,
+          "repair_report": {
+            "report_id": "synthetic-repair-report-1",
+            "status": "completed",
+            "source_type": "mock_field_message",
+            "description": "Synthetic completed-repair report; effectiveness remains unverified."
+          }
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "rejected",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "POLICY_NOT_PREDECLARED"
+          ],
+          "detail": "Policy was declared after event reception"
+        },
+        "previous_entry_sha256": "abd7212ac914a21ffddca08649f01e04a0ba3aee95d223a19e9f918072d992b8",
+        "entry_sha256": "05a330a532e3a23c63caccfe56dc47ba37b2f03693ee1df6ca76a97f310c6fa5"
+      }
+    ],
+    "seen_count": 2
+  },
+  "elapsed_s": 0.0021638000034727156,
+  "scope": "Synthetic protocol/fixture case; no RF, field repair, methane, power, ADCS or orbit execution."
+}

@@ -1,0 +1,24 @@
+{
+  "interpreter": "/home/kimminje/.review/external_validation/adcs/20261113T084547Z_7970X/venv_remote_only/bin/python",
+  "distribution": "bsk",
+  "version": "2.12.2",
+  "loaded_native_modules": [
+    {
+      "module": "Basilisk.simulation._spacecraft",
+      "path": "/home/kimminje/.review/external_validation/adcs/20261113T084547Z_7970X/venv_remote_only/lib/python3.13/site-packages/Basilisk/simulation/_spacecraft.so",
+      "sha256": "94cb8cf665541a4e1293b4f9b9860342425bbe26de5e7e8203dafc9dcc9db661",
+      "bytes": 578408
+    },
+    {
+      "module": "Basilisk.simulation._reactionWheelStateEffector",
+      "path": "/home/kimminje/.review/external_validation/adcs/20261113T084547Z_7970X/venv_remote_only/lib/python3.13/site-packages/Basilisk/simulation/_reactionWheelStateEffector.so",
+      "sha256": "a651298ece50fb476c4a87ee2f73e05f2005c1148f1e2f2df4dabdd9dcd10194",
+      "bytes": 587888
+    }
+  ],
+  "native_module_instantiation": {
+    "spacecraft": "Spacecraft",
+    "wheel": "ReactionWheelStateEffector"
+  },
+  "max_wheel_acceleration_rad_s2": 1000000.0
+}

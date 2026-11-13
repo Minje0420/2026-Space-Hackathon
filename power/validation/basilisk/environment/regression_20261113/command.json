@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\power\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "returncode": 0,
+  "runtime_validation": "not implied by unit-test success"
+}

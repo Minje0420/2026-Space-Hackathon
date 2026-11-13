@@ -1,0 +1,2 @@
+window_id,satellite_id,facility_id,start_s,end_s,off_nadir_max_deg,sun_elevation_min_deg,cloud_fraction
+latest-common-80s,sat-A,fixture-facility-001,57761.75,57841.75,30.0,30.0,0.0

@@ -1,0 +1,628 @@
+--- review_snapshot/operations_demo/core.py
++++ current/operations_demo/core.py
+@@ -84,6 +84,49 @@
+             "schedule": {"path": str(schedule_path), "sha256": file_hash(schedule_path)},
+             "run_id": run_id, "mission_sha256": canonical_hash(mission),
+             "contract_sha256": contract_hash(), "parameters_sha256": result["parameters_sha256"]}
++
++
++def validate_analysis_source(source, simulated):
++    """Accept completed producers or an explicitly limited fixture envelope.
++
++    Legacy presentation fixtures never claim model execution and deliberately
++    omit the common result's execution fields. If those fields are supplied,
++    they must not contradict successful fixture preparation. Actual model
++    results always need the complete, unchanged 1.1.0 result envelope.
++    """
++    require(isinstance(source, dict), "SOURCE_RESULT_INVALID", "Source result must be an object")
++    if simulated and source.get("mode") == "fixture" and "scope" in source:
++        text = {"type": "string", "minLength": 1}
++        digest = {"type": "string", "pattern": "^[a-f0-9]{64}$"}
++        fixture_schema = {
++            "type": "object",
++            "required": ["schema_version", "module", "operation", "mode", "run_id",
++                         "mission_sha256", "contract_sha256", "scope", "inputs", "artifacts"],
++            "properties": {
++                "schema_version": {"const": "1.1.0"}, "module": {"const": "methane"},
++                "operation": {"const": "detect"}, "mode": {"const": "fixture"},
++                "run_id": text, "mission_sha256": digest, "contract_sha256": digest, "scope": text,
++                "inputs": {"type": "array", "items": {"type": "object", "required": [
++                    "artifact_type", "path", "sha256", "source_kind"]}},
++                "artifacts": {"type": "object", "required": ["grid_metadata", "detection_summary"]},
++                "status": {"const": "completed"},
++                "implementation_status": {"const": "scaffold"},
++                "validation": {"type": "object", "required": ["interface", "science"],
++                    "properties": {"interface": {"const": "passed"},
++                                   "science": {"const": "not_assessed"}}, "additionalProperties": False},
++            },
++            "additionalProperties": False,
++        }
++        check_schema(source, fixture_schema)
++        return
++    validate_json(source, "result.schema.json")
++    implemented_model = source["mode"] == "model" and source["implementation_status"] == "implemented"
++    full_fixture = simulated and source["mode"] == "fixture" and source["implementation_status"] == "scaffold"
++    require((implemented_model or full_fixture) and source["status"] == "completed"
++            and source["validation"]["interface"] == "passed",
++            "SOURCE_RESULT_NOT_COMPLETED", "Observation evidence needs a completed, implemented producer")
++    require(source["parameters_sha256"] == canonical_hash(source["parameters"]),
++            "SOURCE_RESULT_PARAMETERS", "Producer parameters do not match their digest")
+ 
+ 
+ def validate_evidence(event, event_base, mission, known_schedules, quality_policy, expected_run_id):
+@@ -132,6 +175,7 @@
+         validate_artifact(summary, "detection_summary")
+         require(summary["scene_id"] == document["scene_id"], "SCENE_BINDING_MISMATCH", "Detection summary scene differs")
+         source = load_json(paths["source_result"])
++        validate_analysis_source(source, event["simulated"])
+         require(source.get("module") == "methane" and source.get("operation") == "detect"
+                 and source.get("run_id") == refs["source_result"]["source_info"]["run_id"],
+                 "SOURCE_RESULT_MISMATCH", "Source result is not the declared methane run")
+@@ -281,6 +325,18 @@
+                 return
+             require(utc(self.request["recurrence_policy"]["declared_at_utc"]) <= utc(evidence["observed_at_utc"]),
+                     "POLICY_NOT_PREDECLARED", "Policy must precede observation evidence")
++            latest_observed = state["last_observed_at_utc"]
++            if latest_observed and utc(evidence["observed_at_utc"]) < utc(latest_observed):
++                # Event occurrence/reception time can be newer even when the
++                # acquired observation is older. Preserve that valid history
++                # without retroactively replacing the latest outcome or using
++                # its late arrival to reclassify that outcome as recurrence.
++                validation["historical_only"] = True
++                validation["reason_codes"] = sorted(set(evidence["reason_codes"] + [
++                    "OLDER_OBSERVATION_RECORDED_NO_STATE_UPDATE"]))
++                state["observations"].append({"event_id": event["event_id"],
++                    **deepcopy(evidence), "historical_only": True})
++                return
+             state["observations"].append({"event_id": event["event_id"], **deepcopy(evidence)})
+             if state["repair_received_at_utc"] and utc(evidence["observed_at_utc"]) < utc(state["repair_received_at_utc"]):
+                 validation.update(valid=False, reason_codes=["OBSERVATION_PRECEDES_REPAIR_RECEPTION"])
+--- review_snapshot/operations_demo/external_runner.py
++++ current/operations_demo/external_runner.py
+@@ -7,7 +7,7 @@
+ from __future__ import annotations
+ 
+ from copy import deepcopy
+-from datetime import datetime, timezone
++from datetime import datetime, timedelta, timezone
+ import argparse
+ import json
+ import os
+@@ -88,6 +88,10 @@
+     timestamp = datetime.fromisoformat(value["created_at_utc"].replace("Z", "+00:00"))
+     _check(timestamp.tzinfo is not None and timestamp >= started.replace(microsecond=0),
+            "External CLI returned an old result instead of a fresh invocation result")
++    # Common result envelopes record whole seconds; permit only one second of
++    # clock/serialization rounding, never an arbitrary future timestamp.
++    _check(timestamp <= datetime.now(timezone.utc) + timedelta(seconds=1),
++           "External CLI returned a future result timestamp")
+ 
+ 
+ def _refresh_after_failure(request, refs, hashes, parameters, config, output):
+@@ -109,7 +113,8 @@
+     _check(process.returncode == 0, "Fresh power budget subprocess failed")
+     result_path = budget_output / "result.json"
+     _fresh_timestamp(result_path, started)
+-    budget = _source_result({"path": str(result_path), "sha256": file_hash(result_path)}, output, request)
++    budget = _source_result({"path": str(result_path), "sha256": file_hash(result_path)}, output, request,
++                            hashes, parameters)
+     _check(budget["module"] == "power" and budget["operation"] == "budget"
+            and budget["parameters_sha256"] == hashes["power_parameters"], "Fresh budget parameter lineage mismatch")
+     _check(budget["input_hashes"].get("ephemeris") == hashes["ephemeris"], "Fresh budget ephemeris lineage mismatch")
+@@ -125,14 +130,15 @@
+     _check(process.returncode == 0, "Fresh scheduling subprocess failed")
+     result_path = plan_output / "result.json"
+     _fresh_timestamp(result_path, started)
+-    planned = _source_result({"path": str(result_path), "sha256": file_hash(result_path)}, output, request)
++    planned = _source_result({"path": str(result_path), "sha256": file_hash(result_path)}, output, request,
++                             hashes, plan["parameters"], plan["inputs"])
+     _check(planned["module"] == "scheduling" and planned["operation"] == "plan", "Fresh scheduling result module mismatch")
+     if planned["artifact_hashes"].get("observation_schedule") != hashes["observation_schedule"]:
+         raise ReplayUnavailable("Fresh planning produced a different schedule; submit that exact new candidate for replay")
+     return budget, planned
+ 
+ 
+-def _source_result(reference, base, request):
++def _source_result(reference, base, request, expected_hashes=None, expected_parameters=None, expected_inputs=None):
+     path = _reference_path(reference, base)
+     result = load_json(path)
+     validate_json(result, "result.schema.json")
+@@ -142,18 +148,50 @@
+            "Source result did not complete interface validation")
+     _check(canonical_hash(result["parameters"]) == result["parameters_sha256"],
+            "Source result parameter digest mismatch")
++    if expected_parameters is not None:
++        _check(result["parameters"] == expected_parameters
++               and result["parameters_sha256"] == canonical_hash(expected_parameters),
++               "Source result requested parameters mismatch")
+     for key, expected in (("run_id", request["run_id"]),
+                           ("mission_sha256", canonical_hash(request["mission"])),
+                           ("contract_sha256", contract_hash())):
+         _check(result[key] == expected, f"Source result {key} mismatch")
++    operation = get_contract()["modules"][result["module"]]["operations"].get(result["operation"])
++    _check(operation is not None, "Source result operation is not declared")
++    declared = {**operation["inputs"], **operation.get("optional_inputs", {})}
++    provenance, names = {}, set()
++    for row in result["inputs"]:
++        alias, artifact_type = row["name"], row["artifact_type"]
++        _check(alias in declared and declared[alias] == artifact_type,
++               "Source input alias/type identity mismatch")
++        _check(alias not in names and artifact_type not in provenance,
++               "Duplicate source input lineage")
++        _check(row["source_kind"] == "derived", f"Source input {alias} is fixture/synthetic, not derived")
++        if expected_hashes is not None:
++            _check(artifact_type in expected_hashes
++                   and row["sha256"] == expected_hashes[artifact_type],
++                   f"Source input hash mismatch: {artifact_type}")
++        _reference_path(row, path.parent)
++        names.add(alias)
++        provenance[artifact_type] = row["sha256"]
++    _check(set(operation["inputs"]) <= names, "Source result is missing mandatory input lineage")
++    if expected_inputs is not None:
++        _check(names == set(expected_inputs), "Source result is missing complete requested input lineage")
++        for alias, original in expected_inputs.items():
++            _check(provenance.get(original["artifact_type"]) == original["sha256"],
++                   f"Source requested input hash mismatch: {alias}")
++    _check(set(result["artifacts"]) == set(operation["outputs"]),
++           "Source result is missing declared output artifacts")
+     for name, artifact in result["artifacts"].items():
++        _check(name in operation["outputs"] and artifact["artifact_type"] == name,
++               "Source output artifact identity mismatch")
+         target = _inside(path.parent / artifact["path"], path.parent)
+         _check(file_hash(target) == artifact["sha256"], f"Source artifact {name} hash mismatch")
+         _check(artifact["source_kind"] == "derived", f"Source artifact {name} is not derived")
+     return {"path": str(path), "sha256": file_hash(path),
+             "module": result["module"], "operation": result["operation"],
+             "parameters_sha256": result["parameters_sha256"],
+-            "input_hashes": {ref["artifact_type"]: ref["sha256"] for ref in result["inputs"]},
++            "input_hashes": provenance,
+             "artifact_hashes": {name: ref["sha256"] for name, ref in result["artifacts"].items()}}
+ 
+ 
+@@ -194,9 +232,11 @@
+     _check(value["tool_versions"], "Validator tool versions are missing")
+     for name, digest in expected_hashes.items():
+         _check(value["input_hashes"].get(name) == digest, f"Validator input hash mismatch: {name}")
++    if value["status"] != "passed":
++        _check(isinstance(value["artifacts"], dict), "Validator evidence artifacts must be an object")
++        artifacts = _artifact_refs(value, path.parent) if value["artifacts"] else {}
++        return value, artifacts
+     artifacts = _artifact_refs(value, path.parent)
+-    if value["status"] != "passed":
+-        return value, artifacts
+     _check(_criteria_pass(value["criteria"]), "Passed validator has unmet or missing criteria")
+     metrics = value["metrics"]
+     _check(metrics.get("exact_schedule_replayed") is True, "Exact scheduled intervals were not replayed")
+@@ -218,6 +258,8 @@
+ 
+ 
+ def _power_result(path, request, expected_hashes, power_parameters):
++    _source_result({"path": str(path), "sha256": file_hash(path)}, path.parent, request,
++                   expected_hashes, power_parameters)
+     result = load_json(path)
+     validate_json(result, "result.schema.json")
+     _check(result["module"] == "power" and result["operation"] == "verify"
+@@ -281,7 +323,7 @@
+     hashes.update({"scheduling_request": file_hash(request_path), "observation_schedule": file_hash(schedule_path),
+                    "power_parameters": canonical_hash(parameters), "power_parameters_file": file_hash(parameters_path),
+                    "mission": canonical_hash(request["mission"]), "contract": contract_hash()})
+-    source_results = {name: _source_result(ref, request_path.parent, request)
++    source_results = {name: _source_result(ref, request_path.parent, request, hashes)
+                       for name, ref in config.get("source_results", {}).items()}
+     return request, inputs, schedule, parameters, references, hashes, source_results
+ 
+@@ -398,6 +440,17 @@
+                 args = [s.format_map(values) for s in templates]
+             process, invocation_started = _invoke(python, cli, args, output, module, adapter.get("timeout_s", 120))
+             if process.returncode:
++                if protocol == "validation_v1" and process.returncode == 2:
++                    summary_path = _inside(module_output / adapter.get("summary_file", "validation_summary.json"), module_output)
++                    if summary_path.exists():
++                        value, _ = _validation_summary(summary_path, module, request, hashes, schedule,
++                                                       summary["case_id"], verification["invocation_id"])
++                        _check(value["status"] in {"blocked", "not_run"},
++                               "Exit code 2 disagrees with external validation status")
++                    missing.append(module)
++                    summary["adapter_results"][module] = {
++                        "status": "blocked", "reason": "External validator returned unavailable/unassessed exit code 2"}
++                    continue
+                 failed.append(module)
+                 summary["adapter_results"][module] = {"status": "failed", "reason": "External CLI returned nonzero"}
+                 continue
+--- review_snapshot/tests/test_operations.py
++++ current/tests/test_operations.py
+@@ -76,6 +76,145 @@
+         write_json(path, evidence)
+         event["evidence"] = {"path": str(path), "sha256": file_hash(path)}
+         return event
++
++    def changed_producer(self, event, changes, model=False):
++        """Build controlled producer packets; this never executes methane."""
++        def change(evidence):
++            original = Path(evidence["evidence_refs"]["source_result"]["path"])
++            source = load_json(original)
++            for reference in source["inputs"]:
++                reference["path"] = str((original.parent / reference["path"]).resolve())
++            for reference in source["artifacts"].values():
++                reference["path"] = str((original.parent / reference["path"]).resolve())
++            if model:
++                # A schema-complete, self-declared model packet is used only to
++                # exercise the approval boundary, not as actual model evidence.
++                complete = load_json(self.fixture / "baseline_result/result.json")
++                complete.update(module="methane", operation="detect", parameters={},
++                                parameters_sha256=canonical_hash({}),
++                                summary="Controlled model-envelope validation fixture; no methane execution.")
++                complete["inputs"] = [{**reference, "name": reference["artifact_type"], "source_kind": "derived"}
++                                      for reference in source["inputs"]]
++                complete["artifacts"] = {name: {**reference, "artifact_type": name, "source_kind": "derived"}
++                                         for name, reference in source["artifacts"].items()}
++                source = complete
++                folder = self.work / uuid4().hex
++                folder.mkdir()
++                metadata = load_json(evidence["evidence_refs"]["grid_metadata"]["path"])
++                metadata["source_kind"] = "observed"
++                metadata["description"] = "Self-declared observed protocol test packet; no sensor observation executed."
++                metadata_path = folder / "grid_metadata.json"
++                write_json(metadata_path, metadata)
++                source["artifacts"]["grid_metadata"].update(path=str(metadata_path), sha256=file_hash(metadata_path))
++                evidence["evidence_refs"]["grid_metadata"].update(path=str(metadata_path), sha256=file_hash(metadata_path))
++                for reference in evidence["evidence_refs"].values():
++                    reference["source_info"]["source_kind"] = "derived"
++            source.update(deepcopy(changes))
++            folder = self.work / uuid4().hex
++            folder.mkdir()
++            path = folder / "producer_result.json"
++            write_json(path, source)
++            evidence["evidence_refs"]["source_result"].update(path=str(path), sha256=file_hash(path))
++        result = self.changed_evidence(event, change)
++        if model:
++            result["simulated"] = False
++        return result
++
++    def test_later_analysis_of_older_observation_preserves_latest_positive(self):
++        processor = self.processor(self.events[:6] + [self.positive])
++        state = processor.states[self.facility]
++        before = deepcopy(state)
++        older = deepcopy(self.events[6])
++        older.update(event_id="older-negative-newer-analysis",
++                     occurred_at_utc="2026-11-12T00:18:10Z", received_at_utc="2026-11-12T00:18:15Z")
++        self.assertEqual("applied", processor.append(older, self.fixture))
++        for key in ("status", "last_observed_at_utc", "last_observation_end_s", "statement", "pending_reasons",
++                    "negative_observations"):
++            self.assertEqual(before[key], state[key], key)
++        self.assertEqual("confirmation_needed", state["status"])
++        self.assertTrue(state["observations"][-1]["historical_only"])
++        self.assertTrue(processor.entries[-1]["validation"]["historical_only"])
++        self.assertEqual(older["occurred_at_utc"], state["last_applied_occurred_at_utc"])
++
++    def test_real_cli_delayed_negative_cannot_regress_latest_observation_or_planning_history(self):
++        older = deepcopy(self.events[6])
++        older.update(event_id="cli-older-negative-new-analysis",
++                     occurred_at_utc="2026-11-12T00:18:10Z", received_at_utc="2026-11-12T00:18:15Z")
++        path, output = self.bundle(self.events[:6] + [self.positive, older])
++        process = subprocess.run([sys.executable, "-B", str(ROOT / "operations_demo/run.py"),
++                                  "--input", str(path), "--output", str(output)],
++                                 capture_output=True, text=True, timeout=60)
++        self.assertEqual(0, process.returncode, process.stderr)
++        saved = load_json(output / "facility_states.json")
++        state = saved["facilities"][self.facility]
++        self.assertEqual("confirmation_needed", state["status"])
++        self.assertEqual("2026-11-12T00:17:10Z", state["last_observed_at_utc"])
++        self.assertEqual(1060, state["last_observation_end_s"])
++        request = load_json(saved["planning"]["request_path"])
++        self.assertEqual(1030, request["parameters"]["facility_priorities"][self.facility]["last_observed_s"])
++        self.assertEqual(1100, saved["planning"]["replan_time_s"])
++
++    def test_failed_fixture_producer_never_establishes_negative(self):
++        changes = [{"status": "failed"}, {"implementation_status": "not_implemented"},
++                   {"validation": {"interface": "failed", "science": "not_assessed"}},
++                   {"validation": {"interface": "passed", "science": "failed"}}]
++        for change in changes:
++            with self.subTest(change=change):
++                processor = self.processor(self.events[:6])
++                event = self.changed_producer(self.events[6], change)
++                self.assertEqual("pending", processor.append(event, self.fixture))
++                self.assertFalse(processor.entries[-1]["validation"]["valid"])
++                self.assertEqual([], processor.states[self.facility]["negative_observations"])
++
++    def test_failed_model_producer_never_establishes_negative(self):
++        changes = [{"status": "failed"}, {"implementation_status": "not_implemented"},
++                   {"validation": {"interface": "failed", "science": "not_assessed"}},
++                   {"validation": {"interface": "passed", "science": "failed"}}]
++        for change in changes:
++            with self.subTest(change=change):
++                processor = self.processor(self.events[:6])
++                event = self.changed_producer(self.events[6], change, model=True)
++                self.assertEqual("pending", processor.append(event, self.fixture))
++                self.assertFalse(processor.entries[-1]["validation"]["valid"])
++                self.assertEqual([], processor.states[self.facility]["negative_observations"])
++
++    def test_complete_model_envelope_not_assessed_science_remains_usable(self):
++        event = self.changed_producer(self.events[6], {}, model=True)
++        processor = self.processor(self.events[:6])
++        self.assertEqual("applied", processor.append(event, self.fixture))
++        self.assertTrue(processor.entries[-1]["validation"]["valid"])
++        self.assertEqual("post_repair_non_detection", processor.states[self.facility]["status"])
++
++    def test_complete_common_fixture_envelope_remains_usable_for_simulated_event(self):
++        event = self.changed_producer(self.events[6],
++            {"mode": "fixture", "implementation_status": "scaffold"}, model=True)
++        event["simulated"] = True
++        processor = self.processor(self.events[:6])
++        self.assertEqual("applied", processor.append(event, self.fixture))
++        self.assertTrue(processor.entries[-1]["validation"]["valid"])
++        self.assertEqual("post_repair_non_detection", processor.states[self.facility]["status"])
++
++    def test_real_cli_failed_model_result_remains_pending(self):
++        event = self.changed_producer(self.events[6], {"status": "failed"}, model=True)
++        path, output = self.bundle(self.events[:6] + [event])
++        process = subprocess.run([sys.executable, "-B", str(ROOT / "operations_demo/run.py"),
++                                  "--input", str(path), "--output", str(output)],
++                                 capture_output=True, text=True, timeout=60)
++        self.assertEqual(0, process.returncode, process.stderr)
++        state = load_json(output / "facility_states.json")["facilities"][self.facility]
++        history = load_json(output / "event_history.json")
++        self.assertEqual("awaiting_reobservation", state["status"])
++        self.assertEqual([], state["negative_observations"])
++        self.assertEqual("pending", history["entries"][-1]["disposition"])
++        self.assertFalse(history["entries"][-1]["validation"]["valid"])
++
++    def test_model_envelope_requires_complete_schema_and_parameter_digest(self):
++        for change in ({"parameters_sha256": "0" * 64}, {"created_at_utc": "invalid-time"}):
++            with self.subTest(change=change):
++                processor = self.processor(self.events[:6])
++                event = self.changed_producer(self.events[6], change, model=True)
++                self.assertEqual("pending", processor.append(event, self.fixture))
++                self.assertEqual([], processor.states[self.facility]["negative_observations"])
+ 
+     def test_seven_stage_fixture_executes_scheduler_and_keeps_negative_limited(self):
+         path, output = self.bundle()
+--- review_snapshot/tests/test_external_runner.py
++++ current/tests/test_external_runner.py
+@@ -56,6 +56,11 @@
+                        "adcs": {"python": sys.executable, "cli": str(self.cli)},
+                        "power": {"python": sys.executable, "cli": str(self.cli)},
+                        "source_results": {}}
++        ephemeris = self.base / "test_ephemeris.csv"
++        ephemeris.write_text("unit_test_placeholder_only\n", encoding="utf-8")
++        self.config["artifacts"] = {"ephemeris": {"path": str(ephemeris), "sha256": file_hash(ephemeris),
++            "artifact_type": "ephemeris", "source_kind": "derived", "source_run_id": self.request["run_id"],
++            "mission_sha256": canonical_hash(self.request["mission"]), "contract_sha256": contract_hash()}}
+         for module, operation, names, parameters in (
+                 ("adcs", "analyze", ["maneuver_estimates", "tracking_capability"], {}),
+                 ("power", "budget", ["energy_budget"], self.parameters)):
+@@ -66,7 +71,13 @@
+                 path = directory / (name + ".csv")
+                 shutil.copyfile(self.request["inputs"][name]["path"], path)
+                 artifacts[name] = {"path": path.name, "artifact_type": name, "sha256": file_hash(path), "source_kind": "derived"}
+-            result = self.manifest(module, operation, parameters, artifacts)
++            input_refs = {"ephemeris": self.config["artifacts"]["ephemeris"]}
++            if module == "adcs":
++                input_refs["observation_windows"] = self.request["inputs"]["observation_windows"]
++            provenance = [{"name": name, "artifact_type": ref["artifact_type"], "path": ref["path"],
++                           "sha256": ref["sha256"], "source_kind": ref["source_kind"]}
++                          for name, ref in input_refs.items()]
++            result = self.manifest(module, operation, parameters, artifacts, provenance)
+             path = directory / "result.json"
+             save(path, result)
+             self.config["source_results"]["adcs" if module == "adcs" else "power_budget"] = {"path": str(path), "sha256": file_hash(path)}
+@@ -139,6 +150,11 @@
+         shutil.copyfile(source, artifact)
+         artifacts = {name: {"path": artifact.name, "artifact_type": name,
+                            "source_kind": "derived", "sha256": file_hash(artifact)}}
++        if payload["module"] == "scheduling":
++            decisions = output / "scheduling_decisions.json"
++            save(decisions, {"decisions": []})
++            artifacts["scheduling_decisions"] = {"path": decisions.name,
++                "artifact_type": "scheduling_decisions", "source_kind": "derived", "sha256": file_hash(decisions)}
+         provenance = [{"name": key, "artifact_type": value["artifact_type"], "path": value["path"],
+                        "sha256": value["sha256"], "source_kind": value["source_kind"]}
+                       for key, value in payload["inputs"].items()]
+@@ -328,6 +344,207 @@
+         self.assertIn("declared contract artifact", result["error"])
+         self.assertFalse((self.base / "outside.csv").exists())
+ 
++    def change_source(self, name, change):
++        reference = self.config["source_results"][name]
++        path = Path(reference["path"])
++        value = load_json(path)
++        change(value)
++        save(path, value)
++        reference["sha256"] = file_hash(path)
++
++    def assert_source_rejected(self):
++        with patch("operations_demo.external_runner.subprocess.run") as process:
++            result = self.invoke()
++        process.assert_not_called()
++        self.assertFalse(result["metrics"]["external_validation_passed"])
++        return result
++
++    def test_producer_adcs_input_window_hash_must_match_staged_window(self):
++        self.change_source("adcs", lambda value: next(row for row in value["inputs"]
++            if row["artifact_type"] == "observation_windows").update(sha256="0" * 64))
++        result = self.assert_source_rejected()
++        self.assertIn("Source input hash mismatch: observation_windows", result["error"])
++
++    def test_producer_adcs_ephemeris_must_match_explicit_staged_ephemeris(self):
++        self.change_source("adcs", lambda value: next(row for row in value["inputs"]
++            if row["artifact_type"] == "ephemeris").update(sha256="0" * 64))
++        self.assertIn("Source input hash mismatch: ephemeris", self.assert_source_rejected()["error"])
++
++    def test_producer_budget_ephemeris_must_match_explicit_staged_ephemeris(self):
++        self.change_source("power_budget", lambda value: value["inputs"][0].update(sha256="0" * 64))
++        self.assertIn("Source input hash mismatch: ephemeris", self.assert_source_rejected()["error"])
++
++    def test_producer_fixture_input_is_rejected_even_with_matching_hash(self):
++        self.change_source("power_budget", lambda value: value["inputs"][0].update(source_kind="fixture"))
++        self.assertIn("not derived", self.assert_source_rejected()["error"])
++
++    def test_producer_synthetic_input_is_not_promoted_by_derived_outputs(self):
++        self.change_source("adcs", lambda value: value["inputs"][0].update(source_kind="synthetic"))
++        self.assertIn("not derived", self.assert_source_rejected()["error"])
++
++    def test_missing_producer_input_lineage_is_rejected(self):
++        self.change_source("adcs", lambda value: value.update(inputs=[]))
++        self.assertIn("mandatory input lineage", self.assert_source_rejected()["error"])
++
++    def test_duplicate_producer_input_lineage_is_rejected(self):
++        self.change_source("adcs", lambda value: value["inputs"].append(deepcopy(value["inputs"][0])))
++        self.assertIn("Duplicate source input", self.assert_source_rejected()["error"])
++
++    def test_producer_input_alias_type_identity_is_bound(self):
++        self.change_source("adcs", lambda value: value["inputs"][0].update(name="observation_windows"))
++        self.assertIn("alias/type identity", self.assert_source_rejected()["error"])
++
++    def test_fresh_schedule_must_use_requested_parameters(self):
++        self.configure_failure_refresh()
++        def changed(command, **kwargs):
++            response = self.fake_with_refresh(command, **kwargs)
++            path = Path(command[command.index("--output") + 1]) / "result.json"
++            if path.parent.name == "fresh_schedule":
++                result = load_json(path)
++                result["parameters"] = {"unrelated_problem": True}
++                result["parameters_sha256"] = canonical_hash(result["parameters"])
++                save(path, result)
++            return response
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=changed) as process:
++            result = self.invoke()
++        self.assertEqual(2, process.call_count)
++        self.assertEqual("failed", result["status"])
++        self.assertIn("requested parameters mismatch", result["error"])
++
++    def test_fresh_schedule_needs_complete_requested_input_lineage(self):
++        self.configure_failure_refresh()
++        def missing(command, **kwargs):
++            response = self.fake_with_refresh(command, **kwargs)
++            path = Path(command[command.index("--output") + 1]) / "result.json"
++            if path.parent.name == "fresh_schedule":
++                result = load_json(path)
++                result["inputs"] = []
++                save(path, result)
++            return response
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=missing) as process:
++            result = self.invoke()
++        self.assertEqual(2, process.call_count)
++        self.assertEqual("failed", result["status"])
++        self.assertIn("mandatory input lineage", result["error"])
++
++    def fake_power_verify(self, command, **kwargs):
++        payload = load_json(command[command.index("--input") + 1])
++        if payload.get("module") != "power":
++            return self.fake_validator(command, **kwargs)
++        output = Path(command[command.index("--output") + 1])
++        output.mkdir()
++        assessment = output / "power_assessment.json"
++        save(assessment, {"feasible": True, "requires_replan": False, "violations": [],
++                          "note": "MOCK acceptance test, not physical simulation."})
++        timeline = output / "power_timeline.csv"
++        timeline.write_text("unit-test trace only\n", encoding="utf-8")
++        artifacts = {name: {"path": path.name, "artifact_type": name, "source_kind": "derived", "sha256": file_hash(path)}
++                     for name, path in (("power_assessment", assessment), ("power_timeline", timeline))}
++        provenance = [{"name": name, "artifact_type": ref["artifact_type"], "path": ref["path"],
++                       "sha256": ref["sha256"], "source_kind": ref["source_kind"]}
++                      for name, ref in payload["inputs"].items()]
++        save(output / "result.json", self.manifest("power", "verify", payload["parameters"], artifacts, provenance))
++        return subprocess.CompletedProcess(command, 0, "", "")
++
++    def test_power_verify_requires_derived_input_and_output_provenance(self):
++        self.config["power"]["protocol"] = "power_verify"
++        def fixture(command, **kwargs):
++            response = self.fake_power_verify(command, **kwargs)
++            output = Path(command[command.index("--output") + 1])
++            if output.name == "power":
++                value = load_json(output / "result.json")
++                for ref in value["inputs"]:
++                    ref["source_kind"] = "fixture"
++                for ref in value["artifacts"].values():
++                    ref["source_kind"] = "fixture"
++                save(output / "result.json", value)
++            return response
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=fixture):
++            result = self.invoke()
++        self.assertEqual("failed", result["status"])
++        self.assertFalse(result["metrics"]["external_validation_passed"])
++        self.assertIn("not derived", result["error"])
++
++    def test_power_verify_fixture_output_alone_is_rejected(self):
++        self.config["power"]["protocol"] = "power_verify"
++        def fixture_output(command, **kwargs):
++            response = self.fake_power_verify(command, **kwargs)
++            output = Path(command[command.index("--output") + 1])
++            if output.name == "power":
++                value = load_json(output / "result.json")
++                value["artifacts"]["power_assessment"]["source_kind"] = "fixture"
++                save(output / "result.json", value)
++            return response
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=fixture_output):
++            result = self.invoke()
++        self.assertEqual("failed", result["status"])
++        self.assertIn("not derived", result["error"])
++
++    def test_valid_power_verify_model_result_retains_partial_success(self):
++        self.config["power"]["protocol"] = "power_verify"
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=self.fake_power_verify):
++            result = self.invoke()
++        self.assertEqual("passed", result["status"], result.get("error"))
++        self.assertIs(result["metrics"]["power_feasible"], True)
++
++    def test_future_power_result_cannot_satisfy_freshness(self):
++        self.config["power"]["protocol"] = "power_verify"
++        def future(command, **kwargs):
++            response = self.fake_power_verify(command, **kwargs)
++            output = Path(command[command.index("--output") + 1])
++            if output.name == "power":
++                value = load_json(output / "result.json")
++                value["created_at_utc"] = "2099-01-01T00:00:00Z"
++                save(output / "result.json", value)
++            return response
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=future):
++            result = self.invoke()
++        self.assertEqual("failed", result["status"])
++        self.assertIn("future result timestamp", result["error"])
++
++    def test_validation_exit_two_without_summary_is_pending(self):
++        def unavailable(command, **kwargs):
++            output = Path(command[command.index("--output") + 1])
++            if output.name == "adcs":
++                return subprocess.CompletedProcess(command, 2, "", "Runtime unavailable: blocked")
++            return self.fake_validator(command, **kwargs)
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=unavailable):
++            result = self.invoke()
++        self.assertEqual("blocked", result["status"])
++        self.assertEqual("pending_external_validation", result["metrics"]["candidate_status"])
++        self.assertFalse(result["metrics"]["external_validation_passed"])
++
++    def test_validation_exit_two_with_bound_blocked_summary_is_pending(self):
++        def unavailable(command, **kwargs):
++            response = self.fake_validator(command, **kwargs)
++            output = Path(command[command.index("--output") + 1])
++            if output.name == "adcs":
++                value = load_json(output / "validation_summary.json")
++                value["status"] = "blocked"
++                value["artifacts"] = {}
++                value["metrics"] = {}
++                save(output / "validation_summary.json", value)
++                return subprocess.CompletedProcess(command, 2, "", "Runtime unavailable")
++            return response
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=unavailable):
++            result = self.invoke()
++        self.assertEqual("blocked", result["status"])
++
++    def test_validation_exit_two_does_not_accept_malformed_summary(self):
++        def malformed(command, **kwargs):
++            response = self.fake_validator(command, **kwargs)
++            output = Path(command[command.index("--output") + 1])
++            if output.name == "adcs":
++                value = load_json(output / "validation_summary.json")
++                value.update(status="blocked", invocation_id="wrong-invocation")
++                save(output / "validation_summary.json", value)
++                return subprocess.CompletedProcess(command, 2, "", "Runtime unavailable")
++            return response
++        with patch("operations_demo.external_runner.subprocess.run", side_effect=malformed):
++            result = self.invoke()
++        self.assertEqual("failed", result["status"])
++        self.assertIn("stale invocation", result["error"])
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

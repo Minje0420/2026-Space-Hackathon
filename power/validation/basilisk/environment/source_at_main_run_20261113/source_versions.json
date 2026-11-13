@@ -1,0 +1,30 @@
+{
+  "purpose": "Byte-exact source matching main-attempt hashes. Known edits were reversed only when the resulting bytes matched the existing SHA256. Current sources retain report-resume and ADCS metadata compatibility. No results or statuses were changed.",
+  "files": {
+    "src/model.py": {
+      "recorded_at_main_run": "3173fc041c313e8ace3105050eecbc0a0ffd6443b4be5f23d5a9cf6b97eec79d",
+      "archive_sha256": "3173fc041c313e8ace3105050eecbc0a0ffd6443b4be5f23d5a9cf6b97eec79d",
+      "current_after_report_recovery_and_metadata_compatibility": "3173fc041c313e8ace3105050eecbc0a0ffd6443b4be5f23d5a9cf6b97eec79d"
+    },
+    "validation/basilisk/runtime.py": {
+      "recorded_at_main_run": "a7c0da3fd056eaab26fe81cda1ab60ea05f7374946a2567ca86c274aaf4607e7",
+      "archive_sha256": "a7c0da3fd056eaab26fe81cda1ab60ea05f7374946a2567ca86c274aaf4607e7",
+      "current_after_report_recovery_and_metadata_compatibility": "a7c0da3fd056eaab26fe81cda1ab60ea05f7374946a2567ca86c274aaf4607e7"
+    },
+    "validation/basilisk/comparison.py": {
+      "recorded_at_main_run": "d81f39c39da11ed704c61e44e7944b2109ee47d02c6ae9370f57bf8b94c238fc",
+      "archive_sha256": "d81f39c39da11ed704c61e44e7944b2109ee47d02c6ae9370f57bf8b94c238fc",
+      "current_after_report_recovery_and_metadata_compatibility": "d81f39c39da11ed704c61e44e7944b2109ee47d02c6ae9370f57bf8b94c238fc"
+    },
+    "validation/basilisk/mapping.py": {
+      "recorded_at_main_run": "276a59dab880ee80aebf895ad0c18949329aa4d8c5a1ec43b8957eb2779697a7",
+      "archive_sha256": "276a59dab880ee80aebf895ad0c18949329aa4d8c5a1ec43b8957eb2779697a7",
+      "current_after_report_recovery_and_metadata_compatibility": "79ae3eab435daee9142614d61ae495d3761300f61fdf86dedef180fa6cacf6cf"
+    },
+    "validate_external.py": {
+      "recorded_at_main_run": "f8c1274d5dc46929900c1631294d870dcf47f52dc4501457ff2f720588100d43",
+      "archive_sha256": "f8c1274d5dc46929900c1631294d870dcf47f52dc4501457ff2f720588100d43",
+      "current_after_report_recovery_and_metadata_compatibility": "c09b1551f91d492ea6ae094398b1fa81e8e3f0114c83adf789e45ae7ccf957d6"
+    }
+  }
+}

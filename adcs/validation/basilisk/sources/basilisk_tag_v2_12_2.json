@@ -1,0 +1,13 @@
+{
+  "content": "{\"ref\":\"refs/tags/v2.12.2\",\"node_id\":\"REF_kwDOImzNmrFyZWZzL3RhZ3MvdjIuMTIuMg\",\"url\":\"https://api.github.com/repos/AVSLab/basilisk/git/refs/tags/v2.12.2\",\"object\":{\"sha\":\"343d3d7dd2eddef6ce18eed99a33c3aca29e820e\",\"type\":\"tag\",\"url\":\"https://api.github.com/repos/AVSLab/basilisk/git/tags/343d3d7dd2eddef6ce18eed99a33c3aca29e820e\"}}",
+  "title": "v2.12.2",
+  "modified_date": null,
+  "url": "https://api.github.com/repos/AVSLab/basilisk/git/ref/tags/v2.12.2",
+  "display_url": "https://api.github.com/repos/AVSLab/basilisk/git/ref/tags/v2.12.2",
+  "display_title": "v2.12.2",
+  "structuredContent": {
+    "title": "v2.12.2",
+    "content": "{\"ref\":\"refs/tags/v2.12.2\",\"node_id\":\"REF_kwDOImzNmrFyZWZzL3RhZ3MvdjIuMTIuMg\",\"url\":\"https://api.github.com/repos/AVSLab/basilisk/git/refs/tags/v2.12.2\",\"object\":{\"sha\":\"343d3d7dd2eddef6ce18eed99a33c3aca29e820e\",\"type\":\"tag\",\"url\":\"https://api.github.com/repos/AVSLab/basilisk/git/tags/343d3d7dd2eddef6ce18eed99a33c3aca29e820e\"}}",
+    "display_url": "https://api.github.com/repos/AVSLab/basilisk/git/ref/tags/v2.12.2"
+  }
+}

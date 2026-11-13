@@ -1,0 +1,52 @@
+{
+  "name": "future_event",
+  "status": "passed",
+  "expected": "Invalid facility/time rejected without applied state; expected code=INVALID_EVENT_TIME",
+  "observed": {
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "monitoring",
+      "repair_reported_at_utc": null,
+      "repair_received_at_utc": null,
+      "repair_event_id": null,
+      "repair_report": null,
+      "last_observed_at_utc": null,
+      "last_observation_end_s": null,
+      "last_received_at_utc": null,
+      "last_applied_occurred_at_utc": null,
+      "negative_observations": [],
+      "observations": [],
+      "pending_reasons": [],
+      "statement": "No repair or methane outcome has been established."
+    },
+    "entries": [
+      {
+        "sequence": 1,
+        "event_sha256": "db12a1376f076c62e085829547bcba6ada6bd6293b77f500ba4150484833902c",
+        "event": {
+          "event_id": "stage1-request",
+          "facility_id": "operations-synthetic-facility",
+          "occurred_at_utc": "2026-11-12T00:19:00Z",
+          "received_at_utc": "2026-11-12T00:00:21Z",
+          "kind": "observation_requested",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "rejected",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "INVALID_EVENT_TIME"
+          ],
+          "detail": "Event is future-dated or precedes occurrence"
+        },
+        "previous_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "ff092452905f416a572cf660fb5b06fd941d74ad7a279ca62ce416ddf9e43cb7"
+      }
+    ],
+    "seen_count": 1
+  },
+  "elapsed_s": 0.005126799995196052,
+  "scope": "Synthetic protocol/fixture case; no RF, field repair, methane, power, ADCS or orbit execution."
+}

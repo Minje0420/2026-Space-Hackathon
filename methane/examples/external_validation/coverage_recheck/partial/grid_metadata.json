@@ -1,0 +1,19 @@
+{
+  "scene_id": "synthetic-scene-partial-coverage",
+  "facility_id": "synthetic-evidence-demo-01",
+  "observation_id": "synthetic-observation-partial-coverage",
+  "rows": 20,
+  "columns": 20,
+  "pixel_size_m": 60,
+  "crs": "EPSG:32652",
+  "origin_x_m": 320000,
+  "origin_y_m": 4000000,
+  "source_kind": "synthetic",
+  "description": "Handcrafted wrapper/quality-gate oracle; not PALM or EMIT",
+  "grid_layout": "north_up_square",
+  "origin_reference": "upper_left_pixel_outer_corner",
+  "row_direction": "south",
+  "column_direction": "east",
+  "source_crs": "EPSG:32652",
+  "resampling_method": "not_applicable"
+}

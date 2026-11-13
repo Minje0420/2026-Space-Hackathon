@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "facility_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "negative",
+        "unknown"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "cloud_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "valid_pixel_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "analysis_valid": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "quality_passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cloud_fraction",
+        "valid_pixel_fraction",
+        "analysis_valid",
+        "quality_passed"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "object",
+      "properties": {
+        "observation_schedule": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_info": {
+              "type": "object",
+              "properties": {
+                "source_kind": {
+                  "enum": [
+                    "synthetic",
+                    "fixture",
+                    "derived",
+                    "observed"
+                  ],
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "run_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mission_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "source_kind",
+                "description",
+                "run_id",
+                "mission_sha256"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "source_info"
+          ],
+          "additionalProperties": false
+        },
+        "grid_metadata": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_info": {
+              "type": "object",
+              "properties": {
+                "source_kind": {
+                  "enum": [
+                    "synthetic",
+                    "fixture",
+                    "derived",
+                    "observed"
+                  ],
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "run_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mission_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "source_kind",
+                "description",
+                "run_id",
+                "mission_sha256"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "source_info"
+          ],
+          "additionalProperties": false
+        },
+        "detection_summary": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_info": {
+              "type": "object",
+              "properties": {
+                "source_kind": {
+                  "enum": [
+                    "synthetic",
+                    "fixture",
+                    "derived",
+                    "observed"
+                  ],
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "run_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mission_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "source_kind",
+                "description",
+                "run_id",
+                "mission_sha256"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "source_info"
+          ],
+          "additionalProperties": false
+        },
+        "source_result": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_info": {
+              "type": "object",
+              "properties": {
+                "source_kind": {
+                  "enum": [
+                    "synthetic",
+                    "fixture",
+                    "derived",
+                    "observed"
+                  ],
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "run_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mission_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "source_kind",
+                "description",
+                "run_id",
+                "mission_sha256"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "source_info"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "observation_schedule",
+        "grid_metadata",
+        "detection_summary",
+        "source_result"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "facility_id",
+    "observation_id",
+    "scene_id",
+    "observed_at_utc",
+    "assessment",
+    "reason_codes",
+    "quality",
+    "evidence_refs"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "static_8deg_slew",
+  "type": "static",
+  "status": "blocked",
+  "requested_interval_s": [
+    0.0,
+    30.0
+  ],
+  "external_runtime_executed": false,
+  "local_causal": {
+    "duration_s": 30.0,
+    "pointing_error_rad": 0.13962634015954642,
+    "attitude_error_rad": 0.1396263401595464,
+    "peak_rate_rad_s": 0.02611343555303866,
+    "peak_torque_nm": 0.0377567989630217,
+    "peak_momentum_nms": 0.028268623211274053,
+    "peak_relative_speed_rad_s": 282.70130871178657,
+    "settling_s_including_hold": 16.2
+  },
+  "local_native_midpoint": {
+    "duration_s": 30.0,
+    "energy_wh": 0.0054295148777016,
+    "pointing_error_rad": 0.13962634015954642,
+    "attitude_error_rad": 0.1396263401595464,
+    "peak_rate_rad_s": 0.025659899303073257,
+    "peak_torque_nm": 0.035857188747994935,
+    "peak_momentum_nms": 0.027777655818765064,
+    "peak_speed_rad_s": 277.7765581876506,
+    "peak_power_w": 17.518320076667614,
+    "peak_rate_error_rad_s": 0.025659899303073257,
+    "saturation_fraction": 0.0,
+    "saturated": false,
+    "peak_unmet_body_torque_nm": 3.787718332305299e-17,
+    "quaternion_norm_error": 1.1102230246251565e-16,
+    "settling_s_including_hold": 16.1
+  },
+  "blocker": "ModuleNotFoundError: No module named 'Basilisk'",
+  "external_metrics": null
+}

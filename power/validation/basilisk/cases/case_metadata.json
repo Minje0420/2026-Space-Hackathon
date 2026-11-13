@@ -1,0 +1,80 @@
+{
+  "validation_schema_version": "1.0",
+  "generator": "validation/basilisk/generate_cases.py",
+  "criteria_sha256": "dcc8e81f91cea58c7c13eb65f5263273dace6c7bc0c6e15e642765cebd2ba3fe",
+  "original_template_sha256": "b7c189ab9d25ceaa1288d2a7bded784ef9dbbc8b6f21e998f881b73a71ecd0cc",
+  "suite": "suite.json",
+  "wrapper_cases": 13,
+  "model_request_pairs": 7,
+  "pairs": {
+    "normal": {
+      "paths": {
+        "budget": "models/normal_budget.json",
+        "verify": "models/normal_verify.json"
+      },
+      "parameters_sha256": "287fb09abf2128530a0f1422ce9d6948d00c71ae67a2766e0d0642826629b6d7"
+    },
+    "eclipse_load": {
+      "paths": {
+        "budget": "models/eclipse_load_budget.json",
+        "verify": "models/eclipse_load_verify.json"
+      },
+      "parameters_sha256": "ed6baf5825c987ee725667acf5c3c19d27762eefbb6aac15938a11ec2bc01354"
+    },
+    "imaging_maneuver_concentrated": {
+      "paths": {
+        "budget": "models/imaging_maneuver_concentrated_budget.json",
+        "verify": "models/imaging_maneuver_concentrated_verify.json"
+      },
+      "parameters_sha256": "287fb09abf2128530a0f1422ce9d6948d00c71ae67a2766e0d0642826629b6d7"
+    },
+    "capacity_shortage": {
+      "paths": {
+        "budget": "models/capacity_shortage_budget.json",
+        "verify": "models/capacity_shortage_verify.json"
+      },
+      "parameters_sha256": "9fdf9d36ef6ae9a8b09aff20f4041f8185fbfc2c33ce6ca09fe707dc7873d632"
+    },
+    "initial_low_soc": {
+      "paths": {
+        "budget": "models/initial_low_soc_budget.json",
+        "verify": "models/initial_low_soc_verify.json"
+      },
+      "parameters_sha256": "4ec189fad3e1f1eef58a8b6680d57c513855d7ac0815d384c2dcb9d864b4822c"
+    },
+    "initial_below_floor": {
+      "paths": {
+        "budget": "models/initial_below_floor_budget.json",
+        "verify": "models/initial_below_floor_verify.json"
+      },
+      "parameters_sha256": "9233f8410e5bd6bac54169ebe852828a2a07661e79ea00b340aa15828b6a7e10"
+    },
+    "native_efficiency": {
+      "paths": {
+        "budget": "models/native_efficiency_budget.json",
+        "verify": "models/native_efficiency_verify.json"
+      },
+      "parameters_sha256": "fc0387e5c759fea1b270f1e519f68ba5b8d81aab05eb8b33d4dbab301101cb58"
+    }
+  },
+  "wrapper_sha256": {
+    "normal_budget.json": "20a7e26a72f739451bf534e31146f708f41f35a1f670c498b76e6ced70576450",
+    "normal_verify.json": "f1e5531f3fab17184bc54d407c12850697cba5968638ad96c6637bc0f5072044",
+    "eclipse_load.json": "26ebc00e7f1f240c60bdada9aa1ce90d4cb0e41939697fc78ab4ce24365386a6",
+    "imaging_maneuver_concentrated.json": "4716f03573688adaac61efaa639f14f7c2c1d01e5e7ca4c2ee59f1b9a92bf986",
+    "capacity_shortage.json": "6cdc3d83f17c63664a59ba2a8f54adb78615296c514165388420099f9d21851d",
+    "initial_low_soc.json": "d99de96f7e459afe8deb4043df937109b8be03a7b9fda12a6e25989fe7193581",
+    "initial_below_floor.json": "835b705a1a2d48cff3c9a5003da49425e42c30bcdfa319801ccc8486e9a8d3ce",
+    "native_efficiency.json": "a98f09d99c841f6f5acff815f774d56e60aa3e8ccf8840fa85b57f1b532a5541",
+    "attitude_independent.json": "f7e3b72504974e2ec11d4b021cf057158efc0289bba520d2ed5b234fee6fc5ea",
+    "normal_step4.json": "99e01597d859f736c26d548030213fd528700fdc1e02278a6331f862a7fa2e54",
+    "normal_step1.json": "05b9a7615e06dee3e082423ea3e4dba32c402748094544048f6a9bafc3d4fc71",
+    "shortage_step4.json": "c8fe7cdc2fa19588a87ad0c07fa634142cb1463db17ba845738f8daa3796d26a",
+    "shortage_step1.json": "34c4a891b24398460dfb64831a6c235631afcfec09f4c6128ec2237c32ff6bdf"
+  },
+  "expected_not_run_cases": [
+    "initial_below_floor",
+    "native_efficiency"
+  ],
+  "status": "Inputs generated and contract-checked only; not evidence that an external runtime ran or passed."
+}

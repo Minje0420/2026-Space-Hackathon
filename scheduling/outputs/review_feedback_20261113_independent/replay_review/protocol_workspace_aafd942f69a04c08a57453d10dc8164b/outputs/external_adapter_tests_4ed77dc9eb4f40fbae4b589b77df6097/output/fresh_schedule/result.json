@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "unit-adapter-test",
+  "module": "scheduling",
+  "operation": "plan",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T09:30:33.745108Z",
+  "mission_sha256": "61c5b3d809494b16972f219c852de7b6f74c4c1bc6a6739cf2d89559de9cd988",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [],
+  "artifacts": {
+    "observation_schedule": {
+      "path": "observation_schedule.csv",
+      "artifact_type": "observation_schedule",
+      "source_kind": "derived",
+      "sha256": "a2e9f97c779707747dc9082070aff44e3cbee852423e93509965dc26a4378ca7"
+    },
+    "scheduling_decisions": {
+      "path": "scheduling_decisions.json",
+      "artifact_type": "scheduling_decisions",
+      "source_kind": "derived",
+      "sha256": "7d9830698fd05058d911ae1c76bdd6eb1394809a7dd25c4222f34be2751bab51"
+    }
+  },
+  "summary": "SIMULATED UNIT TEST RESULT, not a numerical validation.",
+  "parameters": {
+    "deliberately_wrong_planning_parameters": true
+  },
+  "parameters_sha256": "3cc59acfc8c178d3780c1c01d4bd310a57a836a239bed4753d8019cedc27dd2f"
+}

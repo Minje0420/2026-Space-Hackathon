@@ -1,0 +1,28 @@
+{
+  "name": "replay_event_tampered",
+  "status": "passed",
+  "expected": "Historical event content tampering breaks hash-chain replay.",
+  "observed": {
+    "code": "HISTORY_HASH_MISMATCH",
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "monitoring",
+      "repair_reported_at_utc": null,
+      "repair_received_at_utc": null,
+      "repair_event_id": null,
+      "repair_report": null,
+      "last_observed_at_utc": null,
+      "last_observation_end_s": null,
+      "last_received_at_utc": null,
+      "last_applied_occurred_at_utc": null,
+      "negative_observations": [],
+      "observations": [],
+      "pending_reasons": [],
+      "statement": "No repair or methane outcome has been established."
+    },
+    "entries": [],
+    "seen_count": 0
+  },
+  "elapsed_s": 0.033793300011893734,
+  "scope": "Synthetic protocol/fixture case; no RF, field repair, methane, power, ADCS or orbit execution."
+}

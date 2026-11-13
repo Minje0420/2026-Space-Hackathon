@@ -1,0 +1,27 @@
+{
+  "validation_schema_version": "1.0",
+  "run_id": "replace-with-explicit-emit-validation-run",
+  "template_only": true,
+  "parameters_path": "../../config/detection_physical_area.json",
+  "baseline_threshold_ppm_m": 100,
+  "criteria": {"require_complete_reference": true},
+  "cases": [{
+    "case_id": "emit_numeric_evaluation",
+    "kind": "emit",
+    "split": "evaluation",
+    "facility_id": "__EXPLICIT_FACILITY_FROM_MISSION__",
+    "observation_id": "__EXPLICIT_UNLINKED_OBSERVATION__",
+    "scene_id": "__ACTUAL_ENH_SCENE_ID__",
+    "template_path": "__REPLACE__/mission_request.json",
+    "roi": [3, 0, 3.01, 0.01],
+    "pixel_size_m": 60,
+    "resampling_method": "bilinear",
+    "artifacts": {
+      "enhancement": {"path": "__REPLACE__/CH4ENH.tif", "product": "CH4ENH", "version": "002", "scene_id": "__ACTUAL_ENH_SCENE_ID__", "acquired_utc": "__ACTUAL_UTC_ENDING_Z__", "source_url": "__ACTUAL_SOURCE_URL__", "timestamp_source": "product_metadata", "sha256": "__ACTUAL_SHA256__"},
+      "uncertainty": {"path": "__REPLACE__/CH4UNCERT.tif", "product": "CH4UNCERT", "version": "002", "scene_id": "__ACTUAL_ENH_SCENE_ID__", "acquired_utc": "__ACTUAL_UTC_ENDING_Z__", "source_url": "__ACTUAL_SOURCE_URL__", "timestamp_source": "product_metadata", "sha256": "__ACTUAL_SHA256__"},
+      "sensitivity": {"path": "__REPLACE__/CH4SENS.tif", "product": "CH4SENS", "version": "002", "scene_id": "__ACTUAL_ENH_SCENE_ID__", "acquired_utc": "__ACTUAL_UTC_ENDING_Z__", "source_url": "__ACTUAL_SOURCE_URL__", "timestamp_source": "product_metadata", "sha256": "__ACTUAL_SHA256__"},
+      "plume": {"path": "__REPLACE__/CH4PLM.tif", "product": "CH4PLM", "version": "002", "scene_id": "__ACTUAL_PLM_GLOBAL_ID__", "acquired_utc": "__ACTUAL_PLM_UTC_ENDING_Z__", "source_url": "__ACTUAL_SOURCE_URL__", "timestamp_source": "product_metadata", "sha256": "__ACTUAL_SHA256__", "associated_enhancement_scene_ids": ["__ACTUAL_ENH_SCENE_ID__"], "association_source": "__ACTUAL_PLM_METADATA_ASSOCIATION__"}
+    },
+    "quality": {"source_scope": "observed_product"}
+  }]
+}

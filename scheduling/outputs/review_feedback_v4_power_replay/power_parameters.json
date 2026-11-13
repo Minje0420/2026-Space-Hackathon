@@ -1,0 +1,30 @@
+{
+  "configuration_status": "Illustrative power model-case parameters; baseline-budget handoff only; no qualified hardware",
+  "panel_area_m2": 0.24,
+  "panel_efficiency": 0.28,
+  "panel_degradation_factor": 0.85,
+  "power_conversion_efficiency": 0.92,
+  "solar_constant_w_m2": 1361,
+  "battery_capacity_wh": 120,
+  "initial_soc_fraction": 0.8,
+  "charge_efficiency": 0.9,
+  "discharge_efficiency": 0.9,
+  "minimum_soc_fraction": 0.3,
+  "maximum_soc_fraction": 0.95,
+  "baseline_load_w": 25,
+  "imaging_incremental_w": {
+    "inspection": 35,
+    "quantification": 55
+  },
+  "communication_incremental_w": 20,
+  "communication_events": [],
+  "initial_acquisition_energy_wh": 0.1,
+  "initial_acquisition_duration_s": 15,
+  "integration_step_s": 20,
+  "eclipse_search_step_s": 10,
+  "ephemeris_max_gap_s": 120,
+  "solar_pointing_model": "ideal_sun_tracking",
+  "attitude_power_coupling": "not_modelled",
+  "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+  "usable_energy_basis": "deliverable_bus_wh_above_soc_floor"
+}

@@ -1,0 +1,328 @@
+{
+  "methods": {
+    "cp_sat": {
+      "status": "OPTIMAL",
+      "objective": 1000000,
+      "bound": 1000000.0,
+      "absolute_gap": 0.0,
+      "gap": 0.0,
+      "schedule": [
+        {
+          "window_id": "edge-a",
+          "satellite_id": "sat-A",
+          "start_tick": 100,
+          "end_tick": 102
+        }
+      ],
+      "optimality_claim": true,
+      "ortools_version": "9.15.6755",
+      "wall_time_s": 0.001603,
+      "elapsed_s": 0.00261730000784155,
+      "conflicts": 0,
+      "branches": 3,
+      "response_stats": "CpSolverResponse summary:\nstatus: OPTIMAL\nobjective: 1000000\nbest_bound: 1000000\nintegers: 1\nbooleans: 1\nconflicts: 0\nbranches: 3\npropagations: 0\ninteger_propagations: 4\nrestarts: 0\nlp_iterations: 0\nwalltime: 0.001603\nusertime: 0.0016031\ndeterministic_time: 1.74e-06\ngap_integral: 0\nsolution_fingerprint: 0xda8951f8f92ecc06\n",
+      "model_stats": "optimization model '': (model_fingerprint: 0x218c3223d0751be)\n#Variables: 6 (#bools: 1 in objective) (6 primary variables)\n  - 4 Booleans in [0,1]\n  - 2 constants in {100,102} \n#kCircuit: 1\n#kInterval: 1 (#enforced: 1)\n#kLinear1: 3 (#enforced: 2)\n#kNoOverlap: 1 (#intervals: 1, #optional: 1)",
+      "directed_adjacency_arc_count": 0,
+      "initial_acquisition": "Unassessed; dummy first/last arcs carry no invented physical acquisition cost."
+    },
+    "integer_exact": {
+      "status": "OPTIMAL",
+      "objective": 1000000,
+      "schedule": [
+        {
+          "window_id": "edge-a",
+          "satellite_id": "sat-A",
+          "start_tick": 100,
+          "end_tick": 102
+        }
+      ],
+      "nodes": 1,
+      "elapsed_s": 5.700001202058047e-05,
+      "optimality_claim": true
+    },
+    "integer_beam": {
+      "status": "FEASIBLE",
+      "objective": 1000000,
+      "schedule": [
+        {
+          "window_id": "edge-a",
+          "satellite_id": "sat-A",
+          "start_tick": 100,
+          "end_tick": 102
+        }
+      ],
+      "nodes": 1,
+      "elapsed_s": 2.7900008717551827e-05,
+      "optimality_claim": false
+    }
+  },
+  "audits": {
+    "cp_sat": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 1000000,
+      "energy_units": {
+        "sat-A": 12
+      },
+      "observation_count": 1
+    },
+    "integer_exact": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 1000000,
+      "energy_units": {
+        "sat-A": 12
+      },
+      "observation_count": 1
+    },
+    "integer_beam": {
+      "evaluated": true,
+      "violations": [],
+      "objective": 1000000,
+      "energy_units": {
+        "sat-A": 12
+      },
+      "observation_count": 1
+    }
+  },
+  "raw_source_audits": {
+    "cp_sat": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "1",
+      "additional_energy_wh": {
+        "sat-A": "0.001111111111111111111111111111"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    },
+    "integer_exact": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "1",
+      "additional_energy_wh": {
+        "sat-A": "0.001111111111111111111111111111"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    },
+    "integer_beam": {
+      "evaluated": true,
+      "violations": [],
+      "original_reward": "1",
+      "additional_energy_wh": {
+        "sat-A": "0.001111111111111111111111111111"
+      },
+      "duration_interpretation": "Quantized exposures are at least original requested duration; exact-duration original oracle remains separate."
+    }
+  },
+  "original_production": {
+    "fixed_order": {
+      "status": "completed",
+      "elapsed_s": 0.0031433999974979088,
+      "objective": 2.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-edge-a",
+            "satellite_id": "sat-A",
+            "facility_id": "same-facility",
+            "window_id": "edge-a",
+            "start_s": 10.0,
+            "end_s": 10.2,
+            "mode": "inspection",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-edge-b",
+            "satellite_id": "sat-A",
+            "facility_id": "same-facility",
+            "window_id": "edge-b",
+            "start_s": 10.49,
+            "end_s": 10.69,
+            "mode": "inspection",
+            "priority_score": 1.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "edge-a",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "edge-b",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; baseline; optimality_not_claimed"
+            }
+          ]
+        }
+      }
+    },
+    "greedy": {
+      "status": "completed",
+      "elapsed_s": 0.0024240000057034194,
+      "objective": 2.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-edge-a",
+            "satellite_id": "sat-A",
+            "facility_id": "same-facility",
+            "window_id": "edge-a",
+            "start_s": 10.0,
+            "end_s": 10.2,
+            "mode": "inspection",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-edge-b",
+            "satellite_id": "sat-A",
+            "facility_id": "same-facility",
+            "window_id": "edge-b",
+            "start_s": 10.49,
+            "end_s": 10.69,
+            "mode": "inspection",
+            "priority_score": 1.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "edge-a",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; baseline; optimality_not_claimed"
+            },
+            {
+              "window_id": "edge-b",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; baseline; optimality_not_claimed"
+            }
+          ]
+        }
+      }
+    },
+    "transition_aware": {
+      "status": "completed",
+      "elapsed_s": 0.002301799991982989,
+      "objective": 2.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-edge-a",
+            "satellite_id": "sat-A",
+            "facility_id": "same-facility",
+            "window_id": "edge-a",
+            "start_s": 10.0,
+            "end_s": 10.2,
+            "mode": "inspection",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-edge-b",
+            "satellite_id": "sat-A",
+            "facility_id": "same-facility",
+            "window_id": "edge-b",
+            "start_s": 10.49,
+            "end_s": 10.69,
+            "mode": "inspection",
+            "priority_score": 1.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "edge-a",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; beam_search; optimality_not_claimed; nodes=4; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+            },
+            {
+              "window_id": "edge-b",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; beam_search; optimality_not_claimed; nodes=4; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+            }
+          ]
+        }
+      }
+    },
+    "exact": {
+      "status": "completed",
+      "elapsed_s": 0.002286300004925579,
+      "objective": 2.0,
+      "outputs": {
+        "observation_schedule": [
+          {
+            "observation_id": "observation-edge-a",
+            "satellite_id": "sat-A",
+            "facility_id": "same-facility",
+            "window_id": "edge-a",
+            "start_s": 10.0,
+            "end_s": 10.2,
+            "mode": "inspection",
+            "priority_score": 1.0
+          },
+          {
+            "observation_id": "observation-edge-b",
+            "satellite_id": "sat-A",
+            "facility_id": "same-facility",
+            "window_id": "edge-b",
+            "start_s": 10.49,
+            "end_s": 10.69,
+            "mode": "inspection",
+            "priority_score": 1.0
+          }
+        ],
+        "scheduling_decisions": {
+          "decisions": [
+            {
+              "window_id": "edge-a",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; optimal_within_documented_model; nodes=4"
+            },
+            {
+              "window_id": "edge-b",
+              "decision": "selected",
+              "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; optimal_within_documented_model; nodes=4"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "original_decimal": {
+    "status": "OPTIMAL",
+    "objective": "2",
+    "schedule": {
+      "sat-A": [
+        {
+          "window_id": "edge-a",
+          "start_s": "10.0",
+          "end_s": "10.2"
+        },
+        {
+          "window_id": "edge-b",
+          "start_s": "10.49",
+          "end_s": "10.69"
+        }
+      ]
+    },
+    "permutations": 4,
+    "elapsed_s": 0.0001326000055996701,
+    "scope": "Original Decimal exact-duration problem; no quantization and no validation-only mandatory constraints."
+  },
+  "csv_export_checks": {
+    "cp_sat": {
+      "interface_relations_passed": true
+    },
+    "integer_exact": {
+      "interface_relations_passed": true
+    },
+    "integer_beam": {
+      "interface_relations_passed": true
+    }
+  },
+  "quantized_objective_in_original_scale": {
+    "cp_sat": 1.0,
+    "integer_exact": 1.0,
+    "integer_beam": 1.0
+  }
+}

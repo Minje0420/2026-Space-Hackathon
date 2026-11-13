@@ -1,0 +1,2988 @@
+{
+  "checked_utc": "2026-11-13T09:10:44.568664+00:00",
+  "status": "passed",
+  "checks_count": 596,
+  "failed": [],
+  "checks": [
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\static_8deg_slew\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_0025\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\static_8deg_slew\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_static_8deg_slew_005\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\v4_observation_001\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_0025\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\v4_observation_001\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\convergence_v4_observation_001_005\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_basic_suite\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_model_nominal\\maneuver_estimates.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_model_nominal\\result.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_model_nominal\\tracking_capability.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_original_500km\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\coast_0p2s\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_smoke\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\adcs\\outputs\\remote_v4_650km\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\check_remote_results.py",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\commands.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\convergence_static_8deg_slew_0025.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\convergence_static_8deg_slew_005.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\convergence_v4_observation_001_0025.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\convergence_v4_observation_001_005.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\create_isolated_venv.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\external_basic_suite.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\external_help.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\external_original_500km.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\external_smoke.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\external_v4_650km.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\install_pinned_dependencies.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\logs\\model_cli.log",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\official_bsk_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\official_wheel_identity.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\payload_manifest.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\pip_install_report.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\remote_status.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\remote_worker.py",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\runtime_selected.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\runtime_system.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\transfer_integrity_after.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\transfer_integrity_before.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\returned\\verified_transfer.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\mapping_checks.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\validation_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\validation_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\criteria_frozen.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\attitude_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\comparison.png",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\basilisk_control_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\plant_mapping.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\local_native_midpoint_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\attitude_trace_metadata.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\initial_state.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\scenario_summary.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\validation\\basilisk\\cases\\independent_review_weak_momentum.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\validation\\basilisk\\cases\\independent_review_large_slew_heavier_inertia.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\validation\\basilisk\\cases\\independent_review_weak_torque.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\validation\\basilisk\\cases\\nominal_700km\\review_weak_torque_adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\validation\\basilisk\\cases\\nominal_700km\\review_weak_momentum_adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\adcs\\validation\\basilisk\\cases\\nominal_700km\\review_large_slew_heavier_inertia_adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\extra_results\\counterexample_execution.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\additional\\adcs\\validation\\basilisk\\cases\\independent_convergence_static_8deg_slew_0025.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\additional\\adcs\\validation\\basilisk\\cases\\independent_remote_smoke.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\additional\\adcs\\validation\\basilisk\\cases\\independent_convergence_v4_observation_001_005.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\additional\\adcs\\validation\\basilisk\\cases\\independent_convergence_v4_observation_001_0025.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\additional\\adcs\\validation\\basilisk\\cases\\independent_convergence_static_8deg_slew_005.json",
+      "passed": true
+    },
+    {
+      "kind": "returned_sha256",
+      "path": "C:\\SPACE\\.review\\external_validation\\adcs\\20261113T080651Z_independent_bsk\\remote_followup\\20261113T084547Z_7970X\\additional\\runtime_native_library_evidence.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/__init__.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/cli.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/contract.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/errors.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/grid_geometry.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/power_policy.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/runtime.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/detection_summary.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/energy_budget.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/enhancement_grid.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/ephemeris.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/grid_metadata.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/maneuver_estimates.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/mission.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/observation_schedule.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/observation_windows.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/plume_candidates.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/plume_mask.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/power_assessment.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/power_parameters.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/power_timeline.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/reference_mask.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/request.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/result.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/scheduling_decisions.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/schemas/tracking_capability.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/semantics.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/_interface/validation.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/requirements.txt",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/run.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/src/__init__.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/src/dynamics.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/src/frames.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/src/geometry.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/src/model.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/src/qualification.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validate_external.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/__init__.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/artifacts.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/basic_suite.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/nominal_700km/adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/nominal_700km/ephemeris.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/nominal_700km/observation_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/nominal_700km/provenance.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/original_500km/adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/original_500km/ephemeris.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/original_500km/observation_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/original_500km/provenance.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/original_500km.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/ephemeris.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_design_result.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_execution_manifest.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_maneuver_estimates.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_observation_001_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_observation_002_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_observation_003_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_observation_004_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_observation_schedule.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_selected_replay.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/frozen_tracking_capability.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/observation_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km/provenance.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/cases/v4_650km.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/comparison.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/criteria.json",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/plant.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "adcs/validation/basilisk/runner.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "remote_worker.py",
+      "passed": true
+    },
+    {
+      "kind": "local_payload_immutable",
+      "path": "check_remote_results.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\__init__.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\cli.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\contract.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\errors.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\grid_geometry.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\power_policy.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\runtime.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\detection_summary.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\energy_budget.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\enhancement_grid.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\ephemeris.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\grid_metadata.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\maneuver_estimates.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\mission.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\observation_schedule.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\observation_windows.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\plume_candidates.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\plume_mask.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\power_assessment.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\power_parameters.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\power_timeline.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\reference_mask.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\request.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\result.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\scheduling_decisions.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\schemas\\tracking_capability.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\semantics.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\_interface\\validation.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\EXTERNAL_REFERENCES.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\EXTERNAL_VALIDATION.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\FRAME_ALIGNMENT_VALIDATION.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\IMPLEMENTATION.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\INTEGRATION_HANDOFF.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\INTEGRATION_REQUESTS.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\INTERFACE.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\REFERENCES.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\docs\\VALIDATION.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\feedback_cases\\ephemeris.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\feedback_cases\\observation_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\feedback_cases\\provenance.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\feedback_cases\\request_rate_exceeded.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\fixtures\\analyze\\maneuver_estimates.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\fixtures\\analyze\\tracking_capability.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\input\\ephemeris.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\input\\observation_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\ephemeris_physical.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\generation_manifest.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\request_high_inertia_weak_wheels.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\request_nominal.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\request_saturated.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\request_sequential.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\request_short_windows.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\request_slow_gains.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_high_inertia_weak_wheels.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_nominal.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_saturated.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_sequential.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_short_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\examples\\model_cases\\windows_slow_gains.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\README.md",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\requirements.txt",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\run.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\src\\__init__.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\src\\dynamics.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\src\\frames.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\src\\geometry.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\src\\model.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\src\\qualification.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_external_adapter.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_external_cases.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_external_installer.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_external_protocol.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_feedback.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_frames.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_interface.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_model.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\test_tracking_intervals.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\tests\\tests_minimum_roll.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validate_external.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\__init__.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\artifacts.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\basic_suite.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\nominal_700km\\adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\nominal_700km\\ephemeris.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\nominal_700km\\observation_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\nominal_700km\\provenance.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\original_500km\\adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\original_500km\\ephemeris.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\original_500km\\observation_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\original_500km\\provenance.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\original_500km.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\ephemeris.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_adcs_request.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_design_result.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_execution_manifest.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_maneuver_estimates.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_001_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_002_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_003_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_004_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_observation_schedule.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_selected_replay.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\frozen_tracking_capability.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\observation_windows.csv",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km\\provenance.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\cases\\v4_650km.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\comparison.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\criteria.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\install_environment.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\installation_attempt_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\installation_recovery_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\network_diagnostic_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\plant.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\plot_results.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\prepare_cases.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\render_saved.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\requirements.txt",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\runner.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\runtime_compatibility_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\runtime_local_search_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\api_verification_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\basilisk_annotated_tag_v2_12_2.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\basilisk_tag_v2_12_2.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\distribution_web_access_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\notion_adcs_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\notion_interface_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\notion_plan_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\papers_sections_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\papers_web_access_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\reactionWheel_documentation_web_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\reactionWheel_technical_memorandum_web_20261113.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\reactionWheelStateEffector_header_v2_12_2.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\reactionWheelStateEffector_v2_12_2.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\scenarioAttitudeFeedbackRW_v2_12_2.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\simIncludeRW_v2_12_2.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\sources_manifest.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\sources\\spacecraft_v2_12_2.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\summarize.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\wheelhouse\\acquisition.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\contract.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\detection_summary.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\energy_budget.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\enhancement_grid.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\ephemeris.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\grid_metadata.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\maneuver_estimates.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\mission.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\observation_schedule.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\observation_windows.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\plume_candidates.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\plume_mask.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\power_assessment.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\power_parameters.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\power_timeline.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\reference_mask.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\request.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\result.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\scheduling_decisions.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\contracts\\schemas\\tracking_capability.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\cli.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\contract.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\errors.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\grid_geometry.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\power_policy.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\runtime.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\semantics.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\validation.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\__init__.py",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\detection_summary.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\energy_budget.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\enhancement_grid.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\ephemeris.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\grid_metadata.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\maneuver_estimates.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\mission.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\observation_schedule.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\observation_windows.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\plume_candidates.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\plume_mask.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\power_assessment.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\power_parameters.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\power_timeline.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\reference_mask.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\request.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\result.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\scheduling_decisions.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\interface_sdk\\schemas\\tracking_capability.rows.schema.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\config\\mission.json",
+      "passed": true
+    },
+    {
+      "kind": "original_immutable",
+      "path": "C:\\SPACE\\methane_project\\config\\module_python.example.json",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\torque_free_conservation.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_basic_suite\\torque_free_conservation\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\prescribed_wheel_torque.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_basic_suite\\prescribed_wheel_torque\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\static_8deg_slew.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_basic_suite\\static_8deg_slew\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\nominal_700km_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_basic_suite\\nominal_700km_tracking\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\original_500km_rejected.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_original_500km\\original_500km_rejected\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\v4_observation_001.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_001\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\v4_observation_002.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_002\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\v4_observation_003.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_003\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\v4_observation_004.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "returned\\adcs\\outputs\\remote_v4_650km\\v4_observation_004\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\review_large60deg_heavierJ.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "extra_results\\adcs\\outputs\\review_large_slew_heavier_inertia\\review_large60deg_heavierJ\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\review_weak_momentum_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "extra_results\\adcs\\outputs\\review_weak_momentum\\review_weak_momentum_tracking\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\review_weak_torque_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\basilisk_native_state_and_torque.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_input_hash",
+      "path": "extra_results\\adcs\\outputs\\review_weak_torque\\review_weak_torque_tracking\\local_matched_causal_trace.csv",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\convergence_static_8deg_slew.png",
+      "passed": true
+    },
+    {
+      "kind": "plot_hash",
+      "path": "figures\\convergence_v4_observation_001.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "execution_evidence.json",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "original_preservation_final.json",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "checks/native_postcheck_findings.txt",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "checks/extra_counterexample_postcheck_findings.txt",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "segment_comparison.csv",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "scenario_results.json",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/torque_free_conservation.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\torque_free_conservation.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/prescribed_wheel_torque.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\prescribed_wheel_torque.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/static_8deg_slew.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\static_8deg_slew.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/nominal_700km_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\nominal_700km_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/original_500km_rejected.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\original_500km_rejected.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/v4_observation_001.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\v4_observation_001.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/v4_observation_002.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\v4_observation_002.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/v4_observation_003.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\v4_observation_003.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/v4_observation_004.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\v4_observation_004.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/review_large60deg_heavierJ.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\review_large60deg_heavierJ.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/review_weak_momentum_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\review_weak_momentum_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/review_weak_torque_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\review_weak_torque_tracking.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/convergence_static_8deg_slew.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\convergence_static_8deg_slew.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures/convergence_v4_observation_001.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "figures\\convergence_v4_observation_001.png",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "power_handoff_review.json",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "review_verdict.json",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "execution_evidence.json",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "difference_assessments.json",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "convergence_results.json",
+      "passed": true
+    },
+    {
+      "kind": "report_link",
+      "path": "returned/remote_status.json",
+      "passed": true
+    },
+    {
+      "kind": "real_external_count",
+      "path": "scenario_results.json",
+      "passed": true
+    },
+    {
+      "kind": "paired_agreement_all",
+      "path": "scenario_results.json",
+      "passed": true
+    },
+    {
+      "kind": "large_goal_failure_preserved",
+      "path": "scenario_results.json",
+      "passed": true
+    },
+    {
+      "kind": "metadata_findings_preserved",
+      "path": "review_verdict.json",
+      "passed": true
+    },
+    {
+      "kind": "convergence_passed",
+      "path": "convergence_results.json",
+      "passed": true
+    }
+  ]
+}

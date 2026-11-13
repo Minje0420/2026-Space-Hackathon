@@ -1,0 +1,5 @@
+satellite_id,time_s,generation_w,baseline_load_w,soc_fraction,usable_energy_wh
+sat-A,0,80,25,0.8,0.5
+sat-A,400,80,25,0.8,0.5
+sat-A,800,80,25,0.8,0.5
+sat-A,1200,80,25,0.8,0.5

@@ -1,0 +1,13 @@
+{
+  "executable": "C:\\SPACE\\methane_project\\adcs\\.venv\\Scripts\\python.exe",
+  "import_spec": "None",
+  "searched": [
+    "C:\\Users\\hee30\\anaconda4\\Lib\\site-packages",
+    "C:\\Users\\hee30\\AppData\\Local\\Programs\\Python",
+    "C:\\Users\\hee30\\AppData\\Local\\pip\\Cache",
+    "C:\\Users\\hee30\\Downloads",
+    "C:\\SPACE\\methane_project\\adcs\\validation\\basilisk\\wheelhouse"
+  ],
+  "matches": [],
+  "external_dynamics_executed": false
+}

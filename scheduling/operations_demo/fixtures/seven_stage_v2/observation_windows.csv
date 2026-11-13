@@ -1,0 +1,5 @@
+window_id,satellite_id,facility_id,start_s,end_s,off_nadir_max_deg,sun_elevation_min_deg,cloud_fraction
+ops-initial,sat-A,operations-synthetic-facility,100,180,20,45,0.1
+ops-negative,sat-A,operations-synthetic-facility,600,680,20,45,0.1
+ops-positive,sat-A,operations-synthetic-facility,1000,1080,20,45,0.1
+ops-monitor,sat-A,operations-synthetic-facility,1300,1380,20,45,0.1

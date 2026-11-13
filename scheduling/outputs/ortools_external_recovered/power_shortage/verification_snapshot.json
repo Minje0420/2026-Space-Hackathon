@@ -1,0 +1,29 @@
+{
+  "validation_schema_version": "1.0",
+  "case_id": "power_shortage",
+  "run_id": "synthetic-power_shortage",
+  "plan_request": {
+    "path": "plan_request.json",
+    "sha256": "37cb8d506055863640934d85e5a8e9c5cbf030522fbea214c2d7f4115fa09f7e"
+  },
+  "quantization": {
+    "time_step_s": 0.1,
+    "energy_step_wh": 0.0001,
+    "reward_scale": 1000000
+  },
+  "solver": {
+    "time_limit_s": 15,
+    "workers": 1,
+    "random_seed": 1729
+  },
+  "validation": {
+    "exact_max_windows_per_satellite": 9,
+    "max_search_nodes": 1000000,
+    "beam_width": 128,
+    "expected_cp_sat_status": "OPTIMAL"
+  },
+  "lineage": {
+    "source_kind": "synthetic",
+    "description": "Each exposure needs 1 Wh, capacity is 0.5 Wh; empty optional plan is OPTIMAL, not INFEASIBLE."
+  }
+}

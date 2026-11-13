@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import Basilisk; from Basilisk.simulation import eclipse,simpleSolarPanel,simplePowerSink,simpleBattery; print(Basilisk.__version__); print(Basilisk.__file__)
+    ^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'Basilisk'

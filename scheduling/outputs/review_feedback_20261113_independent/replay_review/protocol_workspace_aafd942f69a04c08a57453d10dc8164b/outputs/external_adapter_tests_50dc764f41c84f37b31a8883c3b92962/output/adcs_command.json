@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_50dc764f41c84f37b31a8883c3b92962\\unit_test_validator.py",
+    "--input",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_50dc764f41c84f37b31a8883c3b92962\\output\\verification.json",
+    "--output",
+    "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\protocol_workspace_aafd942f69a04c08a57453d10dc8164b\\outputs\\external_adapter_tests_50dc764f41c84f37b31a8883c3b92962\\output\\adcs"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "cli_sha256": "c0865a12b7bebb1147777ae2c267da8575c43538bab50af5b104b3328c3a2fc7",
+  "python_path": "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+  "invocation_started_utc": "2026-11-13T09:30:34.359131+00:00"
+}

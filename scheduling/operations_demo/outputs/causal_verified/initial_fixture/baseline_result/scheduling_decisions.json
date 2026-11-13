@@ -1,0 +1,24 @@
+{
+  "decisions": [
+    {
+      "window_id": "ops-initial",
+      "decision": "selected",
+      "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; beam_search; optimality_not_claimed; nodes=32; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+    },
+    {
+      "window_id": "ops-monitor",
+      "decision": "selected",
+      "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; beam_search; optimality_not_claimed; nodes=32; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+    },
+    {
+      "window_id": "ops-negative",
+      "decision": "selected",
+      "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; beam_search; optimality_not_claimed; nodes=32; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+    },
+    {
+      "window_id": "ops-positive",
+      "decision": "selected",
+      "reason": "candidate_requires_power_verify; initial_acquisition_unassessed; base=1,risk=0,age=0,repair=False; beam_search; optimality_not_claimed; nodes=32; baseline_guard=fixed_order,greedy; retained_strategy=fixed_order"
+    }
+  ]
+}

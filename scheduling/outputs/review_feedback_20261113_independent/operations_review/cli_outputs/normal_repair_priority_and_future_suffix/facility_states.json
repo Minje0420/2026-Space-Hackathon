@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "run_id": "operations-synthetic-v1",
+  "case_id": "synthetic-seven-stage",
+  "facilities": {
+    "operations-synthetic-facility": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "awaiting_reobservation",
+      "repair_reported_at_utc": "2026-11-12T00:04:10Z",
+      "repair_received_at_utc": "2026-11-12T00:05:20Z",
+      "repair_event_id": "stage6-uplink",
+      "repair_report": {
+        "report_id": "synthetic-repair-report-1",
+        "status": "completed",
+        "source_type": "mock_field_message",
+        "description": "Synthetic completed-repair report; effectiveness remains unverified."
+      },
+      "last_observed_at_utc": "2026-11-12T00:02:10Z",
+      "last_observation_end_s": 160.0,
+      "last_received_at_utc": "2026-11-12T00:05:20Z",
+      "last_applied_occurred_at_utc": "2026-11-12T00:05:00Z",
+      "negative_observations": [],
+      "observations": [
+        {
+          "event_id": "stage2-analysis",
+          "valid": true,
+          "assessment": "positive",
+          "reason_codes": [
+            "SYNTHETIC_PRESENTATION_FIXTURE"
+          ],
+          "provenance": {
+            "evidence_document": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\methane_observation_evidence.json",
+              "sha256": "df8b69f9fa0c8cd58eae4483459c7737688725078a76da622fafd975d26c7dd8"
+            },
+            "observation_schedule": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\baseline_result\\observation_schedule.csv",
+              "sha256": "94a9aef72411c9cb33632b58cf545d4cc3d08209625fdf29cb35d1bba745e9e7",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "grid_metadata": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\grid_metadata.json",
+              "sha256": "6a2d4c2446b3d68f5eef7848e19e636c3ef5d56d35e2b56879004653bf0eba9f",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "detection_summary": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\detection_summary.json",
+              "sha256": "2d824075137f7b4558d7b75bc2a42813f4ea024106d1a840664e5d14c5f924b5",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            },
+            "source_result": {
+              "path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture\\synthetic_analysis_initial\\synthetic_source_result.json",
+              "sha256": "9d74f264138b54768e61d2ff7bf3d917f509352feebaa378fea56878e1d93d8f",
+              "source_info": {
+                "source_kind": "synthetic",
+                "description": "Synthetic presentation fixture; not flight evidence.",
+                "run_id": "operations-synthetic-v1",
+                "mission_sha256": "a660ae2aa13b8f1c0bfc20f8f6cbf6aa80e073d49635e42a05eb36727185e14f"
+              }
+            }
+          },
+          "observation_id": "observation-ops-initial",
+          "scene_id": "operations-synthetic-scene-initial",
+          "observed_at_utc": "2026-11-12T00:02:10Z",
+          "observed_s": 130.0,
+          "observation_end_s": 160.0,
+          "scope": "Synthetic presentation evidence"
+        }
+      ],
+      "pending_reasons": [
+        "FOLLOWUP_REQUIRED"
+      ],
+      "statement": "Repair result message received; a valid post-repair observation is required.",
+      "followup_schedule_status": "candidate_requires_fresh_budget_and_verify"
+    }
+  },
+  "planning": {
+    "request_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\request.json",
+    "schedule_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\result\\observation_schedule.csv",
+    "result_path": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\result\\result.json",
+    "command": [
+      "C:\\SPACE\\methane_project\\scheduling\\.venv_ortools\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\SPACE\\methane_project\\scheduling\\run.py",
+      "--mode",
+      "model",
+      "--input",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\request.json",
+      "--output",
+      "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\cli_outputs\\normal_repair_priority_and_future_suffix\\planning\\result"
+    ],
+    "returncode": 0,
+    "schedule_sha256": "0f96af685b80c2788b8b147f3d52d5b33049d8b485536d4c18ce326809ce0799",
+    "scheduled_observation_count": 3,
+    "replan_time_s": 320.0,
+    "schedule_status": "candidate_requires_fresh_budget_and_verify"
+  },
+  "external": {
+    "status": "not_run",
+    "metrics": {
+      "external_validation_passed": false,
+      "candidate_status": "pending_external_validation"
+    },
+    "limitations": [
+      "No external replay configured."
+    ]
+  }
+}

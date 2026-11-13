@@ -1,0 +1,23 @@
+[
+  {
+    "original": "C:\\SPACE\\.review\\external_validation\\scheduling\\20261113T080750Z_9cc2a726\\operations_review\\audit_operations.py",
+    "original_sha256": "33cb02ce1dae67f470dc73448c804f5178daeefd4ca4e64a1b957212b021fb31",
+    "copy": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\audit_operations.py",
+    "copy_sha256": "d8a16bf6de0c3daf783dc30e66a37b278786089af530ccf997d8e4359d1ba05d",
+    "routing": "current production imports; owned new output folder only"
+  },
+  {
+    "original": "C:\\SPACE\\.review\\external_validation\\scheduling\\20261113T080750Z_9cc2a726\\operations_review\\complete_audit.py",
+    "original_sha256": "fe95c8fa86082b0d1209acd7ca429ee4c61baddd805b53c6523f02e8c4812cae",
+    "copy": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\complete_audit.py",
+    "copy_sha256": "d1cbf855f1fc73a7db02ebc9221bef86523a5156784665736287ea64761d5154",
+    "routing": "current production imports; owned new output folder only"
+  },
+  {
+    "original": "C:\\SPACE\\.review\\external_validation\\scheduling\\20261113T080750Z_9cc2a726\\replay_review\\lineage_protocol_probe.py",
+    "original_sha256": "812d311101cc5ae06d9cff1dbfaf259a32e15960fc909a19ee20adbcc1530723",
+    "copy": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\replay_review\\lineage_protocol_probe.py",
+    "copy_sha256": "a502aaa95734cf7916d578fcb98ed86f2d673665c2507bfc34405762d83683d2",
+    "routing": "current production imports; owned new output folder only"
+  }
+]

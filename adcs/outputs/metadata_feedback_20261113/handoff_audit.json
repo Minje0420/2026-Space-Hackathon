@@ -1,0 +1,470 @@
+{
+  "scope": "metadata-only independent post-export audit",
+  "status": "passed",
+  "external_physics_rerun": false,
+  "cases_checked": 17,
+  "source_files_changed": [],
+  "cases": [
+    {
+      "case_id": "review_large60deg_heavierJ",
+      "scenario_type": "static",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "failed",
+      "existing_goal_and_qualification": {
+        "transition_20s_goal_pass": false
+      }
+    },
+    {
+      "case_id": "review_weak_momentum_tracking",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": false,
+            "tracking_rate": true,
+            "wheel_momentum": false,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.009577131189396832,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": false,
+            "tracking_rate": true,
+            "wheel_momentum": false,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.009577131189396834,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "review_weak_torque_tracking",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": false,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.009574475376002731,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": false,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.009574475376002731,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "static_8deg_slew",
+      "scenario_type": "static",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "transition_20s_goal_pass": true
+      }
+    },
+    {
+      "case_id": "static_8deg_slew",
+      "scenario_type": "static",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "transition_20s_goal_pass": true
+      }
+    },
+    {
+      "case_id": "v4_observation_001",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463698781,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463698226,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "v4_observation_001",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.01218877246369845,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463697702,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "nominal_700km_tracking",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.011564381647699153,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.011564381647698614,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "prescribed_wheel_torque",
+      "scenario_type": "constant_torque",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {}
+    },
+    {
+      "case_id": "static_8deg_slew",
+      "scenario_type": "static",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "transition_20s_goal_pass": true
+      }
+    },
+    {
+      "case_id": "torque_free_conservation",
+      "scenario_type": "coast",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {}
+    },
+    {
+      "case_id": "original_500km_rejected",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": false,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.02045756658575199,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": false,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": false,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.020457566585751853,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "coast_0p2s",
+      "scenario_type": "coast",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {}
+    },
+    {
+      "case_id": "v4_observation_001",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463698047,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012188772463697909,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "v4_observation_002",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012703748891057317,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012703748891057437,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "v4_observation_003",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012426192861960944,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012426192861960618,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    },
+    {
+      "case_id": "v4_observation_004",
+      "scenario_type": "tracking",
+      "numeric_csv_unchanged": true,
+      "original_verdict_unchanged": true,
+      "metadata_checked": true,
+      "existing_status": "passed",
+      "existing_goal_and_qualification": {
+        "local_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.012762614567111854,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "external_qualification": {
+          "mission_qualified": true,
+          "checks": {
+            "geometry": true,
+            "attitude": true,
+            "tracking_rate": true,
+            "wheel_momentum": true,
+            "wheel_torque": true,
+            "relative_wheel_speed": true
+          },
+          "conservative_peak_body_rate_rad_s": 0.01276261456711241,
+          "safety_factor": 1.15,
+          "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+        },
+        "expected_qualification_matches": true
+      }
+    }
+  ]
+}

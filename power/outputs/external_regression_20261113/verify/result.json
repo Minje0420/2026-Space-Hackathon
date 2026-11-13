@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "power-physical-v1",
+  "module": "power",
+  "operation": "verify",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-13T06:00:49Z",
+  "mission_sha256": "a44c9b8d9c7d8225d03265c95e04b3f401299a7778abdc07780fb737c76bfa5e",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [
+    {
+      "name": "ephemeris",
+      "artifact_type": "ephemeris",
+      "path": "C:\\SPACE\\methane_project\\power\\examples\\model_cases\\24h\\ephemeris.csv",
+      "sha256": "18ec85343ce4a69abca76cc9d884b293361cfc8f26aacb7c1b6625f026b41ce3",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "observation_windows",
+      "artifact_type": "observation_windows",
+      "path": "C:\\SPACE\\methane_project\\power\\examples\\model_cases\\24h\\observation_windows.csv",
+      "sha256": "6a9da48ba2089c451d848b2f8776cb5b2b52aa7cd0c025d9b4175b7a95a1bc34",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "maneuver_estimates",
+      "artifact_type": "maneuver_estimates",
+      "path": "C:\\SPACE\\methane_project\\power\\examples\\model_cases\\24h\\maneuver_estimates.csv",
+      "sha256": "f94fbe5bcca768f5018c7fb62b2c153a6f43a26bfa91f6889d185b0dab853a36",
+      "source_kind": "synthetic"
+    },
+    {
+      "name": "observation_schedule",
+      "artifact_type": "observation_schedule",
+      "path": "C:\\SPACE\\methane_project\\power\\examples\\model_cases\\24h\\schedule_sufficient.csv",
+      "sha256": "e1369b6673a6714f6294de4d8ce5004c36c48966e6cdef548d93fab43f11769e",
+      "source_kind": "synthetic"
+    }
+  ],
+  "artifacts": {
+    "power_timeline": {
+      "path": "power_timeline.csv",
+      "artifact_type": "power_timeline",
+      "sha256": "cd6c4c0c1561223392d434c3cc6a4ee5fc68861527b1a49545399cf151ef4f47",
+      "source_kind": "derived"
+    },
+    "power_assessment": {
+      "path": "power_assessment.json",
+      "artifact_type": "power_assessment",
+      "sha256": "27eb0dfdd09e592506858e37245c068232c9374136676aca2af4a05813fad868",
+      "source_kind": "derived"
+    }
+  },
+  "parameters": {
+    "configuration_status": "Synthetic engineering assumptions; not verified or selected hardware",
+    "panel_area_m2": 0.24,
+    "panel_efficiency": 0.28,
+    "panel_degradation_factor": 0.85,
+    "power_conversion_efficiency": 0.92,
+    "solar_constant_w_m2": 1361,
+    "battery_capacity_wh": 120,
+    "initial_soc_fraction": 0.8,
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.9,
+    "minimum_soc_fraction": 0.3,
+    "maximum_soc_fraction": 0.95,
+    "baseline_load_w": 25,
+    "imaging_incremental_w": {
+      "inspection": 35,
+      "quantification": 55
+    },
+    "communication_incremental_w": 20,
+    "communication_events": [
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 3600.0,
+        "end_s": 4200.0
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 9276.978028525858,
+        "end_s": 9876.978028525858
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 14953.956057051717,
+        "end_s": 15553.956057051717
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 20630.934085577574,
+        "end_s": 21230.934085577574
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 26307.912114103434,
+        "end_s": 26907.912114103434
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 31984.890142629294,
+        "end_s": 32584.890142629294
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 37661.86817115515,
+        "end_s": 38261.86817115515
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 43338.84619968101,
+        "end_s": 43938.84619968101
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 49015.82422820687,
+        "end_s": 49615.82422820687
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 54692.80225673273,
+        "end_s": 55292.80225673273
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 60369.78028525859,
+        "end_s": 60969.78028525859
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 66046.75831378443,
+        "end_s": 66646.75831378443
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 71723.7363423103,
+        "end_s": 72323.7363423103
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 77400.71437083615,
+        "end_s": 78000.71437083615
+      },
+      {
+        "satellite_id": "sat-model-A",
+        "start_s": 83077.69239936201,
+        "end_s": 83677.69239936201
+      }
+    ],
+    "initial_acquisition_energy_wh": 0.1,
+    "initial_acquisition_duration_s": 15,
+    "integration_step_s": 20,
+    "eclipse_search_step_s": 10,
+    "ephemeris_max_gap_s": 120,
+    "solar_pointing_model": "ideal_sun_tracking",
+    "attitude_power_coupling": "not_modelled",
+    "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+    "usable_energy_basis": "deliverable_bus_wh_above_soc_floor"
+  },
+  "parameters_sha256": "46144a746a07f164be45f70022dc268cbc734ac95882234642af0f8bf6e93203",
+  "summary": "Model executed; scientific validity requires separate evidence."
+}

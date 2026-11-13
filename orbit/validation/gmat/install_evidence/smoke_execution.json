@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\GmatConsole.exe",
+    "--run",
+    "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\install_evidence\\smoke_two_body.script",
+    "--exit",
+    "--logfile",
+    "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\install_evidence\\smoke_gmat.log"
+  ],
+  "cwd": "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin",
+  "exit_code": 0,
+  "elapsed_s": 1.2398295402526855,
+  "report_exists": true
+}

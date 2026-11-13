@@ -1,0 +1,182 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "scheduling",
+  "run_id": "synthetic-small_exact",
+  "case_id": "missing_direction",
+  "status": "passed",
+  "tool_versions": {
+    "python": "3.13.9",
+    "ortools": "9.15.6755",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "protobuf": "6.33.6",
+    "absl-py": "2.5.1",
+    "typing-extensions": "4.16.0",
+    "immutabledict": "4.3.1",
+    "python-dateutil": "4.0.0",
+    "tzdata": "2026.6"
+  },
+  "input_hashes": {
+    "verification_sha256": "1847be27831303b3c5062666d87b809d1beae5f69ff8060ea2dcd77c595eb54d",
+    "plan_request_sha256": "1f194d6e7f01dbad78a80849b011277c0d8c034d7215a5efc5868ec9d87b68ab",
+    "mission_sha256": "790012381d2fbfb0697203b9f9dad64ac7432ccbca7d1b5136501701ffd6c242",
+    "parameters_sha256": "d7e19dcabf6c07e10396285b88d364f9062fdcd78498e3dd9a2c958e51eb1e98",
+    "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+    "quantized_problem_sha256": "fc182d4946f1424a93bdc6e91a44ebb26432f43b73dfc5f9b5a367e114a7d8df",
+    "artifacts": {
+      "observation_windows": "4712440990b52ae3289a3e56470c02861a6031aa594910cffa5bde674a288fb8",
+      "maneuver_estimates": "70a80a16f6f8d8cb1f835abf4f2a5606b72891d721dd2fe2cbb3a6c5225317ac",
+      "tracking_capability": "4ecf0cfc9d409acae109977a26f78f73f91493bd721412671a038f7323551ccb",
+      "energy_budget": "7c85dd48bd820e5a9a4d6e4cdfb84c298094f9d9104bf0dc338c2a37cab2ab52"
+    },
+    "implementation_sha256": {
+      "validation/ortools/__init__.py": "969646cd69ffd50326f18251956dd15b32a5a11f74cd2b2d9da0d0d9a981f1ac",
+      "validation/ortools/cp_solver.py": "bdb5d23c68d550246cc97b6ca0b413839b4fda912b4021bf42102e534a975cf3",
+      "validation/ortools/decimal_oracle.py": "cc4c205ccd476132fb5bbc5749379883fd01437a975dffc4a140408d7c652a83",
+      "validation/ortools/install_local.py": "dfd9f2d49f0c9181d0db7c975641fda4c9bd071d0009584f89fc351522f9ec0a",
+      "validation/ortools/prepare_cases.py": "247972be6a9f3770d81b679c8b26f5668b2565cc00f23ff75d636c44315f3970",
+      "validation/ortools/problem.py": "449433e6950756cc4c9b33cb2ff0072acb0aacc28ad7cef216f4531fc32329a4",
+      "validation/ortools/run_suite.py": "ce5986997bd1ce83907d3090088bae32bbf0db23fb80cf5d54a97130a3a26005",
+      "validation/ortools/runner.py": "1dacf962712635d2475ce4723dc5e552af60f26199d03516f184ee5666ad035d",
+      "validation/ortools/source_audit.py": "7cb9f8993b07b35d4c9d2ca40dfd23f3fdd995c66aeeab4b6ddcbf4c9bd3caf5"
+    },
+    "production_model_sha256": "353598381be2c077f34ab9c9e37b0444cf2ed686be8b1ecbb4cf109633564447",
+    "external_requirements_sha256": "6eafe352617b952df4457d9d1e59e02a8af0faa66e9557931fc29faa72883ee1"
+  },
+  "criteria": [
+    {
+      "name": "independent_integer_violations_zero",
+      "passed": true,
+      "detail": "Recomputed visibility/tracking/cloud/adjacent directed maneuver/energy/mandatory rules in integer units."
+    },
+    {
+      "name": "independent_raw_decimal_violations_zero",
+      "passed": true,
+      "detail": "Separate Decimal raw-row checker verifies conservative integer schedules without relying on quantized eligibility/cost values."
+    },
+    {
+      "name": "objectives_independently_recomputed",
+      "passed": true,
+      "detail": "Objective is recomputed from selected candidate integer rewards."
+    },
+    {
+      "name": "bounded_external_status_proven",
+      "passed": true,
+      "detail": "FEASIBLE or UNKNOWN does not establish optimality even if an incumbent matches."
+    },
+    {
+      "name": "external_matches_independent_integer_exact",
+      "passed": true,
+      "detail": "Identical conservative integer problem; original Decimal optimum is a separate quantity."
+    },
+    {
+      "name": "beam_not_above_external_optimum",
+      "passed": true,
+      "detail": "Approximate beam result is not labeled optimal."
+    },
+    {
+      "name": "expected_cp_sat_status",
+      "passed": true,
+      "detail": "Predeclared expected status: OPTIMAL"
+    },
+    {
+      "name": "original_exact_matches_original_decimal",
+      "passed": true,
+      "detail": "Original production exact and separate unquantized Decimal oracle; no integer optimality transfer."
+    }
+  ],
+  "metrics": {
+    "cp_sat_status": "OPTIMAL",
+    "cp_sat_objective": 5000000,
+    "cp_sat_bound": 5000000.0,
+    "cp_sat_gap": 0.0,
+    "cp_sat_wall_time_s": 0.0016704,
+    "independent_violation_count": 0,
+    "eligible_window_count": 3,
+    "integer_exact_status": "OPTIMAL",
+    "integer_exact_objective": 5000000,
+    "integer_beam_status": "FEASIBLE",
+    "integer_beam_objective": 5000000,
+    "original_decimal_status": "OPTIMAL",
+    "original_decimal_objective": "5",
+    "original_production_rewards": {
+      "fixed_order": 3.0,
+      "greedy": 5.0,
+      "transition_aware": 5.0,
+      "exact": 5.0
+    },
+    "physical_execution_status": "not_run",
+    "quantization": {
+      "time_step_s": 0.1,
+      "energy_step_wh": 0.0001,
+      "reward_scale": 1000000
+    }
+  },
+  "artifacts": {
+    "cp_sat_model_stats.txt": {
+      "path": "cp_sat_model_stats.txt",
+      "sha256": "cf2b96f336d807953fddc6141d025b21f60a8668857018b5b79407b32fbe45fa"
+    },
+    "cp_sat_response.txt": {
+      "path": "cp_sat_response.txt",
+      "sha256": "a3d5aa0a6ebee0335004c25e36427fa224c9b95b0bd4f595875d26c82f5eb6c2"
+    },
+    "cp_sat_schedule.csv": {
+      "path": "cp_sat_schedule.csv",
+      "sha256": "ca4431cc5b00676669bb8d3e3dd3cce84796926a02c46d8001d16ae6287f25fc"
+    },
+    "gantt.svg": {
+      "path": "gantt.svg",
+      "sha256": "e661f7c6bd0085fdd49f5f7f6d65aa3716bc5c484f7b8ade0b2cf57e62955c29"
+    },
+    "integer_beam_schedule.csv": {
+      "path": "integer_beam_schedule.csv",
+      "sha256": "ca4431cc5b00676669bb8d3e3dd3cce84796926a02c46d8001d16ae6287f25fc"
+    },
+    "integer_exact_schedule.csv": {
+      "path": "integer_exact_schedule.csv",
+      "sha256": "ca4431cc5b00676669bb8d3e3dd3cce84796926a02c46d8001d16ae6287f25fc"
+    },
+    "original_exact_schedule.csv": {
+      "path": "original_exact_schedule.csv",
+      "sha256": "ca4431cc5b00676669bb8d3e3dd3cce84796926a02c46d8001d16ae6287f25fc"
+    },
+    "original_fixed_order_schedule.csv": {
+      "path": "original_fixed_order_schedule.csv",
+      "sha256": "573d6b4ef86ed174e14d2208bc35ba1a6c500316f114a25311aa9c1cb5232fa5"
+    },
+    "original_greedy_schedule.csv": {
+      "path": "original_greedy_schedule.csv",
+      "sha256": "ca4431cc5b00676669bb8d3e3dd3cce84796926a02c46d8001d16ae6287f25fc"
+    },
+    "original_transition_aware_schedule.csv": {
+      "path": "original_transition_aware_schedule.csv",
+      "sha256": "ca4431cc5b00676669bb8d3e3dd3cce84796926a02c46d8001d16ae6287f25fc"
+    },
+    "quantized_problem.json": {
+      "path": "quantized_problem.json",
+      "sha256": "efa3269e934b2045a938a930bd98219f01cf84d5f147ba08d373f6713a528fbc"
+    },
+    "result_details.json": {
+      "path": "result_details.json",
+      "sha256": "4d04b0b7861b720d0150a9459f2b9cfdbc5688f2f20d201db0ff7798af1f82b7"
+    },
+    "reward.svg": {
+      "path": "reward.svg",
+      "sha256": "34d25139a473df07431ab19cfdb79f6e9a5642762e0f724062a07540e05bdbd5"
+    },
+    "verification_snapshot.json": {
+      "path": "verification_snapshot.json",
+      "sha256": "1847be27831303b3c5062666d87b809d1beae5f69ff8060ea2dcd77c595eb54d"
+    }
+  },
+  "limitations": [
+    "Conservative sampled-budget integer problem, separate from original Decimal exact-duration problem; initial acquisition and continuous attitude/power remain unassessed.",
+    "At most once per window; distinct accesses to the same facility are allowed.",
+    "CP-SAT is an optimizer, not a spacecraft physics simulator. OPTIMAL applies only to this integer problem.",
+    "Energy uses the global minimum sampled usable bus Wh minus reserve; it does not sum snapshots or re-charge baseline/generation.",
+    "Initial acquisition, sub-sample SOC and attitude-dependent solar generation remain unassessed; every schedule needs physical replay.",
+    "Integer units are authoritative. Exported CSV uses float seconds and its common-interface relation check is recorded separately.",
+    "Original Decimal oracle uses original exact durations and rewards, not the integer rewards or validation-only mandatory constraints."
+  ]
+}

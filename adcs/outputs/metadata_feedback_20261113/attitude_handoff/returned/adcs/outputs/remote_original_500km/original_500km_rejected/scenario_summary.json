@@ -1,0 +1,138 @@
+{
+  "case_id": "original_500km_rejected",
+  "type": "tracking",
+  "status": "passed",
+  "requested_interval_s": [
+    57761.75,
+    57841.75
+  ],
+  "external_runtime_executed": true,
+  "local_causal": {
+    "duration_s": 80.0,
+    "pointing_error_rad": 1.369031805913726e-06,
+    "attitude_error_rad": 1.953491699960657e-06,
+    "peak_rate_rad_s": 0.017789188335436513,
+    "peak_torque_nm": 0.00038395392949343326,
+    "peak_momentum_nms": 0.017349382567036584,
+    "peak_relative_speed_rad_s": 173.5068751579425,
+    "settling_s_including_hold": 2.0
+  },
+  "local_native_midpoint": {
+    "duration_s": 80.0,
+    "energy_wh": 0.001420007063177484,
+    "pointing_error_rad": 2.5850400453717047e-07,
+    "attitude_error_rad": 3.1872674103967315e-07,
+    "peak_rate_rad_s": 0.017789158370365547,
+    "peak_torque_nm": 0.00038394633925374887,
+    "peak_momentum_nms": 0.017349365346071722,
+    "peak_speed_rad_s": 173.4936534607172,
+    "peak_power_w": 0.11605306934256737,
+    "peak_rate_error_rad_s": 4.560189210171649e-08,
+    "saturation_fraction": 0.0,
+    "saturated": false,
+    "peak_unmet_body_torque_nm": 1.799222398584786e-19,
+    "quaternion_norm_error": 2.220446049250313e-16,
+    "settling_s_including_hold": 2.0
+  },
+  "local_midpoint_vs_causal": {
+    "metrics": {
+      "attitude_difference_rad": 2.137960465597675e-06,
+      "body_rate_difference_rad_s": 1.8183990466333012e-07,
+      "wheel_momentum_difference_nms": 3.098071200416863e-07,
+      "wheel_torque_difference_nm": 4.0377747875206286e-07,
+      "relative_wheel_speed_difference_rad_s": 0.0030982220383384274
+    },
+    "checks": {
+      "attitude_difference_rad": true,
+      "body_rate_difference_rad_s": true,
+      "wheel_momentum_difference_nms": true,
+      "wheel_torque_difference_nm": true,
+      "relative_wheel_speed_difference_rad_s": true
+    },
+    "passed": true,
+    "scope": "Different control sampling policies; diagnostic only, excluded from external verdict"
+  },
+  "local_qualification": {
+    "mission_qualified": false,
+    "checks": {
+      "geometry": true,
+      "attitude": true,
+      "tracking_rate": false,
+      "wheel_momentum": true,
+      "wheel_torque": true,
+      "relative_wheel_speed": true
+    },
+    "conservative_peak_body_rate_rad_s": 0.02045756658575199,
+    "safety_factor": 1.15,
+    "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+  },
+  "external_metrics": {
+    "duration_s": 80.0,
+    "pointing_error_rad": 1.4025906815905062e-06,
+    "attitude_error_rad": 1.974970826372046e-06,
+    "peak_rate_rad_s": 0.017789188335436395,
+    "peak_torque_nm": 0.00038395392949388727,
+    "peak_momentum_nms": 0.017349382567036255,
+    "peak_relative_speed_rad_s": 173.50687515793922,
+    "settling_s_including_hold": 2.0,
+    "peak_speed_rad_s": 173.50687515793922,
+    "peak_rate_error_rad_s": 1.5113298949334695e-07,
+    "saturated": false,
+    "quaternion_norm_error": 2.220446049250313e-16,
+    "max_inertial_momentum_drift_nms": 2.4876805621126373e-16,
+    "native_state_samples": 8001,
+    "controller_samples": 801
+  },
+  "comparison": {
+    "metrics": {
+      "attitude_difference_rad": 4.6434215301217715e-15,
+      "body_rate_difference_rad_s": 9.456251986013486e-16,
+      "wheel_momentum_difference_nms": 1.7607443281164592e-15,
+      "wheel_torque_difference_nm": 1.1810756365970843e-15,
+      "relative_wheel_speed_difference_rad_s": 1.7607248992135283e-11
+    },
+    "checks": {
+      "attitude_difference_rad": true,
+      "body_rate_difference_rad_s": true,
+      "wheel_momentum_difference_nms": true,
+      "wheel_torque_difference_nm": true,
+      "relative_wheel_speed_difference_rad_s": true
+    },
+    "passed": true,
+    "settling_difference_s": 0.0,
+    "settling_comparison_pass": true
+  },
+  "external_vs_existing_midpoint": {
+    "metrics": {
+      "attitude_difference_rad": 2.1379604644982195e-06,
+      "body_rate_difference_rad_s": 1.818399047386445e-07,
+      "wheel_momentum_difference_nms": 3.098071202402037e-07,
+      "wheel_torque_difference_nm": 4.0377747875206286e-07,
+      "relative_wheel_speed_difference_rad_s": 0.003098222040323506
+    },
+    "checks": {
+      "attitude_difference_rad": true,
+      "body_rate_difference_rad_s": true,
+      "wheel_momentum_difference_nms": true,
+      "wheel_torque_difference_nm": true,
+      "relative_wheel_speed_difference_rad_s": true
+    },
+    "passed": true,
+    "scope": "External causal versus existing midpoint policy; diagnostic only, excluded from external verdict"
+  },
+  "external_qualification": {
+    "mission_qualified": false,
+    "checks": {
+      "geometry": true,
+      "attitude": true,
+      "tracking_rate": false,
+      "wheel_momentum": true,
+      "wheel_torque": true,
+      "relative_wheel_speed": true
+    },
+    "conservative_peak_body_rate_rad_s": 0.020457566585751853,
+    "safety_factor": 1.15,
+    "entry_scope": "This exact acquired start with configured h0; not arbitrary later starts or continuous operation"
+  },
+  "expected_qualification_matches": true
+}

@@ -1,0 +1,607 @@
+{
+  "validation_schema_version": "1.0",
+  "module": "orbit",
+  "run_id": "gmat-04_changed_650km_v4-v2",
+  "case_id": "04_changed_650km_v4",
+  "status": "passed",
+  "tool_versions": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "astropy": "7.1.1",
+    "pyerfa": "2.0.1.5",
+    "gmat": {
+      "executable": "C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\GmatConsole.exe",
+      "sha256": "36c880ad6c3f5e69b2e7e90c9d9cec4086eced9c1073fc5b289966d54db15f5f",
+      "reported_version": "\r\n********************************************\r\n***  GMAT Console Application\r\n********************************************\r\n\r\nGeneral Mission Analysis Tool\r\nConsole Based Version\r\nBuild Date: Mar 26 2026  15:02:55\r\n\r\n\r\nModerator is updating data files...\r\nModerator is creating core engine...\r\n*** Library \"..\\plugins\\libPythonInterface_py312\" did not open.\r\n*** Library \"..\\plugins\\libMatlabInterface\" did not open.\r\n*** Library \"..\\plugins\\libFminconOptimizer\" did not open.\r\nSuccessfully set Planetary Source to use: DE405\r\nSuccessfully set Planetary Source to use: DE405\r\nSuccessfully set Planetary Source to use: DE405\r\nSetting nutation file to C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\..\\data\\planetary_coeff\\NUTATION.DAT\r\nSetting leap seconds file to C:\\SPACE\\methane_project\\orbit\\validation\\gmat\\vendor\\bin\\..\\data\\time\\tai-utc.dat\r\n2026-11-13 15:16:35 GMAT Moderator successfully created core engine\r\n\r\n\r\nBuild Date: Mar 26 2026  15:02:55\r\n\r\nModerator is deleting core engine...\r\n",
+      "version_exit_code": 0
+    },
+    "distribution_source": "https://software.nasa.gov/software/GSC-19640-1"
+  },
+  "input_hashes": {
+    "external_request_sha256": "3785965e641d726f98037f4747f7819408b303b10c64c46e1408535ce6982a0f",
+    "model_request_sha256": "e1760a65989f8f923e5f66163693be10c48033a84426a51618dce3e83c9e3e61",
+    "criteria_sha256": "2d4529ebb8f41fa7f1e1c35b727315e3948492310df5a42810c8a32dbaaeb363",
+    "schema_version": "1.1.0",
+    "mission_sha256": "f1eba41e8429e0c6ca01eb98acb0e408383bf0f54cdfb5e5e3592a6b0845e8dc",
+    "parameters_sha256": "56320baf4936a5473d34075c60eb28d158d44960d0fbfe99fcd91dc347e8b3e4",
+    "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+    "model_run_id": "gmat-04_changed_650km_v4-model-v1"
+  },
+  "criteria": {
+    "validation_schema_version": "1.0",
+    "criteria_id": "gmat-1day-design-v1",
+    "frozen_before_comparison_utc": "2026-11-13T05:48:12Z",
+    "scope": "500/650 km circular design cases, at most 86400 SI seconds, explicit matched GM and J2geo; GCRS/ICRF geocentric axes. Native GMAT evolving pole is a model difference if used; agreement does not establish axis identity.",
+    "position_max_m": 1.0,
+    "velocity_max_m_s": 0.001,
+    "initial_position_max_m": 0.001,
+    "initial_velocity_max_m_s": 1e-06,
+    "window_boundary_max_s": 0.01,
+    "window_duration_max_s": 0.02,
+    "window_count_must_match": true,
+    "convergence_position_max_m": 0.1,
+    "convergence_velocity_max_m_s": 0.0001,
+    "timestamp_max_s": 1e-05,
+    "maximum_report_step_s": 5.0,
+    "rationale": {
+      "position_velocity": "Implementation comparison budget already used by independent orbit verification: 1 m and 0.001 m/s, not an absolute orbit-accuracy claim. At 7.5 km/s, 1 m corresponds to 0.00014 s along-track, well below the 0.01 s event budget. No tolerance is inferred from GMAT outcomes.",
+      "initial_state": "Cartesian text round-trip at 16 significant digits should be much smaller than 1 mm / 1 micrometre per second; detects frame/scale/epoch conversion errors before propagated agreement.",
+      "events": "Same geometry reused, event root tolerance <=0.001 s plus 5 s cubic-Hermite trajectory interpolation. Check midpoint interpolation against half-cadence data. Budget 0.01 s per edge, 0.02 s duration. Grazing/count discrepancies are failures, not silently discarded.",
+      "convergence": "Numerical resolution changes must consume at most one tenth of the state agreement budget. Compare actual GMAT max step 5 vs 2.5 s (report cadence 5 s); own max step 120 vs 60 s. No claim that both tools model omitted perturbations.",
+      "time": "Elapsed SI seconds reported at precision 16, monotonic and covering exactly the requested horizon; 10 microsecond timestamp budget is smaller than the event tolerance. No decimal UTC day subtraction across leap seconds."
+    }
+  },
+  "metrics": {
+    "states": {
+      "position_max_m": 0.008150097467615768,
+      "position_rms_m": 0.0038597486957915907,
+      "velocity_max_m_s": 8.868820228813569e-06,
+      "velocity_rms_m_s": 4.155152072837497e-06,
+      "initial_position_max_m": 1.8646904206782595e-09,
+      "initial_velocity_max_m_s": 2.0344862341713998e-12,
+      "samples": 51843
+    },
+    "refined_states": {
+      "position_max_m": 0.00818105756731281,
+      "position_rms_m": 0.003865109349050848,
+      "velocity_max_m_s": 8.899110670715397e-06,
+      "velocity_rms_m_s": 4.160835045318645e-06,
+      "initial_position_max_m": 1.8646904206782595e-09,
+      "initial_velocity_max_m_s": 2.0344862341713998e-12,
+      "samples": 103683
+    },
+    "frames": {
+      "input_frame": "GCRS Earth-centred, ICRS-parallel axes",
+      "gmat_frame_name": "EarthGCRS",
+      "gmat_frame_definition": {
+        "Origin": "FrozenEarth",
+        "Axes": "ICRF"
+      },
+      "gmat_internal_frame": "MJ2000Eq/FK5; converted by GMAT CoordinateConverter and installed ICRF rotation data",
+      "frame_conversion_scope": "Earth-centred nonrelativistic dynamics, parallel ICRS axes; no BCRS origin conversion or fitted correction",
+      "input_units": "m,m/s",
+      "gmat_units": "km,km/s",
+      "length_scale": 1000.0,
+      "epoch_utc": "2025-06-21T00:00:00Z",
+      "gmat_date_format": "TAIModJulian",
+      "gmat_epoch": "30847.5004282407407407",
+      "gmat_julian_date_offset": 2430000,
+      "time": "UTC input -> Astropy TAI two-part JD -> GMAT TAI/A1; comparison by ElapsedSecs in SI seconds",
+      "mu_m3_s2": 398600441800000.0,
+      "mu_km3_s2": 398600.4418,
+      "equatorial_radius_m": 6378137.0,
+      "equatorial_radius_km": 6378.137,
+      "j2": 0.001082629821313,
+      "j2_source": "current src.dynamics.J2: WGS84 normal-ellipsoid geometric J2geo, not EGM2008 J2dyn",
+      "normalized_c20": -0.0004841667749848637,
+      "local_j2_axis_gcrs": [
+        0.0024784978098277223,
+        3.426788362809186e-05,
+        0.9999969279324407
+      ],
+      "local_j2_axis_policy": "epoch IAU2006/2000A CIP held constant in GCRS",
+      "axis_policy": "frozen_cip",
+      "gmat_j2_axis_policy": "custom FrozenEarth SPICE fixed TK frame; z equals model epoch CIP in ICRF/GCRS axes",
+      "j2_axis_models_identical": true,
+      "j2_axis_difference": "No intended axis difference: fixed FK is generated directly from the model's epoch CIP before propagation, without outcome fitting. This validates the simplified frozen-axis model, not the physical time-varying Earth field.",
+      "custom_body_origin_scope": "FrozenEarth is a custom central-body alias with Earth NAIF ID399 and DE405 SPK. Both input and output origins are FrozenEarth; no subtraction between GMAT default Earth/DE405 and custom-body SPK origins occurs. Only geocentric isolated-central-body relative states are compared.",
+      "omitted_in_both": [
+        "drag",
+        "degree>2 harmonics",
+        "tesseral terms",
+        "Sun/Moon/other third-body gravity",
+        "SRP",
+        "relativity",
+        "tides"
+      ],
+      "observation_comparison_scope": "GMAT propagated states passed through the existing orbit observation geometry; propagation sensitivity only, not independent geometry verification"
+    },
+    "local_model": {
+      "force_model": "j2",
+      "integrator": "scipy.solve_ivp DOP853, dense output",
+      "rtol": 1e-10,
+      "atol": 1e-05,
+      "max_step_s": 120.0,
+      "mu_m3_s2": 398600441800000.0,
+      "equatorial_radius_m": 6378137.0,
+      "j2": 0.001082629821313,
+      "j2_source": "NGA WGS84 Table 3.5 geometric normal-ellipsoid J2geo; simplified Earth, not measured EGM2008 J2dyn",
+      "initial_elements": "circular osculating; a=WGS84 equatorial radius+altitude; i/RAAN/u referred to GCRS axes",
+      "j2_axis": "frozen mission-epoch IAU 2006/2000A celestial intermediate pole in GCRS",
+      "j2_axis_gcrs": [
+        0.0024784978098277223,
+        3.426788362809186e-05,
+        0.9999969279324407
+      ],
+      "omitted_forces": "drag, J3+, tesseral, Sun/Moon gravity, SRP, relativity; secular pole change",
+      "evaluations": {
+        "sat-A": 10862,
+        "sat-B": 10862,
+        "sat-C": 10862
+      }
+    },
+    "local_frames": {
+      "frame_model": "ERFA c2t06a: IAU 2006 precession / 2000A nutation, UT1 Earth rotation, polar motion",
+      "time": "UTC epoch + elapsed SI seconds; TT precession/nutation; UT1 rotation; ERFA leap seconds",
+      "sun": "Astropy get_sun / ERFA epv00 built-in geocentric GCRS, no refraction",
+      "astropy": "7.1.1",
+      "pyerfa": "2.0.1.5",
+      "astropy_iers_data": "0.2025.11.10.0.38.31",
+      "iers_table": "IERS_Auto",
+      "iers_source": "C:\\Users\\hee30\\anaconda4\\Lib\\site-packages\\astropy_iers_data\\data\\finals2000A.all",
+      "iers_bundled_file_sha256": "5910823d495b4e5fd3757be1198eebc4fce04415bbb9f538203499ca94b42d8f",
+      "leap_seconds_bundled_file_sha256": "8eb7701f1e2816f4bc3e9c882e58cb0891da677b4643e5c4a575d327032e7929",
+      "iers_mjd_range": [
+        41684.0,
+        61351.0
+      ],
+      "requested_mjd_range": [
+        60847.0,
+        60848.0
+      ],
+      "iers_status_codes_used": [
+        0
+      ],
+      "eop_endpoint_approximation_used": false,
+      "eop_policy": "offline bundled IERS-A; outside range: nearest UT1-UTC and polar-motion endpoint (not precision EOP)",
+      "ground": "ITRS WGS84 ellipsoid, geodetic altitude and surface normal"
+    },
+    "external_execution": true,
+    "external_step_and_interpolation_convergence": {
+      "position_max_m": 0.0012719537779500795,
+      "velocity_max_m_s": 1.389238272889864e-06,
+      "coarse_max_step_s": 5.0,
+      "refined_max_step_s": 2.5,
+      "coarse_report_step_s": 5.0,
+      "refined_report_step_s": 2.5,
+      "evaluation_step_s": 1.0,
+      "method": "Two actual GMAT runs and Hermite interpolation at common times"
+    },
+    "local_step_convergence": {
+      "position_max_m": 9.690850452655702e-05,
+      "velocity_max_m_s": 1.0189904446164614e-07
+    },
+    "windows": {
+      "local_count": 12,
+      "external_count": 12,
+      "count_match": true,
+      "boundary_max_s": 2.5574263418093324e-07,
+      "duration_max_s": 1.635671651456505e-07,
+      "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+    },
+    "refined_windows": {
+      "local_count": 12,
+      "external_count": 12,
+      "count_match": true,
+      "boundary_max_s": 2.4835389922372997e-07,
+      "duration_max_s": 1.7114871297962964e-07,
+      "method": "GMAT propagation replay through the SAME local AccessAnalysis; NOT independent access geometry"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "coarse/configuration.json",
+      "sha256": "a79138aced2458590284e313a6473c7ca05118fae80070ad50198a2fb729a7d1"
+    },
+    {
+      "path": "coarse/execution.json",
+      "sha256": "869495210d503662d37ee8b95ae38f8ebff8a1dc4b69e3f3a9de8a3b4669afb1"
+    },
+    {
+      "path": "coarse/frozen_cip.tf",
+      "sha256": "7914e658a02beb43e8e33176dca11933f8dce792e5e46c0f52e0a6f3aab2b00e"
+    },
+    {
+      "path": "coarse/gmat.log",
+      "sha256": "6926d23cfd6f343ebcc757035004d3fc2d58d1a5a274b2f0d5b1bb1acdc68677"
+    },
+    {
+      "path": "coarse/orbit_j2.cof",
+      "sha256": "bf8db1df049498799707739aaab737b5561ce416b63bd4348a9c10c8058cf65b"
+    },
+    {
+      "path": "coarse/propagate.script",
+      "sha256": "ff9a5898fd9a7e36eceecd5eec4a24320fbd78aeb51aecb9b51450739c820457"
+    },
+    {
+      "path": "coarse/states_1.txt",
+      "sha256": "017f3d9416b21af412b86073205d3ff89e8ffe7321a1e4ea7b166959237974b6"
+    },
+    {
+      "path": "coarse/states_2.txt",
+      "sha256": "5bb922ab42d57a0c0f04775931e55d6ea33a06e92a635a0169fc0133eea0e509"
+    },
+    {
+      "path": "coarse/states_3.txt",
+      "sha256": "492c2d112a17345f713860c7df8ad06f77afb73ed3a0159e0644a9b0d5fd4ac2"
+    },
+    {
+      "path": "coarse/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coarse/stdout.log",
+      "sha256": "8f45ac27f527053e3a8f81074958ed50d099d6d3c42f5eb9fa39465e32c592a8"
+    },
+    {
+      "path": "criteria.json",
+      "sha256": "2d4529ebb8f41fa7f1e1c35b727315e3948492310df5a42810c8a32dbaaeb363"
+    },
+    {
+      "path": "external_request.json",
+      "sha256": "3785965e641d726f98037f4747f7819408b303b10c64c46e1408535ce6982a0f"
+    },
+    {
+      "path": "figures/.matplotlib/fontlist-v390.json",
+      "sha256": "fe3929444533f40ef492a0edc4fd46b15dad6142ca074c591634b9f675a635f7"
+    },
+    {
+      "path": "figures/captions_ko.md",
+      "sha256": "fe15aa280442b4f6784ba8d17e3dd6b751f22feeda36904f71d7d4c4f28d5426"
+    },
+    {
+      "path": "figures/figure_manifest.json",
+      "sha256": "9681ced5b8da80bd850a2ec4f20ad91e13eb6e12129c4f6e48de8a67dfd3867a"
+    },
+    {
+      "path": "figures/groundtrack.png",
+      "sha256": "bd5fb6a8e2a6f125a05764cd68782d3b68248150b041b9d79f05ce209ad82ad7"
+    },
+    {
+      "path": "figures/groundtrack.svg",
+      "sha256": "5cf0ee2e03a2726de556e3b7660f8f784893d52f155b4545927f52732cc00128"
+    },
+    {
+      "path": "figures/observation_windows.png",
+      "sha256": "b467d93e719c486dbe2c50599608712607f1dbd5ef47b7aee2d69c211d139a9c"
+    },
+    {
+      "path": "figures/observation_windows.svg",
+      "sha256": "37add6197dbf52eef3ad80c611c7e7adbfad6bf10a3c23aea5852ee7c0cd77ee"
+    },
+    {
+      "path": "figures/state_errors.png",
+      "sha256": "6b44de8930f2a97351d007e2e9a144b98b6c140a90c4907bfa4d2b745117c6ec"
+    },
+    {
+      "path": "figures/state_errors.svg",
+      "sha256": "38cc593b937667627600ab2be62222bfb146028e4a1ec49890f7d368d623118e"
+    },
+    {
+      "path": "gmat_trajectory_shared_geometry_windows.json",
+      "sha256": "ff1efb44d34a2cffa707500c7e453d782ec32865e41633a3bed21168edfade07"
+    },
+    {
+      "path": "gmat_version.log",
+      "sha256": "1a0506124cab47dc7fc78965dc8888626baeedf1986090e31e69f0311d47e70e"
+    },
+    {
+      "path": "local_windows.json",
+      "sha256": "5d3fbdcc896e932cfd754adaa37f86574f249652861cc3d8f1072b4550db6562"
+    },
+    {
+      "path": "model_request.json",
+      "sha256": "e1760a65989f8f923e5f66163693be10c48033a84426a51618dce3e83c9e3e61"
+    },
+    {
+      "path": "refined/configuration.json",
+      "sha256": "9cab2d8125ff0ab617e162be8faf0a32ae3b9eabf141040034aecf85c92106ea"
+    },
+    {
+      "path": "refined/execution.json",
+      "sha256": "8d05ababb256c85944faae8c8a06475d3c41a312b0263ee18a7b0c8fd2f844bd"
+    },
+    {
+      "path": "refined/frozen_cip.tf",
+      "sha256": "7914e658a02beb43e8e33176dca11933f8dce792e5e46c0f52e0a6f3aab2b00e"
+    },
+    {
+      "path": "refined/gmat.log",
+      "sha256": "aec13298550dc8879b52a77fea5f6f06e6241646d3194ea0758e6d591685ba7b"
+    },
+    {
+      "path": "refined/orbit_j2.cof",
+      "sha256": "bf8db1df049498799707739aaab737b5561ce416b63bd4348a9c10c8058cf65b"
+    },
+    {
+      "path": "refined/propagate.script",
+      "sha256": "25905ee1a981f060ac39e2440e95d77b740138d92c38701059bd7d6e12d116a9"
+    },
+    {
+      "path": "refined/states_1.txt",
+      "sha256": "be157ced37a4fc0d35439ca4f68470bb767dee109ec30b9f14e69d25575519cb"
+    },
+    {
+      "path": "refined/states_2.txt",
+      "sha256": "214c195be203f2eb7d0f478e32c4463432441cfc36ff4e169dc98024bab2ae16"
+    },
+    {
+      "path": "refined/states_3.txt",
+      "sha256": "3c2c9f31e05101f89aead91634d3f8c17f7470189ba13b2a5d4f312478ee83e8"
+    },
+    {
+      "path": "refined/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "refined/stdout.log",
+      "sha256": "6538523f348ca33928eae83c8a65a3678c0f4f0f17f63f1e2d53300c0feeffb2"
+    },
+    {
+      "path": "refined_state_comparison.csv",
+      "sha256": "dae29db7fcd0724d6fe51fdb19d9d87c53903a0ddc3c3df4f1c7ea528e34df50"
+    },
+    {
+      "path": "refined_windows/gmat_trajectory_shared_geometry_windows.json",
+      "sha256": "5c87e80a569e114bc189eb5da595a3f50de82165d267c58048430279ba5e2596"
+    },
+    {
+      "path": "refined_windows/local_windows.json",
+      "sha256": "5d3fbdcc896e932cfd754adaa37f86574f249652861cc3d8f1072b4550db6562"
+    },
+    {
+      "path": "refined_windows/window_comparison.csv",
+      "sha256": "0834bee09b1d81aa6b4c7683a7c122d8020d9bbb44204f6335d16d3c799474b0"
+    },
+    {
+      "path": "source_hashes_after.json",
+      "sha256": "132e3fa54afa40175c6e6ddd4d5ab143c8817f060a7f71744bb11e33872204bb"
+    },
+    {
+      "path": "source_hashes_before.json",
+      "sha256": "132e3fa54afa40175c6e6ddd4d5ab143c8817f060a7f71744bb11e33872204bb"
+    },
+    {
+      "path": "source_snapshot/_interface/__init__.py",
+      "sha256": "619e2a2ec97d90aad729da8180272417ffec25e2b70c675ef75dfe386c91fa0d"
+    },
+    {
+      "path": "source_snapshot/_interface/cli.py",
+      "sha256": "eeb5b3d7f7364709c46ef49e0ab88903cc6edc744eb6cfcd0dce736d8de2fbd2"
+    },
+    {
+      "path": "source_snapshot/_interface/contract.json",
+      "sha256": "aad9d4e02badf273ca78ae28d4760da3bd11309ed62469bd0f2dc6ee204d901a"
+    },
+    {
+      "path": "source_snapshot/_interface/errors.py",
+      "sha256": "14376f1cf41902ac970412d9d0880f345f8a54d5487a1f30b5d526fae0275933"
+    },
+    {
+      "path": "source_snapshot/_interface/grid_geometry.py",
+      "sha256": "21e409145cb81519dee224fc6ef590f17c766cdce9ba075604d0e1944be7fed7"
+    },
+    {
+      "path": "source_snapshot/_interface/power_policy.py",
+      "sha256": "3792c39e796041b00ea3c3b4d850bce48de412027430c3347ec7c8fac10cafee"
+    },
+    {
+      "path": "source_snapshot/_interface/runtime.py",
+      "sha256": "0cddf48f1ca0c72017b73bc2935fe5c2ca95d6f30039bdb5b42270a2b602cf27"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/detection_summary.schema.json",
+      "sha256": "b3dc635a65cec8a56cd8a9a592b4139785118c43d6d17516f7159255141f04e5"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/energy_budget.rows.schema.json",
+      "sha256": "0ef076d691c8b9525a17ab6a331af64d79f59bb65c726033dc8785ef8e673297"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/enhancement_grid.rows.schema.json",
+      "sha256": "04902e05a3584d7b5f1d42f8a5e4fe373163b4c356df68f7f960f4fde18a244f"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/ephemeris.rows.schema.json",
+      "sha256": "4f4351cecb50054b574aa527418a686f7c0a7ea706eeff4e82e4ff4613232b25"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/grid_metadata.schema.json",
+      "sha256": "40e1da4bf647c21e9919e0c13c8397e770af6a2e1742c6e2364bf869db40cd77"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/maneuver_estimates.rows.schema.json",
+      "sha256": "94a2a44830d8017905b4661ca3008c65c6d06507f519c14f7ab07abb63551049"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/mission.schema.json",
+      "sha256": "1f5875b13f15a747339184ec8b7b473dc7d20b9bcc589673019e0427204df621"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/observation_schedule.rows.schema.json",
+      "sha256": "25d757b675c1f20efed86b9a317972e27eb50055487596e14c7fae942da34f88"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/observation_windows.rows.schema.json",
+      "sha256": "bdd44c0f450965bb7442368a2d6a7c57331824adefc53ad3ba32c56083ae2c4b"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/plume_candidates.rows.schema.json",
+      "sha256": "8e491d268a87510d8bd16c78afc9b34a5dd4cf859c3b3db61836cb0cd10b9cb0"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/plume_mask.rows.schema.json",
+      "sha256": "0cf7b79957e4d011353dc733d9afbd8fde632b5a269a19bfcad20fd027d6df1d"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/power_assessment.schema.json",
+      "sha256": "f4b4537b456cf1ba89460d25bda60a19960e82ba0b36cd3ba94a753f2831cb8a"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/power_parameters.schema.json",
+      "sha256": "d9b4189daeadd75b8b9c677acb11e7dc9f659c871e95fd66ccba4a1a2bf88981"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/power_timeline.rows.schema.json",
+      "sha256": "8c02c0f47b47ef657d864e4ba8c5322418c89a0f0d79e70cd3930cc1ade2cde4"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/reference_mask.rows.schema.json",
+      "sha256": "1d9a99d085fa0a94d9bf36da779cfbdbecf39ad76633bbef3edb5177df8aed40"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/request.schema.json",
+      "sha256": "6559bc9aa64f3d78b4d26b8c4014aace514da4425d705466889c9eee22873665"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/result.schema.json",
+      "sha256": "6c319633d5cc7521e8aa5b3f971c9d02ee14487bdcea890125db39435bf877a0"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/scheduling_decisions.schema.json",
+      "sha256": "6927db20902b0f8ea3ac75d171482e7e7e73ff60b5480ee49795b7d751c4053c"
+    },
+    {
+      "path": "source_snapshot/_interface/schemas/tracking_capability.rows.schema.json",
+      "sha256": "6409a59e5fb0c3dfc5d4daf12eae64c00d8bedd621c2d8b57644ce065a8e4689"
+    },
+    {
+      "path": "source_snapshot/_interface/semantics.py",
+      "sha256": "ecaa7591887b0a8cdd077bb38f17d0c57a6f7ed45050a4ba25bbbbed6420e142"
+    },
+    {
+      "path": "source_snapshot/_interface/validation.py",
+      "sha256": "07a3cb215c1048d469593476efd65f834bd90620ab72e09225b6edb5dcf39852"
+    },
+    {
+      "path": "source_snapshot/requirements.txt",
+      "sha256": "2cdecfd9fba8950bd6596e563165fa37da20528c372279dafb17d57f95325c4d"
+    },
+    {
+      "path": "source_snapshot/run.py",
+      "sha256": "c985c975af5b900e69bef8fd54d320aedbbb9edbc35ef5e71c66d5d1004c941a"
+    },
+    {
+      "path": "source_snapshot/src/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source_snapshot/src/dynamics.py",
+      "sha256": "a5b7425d2e683182ee700b1d770e6355cf6282e893860c39b29d1c8a5a44987f"
+    },
+    {
+      "path": "source_snapshot/src/frames.py",
+      "sha256": "8b70fd88798c9487f3a95a7f960157824fa34e78bd7a02d1acd5568b34aa22f6"
+    },
+    {
+      "path": "source_snapshot/src/metrics.py",
+      "sha256": "9f5cca30f84341c2cb9e886977b127b37b14cd22e56cfcc3a28c719025de70e5"
+    },
+    {
+      "path": "source_snapshot/src/model.py",
+      "sha256": "4e617ecafda286e8043b7a0f355d20aeaa19d55a6591160b623028fe01d88e20"
+    },
+    {
+      "path": "source_snapshot/validate_external.py",
+      "sha256": "ec1d921bd5cd0cbb9aab750c3cc9fc1bb2e518b76ba7e5dcf85ef367689987bb"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/__init__.py",
+      "sha256": "d46ddbfce7e7e6ddd7b5484de6dabd5169cef1fa6458b35c0860d399fa17e2fc"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/comparison.py",
+      "sha256": "cd8c206e18cf658243aca92491124b448225396dce01ad434978f7d26ab7d745"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/criteria.json",
+      "sha256": "2d4529ebb8f41fa7f1e1c35b727315e3948492310df5a42810c8a32dbaaeb363"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/generator.py",
+      "sha256": "95532c1b29419f8ade9a49c8cbe8abf1a8fccbb8eda1eb6f68d5a0f744aa2771"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/io.py",
+      "sha256": "54f3242aa3d8b4d9fc296375855b41250a3beeef815bd80fdb48f9e7ea47ec28"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/parser.py",
+      "sha256": "363d1ad28a745ca8f188c2a2d1884d1cd176740e423585c0776623336968fafc"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/physics.py",
+      "sha256": "9204e86bc07d8154eee4fd8eab1741ec3985dc1044b4b287b9fa1282ba112042"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/plots.py",
+      "sha256": "043325e219b24c09d962f229b61d9bf72161d680050af60bbb224b1702917e95"
+    },
+    {
+      "path": "source_snapshot/validation/gmat/runner.py",
+      "sha256": "5d2e3e5b47c9cdc1afaf53ab60af416d05835536d312a7b83a5acec3c32fed49"
+    },
+    {
+      "path": "state_comparison.csv",
+      "sha256": "8f0d90ea1575d6e553aedf951b3ea58831967c9e56c9ba6d8c31d4c9ba033696"
+    },
+    {
+      "path": "window_comparison.csv",
+      "sha256": "3260a0f91e058cfe88057b25b547f9fa88a95466e865d3247424f4a1e89ce06e"
+    }
+  ],
+  "limitations": [
+    "One-day nonrelativistic design-model comparison; no absolute orbit accuracy or flight certification.",
+    "Shared AccessAnalysis means window differences test propagation sensitivity, NOT independent GMAT observation geometry.",
+    "Synthetic point facilities; clear-sky assumption; geometric opportunity is not ADCS/exposure/detection qualification.",
+    "500 km original control and changed 650 km v4 are separate mission snapshots; no partial child windows generated here.",
+    "No intended axis difference: fixed FK is generated directly from the model's epoch CIP before propagation, without outcome fitting. This validates the simplified frozen-axis model, not the physical time-varying Earth field.",
+    "ICRF parallel axes used geocentrically; no relativistic GCRS/BCRS scaling or barycentric origin conversion."
+  ],
+  "external_execution": {
+    "attempted": true,
+    "completed_runs": 2,
+    "parsed_runs": 2
+  },
+  "created_at_utc": "2026-11-13T06:16:34.527947+00:00",
+  "checks": {
+    "states.position_max_m": true,
+    "states.velocity_max_m_s": true,
+    "states.initial_position_max_m": true,
+    "states.initial_velocity_max_m_s": true,
+    "refined_states.position_max_m": true,
+    "refined_states.velocity_max_m_s": true,
+    "refined_states.initial_position_max_m": true,
+    "refined_states.initial_velocity_max_m_s": true,
+    "external_step_and_interpolation_convergence.position_max_m": true,
+    "external_step_and_interpolation_convergence.velocity_max_m_s": true,
+    "local_step_convergence.position_max_m": true,
+    "local_step_convergence.velocity_max_m_s": true,
+    "windows.count_match": true,
+    "windows.boundary": true,
+    "windows.duration": true,
+    "refined_windows.count_match": true,
+    "refined_windows.boundary": true,
+    "refined_windows.duration": true
+  },
+  "validation_scopes": {
+    "external_propagation": "passed",
+    "shared_geometry_replay": "passed",
+    "independent_observation_geometry": "not_run",
+    "adcs_exposure": "not_run",
+    "absolute_orbit_accuracy": "not_run"
+  },
+  "protected_source_unchanged": true,
+  "input_sources_unchanged": true
+}

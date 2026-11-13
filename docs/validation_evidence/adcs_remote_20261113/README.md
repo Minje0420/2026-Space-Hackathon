@@ -1,0 +1,26 @@
+# Selected external dynamics evidence
+
+These files preserve the scientific verdict, paired scenario results, numerical checks, convergence, source identity and native library/wheel identity provided by the external run. The original verdict includes metadata findings; see the subsequent metadata correction in adcs/docs/EXTERNAL_VALIDATION.md and adcs/outputs/metadata_feedback_20261113. No new external integration was performed during publication. SSH, transport, upload and connection records and full native CSV datasets are not included.
+
+- [review_verdict.json](review_verdict.json)
+- [scenario_results.json](scenario_results.json)
+- [verification_checks.json](verification_checks.json)
+- [convergence_results.json](convergence_results.json)
+- [difference_assessments.json](difference_assessments.json)
+- [frozen_v4_identity.json](frozen_v4_identity.json)
+- [additional/runtime_native_library_evidence.json](additional/runtime_native_library_evidence.json)
+- [returned/official_wheel_identity.json](returned/official_wheel_identity.json)
+- [figures/convergence_static_8deg_slew.png](figures/convergence_static_8deg_slew.png)
+- [figures/convergence_v4_observation_001.png](figures/convergence_v4_observation_001.png)
+- [figures/nominal_700km_tracking.png](figures/nominal_700km_tracking.png)
+- [figures/original_500km_rejected.png](figures/original_500km_rejected.png)
+- [figures/prescribed_wheel_torque.png](figures/prescribed_wheel_torque.png)
+- [figures/review_large60deg_heavierJ.png](figures/review_large60deg_heavierJ.png)
+- [figures/review_weak_momentum_tracking.png](figures/review_weak_momentum_tracking.png)
+- [figures/review_weak_torque_tracking.png](figures/review_weak_torque_tracking.png)
+- [figures/static_8deg_slew.png](figures/static_8deg_slew.png)
+- [figures/torque_free_conservation.png](figures/torque_free_conservation.png)
+- [figures/v4_observation_001.png](figures/v4_observation_001.png)
+- [figures/v4_observation_002.png](figures/v4_observation_002.png)
+- [figures/v4_observation_003.png](figures/v4_observation_003.png)
+- [figures/v4_observation_004.png](figures/v4_observation_004.png)

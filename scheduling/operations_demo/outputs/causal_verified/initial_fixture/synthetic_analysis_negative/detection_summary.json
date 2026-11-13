@@ -1,0 +1,11 @@
+{
+  "scene_id": "operations-synthetic-scene-negative",
+  "candidate_count": 0,
+  "metrics": {
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "iou": null
+  },
+  "note": "Synthetic operations fixture only; not sensor observation or methane-model computation."
+}

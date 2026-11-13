@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\SPACE\methane_project\adcs\validation\basilisk\runner.py", line 92, in execute
+    versions['Basilisk']=runtime_metadata()
+                         ~~~~~~~~~~~~~~~~^^
+  File "C:\SPACE\methane_project\adcs\validation\basilisk\plant.py", line 31, in runtime_metadata
+    bsk, _, spacecraft, wheels, _, _, _ = _runtime()
+                                          ~~~~~~~~^^
+  File "C:\SPACE\methane_project\adcs\validation\basilisk\plant.py", line 22, in _runtime
+    import Basilisk
+ModuleNotFoundError: No module named 'Basilisk'

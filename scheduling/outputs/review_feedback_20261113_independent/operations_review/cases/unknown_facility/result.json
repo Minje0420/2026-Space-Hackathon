@@ -1,0 +1,52 @@
+{
+  "name": "unknown_facility",
+  "status": "passed",
+  "expected": "Invalid facility/time rejected without applied state; expected code=UNKNOWN_FACILITY",
+  "observed": {
+    "state": {
+      "facility_id": "operations-synthetic-facility",
+      "status": "monitoring",
+      "repair_reported_at_utc": null,
+      "repair_received_at_utc": null,
+      "repair_event_id": null,
+      "repair_report": null,
+      "last_observed_at_utc": null,
+      "last_observation_end_s": null,
+      "last_received_at_utc": null,
+      "last_applied_occurred_at_utc": null,
+      "negative_observations": [],
+      "observations": [],
+      "pending_reasons": [],
+      "statement": "No repair or methane outcome has been established."
+    },
+    "entries": [
+      {
+        "sequence": 1,
+        "event_sha256": "61cdf3a4be6233fa6bba1151460b7f1138bf54ab60ff20798b5714da6e5bd6b9",
+        "event": {
+          "event_id": "stage1-request",
+          "facility_id": "unknown-audit-facility",
+          "occurred_at_utc": "2026-11-12T00:00:20Z",
+          "received_at_utc": "2026-11-12T00:00:21Z",
+          "kind": "observation_requested",
+          "basis": "Synthetic presentation message; no real RF/field/repair execution.",
+          "simulated": true
+        },
+        "event_base_dir": "C:\\SPACE\\methane_project\\scheduling\\outputs\\review_feedback_20261113_independent\\operations_review\\fixture",
+        "disposition": "rejected",
+        "validation": {
+          "valid": false,
+          "reason_codes": [
+            "UNKNOWN_FACILITY"
+          ],
+          "detail": "Event facility is absent from mission"
+        },
+        "previous_entry_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "entry_sha256": "528bd0fd7d80373f50edc89ae4a521b71bf0ed2ceb7f4ea26aa8df921d9f6cf7"
+      }
+    ],
+    "seen_count": 1
+  },
+  "elapsed_s": 0.004169799998635426,
+  "scope": "Synthetic protocol/fixture case; no RF, field repair, methane, power, ADCS or orbit execution."
+}
