@@ -1,0 +1,231 @@
+"""Power by operating segment (500 km, 1-axis drive + yaw steering panel).
+
+Code version of the team's hand calculation "궤도이탈 전력 구간별 계산" (2026-11-15).
+All inputs live in config/segment_profile.json so that the "확인 필요" items
+(cooling power, downlink length, heater split, bus voltage ...) can be changed
+in one place.
+
+Two parts:
+  segment_table(cfg, beta)  - one row per segment (1~11), same formulas as the hand calc
+  worst_day(cfg, beta)      - 24 h integration at a fixed time step (default 1 s)
+
+Sign convention: positive battery_wh = charge, negative = discharge.
+Charge: (generation - load) x hours x charge_eff.  Discharge: (generation - load) x hours / discharge_eff.
+Concept-design numbers; not a replacement for src/model.py.
+"""
+import math
+
+from .season import eclipse_fraction
+
+MU_KM3_S2 = 398600.4418
+EARTH_RADIUS_KM = 6378.137
+
+
+def period_s(altitude_km):
+    return 2*math.pi*math.sqrt((EARTH_RADIUS_KM + altitude_km)**3/MU_KM3_S2)
+
+
+def generation_w(cfg):
+    """Panel facing the Sun, end of life, aphelion (the 69.2 W of the hand calc)."""
+    g = cfg["generation"]
+    flux = g["solar_constant_w_m2"]/g["sun_distance_au"]**2
+    return flux*g["panel_area_m2"]*g["cell_efficiency"]*g["transfer_efficiency"]*g["degradation_factor"]
+
+
+def tracking_w(cfg):
+    return generation_w(cfg)*math.cos(math.radians(cfg["generation"]["tracking_offset_deg"]))
+
+
+def stare_w(cfg, beta_deg):
+    """Drive stopped while staring: x cos(tilt) and, if enabled, x cos(beta)."""
+    g = cfg["generation"]
+    factor = math.cos(math.radians(g["stare_tilt_deg"]))
+    if g.get("stare_uses_cos_beta", True):
+        factor *= math.cos(math.radians(beta_deg))
+    return generation_w(cfg)*factor
+
+
+def base_load_w(cfg, eclipse):
+    l = cfg["loads_w"]
+    return l["adcs"] + l["obc"] + l["s_band_idle"] + (l["heater_eclipse"] if eclipse else l["heater_sunlit"])
+
+
+def _battery_wh(cfg, net_w, seconds):
+    b = cfg["battery"]
+    hours = seconds/3600.0
+    return net_w*hours*b["charge_efficiency"] if net_w >= 0 else net_w*hours/b["discharge_efficiency"]
+
+
+def _row(cfg, key, name, seconds, load_w, gen_w, note=""):
+    net = gen_w - load_w
+    wh = _battery_wh(cfg, net, seconds)
+    return {"segment": key, "name": name, "duration_s": seconds, "load_w": load_w, "generation_w": gen_w,
+            "net_w": net, "consumed_wh": load_w*seconds/3600.0, "generated_wh": gen_w*seconds/3600.0,
+            "battery_wh": wh, "soc_change": wh/cfg["battery"]["capacity_wh"], "note": note}
+
+
+def event_loads(cfg):
+    """Extra load above the base load for every event, in W (shared by table and timeline)."""
+    l, e = cfg["loads_w"], cfg["events"]
+    return {
+        "prep": l["s_band_tx_extra"] + l["detector_precool"],
+        "acquisition": l["detector_precool"] + e["acquisition_energy_wh"]/(e["acquisition_s"]/3600.0),
+        "inspection": l["payload"] + e["slew_energy_wh"]*e["inspection_targets"]/(e["inspection_s"]/3600.0),
+        "quantification": l["payload"] + l["wheel_tracking"],
+        "downlink": l["x_band_tx"] + l["s_band_tx_extra"],
+        "dump": l["magnetorquer_dump"],
+    }
+
+
+def segment_table(cfg, beta_deg=0.0):
+    o, e, b = cfg["orbit"], cfg["events"], cfg["battery"]
+    period = period_s(o["altitude_km"])
+    f = eclipse_fraction(o["altitude_km"], beta_deg)
+    sunlit_s, eclipse_s = period*(1 - f), period*f
+    sun, ecl = base_load_w(cfg, False), base_load_w(cfg, True)
+    trk, stare = tracking_w(cfg), stare_w(cfg, beta_deg)
+    x = event_loads(cfg)
+    rows = [
+        _row(cfg, "1", "대기, 일조", sunlit_s, sun, trk, "충전량은 SOC 상한에서 잘림"),
+        _row(cfg, "2", "대기, 식", eclipse_s, ecl, 0.0),
+        _row(cfg, "3", "통과 준비 (S밴드 송신 + 검출기 냉각)", e["precool_s"], sun + x["prep"], trk),
+        _row(cfg, "4", f"점검 촬영 (표적 {e['inspection_targets']}곳)", e["inspection_s"], sun + x["inspection"], stare,
+             "패널 구동 정지"),
+        _row(cfg, "5", "초기 표적 포착", e["acquisition_s"], sun + x["acquisition"], stare, "패널 구동 정지"),
+        _row(cfg, "6", "정량 촬영", e["quantification_s"], sun + x["quantification"], stare, "패널 구동 정지"),
+        _row(cfg, "7", "다운링크, 일조", e["downlink_day_s"], sun + x["downlink"], trk),
+        _row(cfg, "8", "다운링크, 식", e["downlink_night_s"], ecl + x["downlink"], 0.0),
+        _row(cfg, "9", "모멘텀 덤핑, 일조", e["dump_s"], sun + x["dump"], trk),
+        _row(cfg, "9e", "모멘텀 덤핑, 식", e["dump_s"], ecl + x["dump"], 0.0),
+    ]
+    # Whole eclipse with the night downlink, starting full (95 %) -> lowest point of the day.
+    rest = max(0.0, eclipse_s - e["downlink_night_s"])
+    night = _row(cfg, "8+2", "식 전체 (다운링크 + 나머지 대기)", eclipse_s,
+                 ((ecl + x["downlink"])*e["downlink_night_s"] + ecl*rest)/eclipse_s, 0.0)
+    night["soc_after_from_full"] = b["soc_max"] + night["soc_change"]
+    rows.append(night)
+    dl = rows[7]
+    dl["discharge_current_a"] = dl["load_w"]/b["discharge_efficiency"]/b["bus_voltage_v"]
+    dl["c_rate"] = dl["discharge_current_a"]/(b["capacity_wh"]/b["bus_voltage_v"])
+    return {"beta_deg": beta_deg, "period_s": period, "eclipse_fraction": f, "sunlit_s": sunlit_s,
+            "eclipse_s": eclipse_s, "generation_full_w": generation_w(cfg), "tracking_w": trk, "stare_w": stare,
+            "rows": rows}
+
+
+def safe_mode(cfg, beta_deg=0.0, offset_deg=None):
+    """Segment 10: body-pointing safe mode. Net SOC per orbit and recovery time 30 % -> 95 %."""
+    o, b, s = cfg["orbit"], cfg["battery"], cfg["safe_mode"]
+    offset = cfg["generation"]["safe_mode_offset_deg"] if offset_deg is None else offset_deg
+    period = period_s(o["altitude_km"])
+    f = eclipse_fraction(o["altitude_km"], beta_deg)
+    gen = generation_w(cfg)*max(0.0, math.cos(math.radians(offset)))
+    sun = _battery_wh(cfg, gen - s["load_sunlit_w"], period*(1 - f))
+    ecl = _battery_wh(cfg, -(s["load_sunlit_w"] + s["heater_eclipse_extra_w"]), period*f)
+    net = sun + ecl
+    need = (b["soc_max"] - b["soc_min"])*b["capacity_wh"]
+    orbits = need/net if net > 0 else math.inf
+    return {"offset_deg": offset, "generation_w": gen, "sunlit_wh": sun, "eclipse_wh": ecl, "net_wh_per_orbit": net,
+            "net_soc_per_orbit": net/b["capacity_wh"], "recovery_orbits": orbits,
+            "recovery_hours": orbits*period/3600.0}
+
+
+def safe_mode_break_even_deg(cfg, beta_deg=0.0):
+    """Largest Sun offset at which safe mode still gains charge over one orbit."""
+    lo, hi = 0.0, 90.0
+    for _ in range(60):
+        mid = (lo + hi)/2
+        if safe_mode(cfg, beta_deg, mid)["net_wh_per_orbit"] > 0:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def separation(cfg, generation_avg_w=0.0):
+    """Segment 11: just after separation. Hours until SOC falls from start_soc to soc_min."""
+    b, s = cfg["battery"], cfg["separation"]
+    usable = (s["start_soc"] - b["soc_min"])*b["capacity_wh"]
+    drain = max(0.0, s["load_w"] - generation_avg_w)/b["discharge_efficiency"]
+    return {"usable_wh": usable, "drain_wh_per_h": drain, "soc_per_h": -drain/b["capacity_wh"],
+            "hours": usable/drain if drain > 0 else math.inf}
+
+
+def _day_events(cfg, period, sunlit_s):
+    """(start, end, extra_w, stare) for one day, orbit numbers relative to day start."""
+    e, w, x = cfg["events"], cfg["worst_day"], event_loads(cfg)
+    out = []
+    for p in w["day_passes"]:
+        t = p["orbit"]*period + 600.0          # 10 min after the orbit's sunrise
+        for name, length, stare in (("prep", e["precool_s"], False), ("acquisition", e["acquisition_s"], True),
+                                    (p["mode"], e[f"{p['mode']}_s"], True), ("downlink", e["downlink_day_s"], False)):
+            out.append((t, t + length, x[name], stare, name))
+            t += length
+        if t > p["orbit"]*period + sunlit_s:
+            raise ValueError(f"day pass on orbit {p['orbit']} does not fit in sunlight")
+    for k in w["night_downlink_orbits"]:
+        t = k*period + sunlit_s
+        out.append((t, t + e["downlink_night_s"], x["downlink"], False, "downlink_night"))
+    t = w["dump_orbit"]*period + 600.0
+    out.append((t, t + e["dump_s"], x["dump"], False, "dump"))
+    return out
+
+
+def worst_day(cfg, beta_deg=0.0, timeline_every_s=None):
+    o, b, w = cfg["orbit"], cfg["battery"], cfg["worst_day"]
+    period = period_s(o["altitude_km"])
+    f = eclipse_fraction(o["altitude_km"], beta_deg)
+    sunlit_s = period*(1 - f)
+    dt, day = float(w["time_step_s"]), float(w["duration_s"])
+    days = int(w.get("warmup_days", 0)) + 1
+    events = []
+    for d in range(days):
+        shift = d*int(day//period)*period       # whole orbits per day keep the Sun geometry aligned
+        events += [(s + shift, e + shift, xw, st, n) for s, e, xw, st, n in _day_events(cfg, period, sunlit_s)]
+    events.sort()
+    cap, emin, emax = b["capacity_wh"], b["soc_min"]*b["capacity_wh"], b["soc_max"]*b["capacity_wh"]
+    energy = b["initial_soc"]*cap
+    trk, stare = tracking_w(cfg), stare_w(cfg, beta_deg)
+    report_start = (days - 1)*day
+    stats = {"min_soc": 1.0, "min_soc_time_s": None, "shortfall_wh": 0.0, "consumed_wh": 0.0,
+             "available_wh": 0.0, "curtailed_wh": 0.0, "peak_load_w": 0.0}
+    timeline, i, active = [], 0, []
+    steps = int(round(days*day/dt))
+    for n in range(steps):
+        t = n*dt
+        mid = t + dt/2
+        while i < len(events) and events[i][0] <= mid:
+            active.append(events[i]); i += 1
+        active = [ev for ev in active if ev[1] > mid]
+        sunlit = (mid % period) < sunlit_s
+        load = base_load_w(cfg, not sunlit) + sum(ev[2] for ev in active)
+        gen = 0.0 if not sunlit else (stare if any(ev[3] for ev in active) else trk)
+        net = gen - load
+        hours = dt/3600.0
+        shortfall = curtailed = 0.0
+        if net >= 0:
+            add = net*hours*b["charge_efficiency"]
+            curtailed = max(0.0, energy + add - emax)/b["charge_efficiency"]
+            energy = min(emax, energy + add)
+        else:
+            take = -net*hours/b["discharge_efficiency"]
+            if energy - take < emin:
+                shortfall = (emin - (energy - take))*b["discharge_efficiency"]
+                energy = emin
+            else:
+                energy -= take
+        if t >= report_start:
+            soc = energy/cap
+            if soc < stats["min_soc"]:
+                stats["min_soc"], stats["min_soc_time_s"] = soc, t + dt - report_start
+            stats["shortfall_wh"] += shortfall
+            stats["consumed_wh"] += load*hours
+            stats["available_wh"] += gen*hours
+            stats["curtailed_wh"] += curtailed
+            stats["peak_load_w"] = max(stats["peak_load_w"], load)
+            if timeline_every_s and n % int(round(timeline_every_s/dt)) == 0:
+                timeline.append({"time_s": t - report_start, "sunlit": sunlit, "load_w": load,
+                                 "generation_w": gen, "soc": soc,
+                                 "events": "+".join(ev[4] for ev in active)})
+    stats["mean_load_w"] = stats["consumed_wh"]/(day/3600.0)
+    stats.update(beta_deg=beta_deg, eclipse_fraction=f, period_s=period)
+    return stats, timeline

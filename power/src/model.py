@@ -11,6 +11,7 @@ import math
 from _interface.errors import InterfaceError
 from _interface.power_policy import validate_power_parameters
 from _interface.semantics import validate_relations
+from .adcs_load import slew_energy_wh
 
 AU_M = 149597870700.0
 EARTH_RADIUS_M = 6378137.0
@@ -139,6 +140,57 @@ def _environment(ephem, epoch, t):
     return separation-math.asin(EARTH_RADIUS_M/radius), distance
 
 
+POINTING_MODELS = ("none", "zenith_fixed_panel", "single_axis_yaw_frozen_stare")
+MANEUVER_ENERGY_MODELS = ("adcs_estimate", "datasheet_scaled", "datasheet_peak")
+
+
+def _unit(v):
+    n = math.sqrt(sum(x*x for x in v))
+    return tuple(x/n for x in v)
+
+
+def _dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+
+
+def _cross(a, b):
+    return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+
+
+def facility_gcrs(lat_deg, lon_deg, epoch_utc, time_s):
+    """Spherical-Earth site rotated by the Earth rotation angle (precession/nutation neglected)."""
+    epoch = datetime.fromisoformat(epoch_utc.replace("Z", "+00:00"))
+    jd = (epoch-datetime(2000, 1, 1, 12, tzinfo=timezone.utc)).total_seconds()/86400+2451545+time_s/86400
+    era = 2*math.pi*((0.7790572732640+1.00273781191135448*(jd-2451545)) % 1.0)
+    lat, lon = math.radians(lat_deg), math.radians(lon_deg)+era
+    return (EARTH_RADIUS_M*math.cos(lat)*math.cos(lon), EARTH_RADIUS_M*math.cos(lat)*math.sin(lon),
+            EARTH_RADIUS_M*math.sin(lat))
+
+
+def frozen_panel_incidence(u0, u1, sun0, sun1):
+    """Component spec: 1-axis drive + yaw steering keeps the panel on the Sun, but the
+    drive stops during a stare. The panel (Sun-facing at stare start) then turns with
+    the body. Free roll = minimum rotation taking line of sight u0 to u1 (Rodrigues);
+    incidence = cos(angle between the rotated panel normal and the current Sun)."""
+    axis = _cross(u0, u1)
+    sin_a, cos_a = math.sqrt(_dot(axis, axis)), max(-1.0, min(1.0, _dot(u0, u1)))
+    n = sun0
+    if sin_a > 1e-15:
+        k = tuple(x/sin_a for x in axis)
+        kxn, kn = _cross(k, n), _dot(k, n)
+        n = tuple(n[i]*cos_a+kxn[i]*sin_a+k[i]*kn*(1-cos_a) for i in range(3))
+    return max(0.0, _dot(n, sun1))
+
+
+def pointing_incidence(r_sat, sun):
+    """Proposal p.19: while the payload stares at Earth the panel cannot track
+    the Sun. Model: panel normal along local zenith (opposite the payload),
+    incidence = max(0, cos(zenith, Sun)). The +-30 deg stare tilt is neglected."""
+    s = tuple(a-b for a, b in zip(sun, r_sat))
+    rn, sn = math.sqrt(sum(x*x for x in r_sat)), math.sqrt(sum(x*x for x in s))
+    return max(0.0, sum(a*b for a, b in zip(r_sat, s))/(rn*sn))
+
+
 def _config(parameters):
     validate_power_parameters(parameters)
     p = dict(parameters)
@@ -179,6 +231,12 @@ def _config(parameters):
         duty = _number(event["duty_fraction"], "periodic duty_fraction", upper=1)
         phase = _number(event["phase_fraction"], "periodic phase_fraction", upper=1)
         _require(duty + phase <= 1, "Periodic load phase + duty must not exceed one cycle")
+    p["pointing_power_loss_model"] = p.get("pointing_power_loss_model", "none")
+    _require(p["pointing_power_loss_model"] in POINTING_MODELS,
+             "pointing_power_loss_model must be none, zenith_fixed_panel or single_axis_yaw_frozen_stare")
+    p["maneuver_energy_model"] = p.get("maneuver_energy_model", "adcs_estimate")
+    _require(p["maneuver_energy_model"] in MANEUVER_ENERGY_MODELS,
+             "maneuver_energy_model must be adcs_estimate, datasheet_scaled or datasheet_peak")
     if "max_bus_load_w" in p:
         _number(p["max_bus_load_w"], "max_bus_load_w", positive=True)
     return p
@@ -220,6 +278,11 @@ def _events(request, inputs, p, sat):
         elif prior["window_id"] != obs["window_id"]:
             cost = costs[(sat, prior["window_id"], obs["window_id"])]
             seconds, wh = cost["duration_s"], cost["energy_wh"]
+            if p["maneuver_energy_model"] != "adcs_estimate":
+                # Component spec: recompute slew Wh from RW-0.06 datasheet peak power.
+                wh = slew_energy_wh(seconds, _number(cost.get("peak_torque_nm", 0.0), "peak_torque_nm"),
+                                    peak_momentum_nms=_number(cost.get("peak_momentum_nms", 0.0), "peak_momentum_nms"),
+                                    model=p["maneuver_energy_model"])
             earliest = prior["end_s"]
         else:
             seconds = wh = 0
@@ -230,6 +293,20 @@ def _events(request, inputs, p, sat):
             events.append((obs["start_s"]-seconds, obs["start_s"], wh*3600/seconds, "maneuver"))
         prior = obs
     return events
+
+
+def _stares(request, inputs, sat):
+    """(start, end, lat, lon) of each scheduled stare for the frozen-panel model."""
+    if request["operation"] == "budget":
+        return []
+    sites = {f["facility_id"]: f for f in request["mission"].get("facilities", [])}
+    out = []
+    for obs in inputs["observation_schedule"]:
+        if obs["satellite_id"] == sat:
+            site = sites.get(obs["facility_id"])
+            _require(site is not None, "Frozen-panel model needs facility coordinates for every stare")
+            out.append((obs["start_s"], obs["end_s"], site["latitude_deg"], site["longitude_deg"]))
+    return out
 
 
 def _mesh(ephem, epoch, duration, events, p):
@@ -272,10 +349,13 @@ def simulate(request, inputs):
         sat = satellite["satellite_id"]
         ephem = Ephemeris([r for r in inputs["ephemeris"] if r["satellite_id"] == sat], duration, p["ephemeris_max_gap_s"])
         events = _events(request, inputs, p, sat)
+        stares = _stares(request, inputs, sat) if p["pointing_power_loss_model"] == "single_axis_yaw_frozen_stare" else []
+        stare_start = {}
         mesh = _mesh(ephem, epoch, duration, events, p)
         energy = cap*p["initial_soc_fraction"]
         d = {k: 0.0 for k in ("generated_wh", "load_wh", "unserved_wh", "curtailed_wh", "charge_loss_wh", "discharge_loss_wh",
-                               "imaging_wh", "maneuver_wh", "communication_wh", "auxiliary_wh", "baseline_wh", "peak_load_w")}
+                               "imaging_wh", "maneuver_wh", "communication_wh", "auxiliary_wh", "baseline_wh", "peak_load_w",
+                               "pointing_loss_wh")}
         d.update(initial_energy_wh=energy, minimum_soc_fraction=energy/cap, interval_start_s=0, interval_end_s=duration)
         if energy/cap < p["minimum_soc_fraction"]:
             violations.append(dict(satellite_id=sat, time_s=0, code="INITIAL_SOC_BELOW_MINIMUM", message="Initial SOC below reserve; no initial energy is fabricated."))
@@ -287,6 +367,26 @@ def simulate(request, inputs):
             for start, end, watts, kind in events:
                 if start <= t < end:
                     loads[kind] += watts
+            ideal = generation
+            if (p["pointing_power_loss_model"] == "zenith_fixed_panel" and generation > 0
+                    and (loads["imaging"] > 0 or loads["maneuver"] > 0)):
+                generation *= pointing_incidence(ephem.position(t), solar_vector(epoch, t))
+            if p["pointing_power_loss_model"] == "single_axis_yaw_frozen_stare" and generation > 0:
+                for start, end, lat, lon in stares:
+                    if start <= t < end:
+                        if (start, lat, lon) not in stare_start:
+                            r0 = ephem.position(start)
+                            site0 = facility_gcrs(lat, lon, epoch, start)
+                            stare_start[(start, lat, lon)] = (
+                                _unit(tuple(a-b for a, b in zip(site0, r0))),
+                                _unit(tuple(a-b for a, b in zip(solar_vector(epoch, start), r0))))
+                        u0, s0 = stare_start[(start, lat, lon)]
+                        r = ephem.position(t)
+                        u1 = _unit(tuple(a-b for a, b in zip(facility_gcrs(lat, lon, epoch, t), r)))
+                        s1 = _unit(tuple(a-b for a, b in zip(solar_vector(epoch, t), r)))
+                        generation *= frozen_panel_incidence(u0, u1, s0, s1)
+                        break
+            powers.loss = ideal-generation
             return generation, p["baseline_load_w"]+sum(loads.values()), loads, guard >= 0
 
         def append_output(t):
@@ -304,6 +404,7 @@ def simulate(request, inputs):
         for start, end in zip(mesh, mesh[1:]):
             dt = end-start
             gen, load, loads, illuminated = powers((start+end)/2)
+            d["pointing_loss_wh"] += powers.loss*dt/3600
             change = integrate_energy(energy, gen, load, dt, p)
             energy = change["energy_wh"]
             for key in ("generated_wh", "load_wh", "unserved_wh", "curtailed_wh", "charge_loss_wh", "discharge_loss_wh"):
@@ -337,6 +438,15 @@ def simulate(request, inputs):
             "Feasible means reserve-protected Wh demand was served and any assumed segment bus limit passed. "
             "Timeline unserved_energy_wh is cumulative per satellite. Ideal Sun tracking (incidence 1), low-order Sun, "
             "spherical point-Sun eclipse; actual attitude/panel/self-shadow coupling, current peaks and voltage stability unverified. "
+            + ("Additional option pointing_power_loss_model=zenith_fixed_panel: during imaging/maneuver the panel "
+               "is taken as zenith-facing (incidence=cos(zenith,Sun)); outside them ideal tracking. "
+               if p["pointing_power_loss_model"] == "zenith_fixed_panel" else "")
+            + ("Additional option pointing_power_loss_model=single_axis_yaw_frozen_stare: 1-axis drive + yaw "
+               "steering tracks the Sun except during stares, when the drive stops and the panel turns with the "
+               "body (minimum-rotation free roll toward the site). "
+               if p["pointing_power_loss_model"] == "single_axis_yaw_frozen_stare" else "")
+            + (f"Maneuver Wh recomputed with maneuver_energy_model={p['maneuver_energy_model']} "
+               "from RW-0.06 datasheet peak power. " if p["maneuver_energy_model"] != "adcs_estimate" else "") +
             "Maneuver Wh is incremental above baseline, uniformly spread immediately before next observation; "
             "initial acquisition uses explicit parameters (zero if omitted). Component ratings are scenario assumptions.")}
     return dict(outputs=outputs, diagnostics=diagnostics, trace=trace)

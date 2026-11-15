@@ -71,12 +71,25 @@ def load_power_parameters(mode, power_parameters_path=None):
     return load_json(power_parameters_path or ROOT / "power/config/model_parameters.json")
 
 
+def load_scheduling_parameters(mode, scheduling_parameters_path=None):
+    """Model mode uses the proposal scheduling settings; fixtures keep their example."""
+    if mode == "fixture":
+        require(scheduling_parameters_path is None, "--scheduling-parameters applies to model mode only")
+        return load_json(ROOT / "scheduling/examples/request.json")["parameters"]
+    if scheduling_parameters_path is not None:
+        return load_json(scheduling_parameters_path)
+    default = ROOT / "scheduling/config/model_parameters.json"
+    # A stripped-down checkout without the config keeps the example parameters.
+    return load_json(default) if default.exists() else None
+
+
 def run_pipeline(output, mode, mission_path=None, python_map=None, run_id=None, scene_dir=None,
-                 power_parameters_path=None):
+                 power_parameters_path=None, scheduling_parameters_path=None):
     require(not synchronize(check=True), "Bundled interfaces drifted. Run tools/sync_interfaces.py.", "BUNDLE_DRIFT")
     mission = load_json(mission_path or ROOT / "config" / "mission.json")
     validate_json(mission, "mission.schema.json")
     power_parameters = load_power_parameters(mode, power_parameters_path)
+    scheduling_parameters = load_scheduling_parameters(mode, scheduling_parameters_path)
     run_id = run_id or datetime.now(timezone.utc).strftime("run-%Y%m%dT%H%M%S%fZ")
     output = Path(output).resolve()
     require(not output.exists() or (output.is_dir() and not any(output.iterdir())),
@@ -108,7 +121,10 @@ def run_pipeline(output, mode, mission_path=None, python_map=None, run_id=None, 
             example = load_json(ROOT / module_id / "examples" / example_name)
             request = {"schema_version": get_contract()["schema_version"], "run_id": run_id,
                        "module": module_id, "operation": operation, "mission": mission,
-                       "parameters": power_parameters if module_id == "power" else example["parameters"], "inputs": references}
+                       "parameters": (power_parameters if module_id == "power" else
+                                      scheduling_parameters if module_id == "scheduling" and scheduling_parameters is not None
+                                      else example["parameters"]),
+                       "inputs": references}
             request_path = output / "requests" / f"{step_id}.json"
             write_json(request_path, request)
             result_dir = output / "steps" / step_id
@@ -164,13 +180,15 @@ def main(argv=None, force_mode=None):
     parser.add_argument("--run-id")
     parser.add_argument("--scene-dir", type=Path, help="Prepared CSV/JSON scene; defaults to synthetic examples")
     parser.add_argument("--power-parameters", type=Path, help="Model-only power parameter JSON; defaults to power/config/model_parameters.json")
+    parser.add_argument("--scheduling-parameters", type=Path,
+                        help="Model-only scheduling parameter JSON; defaults to scheduling/config/model_parameters.json")
     args = parser.parse_args(argv)
     mode = force_mode or args.mode
     run_id = args.run_id or datetime.now(timezone.utc).strftime("run-%Y%m%dT%H%M%S%fZ")
     output = args.output or ROOT / "outputs" / run_id
     try:
         result = run_pipeline(output, mode, args.mission, args.python_map, run_id, args.scene_dir,
-                              args.power_parameters)
+                              args.power_parameters, args.scheduling_parameters)
     except InterfaceError as exc:
         print(json.dumps({"status": "error", "code": exc.code, "message": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2

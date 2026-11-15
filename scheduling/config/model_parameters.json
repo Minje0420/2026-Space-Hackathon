@@ -1,0 +1,15 @@
+{
+  "configuration_status": "제안서 17~18쪽·표 10~12와 부품 요구 스펙(2026-11-15, 500 km·추적 상한 1.1 deg/s) 기준. 휠 값은 Rocket Lab RW-0.06 공개 데이터시트, 저전력 기준은 개념설계 가정값",
+  "algorithm": "priority_slew",
+  "decision_horizon_s": 120,
+  "mode_policy": "auto",
+  "mode_durations_s": {"inspection": 5, "quantification": 80},
+  "observation_extra_power_w": 20,
+  "max_cloud_fraction": 0.5,
+  "low_energy_threshold_wh": 15,
+  "tracking_rate_limit_deg_s": 1.1,
+  "rate_safety_factor": 1.15,
+  "wheel_momentum_limit_nms": 0.12,
+  "wheel_torque_limit_nm": 0.02,
+  "energy_reserve_wh": 0
+}

@@ -1,0 +1,67 @@
+{
+  "mission_id": "methane-demo-v1-proposal-rate1p1",
+  "epoch_utc": "2026-11-12T00:00:00Z",
+  "duration_s": 86400,
+  "position_frame": "GCRS",
+  "ground_frame": "ITRS",
+  "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+  "satellites": [
+    {
+      "satellite_id": "sat-A",
+      "mass_kg": 50,
+      "altitude_m": 500000,
+      "inclination_deg": 40,
+      "raan_deg": 0,
+      "argument_of_latitude_deg": 0
+    },
+    {
+      "satellite_id": "sat-B",
+      "mass_kg": 50,
+      "altitude_m": 500000,
+      "inclination_deg": 40,
+      "raan_deg": 120,
+      "argument_of_latitude_deg": 0
+    },
+    {
+      "satellite_id": "sat-C",
+      "mass_kg": 50,
+      "altitude_m": 500000,
+      "inclination_deg": 40,
+      "raan_deg": 240,
+      "argument_of_latitude_deg": 0
+    }
+  ],
+  "facilities": [
+    {
+      "facility_id": "fixture-facility-001",
+      "name": "합성 표적 1 실제 시설 아님",
+      "latitude_deg": 36,
+      "longitude_deg": 127,
+      "altitude_m": 0
+    },
+    {
+      "facility_id": "fixture-facility-002",
+      "name": "합성 표적 2 실제 시설 아님",
+      "latitude_deg": 36.5,
+      "longitude_deg": 128,
+      "altitude_m": 0
+    }
+  ],
+  "constraints": {
+    "off_nadir_max_deg": 30,
+    "min_sun_elevation_deg": 30,
+    "stare_duration_target_s": 80,
+    "stare_peak_rate_target_deg_s": 1.1,
+    "transition_time_target_s": [
+      15,
+      20
+    ],
+    "pixel_size_target_m": 25
+  },
+  "assumptions": {
+    "initial_phase": "All zero for interface examples only; revisit performance not verified.",
+    "payload_band": "Original baseline 1.6-1.7 um; not automatically a dual-band sensor.",
+    "fixtures": "All supplied rows are hand-authored synthetic protocol examples, not physical calculations.",
+    "rate_limit": "제안서 표 10: 응시에 필요한 최대 각속도 약 0.8 deg/s. 실제 필요값은 (7.61-0.36) km/s / 500 km = 0.83 deg/s, 여유계수 1.15 적용 시 0.956 deg/s다. 여기 값 1.1 deg/s(0.0192 rad/s)는 부품 요구 스펙(2026-11-15)의 추적 각속도 상한이며 여유 약 15%다. 500 km, RAAN 0/120/240 deg는 제안서 그대로다."
+  }
+}

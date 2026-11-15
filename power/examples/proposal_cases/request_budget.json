@@ -104,6 +104,8 @@
     "attitude_power_coupling": "not_modelled",
     "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
     "usable_energy_basis": "deliverable_bus_wh_above_soc_floor",
+    "pointing_power_loss_model": "single_axis_yaw_frozen_stare",
+    "pointing_power_loss_basis": "부품 요구 스펙(2026-11-15): 태양전지판 1축 구동 + 요 조향으로 평소에는 태양을 정면으로 추적하고, 응시 촬영 중에는 구동을 멈춘다. 촬영 중 패널은 촬영 시작 순간 자세로 고정된 채 몸체와 함께 돈다(표적 방향 최소 회전, 자유 roll).",
     "load_budget_reference": {
       "source": "초소형위성 아이디어 제안서(메탄감시)_궤도이탈.pdf, Table 11, PDF pages 23-24",
       "status": "Concept budget transcription and synthetic duty-cycle timing; not measured flight loads or a visibility-feasible mission schedule",
@@ -120,7 +122,16 @@
           "operating_power_w": 8,
           "duty_fraction": 1,
           "mean_power_w": 8,
-          "model_mapping": "baseline_load_w contribution; initial acquisition is not separately added in the Table 11 reference; actual maneuver peaks and energy remain unverified"
+          "model_mapping": "baseline_load_w contribution; 부품 요구 스펙 합계 6.3~7.9 W가 8 W 예산 안이므로 GNSS는 자세제어 예산에 그대로 둠(src/adcs_load.py adcs_load_summary). 기동 중 휠 증가분은 maneuver_energy_model로 따로 계산",
+          "component_breakdown_w": {
+            "star_tracker_x2": 1.0,
+            "reaction_wheel_x4": "2.0-3.6",
+            "gyro_imu": 1.5,
+            "magnetorquer": 0.5,
+            "sun_sensor_magnetometer": 0.3,
+            "gnss": 1.0,
+            "total": "6.3-7.9"
+          }
         },
         {
           "name": "On-board computer including autonomous operations",
@@ -160,7 +171,9 @@
       "generation_comparison_scope": "25 W is consumption. The 75 W value is 25/(2/3)*2 concept sizing; compare BOL/EOL, panel and delivered-bus definitions before assessing hardware margin.",
       "timing_assumption": "Profiles apply independently to each mission satellite. Each nominal 500 km orbit block uses the specified phase and duty fractions. The last partial block is time-scaled so the declared duty fractions hold over the evaluated horizon. This is synthetic electrical timing, not a real contact/thermal plan.",
       "hardware_source_status": "0.24 m2, 120 Wh, conversion efficiencies and SOC limits are inherited engineering assumptions, not derived from selected component datasheets"
-    }
+    },
+    "maneuver_energy_model": "datasheet_scaled",
+    "maneuver_energy_basis_note": "부품 요구 스펙 전력 과제 1: 표적 전환 기동 에너지를 Rocket Lab RW-0.06 피크 전력 60 W(최대 토크·최대 운동량 기준)에서 휠당 토크비(피라미드 4기 분담)와 운동량비로 비례 축소해 다시 계산. 레포 명목 0.047 Wh -> 18.2 s·28 mN·m 전환 약 0.34 Wh. 상한(모든 휠 60 W)은 maneuver_energy_model=datasheet_peak"
   },
   "operation": "budget",
   "inputs": {

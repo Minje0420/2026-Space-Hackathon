@@ -58,6 +58,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input',required=True,type=Path,help='Completed qualified_observation_result.json')
     parser.add_argument('--output',type=Path,help='New output folder inside project')
+    parser.add_argument('--max-rate-limit-deg-s',type=float,default=1.1,help='Highest declared rate capability accepted (deg/s); component spec cap 1.1')
     args=parser.parse_args()
     input_path=within_project(args.input)
     completed=load_json(input_path)
@@ -103,7 +104,7 @@ def main():
         rate_limit=float(np.deg2rad(mission['constraints']['stare_peak_rate_target_deg_s']))
         attitude_tolerance=float(parameters.get('pointing_tolerance_rad',.001))
         rate_error_tolerance=float(parameters.get('rate_tolerance_rad_s',.0005))
-        require(factor>=1.15-1e-12 and rate_limit<=np.deg2rad(.8)+1e-12,'Rate/safety constraints were relaxed')
+        require(factor>=1.15-1e-12 and rate_limit<=np.deg2rad(args.max_rate_limit_deg_s)+1e-12,'Rate/safety constraints were relaxed')
         windows={w['window_id']:w for w in inputs['observation_windows']}
         for index,observation in enumerate(schedule,1):
             start,end=float(observation['start_s']),float(observation['end_s'])

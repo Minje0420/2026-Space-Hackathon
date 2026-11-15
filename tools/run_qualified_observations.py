@@ -25,11 +25,12 @@ from tools.verify_orbit_handoff import _case,_parameters,execute_step,window_met
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',required=True,type=Path)
-    parser.add_argument('--altitude-km',type=float,default=650.)
+    parser.add_argument('--altitude-km',type=float,default=500.)  # 제안서 표 4: 고도 약 500 km
     parser.add_argument('--roll-reference',choices=['projected_gcrs_north','parallel_transport'],default='parallel_transport')
-    parser.add_argument('--exposure-s',type=float,default=105.)
+    parser.add_argument('--exposure-s',type=float,default=80.)  # 제안서 표 10: 정량 응시 약 80초
     parser.add_argument('--reference-step-s',type=float,default=.1)
     parser.add_argument('--raan-deg',type=float,nargs=3,default=[0.,120.,240.])
+    parser.add_argument('--rate-limit-deg-s',type=float,default=1.1,help='Declared body-rate capability limit (deg/s). Required nadir rate 0.83deg/s (0.956 with 1.15 factor); component spec 2026-11-15 sets the cap at 1.1')
     parser.add_argument('--balanced-tasking',action='store_true',help='sat-A target1,sat-B target2,sat-C reserve; no duplicate-view count inflation')
     parser.add_argument('--allow-empty-control',action='store_true')
     parser.add_argument('--timeout-s',type=float,default=1800.)
@@ -41,6 +42,10 @@ def main():
         raise ValueError('Positive exposure; declared altitude must be500..1500km')
     output.mkdir(parents=True,exist_ok=False)
     mission=_case()
+    if not 0<args.rate_limit_deg_s<=2.:
+        raise ValueError('rate limit must be in (0,2] deg/s')
+    mission['constraints']['stare_peak_rate_target_deg_s']=float(args.rate_limit_deg_s)
+    mission['assumptions']['rate_limit']=f'Declared body-rate capability {args.rate_limit_deg_s:g}deg/s with unchanged 1.15 safety factor; 0.8deg/s is the required nadir rate, not the capability ceiling.'
     mission['mission_id']=f'qualified-design-{args.altitude_km:g}km-{args.roll_reference}-v3'
     for index,satellite in enumerate(mission['satellites']):
         satellite['altitude_m']=args.altitude_km*1000.
@@ -57,7 +62,7 @@ def main():
     report={'status':'failed','schema_version':'1.1.0','run_id':run_id,'mission':mission,
       'mission_sha256':canonical_hash(mission),'contract_sha256':contract_hash(),
       'design':{'altitude_km':args.altitude_km,'raan_deg':args.raan_deg,'balanced_tasking':args.balanced_tasking,'roll_reference':args.roll_reference,'requested_exposure_s':args.exposure_s,
-                'body_rate_limit_deg_s':.8,'cost_safety_factor':ap.get('cost_safety_factor',1.15),
+                'body_rate_limit_deg_s':float(args.rate_limit_deg_s),'cost_safety_factor':ap.get('cost_safety_factor',1.15),
                 'fixed_optics_pixel_estimate_m':25*args.altitude_km/500},'steps':[],
       'scope':'Five real numerical operations; full6stage/methane,actual facilities,weather,sensor/flight performance not established.'}
     started=time.perf_counter()
@@ -163,7 +168,7 @@ def main():
         for obs in observations:
             if obs['end_s']-obs['start_s']<args.exposure_s-1e-8:
                 raise AssertionError('Exposure silently shortened')
-            if track[obs['window_id']]['peak_rate_rad_s']>np.deg2rad(.8)+1e-12:
+            if track[obs['window_id']]['peak_rate_rad_s']>np.deg2rad(args.rate_limit_deg_s)+1e-12:
                 raise AssertionError('Rate constraint violated')
         source=[Path(__file__),ROOT/'tools/verify_orbit_handoff.py']
         for module in ['orbit','adcs','power','scheduling']:

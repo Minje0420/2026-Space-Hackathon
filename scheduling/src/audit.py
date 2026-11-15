@@ -55,6 +55,12 @@ def audit_schedule(request, inputs, schedule):
     default_power = parameters.get("observation_extra_power_w", 20.0)
     now = parameters.get("replan_time_s", 0.0)
     max_cloud = parameters.get("max_cloud_fraction", 0.5)
+    auto_mode = parameters.get("mode_policy", "fixed") == "auto"
+    mode_durations = parameters.get("mode_durations_s", {"inspection": 5, "quantification": 80})
+    pre_pass = parameters.get("pre_pass_cloud_fraction", {})
+    lookahead = parameters.get("lookahead_cloud_fraction", {})
+    lookahead_limit = parameters.get("lookahead_max_cloud_fraction", max_cloud)
+    st_windows = set(parameters.get("star_tracker_blocked_windows", []))
     settling = parameters.get("extra_settling_s", 0.0)
     excluded = set(parameters.get("failed_window_ids", [])) | set(
         parameters.get("unavailable_window_ids", []))
@@ -110,9 +116,15 @@ def audit_schedule(request, inputs, schedule):
                 report("OUTSIDE_WINDOW", "Observation is outside its visibility window.", row)
             if sat != window["satellite_id"] or row["facility_id"] != window["facility_id"]:
                 report("WINDOW_IDENTITY", "Observation and window identities differ.", row)
-            cloud = window.get("cloud_fraction")
-            if cloud is None or cloud > max_cloud:
-                report("CLOUD_LIMIT", "Window has unknown or excessive reported cloud.", row)
+            if wid in lookahead:
+                if lookahead[wid] > lookahead_limit:
+                    report("CLOUD_LIMIT", "On-board look-ahead cloud exceeds its limit.", row)
+            else:
+                cloud = pre_pass.get(wid, window.get("cloud_fraction"))
+                if cloud is None or cloud > max_cloud:
+                    report("CLOUD_LIMIT", "Window has unknown or excessive reported cloud.", row)
+            if wid in st_windows:
+                report("STAR_TRACKER_SUN", "Pointing flagged for star tracker Sun exclusion.", row)
             if window["off_nadir_max_deg"] > mission["constraints"]["off_nadir_max_deg"]:
                 report("OFF_NADIR_LIMIT", "Reported window exceeds the mission off-nadir limit.", row)
             if window["sun_elevation_min_deg"] < mission["constraints"]["min_sun_elevation_deg"]:
@@ -122,11 +134,25 @@ def audit_schedule(request, inputs, schedule):
             report("MISSING_TRACKING", "Tracking capability was not evaluated.", row)
         elif end - start > capability["max_tracking_s"] + 1e-9:
             report("TRACKING_DURATION", "Observation exceeds tracking capability.", row)
+        if (capability is not None and parameters.get("tracking_rate_limit_deg_s") is not None
+                and "peak_rate_rad_s" in capability
+                and capability["peak_rate_rad_s"] * parameters.get("rate_safety_factor", 1.15)
+                > math.radians(parameters["tracking_rate_limit_deg_s"]) + 1e-12):
+            report("TRACKING_RATE", "Peak body rate with safety factor exceeds the declared cap.", row)
         overrides = parameters.get("window_parameters", {}).get(wid, {})
-        duration = overrides.get("requested_duration_s", default_duration)
+        if auto_mode and "mode" not in overrides:
+            if row["mode"] == "quantification" and not data.get("leak_suspected", False):
+                report("OBSERVATION_MODE", "Quantification chosen for a facility not flagged as a suspected leak.", row)
+            default_for_row = mode_durations.get(row["mode"], default_duration)
+        else:
+            default_for_row = (mode_durations.get(overrides.get("mode", default_mode), default_duration)
+                               if auto_mode else default_duration)
+        duration = overrides.get("requested_duration_s", default_for_row)
         if abs((end - start) - duration) > 1e-8:
             report("REQUESTED_DURATION", "Observation does not meet its requested duration.", row)
         mode = overrides.get("observation_mode", overrides.get("mode", default_mode))
+        if auto_mode and "mode" not in overrides and "observation_mode" not in overrides:
+            mode = row["mode"] if row["mode"] in ("inspection", "quantification") else mode
         if row["mode"] != mode:
             report("OBSERVATION_MODE", "Observation mode differs from its parameters.", row)
         power = overrides.get("observation_extra_power_w", default_power)
