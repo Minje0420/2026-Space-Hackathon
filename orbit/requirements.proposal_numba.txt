@@ -1,0 +1,3 @@
+# Optional scalar J2 RHS acceleration; original requirements.txt is unchanged.
+numba==0.63.1
+llvmlite==0.46.0

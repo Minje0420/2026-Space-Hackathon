@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "base_seed": 20261113,
+  "grid": {"size": 128},
+  "simulation": {
+    "n_particles": 12000, "step_s": 4.0, "max_history_s": 1200.0,
+    "source_sigma_m": 10.0, "source_offset_fraction": 0.3, "psf_sigma_px": 0.7,
+    "puff_modes": 3, "puff_period_s": [20.0, 200.0],
+    "turbulence_modes": 6, "turbulence_wavelength_m": [100.0, 1500.0]
+  },
+  "sampling": {
+    "main": {
+      "gsd_m": [25.0, 32.5], "wind_speed_mps": [1.0, 8.0], "dt_s": [10.0, 30.0],
+      "emission_kgph_log": [100.0, 3000.0], "turbulence_intensity": [0.1, 0.3],
+      "diffusivity_m2ps": [1.0, 10.0], "puff_amplitude": [0.2, 0.6],
+      "noise_sigma_ppm_m": [30.0, 60.0, 120.0], "clutter_sigma_ppm_m": [0.0, 30.0, 60.0],
+      "plume_height_m": [0.0, 0.0], "view_angles_deg": [0.0, 0.0, 0.0]
+    },
+    "stress_weak_signal": {
+      "emission_kgph_log": [50.0, 150.0], "noise_sigma_ppm_m": [120.0, 200.0]
+    },
+    "stress_fast_flow": {
+      "wind_speed_mps": [8.0, 12.0], "dt_s": [25.0, 40.0]
+    },
+    "stress_parallax": {
+      "plume_height_m": [100.0, 800.0], "view_angles_deg": [-20.0, 0.0, 20.0]
+    }
+  },
+  "splits": {"train": 1000, "val": 150, "test": 200, "stress_weak_signal": 80, "stress_fast_flow": 80, "stress_parallax": 80},
+  "truth": {"valid_floor_ppm_m": 30.0},
+  "lk": {"levels": 4, "window_sigma": 3.0, "iterations": 4, "presmooth_sigma": 1.0, "reg_scale": 1.0, "median_size": 3},
+  "confidence": {"signal_sigma": 3.0, "signal_smooth_px": 1.5, "fb_abs_px": 0.5, "fb_rel": 0.1, "texture_min": 0.05, "min_pixels": 12},
+  "emission": {"mask_sigma": 2.0, "mask_smooth_px": 1.5, "near_source_px": 6.0, "band_start_px": 3.0, "nominal_plume_height_m": 300.0},
+  "raft": {"variant": "raft_small", "pretrained": true, "input_upsample": 2, "scale_percentile": 99.5, "iterations": 12},
+  "train": {"epochs": 40, "batch_size": 16, "lr": 0.0002, "weight_decay": 0.0001, "gamma": 0.8, "num_workers": 4, "seed": 7, "amp": false, "max_flow_px": 64.0}
+}

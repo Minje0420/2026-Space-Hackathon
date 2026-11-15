@@ -1,3 +1,5 @@
+> **part1,5 · 2026-11-16:** [Current orbit and methane AI source/results](docs/UPDATE_PART1_5_20261116.md). The current representative orbit is500km. LES methane scores are provisional validation results; final protected testing is incomplete. Large datasets, weights, caches and raw outputs are intentionally omitted.
+
 > **Current source update:** Start with [UPDATE_2026_11_13](docs/UPDATE_2026_11_13.md), then each module's EXTERNAL_VALIDATION and handoff documents. The v4 archive below is a preserved baseline; do not treat it as the complete current source or assume blocked external runs passed.
 
 # 다음 작업을 이어받는 AI와 개발자를 위한 안내
@@ -110,4 +112,5 @@ python -B run.py --mode fixture --output outputs/fixture_NEW
 ## 공개 자료 범위
 
 개인 평가 점수·비공개 검토 기록·토큰·개인용 비공개 Notion 링크는 커밋/배포/공개 보고서에 넣지 않는다. 새 안내는 저장소 상대경로와 공개 기술 출처를 사용한다. 기존 검증 산출물의 원래 로컬 경로는 출처 정보이며, 그 경로에 접근할 수 있어야 재현된다고 가정하지 않는다. 저장소 밖의 개인 평가를 검증 원본이나 실행 의존성으로 삼지 않는다. 기존 문서에 외부 개인 작업 기록이 있어도 공개 자료로 복사하거나 접근을 요구하지 않는다. 기술 출처는 저장소의 레퍼런스 문서와 공개 논문/공식 문서 링크로 설명한다.
+
 

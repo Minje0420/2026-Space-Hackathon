@@ -1,3 +1,5 @@
+> **2026-11-16:** [현재500km 궤도 구현·5개 BASE·한계](../docs/part1_5/orbit_implementation_20261116.md). 추가 탐색은 중단 상태이며 아래 과거 연구와 현재 연간 분석을 구분한다.
+
 # 군집 궤도와 관측 빈도 독립 개발 폴더
 
 > 최신 실제 임무 제약 검증은 [변경 설계 v4](../docs/QUALIFIED_OBSERVATIONS.md)다. 원래500km의0초 판정을 유지하면서650km·지역 집중 궤도면·자유 roll의 새 설계에서4회105초 일정을 검증했다. 지상 해상도32.5m 절충과 합성 표적/사전 획득 가정을 명시한다.
@@ -47,7 +49,7 @@ python -m venv .venv
 
 ## Notion 구현 문서
 
-[분야별 구현과 레퍼런스](https://app.notion.com/p/41637b33a10d8169a721ec4fd14b8cd4?pvs=204) · [전체 구현 홈](https://app.notion.com/p/41637b33a10d81618bedc02d50abf4ac?pvs=204)
+분야별 구현과 레퍼런스 · 전체 구현 홈
 
 ## 검증 피드백 반영
 

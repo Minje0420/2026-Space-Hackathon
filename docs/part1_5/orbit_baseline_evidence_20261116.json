@@ -1,0 +1,184 @@
+{
+  "as_of": "2026-11-16; completed local artifacts only",
+  "scope": "2025 KST,63 synthetic sites,365 days,clear-sky,J2; not imaging success",
+  "cases": [
+    {
+      "id": "O1",
+      "case_id": "reference_inc40_2025",
+      "architecture": {
+        "id": "inc40",
+        "altitude_m": 500000.0,
+        "inclination_deg": 40.0,
+        "raan_deg": [
+          0.0,
+          120.0,
+          240.0
+        ],
+        "u_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "point_count": 34418,
+      "site_days": 22995,
+      "opportunities_per_day": 1.496760165253316,
+      "site_days_two": 11368,
+      "site_days_two_percent": 49.43683409436834,
+      "phase30_median_opportunities_per_day": 1.4993694281365513,
+      "guard_2024": {
+        "nominal": "passed",
+        "median30": "passed"
+      },
+      "source": {
+        "path": "AI_server_runs\\20261115_orbit_constellation_search\\stage4_confirmation_v1\\reference_inc40_2025__2025.json",
+        "sha256": "22a101736b0be9c42678f2251bf2050649735824ca6063885bb689735a0d91e3"
+      }
+    },
+    {
+      "id": "O2",
+      "case_id": "search_a_phase_6c1c92df754c",
+      "architecture": {
+        "id": "sequential_design",
+        "altitude_m": 500000.0,
+        "inclination_deg": 40.0,
+        "raan_deg": [
+          0.0,
+          120.0,
+          240.0
+        ],
+        "u_deg": [
+          0.0,
+          30.0,
+          60.0
+        ]
+      },
+      "point_count": 34592,
+      "site_days": 22995,
+      "opportunities_per_day": 1.504327027614699,
+      "site_days_two": 11473,
+      "site_days_two_percent": 49.89345509893455,
+      "phase30_median_opportunities_per_day": 1.504196564470537,
+      "guard_2024": {
+        "nominal": "passed",
+        "median30": "passed"
+      },
+      "source": {
+        "path": "AI_server_runs\\20261115_orbit_constellation_search\\stage4_confirmation_v1\\search_a_phase_6c1c92df754c__2025.json",
+        "sha256": "1d200e8c3677ff234445bfdc4ff1b6a9573ad646edac2f177e9a9d76c3135590"
+      }
+    },
+    {
+      "id": "O3",
+      "case_id": "search_a_combined_abbb1e1395cf",
+      "architecture": {
+        "id": "sequential_design",
+        "altitude_m": 500000.0,
+        "inclination_deg": 40.0,
+        "raan_deg": [
+          0.0,
+          115.0,
+          245.0
+        ],
+        "u_deg": [
+          90.0,
+          90.0,
+          90.0
+        ]
+      },
+      "point_count": 35164,
+      "site_days": 22995,
+      "opportunities_per_day": 1.5292020004348772,
+      "site_days_two": 11754,
+      "site_days_two_percent": 51.11545988258317,
+      "phase30_median_opportunities_per_day": 1.4979778212654926,
+      "guard_2024": {
+        "nominal": "failed",
+        "median30": "passed"
+      },
+      "source": {
+        "path": "AI_server_runs\\20261115_orbit_constellation_search\\stage4_confirmation_v1\\search_a_combined_abbb1e1395cf__2025.json",
+        "sha256": "354658f6094d3510897d5ce902a39cb6cfddfb5d96df52ff03e07e255c220502"
+      }
+    },
+    {
+      "id": "O5",
+      "case_id": "search_b_altitude_ffb052c89fff",
+      "architecture": {
+        "id": "sequential_design",
+        "altitude_m": 530000.0,
+        "inclination_deg": 40.0,
+        "raan_deg": [
+          0.0,
+          120.0,
+          240.0
+        ],
+        "u_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "point_count": 36487,
+      "site_days": 22995,
+      "opportunities_per_day": 1.5867362470102195,
+      "site_days_two": 12537,
+      "site_days_two_percent": 54.52054794520548,
+      "phase30_median_opportunities_per_day": 1.5927592954990215,
+      "guard_2024": {
+        "nominal": "passed",
+        "median30": "passed"
+      },
+      "source": {
+        "path": "AI_server_runs\\20261115_orbit_constellation_search\\stage4_confirmation_v1\\search_b_altitude_ffb052c89fff__2025.json",
+        "sha256": "236dc0e08283c75cb09486782cb4d219e1fa344c7d304b8ca46f4fad538a25b8"
+      }
+    },
+    {
+      "id": "O4",
+      "case_id": "baseline__sso_one_1200",
+      "architecture": "500km,3satellites,single SSOplane,LTAN12:00",
+      "point_count": 15568,
+      "site_days": 22995,
+      "opportunities_per_day": 0.6770167427701674,
+      "source": {
+        "path": "AI_server_runs\\20261115_orbit_constellation_search\\stage0\\cases\\baseline__sso_one_1200\\K68_origin_lat0.0_lon0.0\\statistics.json",
+        "sha256": "37f46ed2c6dc6d886e153064a6839247f859f3dc541baeed43bb1043e704937b"
+      },
+      "point_count_source": {
+        "path": "AI_server_runs\\20261115_orbit_constellation_search\\claims\\ORIGINAL_AND_BOUNDS.json",
+        "sha256": "b740a5758c806131cbfc878424b29999be0892fba3e39cf9dd01f800562052eb"
+      }
+    }
+  ],
+  "independent_access": {
+    "scope": "Fourdesigns, exactpriorN8primary andK63supplement,30summer+30winterUTCdays perdesign; independent applicationgeometry onshared J2 trajectories, notnativeGMATgeometry orindependentpropagation/aggregation.",
+    "reference_window_count": 22266,
+    "independent_window_count": 22266,
+    "maximum_boundary_difference_s": 0.01262495294213295,
+    "boundary_tolerance_s": 1.0,
+    "limitations": [
+      "Astropy transform/Sun API and separate explicit lineofsight/ellipsoid/eventcode still share lowlevel ERFA/IAU andbundledIERS.",
+      "Constellation metrics are shared andnot independently validated bythis check.",
+      "Geometrical counts do notcertifyhardware/imaging/methanedetection oryearlong coverage."
+    ]
+  },
+  "source_refs": [
+    {
+      "path": "AI_server_runs\\20261115_orbit_constellation_search\\control\\FINALISTS_FROZEN_2025.json",
+      "sha256": "c53a397daf16e94209448e7a38d85224f36da010832ca31a6fa37ce75a0437fd"
+    },
+    {
+      "path": "AI_server_runs\\20261115_orbit_constellation_search\\stage4_confirmation_v1\\SUMMARY.json",
+      "sha256": "df1472e6d7afbb3550ee752f3e6abefb1b458a4d07abe3785e6a1a25badbd7ee"
+    },
+    {
+      "path": "AI_server_runs\\20261115_orbit_constellation_search\\stage4\\INDEPENDENT_ACCESS_HEADLINES_V2.json",
+      "sha256": "ef543e16a9f7ee3c01fa051f16618f0a8c161c014c1f31ddcc95f94f37dc32fd"
+    },
+    {
+      "path": "AI_server_runs\\20261115_orbit_constellation_search\\control\\CURRENT_STATE.md",
+      "sha256": "529d19dc02a5e4f83af293d30dd58a0751b7717b02b4a8e33a17c9f3bf1010ed"
+    }
+  ]
+}

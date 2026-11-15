@@ -1,0 +1,154 @@
+"""Execute one already-sealed original final command with byte-only transport.
+
+Candidate only. This is not a planner, selector, queue, retry mechanism or new
+calculator. Root admission is separate from the immutable selection seal.
+"""
+from __future__ import annotations
+import argparse
+import importlib
+import json
+import os
+from pathlib import Path
+import sys
+import traceback
+
+ROOT = Path(__file__).resolve().parents[1]
+LEDGER_SHA = '4ef5450ace7a49d35fbf6f32551933b32b55b2839afc2523ce6ec41c83596459'
+sys.path[:0] = [str(ROOT/'src'), str(ROOT/'scripts')]
+import les_final as final
+from plume_wind import final_byte_guard as byte
+
+def new_json(path, value):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'w') as stream:
+        json.dump(value, stream, sort_keys=True, indent=1, allow_nan=False)
+        stream.write('\n'); stream.flush(); os.fsync(stream.fileno())
+
+def admission(node, plan):
+    """Verify actual Root request identity; original backend performs admission."""
+    run = ROOT.parent; job_id = os.environ.get('PLUME_WIND_LES_JOB_ID')
+    transport_backend = byte.transport_backend(node['producer_argv'])
+    final.need(node['byte_execution'].get('admission_backend') == transport_backend,
+               'Sealed admission backend differs from actual original producer device')
+    final.need(transport_backend != 'gpu_evaluation' or bool(job_id),
+               'Every original --device cuda operation requires the shared GPU backend, including CPU-labelled LK')
+    if job_id:
+        final.need(__import__('re').fullmatch('[A-Za-z0-9_.-]+', job_id), 'Unsafe shared job identity')
+        job_path = run/'control/gpu_jobs'/job_id/'job.json'; job = byte.read(job_path)
+        owner = job['owner']['argv']; request_path = Path(owner[owner.index('--request')+1])
+        final.need(request_path.parent == run/'control' and not request_path.is_symlink(), 'Exact Root shared request required')
+        sha = job['source_files'].get(str(request_path))
+    else:
+        # Only an actually CPU original argv may use a direct CPU authority.
+        # Algorithm labels cannot exempt a CUDA argv from its GPU reservation.
+        request_path = Path(os.environ.get('PLUME_WIND_LES_FINAL_CPU_REQUEST', ''))
+        sha = os.environ.get('PLUME_WIND_LES_FINAL_CPU_REQUEST_SHA256')
+        final.need(transport_backend == 'cpu' and request_path.is_absolute()
+                   and request_path.parent == run/'control', 'CPU final operation needs its own actual Root request')
+        job_path = None
+    byte.inside(run,request_path.relative_to(run).as_posix())
+    final.need(byte.record(request_path)['sha256'] == sha, 'Actual Root request changed')
+    q = byte.read(request_path)
+    final.need(q.get('approved') is True and q.get('kind') == 'evaluation' and q.get('argv') == node['argv']
+               and q.get('cwd') == str(ROOT), 'Root admission must name this exact sealed final argv')
+    if not job_id:
+        final.need(q.get('schema') == 'plume_wind_les_final_CPU_request_v1' and q.get('operation_id') == node['id']
+                   and q.get('training_allowed') is False and q.get('fit_allowed') is False
+                   and q.get('protected_inference_allowed') is True, 'Explicit once-only protected CPU authority required')
+    if job_id:
+        final.need(q.get('job_id') == job_id, 'Another backend job cannot authorize this operation')
+        augmented = dict(q['source_files'])
+        for p, digest in ((str(request_path), sha), (str(run/'control/LES_GPU_HANDOVER.json'),
+                            byte.record(run/'control/LES_GPU_HANDOVER.json')['sha256'])):
+            final.need(p not in augmented or augmented[p] == digest, 'Conflicting source authority')
+            augmented[p] = digest
+        final.need(job.get('source_files') == augmented, 'Original backend augmented source map changed')
+        ledger_path = run/'control/les_gpu_ledger.py'
+        final.need(byte.record(ledger_path)['sha256'] == LEDGER_SHA
+                   and q['source_files'].get(str(ledger_path)) == LEDGER_SHA, 'Original shared ledger source changed')
+        sys.path.insert(0,str(run/'control')); ledger_module = importlib.import_module('les_gpu_ledger')
+        final.need(Path(ledger_module.__file__) == ledger_path, 'Unexpected ledger module')
+        ledger = ledger_module.BudgetLedger(run/'control/LES_GPU_LEDGER.jsonl')
+        with ledger.locked(): events = [e for e in ledger._read() if e.get('job_id') == job_id]
+        admits = [e for e in events if e.get('event') == 'ADMIT']
+        children = [e['identity'] for e in events if e.get('event') == 'PROCESS_START' and e.get('identity',{}).get('pid') == os.getpid()]
+        final.need(len(admits) == 1 and admits[0]['request'] == str(request_path)
+                   and admits[0]['request_sha256'] == sha and admits[0]['source_files'] == augmented
+                   and not any(e.get('event') == 'END' for e in events)
+                   and ledger_module.alive(job['owner']) and len(children) == 1 and ledger_module.alive(children[0]),
+                   'One live original ADMIT and its registered original child are required')
+    union = dict(q.get('input_files', {}))
+    for p, digest in q.get('source_files', {}).items():
+        final.need(p not in union or union[p] == digest, 'Source/input authority conflict'); union[p] = digest
+    for relative, value in plan['holds'].items():
+        final.need(union.get(str(ROOT/relative)) == value['sha256'], 'Root request omitted a sealed input/model/source')
+        if relative.endswith('.py') and relative.startswith(('src/','scripts/')):
+            final.need(q.get('source_files',{}).get(str(ROOT/relative)) == value['sha256'], 'Sealed code must remain an actual Root source expectation')
+    guard = plan['byte_execution']['guard']
+    final.need(q['source_files'].get(str(run/guard['path'])) == guard['sha256'], 'Original byte library absent from Root source closure')
+    return {'path': str(request_path), **byte.record(request_path), 'job_id': job_id,
+            'backend_job': {'path': str(job_path), **byte.record(job_path)} if job_path else None}
+
+def execute(operation_id):
+    seal_path = ROOT/'outputs/les/selection_seal.json'; seal_ref = final.reference(seal_path, ROOT)
+    seal = byte.read(seal_path)
+    final.need(seal.get('status') == 'sealed', 'Seal selection before protected execution')
+    plan_path = byte.checked(seal['plan'], ROOT); plan = byte.read(plan_path)
+    nodes = [n for n in plan['operations'] if n['id'] == operation_id]
+    final.need(len(nodes) == 1, 'One concrete sealed operation required'); node = nodes[0]
+    final.need(node.get('byte_execution') and node['kind'] in ('pipeline_emission', 'real_pipeline'), 'Not an authorized byte-transport operation')
+    allowed = seal['allowed_final_operations'].get(operation_id)
+    final.need(allowed == {'split': node['split'], 'signature_sha256': node['signature_sha256']}, 'Seal operation/signature differs')
+    final.need(node['argv'] == [str(ROOT.parent/'.venv/bin/python'), '-B', '-u', str(Path(__file__)), '--operation-id', operation_id], 'Wrapper argv differs from sealed transport')
+    for dependency in node['requires']: final.verify_completed_operation(next(n for n in plan['operations'] if n['id'] == dependency), ROOT)
+    # Preload exact original calculator and all known aliases BEFORE the session.
+    producer_name = 'les_real' if node['kind'] == 'real_pipeline' else 'les_pipeline'
+    producer = importlib.import_module(producer_name)
+    importlib.import_module('les_pipeline_validation')
+    guard = byte.guard_module(ROOT); guard.fixed_targets(ROOT)
+    final.need(node['producer_argv'][:4] == [str(ROOT.parent/'.venv/bin/python'), '-B', '-u', str(ROOT/'scripts'/(producer_name+'.py'))], 'Original producer identity changed')
+    authority = admission(node, plan)
+    policy, whitelist = byte.permission_map(plan['byte_execution']['policy'], plan['request'], plan['methods'], plan['protocol_uid'], dict(plan['holds']), ROOT)
+    directory = byte.inside(ROOT, node['byte_execution']['receipt']).parent
+    final.need(not (ROOT/'outputs/les/final_operations'/(operation_id+'.json')).exists(),
+               'An original protected operation already has an attempt; never repeat it through byte transport')
+    # Exclusive directory is the no-retry claim; preserve every failed attempt.
+    directory.mkdir(parents=True, exist_ok=False)
+    start_path = directory/'START.json'
+    start = {'operation_id': operation_id, 'utc': final.runtime.now(), 'pid': os.getpid(),
+             'start_ticks': Path('/proc/self/stat').read_text().split(') ')[1].split()[19],
+             'boot_id': Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
+             'producer_argv': node['producer_argv'], 'selection_seal': seal_ref, 'authority': authority}
+    new_json(start_path, start); session = byte.session(ROOT, whitelist)
+    try:
+        with session:
+            final.validate_plan(plan, ROOT)
+            final.need(final.reference(seal_path, ROOT) == seal_ref, 'Selection seal changed before prediction')
+            producer.main(node['producer_argv'][4:])
+            marker = final.verify_original_completed_operation(node, ROOT)
+            final.verify_holds(plan['holds'], ROOT)
+        final.need(final.reference(seal_path, ROOT) == seal_ref, 'Selection seal changed during protected operation')
+        byte.guard_module(ROOT)
+        final.need(byte.record(authority['path']) == {k:authority[k] for k in ('sha256','bytes')},
+                   'Root admission request changed during protected operation')
+        receipt = {'schema': byte.END_SCHEMA, 'status': 'verified', 'operation_id': operation_id,
+            'utc': final.runtime.now(), 'signature_sha256': node['signature_sha256'],
+            'selection_seal_sha256': seal_ref['sha256'], 'policy': node['byte_execution']['policy'],
+            'producer_argv': node['producer_argv'], 'fit_training_allowed': False,
+            'admission_backend': byte.transport_backend(node['producer_argv']),
+            'official_marker': marker, 'START': final.reference(start_path, ROOT),
+            'byte_session': session.report(), 'authority': authority}
+        new_json(directory/'END_VERIFIED.json', receipt)
+        byte.verify_receipt(node, marker, ROOT, seal_ref['sha256'])
+        return receipt
+    except BaseException as exc:
+        new_json(directory/'FAILED_PRESERVED.json', {'utc': final.runtime.now(), 'error': repr(exc),
+            'traceback': traceback.format_exc(), 'byte_session': session.report(), 'never_auto_retry': True})
+        raise
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--operation-id', required=True)
+    execute(parser.parse_args(argv).operation_id)
+
+if __name__ == '__main__': main()

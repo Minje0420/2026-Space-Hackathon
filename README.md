@@ -1,3 +1,5 @@
+> **part1,5 · 2026-11-16:** [Current orbit and methane AI source/results](docs/UPDATE_PART1_5_20261116.md). The representative orbit is500km. LES methane scores are provisional validation results; protected final testing is incomplete. Datasets, weights and raw outputs are intentionally omitted.
+
 > **2026-11-13 update:** [5-module external validation and operations handoff](docs/UPDATE_2026_11_13.md). Read the current per-module reports before interpreting historical v4 results.
 
 # 메탄감시 5개 분야 통합 인터페이스
@@ -77,4 +79,5 @@ orbit/.venv/Scripts/python.exe tools/verify_orbit_handoff.py --output outputs/ne
 ## Notion 구현 문서
 
 [메탄감시 구현 개발](https://app.notion.com/p/41637b33a10d81618bedc02d50abf4ac?pvs=204)
+
 

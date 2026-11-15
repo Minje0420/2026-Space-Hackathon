@@ -1,0 +1,821 @@
+{
+  "as_of": "latest local execution status2026-11-15 23:53KST; snapshot2026-11-16",
+  "evaluation": "LES simulation+real background; general600,25m87; missing output=failure; no protected TEST performance",
+  "M1": {
+    "n_positive": 600,
+    "found": 600,
+    "recall": 1.0,
+    "n_empty": 300,
+    "false_alarms": 1,
+    "false_alarms_per100": 0.33333333333333337,
+    "mean_area_iou_at_probability05": 0.8505747606406963,
+    "mass_loss_median": 0.027729987811455963,
+    "mass_loss_p95": 0.04942656369680141
+  },
+  "M1_training": {
+    "selected_step": 4500,
+    "completed_steps": 5000,
+    "optimizer": {
+      "amp": false,
+      "batch_size": 32,
+      "eval_every": 500,
+      "gradient_clip_norm": 1.0,
+      "lr": 0.0001,
+      "max_train_seconds": 2100.0,
+      "name": "AdamW",
+      "patience_evals": 6,
+      "requested_steps": 5000,
+      "save_every": 500,
+      "scheduler": "constant",
+      "weight_decay": 0.0001
+    },
+    "gate_policy": {
+      "mode": "fixed_step"
+    }
+  },
+  "methods": [
+    {
+      "id": "B1",
+      "key": "lk|median|strict|none|thresh|fb0|ime",
+      "all": {
+        "n": 600,
+        "success": {
+          "10": 91,
+          "15": 124,
+          "20": 145,
+          "25": 171,
+          "30": 189,
+          "40": 215,
+          "50": 235
+        },
+        "reported": 474,
+        "no_output": 126,
+        "wrong_over50": 239
+      },
+      "25m": {
+        "n": 87,
+        "success": {
+          "10": 17,
+          "15": 26,
+          "20": 33,
+          "25": 38,
+          "30": 41,
+          "40": 47,
+          "50": 50
+        },
+        "reported": 71,
+        "no_output": 16,
+        "wrong_over50": 21
+      },
+      "source": {
+        "path": "AI_server_runs\\20261114_plume_wind_les\\control\\REPORT_FIXED_FACTS_v1.json",
+        "sha256": "966f30cbeab410d630b1498034cb50b17a2cd0d8a7bb27b3970ed06905f96ec5"
+      },
+      "source_pointer": "/fixed_precomputed_diagnostics/M0_AB_plain_vs_RB_pairs[comparison=lk,stage=A]/real_background",
+      "original_producer_reference": {
+        "bytes": 774181,
+        "key": "lk|median|strict|none|thresh|fb0|ime",
+        "path": "outputs/les/results/A_transfer_val_rb_v1/lk.json",
+        "sha256": "3e466dc4fd3111268e1c7425d8435737750dfa496de9f7fbd662a875c23714d4"
+      },
+      "role": "fixed classical comparison; uncalibrated"
+    },
+    {
+      "key": "m3_s7_gated_reference_raw|median|strict|none|detected|fb0|ime_cal",
+      "all": {
+        "n": 600,
+        "success": {
+          "10": 181,
+          "15": 263,
+          "20": 315,
+          "25": 342,
+          "30": 373,
+          "40": 407,
+          "50": 428
+        },
+        "reported": 524,
+        "no_output": 76,
+        "wrong_over50": 96
+      },
+      "25m": {
+        "n": 87,
+        "success": {
+          "10": 30,
+          "15": 46,
+          "20": 57,
+          "25": 62,
+          "30": 66,
+          "40": 71,
+          "50": 74
+        },
+        "reported": 82,
+        "no_output": 5,
+        "wrong_over50": 8
+      },
+      "input_binding": {
+        "files": {
+          "data/les/les_val_rb_seq.meta.jsonl": {
+            "bytes": 1298023,
+            "sha256": "7db23a48c54aa231ea69cb6f7c9f6c2f525f2bf125adfa43bd6480713557bab4"
+          },
+          "data/les/les_val_rb_seq.npz": {
+            "bytes": 218522380,
+            "sha256": "c2b0212a967c06490805d5db287a5ada32f3b0a19c408d04798f2301297b70e8"
+          }
+        },
+        "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+        "role": "val",
+        "sample_order_sha256": "e7b9d9466c5f86b2828c88de7beec05de6e6e9b9f7414e1ee8de86898c50e63e",
+        "samples": 600,
+        "schema": "plume_wind_les_input_binding_v1",
+        "source_kind": "simulation_with_real_background",
+        "split": "les_val_rb",
+        "split_fingerprint": "a47cf1a96c5a28fd56b45d1f2939b94d253576a4c0aecb582d681718f4679209"
+      },
+      "source": {
+        "path": "AI_server_runs\\20261114_plume_wind_les\\reference2_results_return_v1\\extracted\\profiles\\m3_s7_gated_reference_raw\\les_val_rb\\results.json",
+        "sha256": "a5b461020916a1852b2d45cbcb93b4c82e0506d8aadbf84818c26f23e3b342f2"
+      },
+      "id": "B2",
+      "role": "gated baseline"
+    },
+    {
+      "key": "m3_s7_gated_reference_DN_finetune|median|strict|none|detected|fb0|ime_cal",
+      "all": {
+        "n": 600,
+        "success": {
+          "10": 229,
+          "15": 310,
+          "20": 369,
+          "25": 414,
+          "30": 440,
+          "40": 471,
+          "50": 495
+        },
+        "reported": 592,
+        "no_output": 8,
+        "wrong_over50": 97
+      },
+      "25m": {
+        "n": 87,
+        "success": {
+          "10": 38,
+          "15": 47,
+          "20": 59,
+          "25": 63,
+          "30": 66,
+          "40": 72,
+          "50": 77
+        },
+        "reported": 86,
+        "no_output": 1,
+        "wrong_over50": 9
+      },
+      "input_binding": {
+        "files": {
+          "data/les/les_val_rb_seq.meta.jsonl": {
+            "bytes": 1298023,
+            "sha256": "7db23a48c54aa231ea69cb6f7c9f6c2f525f2bf125adfa43bd6480713557bab4"
+          },
+          "data/les/les_val_rb_seq.npz": {
+            "bytes": 218522380,
+            "sha256": "c2b0212a967c06490805d5db287a5ada32f3b0a19c408d04798f2301297b70e8"
+          }
+        },
+        "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+        "role": "val",
+        "sample_order_sha256": "e7b9d9466c5f86b2828c88de7beec05de6e6e9b9f7414e1ee8de86898c50e63e",
+        "samples": 600,
+        "schema": "plume_wind_les_input_binding_v1",
+        "source_kind": "simulation_with_real_background",
+        "split": "les_val_rb",
+        "split_fingerprint": "a47cf1a96c5a28fd56b45d1f2939b94d253576a4c0aecb582d681718f4679209"
+      },
+      "source": {
+        "path": "AI_server_runs\\20261114_plume_wind_les\\cgrid_incremental_returns_v1\\gated_reference_DN_finetune\\extracted\\profile\\les_val_rb\\results.json",
+        "sha256": "d0ff4613cb89af9564da8b25cce7f3183cd48cc17863b1bb4f814737b44d4ddb"
+      },
+      "id": "B3",
+      "role": "gated baseline"
+    },
+    {
+      "key": "m3_s7_gated_reference_DN_scratch|wmedian|strict|DN_finetune|detected|fb0|ime_p95_cal",
+      "all": {
+        "n": 600,
+        "success": {
+          "10": 241,
+          "15": 337,
+          "20": 386,
+          "25": 412,
+          "30": 437,
+          "40": 465,
+          "50": 485
+        },
+        "reported": 547,
+        "no_output": 53,
+        "wrong_over50": 62
+      },
+      "25m": {
+        "n": 87,
+        "success": {
+          "10": 38,
+          "15": 55,
+          "20": 64,
+          "25": 67,
+          "30": 71,
+          "40": 72,
+          "50": 74
+        },
+        "reported": 82,
+        "no_output": 5,
+        "wrong_over50": 8
+      },
+      "input_binding": {
+        "files": {
+          "data/les/les_val_rb_seq.meta.jsonl": {
+            "bytes": 1298023,
+            "sha256": "7db23a48c54aa231ea69cb6f7c9f6c2f525f2bf125adfa43bd6480713557bab4"
+          },
+          "data/les/les_val_rb_seq.npz": {
+            "bytes": 218522380,
+            "sha256": "c2b0212a967c06490805d5db287a5ada32f3b0a19c408d04798f2301297b70e8"
+          }
+        },
+        "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+        "role": "val",
+        "sample_order_sha256": "e7b9d9466c5f86b2828c88de7beec05de6e6e9b9f7414e1ee8de86898c50e63e",
+        "samples": 600,
+        "schema": "plume_wind_les_input_binding_v1",
+        "source_kind": "simulation_with_real_background",
+        "split": "les_val_rb",
+        "split_fingerprint": "a47cf1a96c5a28fd56b45d1f2939b94d253576a4c0aecb582d681718f4679209"
+      },
+      "source": {
+        "path": "AI_server_runs\\20261114_plume_wind_les\\direct_incremental_returns_v1\\cgrid_gated_reference_DN_scratch\\files\\profile\\les_val_rb\\results.json",
+        "sha256": "5130979db8746eacfcee6de3370ace7d3fb11fdd11378e8505af476bf8fa3401"
+      },
+      "id": "B4",
+      "role": "C16 primary candidate; final C16+D selection pending",
+      "target_noise": {
+        "025": {
+          "key": "m3_s7_gated_reference_DN_scratch|wmedian|strict|DN_finetune|detected|fb0|ime_p95_cal",
+          "all": {
+            "n": 300,
+            "success": {
+              "10": 143,
+              "15": 189,
+              "20": 232,
+              "25": 252,
+              "30": 263,
+              "40": 272,
+              "50": 278
+            },
+            "reported": 288,
+            "no_output": 12,
+            "wrong_over50": 10
+          },
+          "25m": {
+            "n": 43,
+            "success": {
+              "10": 21,
+              "15": 27,
+              "20": 34,
+              "25": 37,
+              "30": 39,
+              "40": 39,
+              "50": 41
+            },
+            "reported": 42,
+            "no_output": 1,
+            "wrong_over50": 1
+          },
+          "input_binding": {
+            "files": {
+              "data/les/les_tval_rb_n025_seq.meta.jsonl": {
+                "bytes": 642438,
+                "sha256": "31e29043ec8cfeffaaec510779c2cf493bdbb1aab6f4fbf90ac49e6ab7e77d65"
+              },
+              "data/les/les_tval_rb_n025_seq.npz": {
+                "bytes": 108689920,
+                "sha256": "08e059ed8be9c30ee68bbe62c6e3f08ed48c9a85624d6de777d06ded032e25ba"
+              }
+            },
+            "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+            "role": "val",
+            "sample_order_sha256": "37ed2ea16350e403f70b00c08fa70e581146f79765c90a46ddb7e4ee71c17bd7",
+            "samples": 300,
+            "schema": "plume_wind_les_input_binding_v1",
+            "source_kind": "simulation_with_real_background",
+            "split": "les_tval_rb_n025",
+            "split_fingerprint": "c4d5587f5cab0faca4a91edebf6c19f76b1d628581fdc91ec9e6b2dd8fa97b80"
+          },
+          "source": {
+            "path": "AI_server_runs\\20261114_plume_wind_les\\direct_incremental_returns_v1\\cgrid_gated_reference_DN_scratch\\files\\profile\\les_tval_rb_n025\\results.json",
+            "sha256": "1c596d47f27b1b4c9deaebee0744fe5b9aaf90e82ad68478ca90d0f99b34f121"
+          }
+        },
+        "050": {
+          "key": "m3_s7_gated_reference_DN_scratch|wmedian|strict|DN_finetune|detected|fb0|ime_p95_cal",
+          "all": {
+            "n": 300,
+            "success": {
+              "10": 112,
+              "15": 151,
+              "20": 184,
+              "25": 208,
+              "30": 222,
+              "40": 239,
+              "50": 243
+            },
+            "reported": 277,
+            "no_output": 23,
+            "wrong_over50": 34
+          },
+          "25m": {
+            "n": 43,
+            "success": {
+              "10": 8,
+              "15": 15,
+              "20": 19,
+              "25": 23,
+              "30": 25,
+              "40": 28,
+              "50": 28
+            },
+            "reported": 36,
+            "no_output": 7,
+            "wrong_over50": 8
+          },
+          "input_binding": {
+            "files": {
+              "data/les/les_tval_rb_n050_seq.meta.jsonl": {
+                "bytes": 642560,
+                "sha256": "d4066c07d785ac4a6e0d3372a615e48261cf6e07af46db03b3debb762783988a"
+              },
+              "data/les/les_tval_rb_n050_seq.npz": {
+                "bytes": 108533037,
+                "sha256": "6a034484dadbe8e2cee09322dd4038f7b01f9f7ab159b5d4bca0c3bdc204facf"
+              }
+            },
+            "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+            "role": "val",
+            "sample_order_sha256": "8db326d129b6a05f2949c0ad0add783aa5737bbe6eeadcb702cbf9daedcd6751",
+            "samples": 300,
+            "schema": "plume_wind_les_input_binding_v1",
+            "source_kind": "simulation_with_real_background",
+            "split": "les_tval_rb_n050",
+            "split_fingerprint": "09a7b801032a86f26108c87e6b8ff6f0d80e749e3b127662c6f5da72f72e2db5"
+          },
+          "source": {
+            "path": "AI_server_runs\\20261114_plume_wind_les\\direct_incremental_returns_v1\\cgrid_gated_reference_DN_scratch\\files\\profile\\les_tval_rb_n050\\results.json",
+            "sha256": "6049d5b2e07631e469170d59571fcabfa21b30e7a56e07ea9df686b8b4ce5a79"
+          }
+        },
+        "100": {
+          "key": "m3_s7_gated_reference_DN_scratch|wmedian|strict|DN_finetune|detected|fb0|ime_p95_cal",
+          "all": {
+            "n": 300,
+            "success": {
+              "10": 107,
+              "15": 137,
+              "20": 159,
+              "25": 184,
+              "30": 192,
+              "40": 212,
+              "50": 222
+            },
+            "reported": 260,
+            "no_output": 40,
+            "wrong_over50": 38
+          },
+          "25m": {
+            "n": 43,
+            "success": {
+              "10": 5,
+              "15": 8,
+              "20": 8,
+              "25": 13,
+              "30": 15,
+              "40": 19,
+              "50": 20
+            },
+            "reported": 30,
+            "no_output": 13,
+            "wrong_over50": 10
+          },
+          "input_binding": {
+            "files": {
+              "data/les/les_tval_rb_n100_seq.meta.jsonl": {
+                "bytes": 642621,
+                "sha256": "944d6fb5e68a2a31e7eeeb5260abc22e703b3bbc4cfaf3f8cd5d11297c52e896"
+              },
+              "data/les/les_tval_rb_n100_seq.npz": {
+                "bytes": 108595360,
+                "sha256": "372d1af06d59e8d5a880e56c799f71f9c9a8ecff28488c9d92c82fde9e10bce0"
+              }
+            },
+            "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+            "role": "val",
+            "sample_order_sha256": "444bc76607be68ee402a0be378adb19a860bcbf8596093a97e9befbcf335dd7a",
+            "samples": 300,
+            "schema": "plume_wind_les_input_binding_v1",
+            "source_kind": "simulation_with_real_background",
+            "split": "les_tval_rb_n100",
+            "split_fingerprint": "90f35aada3980b1a8c0b973a48ff70cccf8c0abf5e1841e81ac3161a377975ff"
+          },
+          "source": {
+            "path": "AI_server_runs\\20261114_plume_wind_les\\direct_incremental_returns_v1\\cgrid_gated_reference_DN_scratch\\files\\profile\\les_tval_rb_n100\\results.json",
+            "sha256": "c955034f1e8133e8a769a46143fc7068d0c35ee9ae9a42d9e3acadfc772028a6"
+          }
+        },
+        "200": {
+          "key": "m3_s7_gated_reference_DN_scratch|wmedian|strict|DN_finetune|detected|fb0|ime_p95_cal",
+          "all": {
+            "n": 300,
+            "success": {
+              "10": 92,
+              "15": 117,
+              "20": 140,
+              "25": 155,
+              "30": 161,
+              "40": 173,
+              "50": 187
+            },
+            "reported": 218,
+            "no_output": 82,
+            "wrong_over50": 31
+          },
+          "25m": {
+            "n": 43,
+            "success": {
+              "10": 4,
+              "15": 4,
+              "20": 6,
+              "25": 7,
+              "30": 7,
+              "40": 11,
+              "50": 14
+            },
+            "reported": 24,
+            "no_output": 19,
+            "wrong_over50": 10
+          },
+          "input_binding": {
+            "files": {
+              "data/les/les_tval_rb_n200_seq.meta.jsonl": {
+                "bytes": 643066,
+                "sha256": "25842adf55333c05f69f1d31e5ce9d465c3569cfc2d636d48deed67c5c19d3cf"
+              },
+              "data/les/les_tval_rb_n200_seq.npz": {
+                "bytes": 108450969,
+                "sha256": "6071e694117a4e673d5c8f12bac6a994efe3aac4be1db76af83fed22b5e56e57"
+              }
+            },
+            "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+            "role": "val",
+            "sample_order_sha256": "c7cbb162be2e22e2411addb49fed271121a71da3964a3fa243a3aca62653debc",
+            "samples": 300,
+            "schema": "plume_wind_les_input_binding_v1",
+            "source_kind": "simulation_with_real_background",
+            "split": "les_tval_rb_n200",
+            "split_fingerprint": "66dfbe92cf6e3363d54214cf64e9d2dee8158097abdc78a61820100315605aa2"
+          },
+          "source": {
+            "path": "AI_server_runs\\20261114_plume_wind_les\\direct_incremental_returns_v1\\cgrid_gated_reference_DN_scratch\\files\\profile\\les_tval_rb_n200\\results.json",
+            "sha256": "c7c9da72db3f2a3f988fbf2035be08b319c37e76a6dafa76c3c8b803f85f726a"
+          }
+        }
+      }
+    },
+    {
+      "key": "d_stageD_s7_ungated_e06_stat001_3000_v1|median|always|DN_mixed|detected|fb0|ime_p95_cal",
+      "all": {
+        "n": 600,
+        "success": {
+          "10": 254,
+          "15": 352,
+          "20": 406,
+          "25": 445,
+          "30": 478,
+          "40": 517,
+          "50": 534
+        },
+        "reported": 600,
+        "no_output": 0,
+        "wrong_over50": 66
+      },
+      "25m": {
+        "n": 87,
+        "success": {
+          "10": 49,
+          "15": 64,
+          "20": 71,
+          "25": 73,
+          "30": 75,
+          "40": 81,
+          "50": 81
+        },
+        "reported": 87,
+        "no_output": 0,
+        "wrong_over50": 6
+      },
+      "input_binding": {
+        "files": {
+          "data/les/les_val_rb_seq.meta.jsonl": {
+            "bytes": 1298023,
+            "sha256": "7db23a48c54aa231ea69cb6f7c9f6c2f525f2bf125adfa43bd6480713557bab4"
+          },
+          "data/les/les_val_rb_seq.npz": {
+            "bytes": 218522380,
+            "sha256": "c2b0212a967c06490805d5db287a5ada32f3b0a19c408d04798f2301297b70e8"
+          }
+        },
+        "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+        "role": "val",
+        "sample_order_sha256": "e7b9d9466c5f86b2828c88de7beec05de6e6e9b9f7414e1ee8de86898c50e63e",
+        "samples": 600,
+        "schema": "plume_wind_les_input_binding_v1",
+        "source_kind": "simulation_with_real_background",
+        "split": "les_val_rb",
+        "split_fingerprint": "a47cf1a96c5a28fd56b45d1f2939b94d253576a4c0aecb582d681718f4679209"
+      },
+      "source": {
+        "path": "AI_server_runs\\20261114_plume_wind_les\\stageD_validation_returns_v1\\ungated_full11\\extracted\\result\\les_val_rb\\results.json",
+        "sha256": "f91b343674677b83bb06b99fa9949e4723e1965adade26c1ebd5793269721474"
+      },
+      "id": "B5",
+      "role": "excluded from primary by frozen fixed_step gate policy; scientific comparison only",
+      "target_noise": {
+        "025": {
+          "key": "d_stageD_s7_ungated_e06_stat001_3000_v1|median|always|DN_mixed|detected|fb0|ime_p95_cal",
+          "all": {
+            "n": 300,
+            "success": {
+              "10": 154,
+              "15": 217,
+              "20": 247,
+              "25": 267,
+              "30": 278,
+              "40": 289,
+              "50": 290
+            },
+            "reported": 300,
+            "no_output": 0,
+            "wrong_over50": 10
+          },
+          "25m": {
+            "n": 43,
+            "success": {
+              "10": 23,
+              "15": 32,
+              "20": 36,
+              "25": 40,
+              "30": 41,
+              "40": 41,
+              "50": 41
+            },
+            "reported": 43,
+            "no_output": 0,
+            "wrong_over50": 2
+          },
+          "input_binding": {
+            "files": {
+              "data/les/les_tval_rb_n025_seq.meta.jsonl": {
+                "bytes": 642438,
+                "sha256": "31e29043ec8cfeffaaec510779c2cf493bdbb1aab6f4fbf90ac49e6ab7e77d65"
+              },
+              "data/les/les_tval_rb_n025_seq.npz": {
+                "bytes": 108689920,
+                "sha256": "08e059ed8be9c30ee68bbe62c6e3f08ed48c9a85624d6de777d06ded032e25ba"
+              }
+            },
+            "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+            "role": "val",
+            "sample_order_sha256": "37ed2ea16350e403f70b00c08fa70e581146f79765c90a46ddb7e4ee71c17bd7",
+            "samples": 300,
+            "schema": "plume_wind_les_input_binding_v1",
+            "source_kind": "simulation_with_real_background",
+            "split": "les_tval_rb_n025",
+            "split_fingerprint": "c4d5587f5cab0faca4a91edebf6c19f76b1d628581fdc91ec9e6b2dd8fa97b80"
+          },
+          "source": {
+            "path": "AI_server_runs\\20261114_plume_wind_les\\stageD_validation_returns_v1\\ungated_full11\\extracted\\result\\les_tval_rb_n025\\results.json",
+            "sha256": "6f2cf63c374e3cce2aff1fd04dde62f7afe3ee8fb6048169f82a4d58ad613838"
+          }
+        },
+        "050": {
+          "key": "d_stageD_s7_ungated_e06_stat001_3000_v1|median|always|DN_mixed|detected|fb0|ime_p95_cal",
+          "all": {
+            "n": 300,
+            "success": {
+              "10": 133,
+              "15": 186,
+              "20": 218,
+              "25": 234,
+              "30": 252,
+              "40": 263,
+              "50": 272
+            },
+            "reported": 300,
+            "no_output": 0,
+            "wrong_over50": 28
+          },
+          "25m": {
+            "n": 43,
+            "success": {
+              "10": 17,
+              "15": 22,
+              "20": 26,
+              "25": 28,
+              "30": 32,
+              "40": 36,
+              "50": 39
+            },
+            "reported": 43,
+            "no_output": 0,
+            "wrong_over50": 4
+          },
+          "input_binding": {
+            "files": {
+              "data/les/les_tval_rb_n050_seq.meta.jsonl": {
+                "bytes": 642560,
+                "sha256": "d4066c07d785ac4a6e0d3372a615e48261cf6e07af46db03b3debb762783988a"
+              },
+              "data/les/les_tval_rb_n050_seq.npz": {
+                "bytes": 108533037,
+                "sha256": "6a034484dadbe8e2cee09322dd4038f7b01f9f7ab159b5d4bca0c3bdc204facf"
+              }
+            },
+            "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+            "role": "val",
+            "sample_order_sha256": "8db326d129b6a05f2949c0ad0add783aa5737bbe6eeadcb702cbf9daedcd6751",
+            "samples": 300,
+            "schema": "plume_wind_les_input_binding_v1",
+            "source_kind": "simulation_with_real_background",
+            "split": "les_tval_rb_n050",
+            "split_fingerprint": "09a7b801032a86f26108c87e6b8ff6f0d80e749e3b127662c6f5da72f72e2db5"
+          },
+          "source": {
+            "path": "AI_server_runs\\20261114_plume_wind_les\\stageD_validation_returns_v1\\ungated_full11\\extracted\\result\\les_tval_rb_n050\\results.json",
+            "sha256": "1ecdd79a3a0ede0567ac3e877b01a96bca79497d37eab22a57e065c57e7aba1e"
+          }
+        },
+        "100": {
+          "key": "d_stageD_s7_ungated_e06_stat001_3000_v1|median|always|DN_mixed|detected|fb0|ime_p95_cal",
+          "all": {
+            "n": 300,
+            "success": {
+              "10": 108,
+              "15": 152,
+              "20": 177,
+              "25": 198,
+              "30": 214,
+              "40": 238,
+              "50": 247
+            },
+            "reported": 296,
+            "no_output": 4,
+            "wrong_over50": 49
+          },
+          "25m": {
+            "n": 43,
+            "success": {
+              "10": 12,
+              "15": 13,
+              "20": 14,
+              "25": 18,
+              "30": 22,
+              "40": 28,
+              "50": 30
+            },
+            "reported": 42,
+            "no_output": 1,
+            "wrong_over50": 12
+          },
+          "input_binding": {
+            "files": {
+              "data/les/les_tval_rb_n100_seq.meta.jsonl": {
+                "bytes": 642621,
+                "sha256": "944d6fb5e68a2a31e7eeeb5260abc22e703b3bbc4cfaf3f8cd5d11297c52e896"
+              },
+              "data/les/les_tval_rb_n100_seq.npz": {
+                "bytes": 108595360,
+                "sha256": "372d1af06d59e8d5a880e56c799f71f9c9a8ecff28488c9d92c82fde9e10bce0"
+              }
+            },
+            "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+            "role": "val",
+            "sample_order_sha256": "444bc76607be68ee402a0be378adb19a860bcbf8596093a97e9befbcf335dd7a",
+            "samples": 300,
+            "schema": "plume_wind_les_input_binding_v1",
+            "source_kind": "simulation_with_real_background",
+            "split": "les_tval_rb_n100",
+            "split_fingerprint": "90f35aada3980b1a8c0b973a48ff70cccf8c0abf5e1841e81ac3161a377975ff"
+          },
+          "source": {
+            "path": "AI_server_runs\\20261114_plume_wind_les\\stageD_validation_returns_v1\\ungated_full11\\extracted\\result\\les_tval_rb_n100\\results.json",
+            "sha256": "1079e78b10eb8ed9fc44c9eae009454e9166c5c1c056a6ecfa8e8bafe4f41cd9"
+          }
+        },
+        "200": {
+          "key": "d_stageD_s7_ungated_e06_stat001_3000_v1|median|always|DN_mixed|detected|fb0|ime_p95_cal",
+          "all": {
+            "n": 300,
+            "success": {
+              "10": 88,
+              "15": 122,
+              "20": 143,
+              "25": 162,
+              "30": 174,
+              "40": 198,
+              "50": 211
+            },
+            "reported": 262,
+            "no_output": 38,
+            "wrong_over50": 51
+          },
+          "25m": {
+            "n": 43,
+            "success": {
+              "10": 4,
+              "15": 8,
+              "20": 12,
+              "25": 13,
+              "30": 15,
+              "40": 17,
+              "50": 21
+            },
+            "reported": 36,
+            "no_output": 7,
+            "wrong_over50": 15
+          },
+          "input_binding": {
+            "files": {
+              "data/les/les_tval_rb_n200_seq.meta.jsonl": {
+                "bytes": 643066,
+                "sha256": "25842adf55333c05f69f1d31e5ce9d465c3569cfc2d636d48deed67c5c19d3cf"
+              },
+              "data/les/les_tval_rb_n200_seq.npz": {
+                "bytes": 108450969,
+                "sha256": "6071e694117a4e673d5c8f12bac6a994efe3aac4be1db76af83fed22b5e56e57"
+              }
+            },
+            "protocol_uid": "48705daf7345b53cce6b1c245b12bb8b56efb4e846c1181ddfa3e832080fbf0f",
+            "role": "val",
+            "sample_order_sha256": "c7cbb162be2e22e2411addb49fed271121a71da3964a3fa243a3aca62653debc",
+            "samples": 300,
+            "schema": "plume_wind_les_input_binding_v1",
+            "source_kind": "simulation_with_real_background",
+            "split": "les_tval_rb_n200",
+            "split_fingerprint": "66dfbe92cf6e3363d54214cf64e9d2dee8158097abdc78a61820100315605aa2"
+          },
+          "source": {
+            "path": "AI_server_runs\\20261114_plume_wind_les\\stageD_validation_returns_v1\\ungated_full11\\extracted\\result\\les_tval_rb_n200\\results.json",
+            "sha256": "c57c49501d0b4cd142e0c135a602e11220ce8d2b0868cb353f386c4d53a37af3"
+          }
+        }
+      }
+    }
+  ],
+  "official_C16": {
+    "general_key": "m3_s7_gated_reference_DN_scratch|wmedian|strict|DN_finetune|detected|fb0|ime_p95_cal",
+    "target_key": "m3_s7_gated_reference_DN_scratch|median|strict|none|detected|fb0|blend_cal",
+    "target_macro_within20": 0.6191666666666666,
+    "exclusions": {
+      "fixed_step_requires_early_gate": 84000,
+      "not_ordinary_validation": 16800
+    },
+    "final_selection_complete": false
+  },
+  "data": {
+    "physical_LES_role_counts": {
+      "cal": 4,
+      "test": 6,
+      "train": 12,
+      "val": 6
+    },
+    "background_flightlines": 44,
+    "background_crops": 8090,
+    "validation_positive_sequences": 600,
+    "independent_validation_LES_runs": 6,
+    "calibration_sequences": 300
+  },
+  "source_refs": [
+    {
+      "path": "AI_server_runs\\20261114_plume_wind_les\\control\\REPORT_FIXED_FACTS_v1.json",
+      "sha256": "966f30cbeab410d630b1498034cb50b17a2cd0d8a7bb27b3970ed06905f96ec5"
+    },
+    {
+      "path": "AI_server_runs\\20261114_plume_wind_les\\control\\C16_complete_primary_report_actual_v1\\summary.json",
+      "sha256": "18de6e1ef8bb64bd06be7ebe07a1feabdf952f840e8ea7df67abc3e5d8436d7c"
+    },
+    {
+      "path": "AI_server_runs\\20261114_plume_wind_les\\CURRENT_STATE.md",
+      "sha256": "3eef6e119c7d50db67e5bea13dea63c41fed940adab62fe2a4ed6b71918a3012"
+    },
+    {
+      "path": "메탄_배출량추정_결과보고서_20261116.md",
+      "sha256": "858483da333673b8c688f6ab72e922d7304a42c0a530150a91ca4e9bd6544585"
+    }
+  ]
+}
