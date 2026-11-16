@@ -51,6 +51,8 @@ class State:
     finish: float = 0
     energy: float = 0
     reward: float = 0
+    # Sum of quantification rewards; only used when priority_tiers is on (otherwise stays 0).
+    tier: float = 0
 
 
 class Planner:
@@ -129,7 +131,11 @@ class Planner:
         p = self.p
         # Observation modes: inspection ~5 s, quantification ~80 s (Table 10/12).
         self.mode_policy = p.get("mode_policy", "fixed")
-        _require(self.mode_policy in {"fixed", "auto"}, "mode_policy must be fixed or auto")
+        _require(self.mode_policy in {"fixed", "auto", "status"}, "mode_policy must be fixed, auto or status")
+        # Team decision 2026-11-16: quantification (40 s) targets are worth more than any number of
+        # inspection (10 s) targets, so plans compare the quantification reward first.
+        self.tiers = p.get("priority_tiers", False)
+        _require(isinstance(self.tiers, bool), "priority_tiers must be boolean")
         durations = p.get("mode_durations_s", {"inspection": 5, "quantification": 80})
         _require(isinstance(durations, dict) and set(durations) == {"inspection", "quantification"},
                  "mode_durations_s needs inspection and quantification")
@@ -257,12 +263,21 @@ class Planner:
             "mode", "requested_duration_s", "observation_extra_power_w", "off_nadir_deg"},
             f"Invalid window_parameters.{wid}")
         auto_note = None
-        if self.mode_policy == "auto" and "mode" not in override:
+        if self.mode_policy == "status" and "mode" not in override:
+            _require(self.priority_model == "expected_detectable_emission",
+                     "mode_policy=status needs priority_model=expected_detectable_emission")
+            try:
+                mode, why = edm.observation_mode(self.facility_data.get(w["facility_id"], {}), self.now, self.edm_cfg)
+            except ValueError as exc:
+                raise InterfaceError("INVALID_PARAMETERS", f"facility_priorities.{w['facility_id']}: {exc}")
+            auto_note = f"status_mode={mode}({why})"
+            default_duration = self.mode_durations[mode]
+        elif self.mode_policy == "auto" and "mode" not in override:
             mode, auto_note = self._auto_mode(w, self.facility_data.get(w["facility_id"], {}))
             default_duration = self.mode_durations[mode]
         else:
             mode = override.get("mode", self.p.get("observation_mode", "inspection"))
-            default_duration = (self.mode_durations[mode] if self.mode_policy == "auto" else
+            default_duration = (self.mode_durations[mode] if self.mode_policy in {"auto", "status"} else
                                 self.p.get("requested_duration_s", self.mission["constraints"]["stare_duration_target_s"]))
         _require(mode in {"inspection", "quantification"}, "Invalid observation mode")
         duration = _number(override.get("requested_duration_s", default_duration),
@@ -361,17 +376,22 @@ class Planner:
         energy = state.energy + maneuver + c.energy
         if energy > self.capacity[c.satellite_id]:
             return None, "energy_envelope: total bus extra Wh exceeds minimum sampled usable Wh minus reserve"
+        tier = state.tier + (c.reward if self.tiers and c.mode == "quantification" else 0.)
         return State(state.path + ((index, start, end),), state.mask | (1 << index),
-                     end, energy, state.reward + c.reward), None
+                     end, energy, state.reward + c.reward, tier), None
 
     @staticmethod
     def rank(state):
-        return (-state.reward, -len(state.path), state.energy, state.finish, state.path)
+        return (-state.tier, -state.reward, -len(state.path), state.energy, state.finish, state.path)
+
+    def _first_tier(self, c):
+        return 0 if self.tiers and c.mode == "quantification" else 1
 
     def _baseline(self, candidates, empty, algorithm):
         order = list(range(len(candidates)))
         if algorithm == "greedy":
-            order.sort(key=lambda i: (-candidates[i].reward, candidates[i].start, candidates[i].window_id))
+            order.sort(key=lambda i: (self._first_tier(candidates[i]), -candidates[i].reward,
+                                      candidates[i].start, candidates[i].window_id))
         state = empty
         for i in order:
             nxt, _ = self.extend(state, i, candidates)
@@ -400,7 +420,8 @@ class Planner:
                 return state
             first = min(o[0] for o in options)
             current = [o for o in options if o[0] <= first + self.horizon]
-            _, i, state, _ = min(current, key=lambda o: (-candidates[o[1]].reward, o[3], o[0], candidates[o[1]].window_id))
+            _, i, state, _ = min(current, key=lambda o: (self._first_tier(candidates[o[1]]), -candidates[o[1]].reward,
+                                                         o[3], o[0], candidates[o[1]].window_id))
 
     def solve(self, sat, candidates):
         candidates.sort(key=lambda c: (c.start, c.end, c.window_id))

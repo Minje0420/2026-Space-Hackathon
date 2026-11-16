@@ -26,6 +26,16 @@ DETECT_LIMIT_NADIR = 100.0  # 탐지 한계 [kg/h], 제안서 22쪽 (천저 25 m
 GSD_NADIR_M = 25.0
 REVISIT_DAYS = 20/6         # 표적 20곳 / 하루 6곳
 A_MAX = 3.0
+# 촬영 모드 (팀 결정 2026-11-16 오후)
+#   정밀(quantification) 40 s: 사진 0·15·30 s 3장 + 여유 10 s (풍속 → 배출량). 지금 새는 곳·수리 확인 대기
+#   점검(inspection)      1 s: 사진 1장 (메탄 농도만 — 팀 결정 2026-11-16 오후). 그 외 매립지
+#     노출은 흔들림 0.2화소 기준상 약 0.07~0.4 s 이하여야 한다(docs/METHANE_HANDOFF_500KM.md 4-2).
+#     응시 전 자세 안정 2 s 확인은 따로 하므로, 1 s는
+#     사진 한 장의 촬영 신호·노출·읽기와 지향 흔들림 여유다 (가정값, 탑재체 팀 확인).
+#   정밀 대상을 먼저 최대한 찍고 남는 시간에 점검 (onboard.PassOptimizer 비교 순서)
+QUANT_STARE_S, QUANT_FRAME_INTERVAL_S = 40.0, 15.0
+INSPECT_STARE_S, INSPECT_FRAMES = 1.0, 1
+ACTIVE_LEAK_DAYS = 730.0    # 마지막 관측이 검출이고 이 기간 안이면 '지금 새는 곳' (Cusworth 2024: 수개월~수년 지속)
 EPOCH = date(2026, 11, 16)
 
 
@@ -64,6 +74,16 @@ class Landfill:
         if self.last_seen_by_us is None:
             return A_MAX
         return min(A_MAX, max(0.0, now-self.last_seen_by_us)/REVISIT_DAYS)
+
+    def mode(self, now):
+        """('quantification' | 'inspection', 이유). 수리 확인 대기 또는 지금 새는 곳이면 정밀 40 s."""
+        if self.repair_pending:
+            return 'quantification', 'repair_pending'
+        dets = [d for d, _ in self.detections if d <= now]
+        looks = [d for d in self.observations if d <= now]+dets
+        if dets and max(dets) >= max(looks) and now-max(dets) <= ACTIVE_LEAK_DAYS:
+            return 'quantification', 'active_leak'
+        return 'inspection', 'routine'
 
     def score(self, now, detect_limit=DETECT_LIMIT_NADIR, a=None):
         q = self.q_hat(now)
@@ -148,8 +168,13 @@ def make_landfill_uplink(table, now_day, clouds=None, cloud_obs_s=None):
     for e in table.values():
         q, p, a = e.q_hat(now_day), e.p_leak(now_day), e.a_gap(now_day)
         c = clouds.get(e.facility_id)
+        mode, why = e.mode(now_day)
+        quant = mode == 'quantification'
         up.append({'facility_id': e.facility_id, 'score': round(q*min(1.0, q/DETECT_LIMIT_NADIR)*p*a, 3),
+                   'mode': mode, 'mode_reason': why, 'stare_s': QUANT_STARE_S if quant else INSPECT_STARE_S,
+                   'frame_interval_s': QUANT_FRAME_INTERVAL_S if quant else None,
+                   'frames': 3 if quant else INSPECT_FRAMES,
                    'q_kg_h': round(q, 2), 'p_leak': round(p, 4), 'a_gap': round(a, 4),
                    'cloud_fraction': None if c is None else float(c), 'cloud_obs_s': None if c is None else cloud_obs_s,
                    'cloud_source': None if c is None else 'GK2A'})
-    return sorted(up, key=lambda u: (-u['score'], u['facility_id']))
+    return sorted(up, key=lambda u: (u['mode'] != 'quantification', -u['score'], u['facility_id']))

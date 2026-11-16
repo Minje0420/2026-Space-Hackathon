@@ -8,7 +8,7 @@
   base_w     대기 부하 18 W (자세제어 8(MEMS·별추적기 포함) + 컴퓨터 8 + 열 1 + S밴드 1)
   fog_w      FOG 7 W (첫 관측창 12분 전 ~ 통과 끝)
   cooling_w  검출기 냉각 12 W (첫 관측창 5분 전 ~ 통과 끝)
-  payload_w  탑재체 20 W (응시 40 s 동안, src/onboard.py STARE_S)
+  payload_w  탑재체 20 W (응시 동안: 정밀 40 s / 점검 1 s(사진 1장), 표적별 — 2026-11-16 오후 팀 결정)
   wheel_w    휠 추가 전력 (명제누나 tracking_power와 같은 식: 회전자 관성 6.4e-4, 효율 0.8, 회생 0, 마찰 0.5 mN·m,
              영공간 관리 켬). 시뮬레이션 구간 밖(FOG 예열 중 대기)은 0
   total_w    합계
@@ -50,7 +50,8 @@ def main(argv=None):
     pw, fog = PowerPolicy(), FogPolicy()
     table = landfill_table()
     summ = {'description': '스케줄러 통과별 버스 부하 (전력 계산 입력)', 'assumptions': {
-        'power_policy': pw.__dict__, 'fog_lead_s': fog.lead_s, 'stare_s': 10.0, 'wheel_spin_inertia_kg_m2': a.wheel_inertia,
+        'power_policy': pw.__dict__, 'fog_lead_s': fog.lead_s,
+        'stare_s': 'per target: quantification 40 s (active leak / repair pending), inspection 1 s, one photo (others)', 'wheel_spin_inertia_kg_m2': a.wheel_inertia,
         'wheel_regen_efficiency': a.regen, 'wheel_friction_coulomb_nm': 5e-4, 'nullspace_management': True,
         'cloud': 'uplinked GK2A cloud fraction, 7 min old at first window, expires after 10 min',
         'generation': 'NOT included: compute from sun_body (or q) + panel model',

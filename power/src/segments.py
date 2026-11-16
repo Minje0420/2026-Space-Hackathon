@@ -86,8 +86,26 @@ def event_loads(cfg):
         # handoff 2026-11-16 (on-board scheduler pass): FOG, detector cooling, imaging window average
         "fog": l.get("fog", 0.0),
         "cooling": l["detector_precool"],
-        "onboard_imaging": l.get("onboard_imaging_avg", 0.0),
+        "onboard_imaging": onboard_imaging_w(cfg),
     }
+
+
+def onboard_imaging_w(cfg):
+    """Average extra load over the on-board imaging window [W].
+
+    With events.onboard_pass_stares_s (team decision 2026-11-16 afternoon: 40 s quantification
+    with 3 photos, 1 s one-photo inspection per target) = (payload x sum of stares + slew Wh x number of stares) / pass_sim_s.
+    Without it, the handoff average loads_w.onboard_imaging_avg (10 s passes).
+    """
+    l, e = cfg["loads_w"], cfg["events"]
+    stares = e.get("onboard_pass_stares_s")
+    if not stares:
+        return l.get("onboard_imaging_avg", 0.0)
+    if any(not isinstance(x, (int, float)) or x <= 0 for x in stares):
+        raise ValueError("onboard_pass_stares_s must be positive numbers")
+    if sum(stares) > e["pass_sim_s"]:
+        raise ValueError("onboard_pass_stares_s do not fit in pass_sim_s")
+    return (l["payload"]*sum(stares) + e["slew_energy_wh"]*len(stares)*3600.0)/e["pass_sim_s"]
 
 
 def segment_table(cfg, beta_deg=0.0):

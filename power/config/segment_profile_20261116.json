@@ -18,12 +18,14 @@
     "magnetorquer_dump": 2.0, "wheel_tracking": 1.0,
     "fog": 7.0,
     "onboard_imaging_avg": 4.2,
-    "note": "onboard_imaging_avg = 넘김 자료 6개 통과의 (탑재체 0.17~0.28 Wh + 휠 0.05~0.08 Wh) ÷ 시뮬레이션 구간 약 310 s의 큰 쪽"
+    "note": "onboard_imaging_avg = 넘김 자료 6개 통과(10 s 응시)의 (탑재체 0.17~0.28 Wh + 휠 0.05~0.08 Wh) ÷ 시뮬레이션 구간 약 310 s의 큰 쪽. events.onboard_pass_stares_s가 있으면 그 응시들로 다시 계산(src/segments.py event_loads)"
   },
   "events": {
     "slew_energy_wh": 0.02, "slew_energy_basis": "넘김 자료: 통과당 휠 0.05~0.08 Wh / 전환 3~4회",
-    "inspection_targets": 4, "inspection_s": 10.0, "acquisition_energy_wh": 0.753, "acquisition_s": 120.0,
-    "quantification_s": 80.0, "precool_s": 300.0,
+    "inspection_targets": 4, "inspection_s": 10.0, "inspection_s_basis": "구간표 ④(김경은 전력 구간 원문, 2026-11-15) 재현용 값. 운용 점검은 2026-11-16 결정으로 1곳당 1 s(사진 1장) — 아래 onboard_pass_stares_s", "acquisition_energy_wh": 0.753, "acquisition_s": 120.0,
+    "quantification_s": 40.0, "precool_s": 300.0,
+    "onboard_pass_stares_s": [40.0, 1.0, 1.0, 1.0],
+    "onboard_pass_stares_basis": "팀 결정(2026-11-16 오후): 정밀 40 s(지금 새는 곳·수리 확인 대기, 사진 3장) + 점검 1 s(그 외, 사진 1장으로 메탄 농도만). 통과 하나에 정밀 1곳 + 점검 3곳으로 잡음(가정: 전환 1회 약 20 s라 1 s 점검은 전환 시간이 개수를 정함, 예전 10 s 점검 4곳 결과 기준). 팀 PC에서 run_landfill_ops로 다시 확인",
     "fog_lead_s": 720.0, "cooling_lead_s": 300.0, "sim_lead_s": 90.0, "pass_sim_s": 310.0,
     "pass_generation_factor": 0.47,
     "pass_generation_basis": "넘김 자료 6개 통과의 시뮬레이션 구간 평균 패널 입사각 0.47~0.62 중 최악 (power/scripts/handoff_analysis.py)",

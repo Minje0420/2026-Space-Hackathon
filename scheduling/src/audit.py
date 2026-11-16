@@ -57,7 +57,10 @@ def audit_schedule(request, inputs, schedule):
     default_power = parameters.get("observation_extra_power_w", 20.0)
     now = parameters.get("replan_time_s", 0.0)
     max_cloud = parameters.get("max_cloud_fraction", 0.5)
-    auto_mode = parameters.get("mode_policy", "fixed") == "auto"
+    auto_mode = parameters.get("mode_policy", "fixed") in {"auto", "status"}
+    status_mode = parameters.get("mode_policy", "fixed") == "status"
+    if status_mode:
+        status_cfg = edm.settings(parameters.get("priority_settings"), len(mission["facilities"]))
     mode_durations = parameters.get("mode_durations_s", {"inspection": 5, "quantification": 80})
     pre_pass = parameters.get("pre_pass_cloud_fraction", {})
     lookahead = parameters.get("lookahead_cloud_fraction", {})
@@ -147,7 +150,12 @@ def audit_schedule(request, inputs, schedule):
                 > math.radians(parameters["tracking_rate_limit_deg_s"]) + 1e-12):
             report("TRACKING_RATE", "Peak body rate with safety factor exceeds the declared cap.", row)
         overrides = parameters.get("window_parameters", {}).get(wid, {})
-        if auto_mode and "mode" not in overrides:
+        if status_mode and "mode" not in overrides:
+            expected, _ = edm.observation_mode(data, now, status_cfg)
+            if row["mode"] != expected:
+                report("OBSERVATION_MODE", f"Facility status calls for {expected}, schedule used {row['mode']}.", row)
+            default_for_row = mode_durations.get(expected, default_duration)
+        elif auto_mode and "mode" not in overrides:
             if row["mode"] == "quantification" and not data.get("leak_suspected", False):
                 report("OBSERVATION_MODE", "Quantification chosen for a facility not flagged as a suspected leak.", row)
             default_for_row = mode_durations.get(row["mode"], default_duration)

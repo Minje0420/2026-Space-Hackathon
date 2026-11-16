@@ -7,7 +7,8 @@
 흐름
   1. 지상   : make_uplink()      표적별 점수(score)와 요청 모드(점검/정량)
   2. 통과 전 : plan_pass()        이번 통과에 보이는 표적 고르기, FOG 켤 시각, 배터리 사전 확인
-                                 (촬영 모드 하나: 표적당 응시 STARE_S = 40 s, 15 s 간격 3장 — 팀 결정 2026-11-16)
+                                 (촬영 모드 둘 — 팀 결정 2026-11-16 오후: 정밀 40 s(0·15·30 s 3장 + 여유 10 s)는
+                                  지금 새는 곳·수리 확인 대기, 점검 1 s(사진 1장, 농도만)는 그 외. 정밀을 먼저, 남는 시간에 점검)
   3. 통과 중 : run_onboard_pass() 명제누나의 run_pass + SelectionChecks(휠, 별추적기)
                                  위에 구름·FOG·배터리 판단을 OnboardChecks.extra로 추가
   4. 통과 후 : pass_report()      찍은 것 / 건너뛴 것(이유) / 시간 부족 → 다운링크
@@ -32,6 +33,8 @@ from .sequence import SelectionChecks, run_pass
 INSPECTION = 'inspection'
 STARE_S = 40.0          # 응시 시간 [s] (2026-11-16 변경 10 → 40: 풍속 추정에 사진 간격 15 s 필요, 민제형 시뮬레이션)
 FRAME_INTERVAL_S = 15.0  # 사진 간격 [s] → 응시 40 s 동안 0, 15, 30 s에 3장 (남은 10 s는 여유)
+# 업링크에 'mode'/'stare_s'/'frame_interval_s'가 있으면 표적마다 그 값을 쓴다 (priority.make_landfill_uplink).
+# 없으면(예전 업링크) 모든 표적이 위 STARE_S·FRAME_INTERVAL_S 정밀 모드 → 예전과 같은 동작.
 
 
 # --------------------------------------------------------------------------- 정책값
@@ -158,15 +161,22 @@ def plan_pass(uplink, windows, references, *, now_s, soc_now, power: PowerPolicy
         for k in ('q_kg_h', 'p_leak', 'a_gap'):
             if k in u:
                 tg[k] = float(u[k])
+        if 'stare_s' in u:      # 표적별 촬영 모드 (새 업링크). 없으면 계획기·run_pass의 기본값을 그대로 씀
+            st = float(u['stare_s'])
+            tg.update(mode=u.get('mode', 'quantification'), stare_s=st, stare_options=[st],
+                      frame_interval_s=u.get('frame_interval_s'))
+            if 'frames' in u:
+                tg['frames'] = int(u['frames'])
         targets.append(tg)
     plan = PassPlan(targets, t_start, t_end, first, fog_on, None if fog_on is None else fog_on+fog.warmup_s,
                     cooling_on, now_s, soc_now, decisions)
-    # 배터리 사전 확인: 발전 0 가정으로 통과 끝까지 + 점검 1회 + 예비를 버틸 수 있나?
-    need = plan_energy_wh(plan, power, now_s, t_end)+power.payload_w*STARE_S/3600+power.reserve_bus_wh
+    # 배터리 사전 확인: 발전 0 가정으로 통과 끝까지 + 가장 짧은 응시 1회 + 예비를 버틸 수 있나?
+    one = min((tg.get('stare_s', STARE_S) for tg in targets), default=STARE_S)
+    need = plan_energy_wh(plan, power, now_s, t_end)+power.payload_w*one/3600+power.reserve_bus_wh
     avail = power.available_bus_wh(soc_now)
     if avail < need and fog_on is not None:          # FOG를 끄면 버틸 수 있나? (점검만, 정밀도 저하)
         plan.fog_on_s = plan.fog_ready_s = None
-        need2 = plan_energy_wh(plan, power, now_s, t_end)+power.payload_w*STARE_S/3600+power.reserve_bus_wh
+        need2 = plan_energy_wh(plan, power, now_s, t_end)+power.payload_w*one/3600+power.reserve_bus_wh
         if avail >= need2:
             decisions.append({'item': 'fog', 'decision': 'off', 'reason': f'battery: {avail:.1f} Wh < {need:.1f} Wh with FOG'})
             need = need2
@@ -290,12 +300,14 @@ def pass_report(plan: PassPlan, events, *, pass_id):
     """다운링크 보고: 찍은 것, 못 찍은 것(마지막 이유), 통과 전 판단."""
     sel = {}
     observed = []
+    modes = {tg['id']: tg.get('mode') for tg in plan.targets}
     for e in events:
         if e['event'] == 'select':
             sel[e['target']] = e
         if e['event'] == 'observed':
             s = sel.get(e['target'], {})
-            observed.append({'facility_id': e['target'], 'stare_s': e['stare_s'],
+            observed.append({'facility_id': e['target'], 'mode': modes.get(e['target']), 'stare_s': e['stare_s'],
+                             'frame_times_s': [round(x, 2) for x in e.get('frame_times', [])],
                              'stare_start_s': round(e['stare_start'], 2), 'stare_end_s': round(e['stare_end'], 2),
                              'cloud_fraction': s.get('cloud_fraction'), 'fog_ready': s.get('fog_ready'),
                              'degraded_pointing': not s.get('fog_ready', True)})
@@ -323,13 +335,15 @@ class PassOptimizer:
     """가능한 촬영 순서를 전부 계산해서 하나를 고른다 (팀 결정 2026-11-16).
 
     조건(하나라도 어기면 그 경로는 버림)
-      - 관측창: 응시 [시작, 시작+STARE_S]가 창 안
+      - 관측창: 응시 [시작, 시작+표적의 stare_s(정밀 40 / 점검 1 s)]가 창 안
       - 휠: 회전 경로와 응시 동안 예측 휠 운동량 <= 0.9 x 한계 (각운동량 보존으로 예측)
       - 별추적기: 회전 경로·응시 동안 태양 34°, 지구 +20°를 피한 별추적기 >= 1기
       - 구름: 운량 <= 0.5 (모르면 통과)
-      - 배터리: 발전 0 가정으로 남은 통과 + 응시 수 x 탑재체 + 예비 16.3 Wh를 SOC 30% 위에서 버팀
+      - 배터리: 발전 0 가정으로 남은 통과 + 고른 응시들의 탑재체(20 W x 각 응시 시간) + 예비 16.3 Wh를
+        SOC 30% 위에서 버팀
     고르는 기준(앞에서부터 비교, 같으면 다음)
-      1) 찍는 표적의 점수 합 최대
+      0) 정밀(40 s) 표적의 점수 합 최대 — 지금 새는 곳·수리 확인 대기를 먼저 (팀 결정 2026-11-16 오후)
+      1) 점검(1 s, 사진 1장) 표적의 점수 합 최대 — 남는 시간에
       2) 가장 빠듯한 시간 여유(창 끝 - 응시 끝) 최대  → 예측보다 회전이 늦어도 성공
       3) 총 회전 각도 최소 → 휠 운동량·전력 절약
     회전 시간 예측은 run_pass와 같은 단순 모델(8 s + 각도/1.5°/s, 실제보다 보수적).
@@ -357,7 +371,8 @@ class PassOptimizer:
         a, b = tg['window']
         ang = attitude_angle(q, tg['reference'](max(t, a))[0])
         begin = max(t+self.overhead+ang/self.rate_est, a)
-        end = begin+self.stare_s
+        st = float(tg.get('stare_s', self.stare_s))
+        end = begin+st
         if end > b:
             return 'no time left in window'
         chk = self.chk
@@ -370,7 +385,7 @@ class PassOptimizer:
             path.append((qm, d/n if n > 1e-12 else np.zeros(3), t+f*(begin-t)))
         stare = []
         for i in range(chk.stare_samples):
-            ts = begin+self.stare_s*i/max(chk.stare_samples-1, 1)
+            ts = begin+st*i/max(chk.stare_samples-1, 1)
             qr, wr, _ = tg['reference'](ts)
             stare.append((qr, np.asarray(wr, dtype=float), ts))
         if chk.wheel_margin is not None:
@@ -384,14 +399,15 @@ class PassOptimizer:
         val, off = tg['priority'], None
         if 'q_kg_h' in tg and chk.pos_fn is not None:   # 매립지 점수식: 관측창별 D(기울임 → 해상도 → 탐지 한계)
             from .priority import window_value
-            mid = begin+self.stare_s/2
+            mid = begin+st/2
             qm = tg['reference'](mid)[0]
             bore = quat_rotate(qm, np.asarray(getattr(self.config, 'boresight', (0, 0, 1)), dtype=float))
             r = chk.pos_fn(mid); nadir = -r/np.linalg.norm(r)
             off = math.acos(float(np.clip(bore@nadir, -1, 1)))
             val = window_value(tg['q_kg_h'], tg['p_leak'], tg['a_gap'], off)
         return {'begin': begin, 'end': end, 'slack': b-end, 'angle': ang, 'q_end': tg['reference'](end)[0],
-                'value': val, 'off_nadir_deg': None if off is None else math.degrees(off)}
+                'value': val, 'off_nadir_deg': None if off is None else math.degrees(off), 'stare_s': st,
+                'quant': tg.get('mode', 'quantification') == 'quantification'}
 
     def __call__(self, t, state, cands, events):
         key = (tuple(sorted(c['id'] for c in cands)), int(t//self.cache_s), len(events))
@@ -407,15 +423,19 @@ class PassOptimizer:
                 pool.append(tg)
             else:
                 self._log(events, t, tg['id'], 'cloud', cloud_fraction=c)
-        pool = sorted(pool, key=lambda x: -x['priority'])[:self.max_targets]
-        # 배터리: 최대 몇 장까지 찍을 수 있나
+        def is_quant(x):
+            return x.get('mode', 'quantification') == 'quantification'
+        pool = sorted(pool, key=lambda x: (not is_quant(x), -x['priority']))[:self.max_targets]
+        # 배터리: 탑재체에 쓸 수 있는 에너지 (응시마다 20 W x 그 표적의 응시 시간)
         p = chk.power
         avail = p.available_bus_wh(chk.plan.soc_at_decision)-chk.spent_wh(t, events)
         base = plan_energy_wh(chk.plan, p, t, chk.plan.t_end)+p.reserve_bus_wh
-        per = p.payload_w*self.stare_s/3600
-        n_max = int(max(0.0, (avail-base)/per)+1e-9) if avail > base else 0
-        if n_max == 0:
-            for tg in pool:
+        budget = avail-base
+
+        def stare_wh(x):
+            return p.payload_w*float(x.get('stare_s', self.stare_s))/3600
+        for tg in pool:
+            if stare_wh(tg) > budget+1e-12:
                 self._log(events, t, tg['id'], 'battery')
         best = {'key': None, 'seq': []}
         legs = {}
@@ -433,33 +453,37 @@ class PassOptimizer:
             if isinstance(r, str) and r != 'no time left in window':
                 self._log(events, t, tg['id'], r)
 
-        def dfs(tcur, qcur, prev_id, used, seq, score_sum, min_slack, total_ang):
+        def dfs(tcur, qcur, prev_id, used, seq, q_sum, i_sum, min_slack, total_ang, wh):
             if seq:
                 self.stats['sequences_evaluated'] += 1
                 self.stats['feasible_sequences'] += 1
-                k = (round(score_sum, 9), round(min_slack, 3), -round(total_ang, 6))
+                k = (round(q_sum, 9), round(i_sum, 9), round(min_slack, 3), -round(total_ang, 6))
                 if best['key'] is None or k > best['key']:
                     best['key'], best['seq'] = k, list(seq)
-            if len(seq) >= n_max:
-                return
             # 분기 한정: 남은 표적을 천저 점수(관측창 가치의 상한)로 다 더해도 지금 최고를 못 넘으면 그만
             if best['key'] is not None:
-                rest = sorted((x['priority'] for x in pool if x['id'] not in used), reverse=True)[:max(0, n_max-len(seq))]
-                if score_sum+sum(rest) < best['key'][0]-1e-9:
+                rest = [x for x in pool if x['id'] not in used]
+                ub_q = q_sum+sum(x['priority'] for x in rest if is_quant(x))
+                ub_i = i_sum+sum(x['priority'] for x in rest if not is_quant(x))
+                if ub_q < best['key'][0]-1e-9:
+                    return
+                if ub_q <= best['key'][0]+1e-9 and ub_i < best['key'][1]-1e-9:
                     return
             for tg in pool:
-                if tg['id'] in used:
+                if tg['id'] in used or wh+stare_wh(tg) > budget+1e-12:
                     continue
                 lg = leg(tcur, qcur, tg, prev_id)
                 if lg is None:
                     continue
-                seq.append((tg, lg['begin'], self.stare_s))
+                seq.append((tg, lg['begin'], lg['stare_s']))
                 used.add(tg['id'])
-                dfs(lg['end'], lg['q_end'], tg['id'], used, seq, score_sum+lg['value'],
-                    min(min_slack, lg['slack']), total_ang+lg['angle'])
+                dfs(lg['end'], lg['q_end'], tg['id'], used, seq,
+                    q_sum+(lg['value'] if lg['quant'] else 0.0), i_sum+(0.0 if lg['quant'] else lg['value']),
+                    min(min_slack, lg['slack']), total_ang+lg['angle'], wh+stare_wh(tg))
                 used.discard(tg['id']); seq.pop()
 
-        dfs(t, state.q, None, set(), [], 0.0, math.inf, 0.0)
-        self.last = {'t': t, 'key': best['key'], 'order': [x[0]['id'] for x in best['seq']], 'n_max_battery': n_max}
+        dfs(t, state.q, None, set(), [], 0.0, 0.0, math.inf, 0.0, 0.0)
+        self.last = {'t': t, 'key': best['key'], 'order': [x[0]['id'] for x in best['seq']],
+                     'payload_budget_wh': round(budget, 3)}
         self._cache[key] = best['seq']
         return best['seq']

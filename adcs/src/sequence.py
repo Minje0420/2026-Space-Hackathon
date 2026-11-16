@@ -246,6 +246,9 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
       sees cloud on arrival) and the remaining targets are re-planned.
     frame_interval_s (2026-11-16, optional): frames every frame_interval_s from the stare start
       while inside the stare (e.g. 40 s stare, 15 s -> 0, 15, 30 s). Default: `frames` evenly spaced.
+      target['frame_interval_s'] (2026-11-16, optional) overrides it per target; None = `frames` evenly
+      spaced, and target['frames'] overrides that count (e.g. a 1 s inspection target with frames=1 -> one
+      photo at the stare start, while 40 s quantification targets use 15 s -> 0, 15, 30 s).
     """
     dt = config.dt if dt is None else float(dt)
     q0, w0, _ = standby(start_s)
@@ -407,10 +410,14 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
                 events.append({'event': 'missed', 't': t, 'target': cur['id'], 'reason': 'lost lock during stare'})
                 remaining.pop(cur['id'], None); mode, cur, ref = 'standby', None, standby
             elif t-stare_start >= cur_stare-1e-9:
-                if frame_interval_s:
-                    frames_t = [stare_start+i*frame_interval_s for i in range(int(cur_stare/frame_interval_s+1e-9)+1)]
+                fi = cur['frame_interval_s'] if 'frame_interval_s' in cur else frame_interval_s
+                n_frames = int(cur.get('frames', frames))
+                if fi:
+                    frames_t = [stare_start+i*fi for i in range(int(cur_stare/fi+1e-9)+1)]
+                elif n_frames <= 1:
+                    frames_t = [stare_start]
                 else:
-                    frames_t = [stare_start+i*cur_stare/(frames-1) for i in range(frames)]
+                    frames_t = [stare_start+i*cur_stare/(n_frames-1) for i in range(n_frames)]
                 events.append({'event': 'observed', 't': t, 'target': cur['id'], 'stare_start': stare_start,
                                'stare_end': t, 'stare_s': cur_stare, 'frame_times': frames_t})
                 remaining.pop(cur['id'], None)

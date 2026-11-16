@@ -33,6 +33,7 @@ DEFAULTS = {
     "gsd_nadir_m": 25.0,
     "inspections_per_day": 6.0,    # proposal p.22: 8-10 clear, 4-8 with cloud
     "a_max": 3.0,
+    "active_leak_days": 730.0,     # latest look a detection within this -> active leak -> 40 s quantification
 }
 FIELDS = {"detections", "observations_s", "last_observed_by_us_s", "repair_pending", "cloudy_looks_s"}
 
@@ -108,6 +109,29 @@ def terms(data, now_s, cfg):
             raise ValueError("last_observed_by_us_s must not be in the future at replan_time_s")
         a = min(cfg["a_max"], (now_s - last) / cfg["revisit_s"])
     return q, p, a
+
+
+def observation_mode(data, now_s, cfg):
+    """Team decision 2026-11-16: which stare a facility gets.
+
+    quantification (40 s, frames 0/15/30 s + 10 s margin; wind speed for the emission rate) when
+      a) a repair was reported and not yet confirmed (the reduction must be measured), or
+      b) a leak is going on: the latest look at the facility (any satellite) was a detection,
+         no more than active_leak_days ago (default 730 days: landfill plumes typically persist
+         for months to years, Cusworth et al. 2024).
+    inspection (1 s, one photo: methane concentration only) for every other facility.
+    Returns (mode, reason).
+    """
+    dets, looks, _ = _check(data)
+    if data.get("repair_pending", False):
+        return "quantification", "repair_pending"
+    past_dets = [t for t, _ in dets if t <= now_s]
+    past_looks = [t for t in looks if t <= now_s] + past_dets
+    if past_dets:
+        last_det, last_look = max(past_dets), max(past_looks)
+        if last_det >= last_look and now_s - last_det <= cfg["active_leak_days"] * 86400.0:
+            return "quantification", "active_leak"
+    return "inspection", "routine"
 
 
 def score(data, now_s, cfg, off_nadir_deg=0.0):

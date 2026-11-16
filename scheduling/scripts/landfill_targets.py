@@ -99,9 +99,13 @@ def ranking(table, now_s=0.0, settings=None):
         q, p, a = edm.terms(data, now_s, cfg)
         s, _ = edm.score(data, now_s, cfg)
         steady = q * min(1.0, q / cfg["detect_limit_nadir_kg_h"]) * p      # A = 1
-        rows.append({"facility_id": fid, "name": names[fid], "Q_kg_h": round(q, 1), "P": round(p, 3),
+        mode, why = edm.observation_mode(data, now_s, cfg)
+        rows.append({"facility_id": fid, "name": names[fid], "mode": mode, "mode_reason": why,
+                     "stare_s": 40 if mode == "quantification" else 1, "Q_kg_h": round(q, 1), "P": round(p, 3),
                      "A": round(a, 3), "score_kg_h": round(s, 1), "score_A1_kg_h": round(steady, 1)})
-    return sorted(rows, key=lambda r: (-r["score_kg_h"], -r["score_A1_kg_h"], r["facility_id"]))
+    # Team decision 2026-11-16: quantification targets (40 s) come before inspection targets (1 s, one photo).
+    return sorted(rows, key=lambda r: (r["mode"] != "quantification", -r["score_kg_h"], -r["score_A1_kg_h"],
+                                       r["facility_id"]))
 
 
 def main(argv=None):

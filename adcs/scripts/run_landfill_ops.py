@@ -36,6 +36,8 @@ from src.nullspace import NullspaceManager  # noqa: E402
 from src.onboard import (CloudPolicy, FogPolicy, PowerPolicy, cloud_book_from_uplink, pass_report, plan_pass,  # noqa: E402
                          run_onboard_pass)
 from src.priority import SHORT, detect_limit_kg_h, landfill_table, make_landfill_uplink  # noqa: E402
+
+SINGLE_STARE = False    # main(--stare-s)에서 켬
 from scripts.run_selection_checks import setup  # noqa: E402
 
 ORBIT_DIR = '../outputs/landfill20_orbit_500km_20261116_7d'
@@ -78,6 +80,8 @@ def run_one(ctx, table, *, clouds=None, cloud_age_s=420.0, soc=0.85, decision_le
     now = first-(fog.lead_s if decision_lead_s is None else decision_lead_s)
     clouds = clouds or {}
     up = make_landfill_uplink(table, now/86400.0, clouds=clouds, cloud_obs_s=first-cloud_age_s)
+    if SINGLE_STARE:    # --stare-s 비교: 표적별 모드를 지우고 모든 표적을 같은 응시 시간으로
+        up = [{k: v for k, v in u.items() if k not in ('mode', 'stare_s', 'frame_interval_s')} for u in up]
     plan = plan_pass(up, wins, ctx['refs'], now_s=now, soc_now=soc, power=power, fog=fog)
     p = dict(ctx['params']); p.update(param_overrides or {})
     if stored_H:
@@ -142,8 +146,11 @@ def line(rep):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--output', required=True)
-    ap.add_argument('--stare-s', type=float, default=None, help='응시 시간 비교용 (기본: src/onboard.py STARE_S = 40 s)')
+    ap.add_argument('--stare-s', type=float, default=None,
+                    help='비교용: 모든 표적을 이 응시 시간 하나로 (기본: 표적별 정밀 40 s / 점검 1 s(사진 1장), 2026-11-16 오후 팀 결정)')
     a = ap.parse_args(argv)
+    global SINGLE_STARE
+    SINGLE_STARE = bool(a.stare_s)
     if a.stare_s:
         import src.onboard as O
         O.STARE_S = float(a.stare_s)
@@ -151,7 +158,11 @@ def main(argv=None):
     started = time.time()
     passes = find_passes(ORBIT_DIR)
     import src.onboard as O
-    res = {'description': '매립지 20곳, 점수 S=QxDxPxA (김경은), 위성 탑재 최적 경로 계획', 'stare_s': O.STARE_S,
+    res = {'description': '매립지 20곳, 점수 S=QxDxPxA (김경은), 위성 탑재 최적 경로 계획',
+           'stare_policy': (f'single {O.STARE_S:g} s' if SINGLE_STARE else
+                            'per target: quantification 40 s (0/15/30 s) for active leaks and pending repairs, '
+                            'inspection 1 s (one photo, methane concentration only) otherwise, quantification first'),
+           'stare_s': O.STARE_S,
            'frame_interval_s': O.FRAME_INTERVAL_S, 'passes_found': passes,
            'truth_for_demo': TRUTH, 'rule_demos': {}, 'compare_same_pass': {}, 'chain': []}
     first = passes[0]
