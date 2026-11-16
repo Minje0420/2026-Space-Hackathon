@@ -119,7 +119,8 @@ def observation_mode(data, now_s, cfg):
       b) a leak is going on: the latest look at the facility (any satellite) was a detection,
          no more than active_leak_days ago (default 730 days: landfill plumes typically persist
          for months to years, Cusworth et al. 2024).
-    inspection (1 s, one photo: methane concentration only) for every other facility.
+    inspection (Korean name since 2026-11-17: 신속 관측; 1 s, one photo: methane concentration only)
+    for every other facility.
     Returns (mode, reason).
     """
     dets, looks, _ = _check(data)

@@ -98,6 +98,37 @@ class TieredPlanTests(unittest.TestCase):
         codes = {v["code"] for v in audit_schedule(request, inputs, bad)["violations"]}
         self.assertIn("OBSERVATION_MODE", codes)
 
+    def _quant_case(self, specs, detections, inspections=()):
+        request, inputs = tm.make_case(specs, capacity=20)
+        f = [x["facility_id"] for x in request["mission"]["facilities"]]
+        pri = {}
+        for i, (wid, *_rest) in enumerate(specs):
+            pri[f[i]] = ({} if wid in inspections else
+                         {"detections": [[-DAY, detections[wid]]], "observations_s": [-DAY]})
+        request["parameters"].update(
+            priority_model="expected_detectable_emission", mode_policy="status", priority_tiers=True,
+            mode_durations_s={"inspection": 1, "quantification": 40}, facility_priorities=pri)
+        request["parameters"].pop("requested_duration_s")
+        request["parameters"].pop("observation_mode")
+        return request, inputs
+
+    def test_more_quantification_targets_beat_one_big_one(self):
+        # Team decision 2026-11-17: the number of quantification targets comes first.
+        # q3 (1000 kg/h) overlaps both q1 and q2 (120 kg/h each); q1 + q2 wins although q3 scores more.
+        request, inputs = self._quant_case((("q1", 10, 50), ("q2", 50, 90), ("q3", 30, 70)),
+                                           {"q1": 120.0, "q2": 120.0, "q3": 1000.0})
+        out = run_model(request, inputs)
+        self.assertEqual({"q1", "q2"}, tm.selected(out))
+        self.assertEqual([], audit_schedule(request, inputs, out["observation_schedule"])["violations"])
+
+    def test_then_total_score_of_both_modes(self):
+        # Same number of quantification targets (one) -> the larger total (quantification + rapid) wins.
+        # qa (120 kg/h, 245) + rapid i (156) = 401 beats qb (150 kg/h, 306) alone; i only fits after qa.
+        request, inputs = self._quant_case((("qa", 10, 50), ("qb", 20, 60), ("i", 52, 55)),
+                                           {"qa": 120.0, "qb": 150.0}, inspections=("i",))
+        out = run_model(request, inputs)
+        self.assertEqual({"qa", "i"}, tm.selected(out))
+
     def test_status_needs_new_score(self):
         request, inputs = self.case(True)
         request["parameters"]["priority_model"] = "additive"

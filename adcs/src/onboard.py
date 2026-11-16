@@ -5,10 +5,10 @@
 내려보내서 지상이 다음 점수에 반영한다.
 
 흐름
-  1. 지상   : make_uplink()      표적별 점수(score)와 요청 모드(점검/정량)
+  1. 지상   : make_uplink()      표적별 점수(score)와 요청 모드(신속 관측/정량)
   2. 통과 전 : plan_pass()        이번 통과에 보이는 표적 고르기, FOG 켤 시각, 배터리 사전 확인
                                  (촬영 모드 둘 — 팀 결정 2026-11-16 오후: 정밀 40 s(0·15·30 s 3장 + 여유 10 s)는
-                                  지금 새는 곳·수리 확인 대기, 점검 1 s(사진 1장, 농도만)는 그 외. 정밀을 먼저, 남는 시간에 점검)
+                                  지금 새는 곳·수리 확인 대기, 신속 관측 1 s(사진 1장, 농도만)는 그 외. 정밀을 먼저 최대한 많이, 남는 시간에 신속 관측)
   3. 통과 중 : run_onboard_pass() 명제누나의 run_pass + SelectionChecks(휠, 별추적기)
                                  위에 구름·FOG·배터리 판단을 OnboardChecks.extra로 추가
   4. 통과 후 : pass_report()      찍은 것 / 건너뛴 것(이유) / 시간 부족 → 다운링크
@@ -174,7 +174,7 @@ def plan_pass(uplink, windows, references, *, now_s, soc_now, power: PowerPolicy
     one = min((tg.get('stare_s', STARE_S) for tg in targets), default=STARE_S)
     need = plan_energy_wh(plan, power, now_s, t_end)+power.payload_w*one/3600+power.reserve_bus_wh
     avail = power.available_bus_wh(soc_now)
-    if avail < need and fog_on is not None:          # FOG를 끄면 버틸 수 있나? (점검만, 정밀도 저하)
+    if avail < need and fog_on is not None:          # FOG를 끄면 버틸 수 있나? (신속 관측만, 정밀도 저하)
         plan.fog_on_s = plan.fog_ready_s = None
         need2 = plan_energy_wh(plan, power, now_s, t_end)+power.payload_w*one/3600+power.reserve_bus_wh
         if avail >= need2:
@@ -335,15 +335,15 @@ class PassOptimizer:
     """가능한 촬영 순서를 전부 계산해서 하나를 고른다 (팀 결정 2026-11-16).
 
     조건(하나라도 어기면 그 경로는 버림)
-      - 관측창: 응시 [시작, 시작+표적의 stare_s(정밀 40 / 점검 1 s)]가 창 안
+      - 관측창: 응시 [시작, 시작+표적의 stare_s(정밀 40 / 신속 관측 1 s)]가 창 안
       - 휠: 회전 경로와 응시 동안 예측 휠 운동량 <= 0.9 x 한계 (각운동량 보존으로 예측)
       - 별추적기: 회전 경로·응시 동안 태양 34°, 지구 +20°를 피한 별추적기 >= 1기
       - 구름: 운량 <= 0.5 (모르면 통과)
       - 배터리: 발전 0 가정으로 남은 통과 + 고른 응시들의 탑재체(20 W x 각 응시 시간) + 예비 16.3 Wh를
         SOC 30% 위에서 버팀
     고르는 기준(앞에서부터 비교, 같으면 다음)
-      0) 정밀(40 s) 표적의 점수 합 최대 — 지금 새는 곳·수리 확인 대기를 먼저 (팀 결정 2026-11-16 오후)
-      1) 점검(1 s, 사진 1장) 표적의 점수 합 최대 — 남는 시간에
+      0) 정밀(40 s) 표적 개수 최대 — 지금 새는 곳·수리 확인 대기를 무조건 많이 (팀 결정 2026-11-17)
+      1) 정밀 + 신속 관측(1 s, 사진 1장) 전체 점수 합 최대
       2) 가장 빠듯한 시간 여유(창 끝 - 응시 끝) 최대  → 예측보다 회전이 늦어도 성공
       3) 총 회전 각도 최소 → 휠 운동량·전력 절약
     회전 시간 예측은 run_pass와 같은 단순 모델(8 s + 각도/1.5°/s, 실제보다 보수적).
@@ -453,21 +453,23 @@ class PassOptimizer:
             if isinstance(r, str) and r != 'no time left in window':
                 self._log(events, t, tg['id'], r)
 
-        def dfs(tcur, qcur, prev_id, used, seq, q_sum, i_sum, min_slack, total_ang, wh):
+        def dfs(tcur, qcur, prev_id, used, seq, n_quant, total, min_slack, total_ang, wh):
             if seq:
                 self.stats['sequences_evaluated'] += 1
                 self.stats['feasible_sequences'] += 1
-                k = (round(q_sum, 9), round(i_sum, 9), round(min_slack, 3), -round(total_ang, 6))
+                # 비교 순서 (팀 결정 2026-11-17): 정밀 개수 → 전체 점수 합 → 가장 빠듯한 여유 → 총 회전각
+                k = (n_quant, round(total, 9), round(min_slack, 3), -round(total_ang, 6))
                 if best['key'] is None or k > best['key']:
                     best['key'], best['seq'] = k, list(seq)
-            # 분기 한정: 남은 표적을 천저 점수(관측창 가치의 상한)로 다 더해도 지금 최고를 못 넘으면 그만
+            # 분기 한정: 남은 정밀 표적을 다 찍고 남은 표적 점수를 천저 점수(관측창 가치의 상한)로 다 더해도
+            # 지금 최고를 못 넘으면 그만
             if best['key'] is not None:
                 rest = [x for x in pool if x['id'] not in used]
-                ub_q = q_sum+sum(x['priority'] for x in rest if is_quant(x))
-                ub_i = i_sum+sum(x['priority'] for x in rest if not is_quant(x))
-                if ub_q < best['key'][0]-1e-9:
+                ub_n = n_quant+sum(1 for x in rest if is_quant(x))
+                ub_total = total+sum(x['priority'] for x in rest)
+                if ub_n < best['key'][0]:
                     return
-                if ub_q <= best['key'][0]+1e-9 and ub_i < best['key'][1]-1e-9:
+                if ub_n == best['key'][0] and ub_total < best['key'][1]-1e-9:
                     return
             for tg in pool:
                 if tg['id'] in used or wh+stare_wh(tg) > budget+1e-12:
@@ -478,11 +480,11 @@ class PassOptimizer:
                 seq.append((tg, lg['begin'], lg['stare_s']))
                 used.add(tg['id'])
                 dfs(lg['end'], lg['q_end'], tg['id'], used, seq,
-                    q_sum+(lg['value'] if lg['quant'] else 0.0), i_sum+(0.0 if lg['quant'] else lg['value']),
+                    n_quant+(1 if lg['quant'] else 0), total+lg['value'],
                     min(min_slack, lg['slack']), total_ang+lg['angle'], wh+stare_wh(tg))
                 used.discard(tg['id']); seq.pop()
 
-        dfs(t, state.q, None, set(), [], 0.0, 0.0, math.inf, 0.0, 0.0)
+        dfs(t, state.q, None, set(), [], 0, 0.0, math.inf, 0.0, 0.0)
         self.last = {'t': t, 'key': best['key'], 'order': [x[0]['id'] for x in best['seq']],
                      'payload_budget_wh': round(budget, 3)}
         self._cache[key] = best['seq']

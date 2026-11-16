@@ -1,8 +1,8 @@
 """촬영 모드 둘 (팀 결정 2026-11-16 오후, 김경은).
 
 정밀 40 s (사진 0·15·30 s + 여유 10 s): 지금 새는 곳·수리 확인 대기
-점검 1 s (사진 1장, 메탄 농도만): 그 외 매립지
-정밀 대상을 먼저 최대한 찍고 남는 시간에 점검. 궤도 계산(erfa) 없이 도는 장난감 문제로 시험한다.
+신속 관측 1 s (사진 1장, 메탄 농도만): 그 외 매립지
+정밀 대상을 먼저 최대한 찍고 남는 시간에 신속 관측. 궤도 계산(erfa) 없이 도는 장난감 문제로 시험한다.
 """
 import dataclasses
 import json
@@ -55,7 +55,7 @@ class ModeRuleTests(unittest.TestCase):
         t = landfill_table()
         busan, daegu = t['lf-busan-saenggok'], t['lf-daegu-bangcheon']
         self.assertEqual('quantification', busan.mode(0.0)[0])
-        busan.record_observation(1.0)                       # 우리 위성이 깨끗하게 봄 → 점검으로
+        busan.record_observation(1.0)                       # 우리 위성이 깨끗하게 봄 → 신속 관측으로
         self.assertEqual('inspection', busan.mode(2.0)[0])
         busan.notify_repair()                               # 수리 통보 → 정밀
         self.assertEqual(('quantification', 'repair_pending'), busan.mode(3.0))
@@ -65,7 +65,7 @@ class ModeRuleTests(unittest.TestCase):
 
 
 class TierPlannerTests(unittest.TestCase):
-    """Q(정밀, 점수 1)는 창 [1000, 1045]에서 40 s를 쓰면 1040 s에 닫히는 I1·I2(점검, 점수 2씩)를 못 찍는다.
+    """Q(정밀, 점수 1)는 창 [1000, 1045]에서 40 s를 쓰면 1040 s에 닫히는 I1·I2(신속 관측, 점수 2씩)를 못 찍는다.
     점수 합만 보면 I1+I2(4)가 크지만, 팀 결정대로 정밀 Q를 먼저 고른다."""
 
     def setUp(self):
@@ -100,18 +100,44 @@ class TierPlannerTests(unittest.TestCase):
         p = self.chk.power
         avail = p.available_bus_wh(self.p.soc_at_decision)-self.chk.spent_wh(940.0, [])
         base = plan_energy_wh(self.p, p, 940.0, self.p.t_end)
-        # 탑재체에 0.008 Wh만 남게: 점검 1 s(0.0056 Wh)는 하나 되고 정밀 40 s(0.222 Wh)는 안 됨
+        # 탑재체에 0.008 Wh만 남게: 신속 관측 1 s(0.0056 Wh)는 하나 되고 정밀 40 s(0.222 Wh)는 안 됨
         self.chk.power = dataclasses.replace(p, reserve_bus_wh=avail-base-0.008)
         ev = []
         seq = self.opt(940.0, self.state, self.p.targets, ev)
         ids = [x[0]['id'] for x in seq]
         self.assertNotIn('Q', ids)
-        self.assertEqual(1, len(ids))                        # 0.008 Wh로는 점검 하나만
+        self.assertEqual(1, len(ids))                        # 0.008 Wh로는 신속 관측 하나만
         self.assertTrue(any(e['target'] == 'Q' and e['reason'] == 'battery' for e in ev))
 
 
+class CountFirstTests(unittest.TestCase):
+    """팀 결정 2026-11-17: 정밀 개수 → 정밀+신속 전체 점수 합 → 여유 → 회전각."""
+
+    def run_opt(self, wins, refs, up):
+        p = plan_pass(up, wins, refs, now_s=1000.0-720, soc_now=0.85, power=PowerPolicy(), fog=FogPolicy())
+        opt = PassOptimizer(None, OnboardChecks(p, PowerPolicy(), CloudPolicy(), None))
+        seq = opt(940.0, types.SimpleNamespace(q=np.array([1.0, 0, 0, 0])), p.targets, [])
+        return [x[0]['id'] for x in seq]
+
+    def test_more_quantification_targets_first(self):
+        # Q3(점수 10)는 Q1·Q2(점수 1씩)와 겹친다. 점수는 Q3가 크지만 정밀 2곳(Q1, Q2)을 고른다.
+        w = [{'facility_id': 'Q1', 'start_s': 1000.0, 'end_s': 1045.0},
+             {'facility_id': 'Q2', 'start_s': 1060.0, 'end_s': 1110.0},
+             {'facility_id': 'Q3', 'start_s': 1030.0, 'end_s': 1075.0}]
+        refs = {'Q1': fixed(0), 'Q2': fixed(5), 'Q3': fixed(10)}
+        self.assertEqual(['Q1', 'Q2'], self.run_opt(w, refs, [quant('Q1', 1.0), quant('Q2', 1.0), quant('Q3', 10.0)]))
+
+    def test_then_total_score(self):
+        # 정밀 1곳은 같다. Qa(1) + 신속 I(5) = 6 > Qb(3) 혼자. I는 Qa 다음에만 들어간다(Qb는 30° 떨어짐).
+        w = [{'facility_id': 'Qa', 'start_s': 1000.0, 'end_s': 1045.0},
+             {'facility_id': 'I', 'start_s': 1050.0, 'end_s': 1060.0},
+             {'facility_id': 'Qb', 'start_s': 1000.0, 'end_s': 1045.0}]
+        refs = {'Qa': fixed(0), 'I': fixed(2), 'Qb': fixed(30)}
+        self.assertEqual(['Qa', 'I'], self.run_opt(w, refs, [quant('Qa', 1.0), inspect('I', 5.0), quant('Qb', 3.0)]))
+
+
 class FrameTimesTests(unittest.TestCase):
-    """run_pass: 정밀은 0·15·30 s에 3장, 점검은 응시 시작에 1장 (표적별 frame_interval_s·frames)."""
+    """run_pass: 정밀은 0·15·30 s에 3장, 신속 관측은 응시 시작에 1장 (표적별 frame_interval_s·frames)."""
 
     @classmethod
     def setUpClass(cls):

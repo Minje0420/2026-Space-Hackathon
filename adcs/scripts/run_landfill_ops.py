@@ -147,7 +147,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--output', required=True)
     ap.add_argument('--stare-s', type=float, default=None,
-                    help='비교용: 모든 표적을 이 응시 시간 하나로 (기본: 표적별 정밀 40 s / 점검 1 s(사진 1장), 2026-11-16 오후 팀 결정)')
+                    help='비교용: 모든 표적을 이 응시 시간 하나로 (기본: 표적별 정밀 40 s / 신속 관측 1 s(사진 1장), 2026-11-16 오후 팀 결정)')
     a = ap.parse_args(argv)
     global SINGLE_STARE
     SINGLE_STARE = bool(a.stare_s)

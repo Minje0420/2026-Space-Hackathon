@@ -51,7 +51,8 @@ class State:
     finish: float = 0
     energy: float = 0
     reward: float = 0
-    # Sum of quantification rewards; only used when priority_tiers is on (otherwise stays 0).
+    # Number of quantification observations (team decision 2026-11-17: most quantification targets first,
+    # then the total reward); only used when priority_tiers is on (otherwise stays 0).
     tier: float = 0
 
 
@@ -376,7 +377,7 @@ class Planner:
         energy = state.energy + maneuver + c.energy
         if energy > self.capacity[c.satellite_id]:
             return None, "energy_envelope: total bus extra Wh exceeds minimum sampled usable Wh minus reserve"
-        tier = state.tier + (c.reward if self.tiers and c.mode == "quantification" else 0.)
+        tier = state.tier + (1 if self.tiers and c.mode == "quantification" else 0)
         return State(state.path + ((index, start, end),), state.mask | (1 << index),
                      end, energy, state.reward + c.reward, tier), None
 
