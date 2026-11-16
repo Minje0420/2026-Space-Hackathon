@@ -142,11 +142,17 @@ def line(rep):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--output', required=True)
+    ap.add_argument('--stare-s', type=float, default=None, help='응시 시간 비교용 (기본: src/onboard.py STARE_S = 40 s)')
     a = ap.parse_args(argv)
+    if a.stare_s:
+        import src.onboard as O
+        O.STARE_S = float(a.stare_s)
     out = Path(a.output); out.mkdir(parents=True, exist_ok=False)
     started = time.time()
     passes = find_passes(ORBIT_DIR)
-    res = {'description': '매립지 20곳, 점수 S=QxDxPxA (김경은), 위성 탑재 최적 경로 계획', 'passes_found': passes,
+    import src.onboard as O
+    res = {'description': '매립지 20곳, 점수 S=QxDxPxA (김경은), 위성 탑재 최적 경로 계획', 'stare_s': O.STARE_S,
+           'frame_interval_s': O.FRAME_INTERVAL_S, 'passes_found': passes,
            'truth_for_demo': TRUTH, 'rule_demos': {}, 'compare_same_pass': {}, 'chain': []}
     first = passes[0]
     ctx = pass_ctx(first['sat'], first['start'])

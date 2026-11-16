@@ -8,7 +8,7 @@
   base_w     대기 부하 18 W (자세제어 8(MEMS·별추적기 포함) + 컴퓨터 8 + 열 1 + S밴드 1)
   fog_w      FOG 7 W (첫 관측창 12분 전 ~ 통과 끝)
   cooling_w  검출기 냉각 12 W (첫 관측창 5분 전 ~ 통과 끝)
-  payload_w  탑재체 20 W (응시 10 s 동안)
+  payload_w  탑재체 20 W (응시 40 s 동안, src/onboard.py STARE_S)
   wheel_w    휠 추가 전력 (명제누나 tracking_power와 같은 식: 회전자 관성 6.4e-4, 효율 0.8, 회생 0, 마찰 0.5 mN·m,
              영공간 관리 켬). 시뮬레이션 구간 밖(FOG 예열 중 대기)은 0
   total_w    합계
