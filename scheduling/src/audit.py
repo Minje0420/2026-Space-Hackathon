@@ -9,6 +9,8 @@ loads again.
 from collections import Counter, defaultdict
 import math
 
+from . import priority as edm
+
 
 def audit_schedule(request, inputs, schedule):
     """Return violations and comparable metrics without writing any files."""
@@ -100,11 +102,16 @@ def audit_schedule(request, inputs, schedule):
         if wid in excluded:
             report("UNAVAILABLE_WINDOW", "Window was reported failed or unavailable.", row)
         data = priority_data.get(row["facility_id"], {})
-        age = (now - data["last_observed_s"]) / age_scale if "last_observed_s" in data else 0.0
-        reward = (weights["base"] * data.get("base_priority", 1.0)
-                  + weights["risk"] * data.get("risk_score", 0.0)
-                  + weights["age"] * age
-                  + weights["repair"] * data.get("repair_confirmation", False))
+        if parameters.get("priority_model", "additive") == "expected_detectable_emission":
+            cfg = edm.settings(parameters.get("priority_settings"), len(mission["facilities"]))
+            off = parameters.get("window_parameters", {}).get(wid, {}).get("off_nadir_deg", 0.0)
+            reward = edm.score(data, now, cfg, off)[0]
+        else:
+            age = (now - data["last_observed_s"]) / age_scale if "last_observed_s" in data else 0.0
+            reward = (weights["base"] * data.get("base_priority", 1.0)
+                      + weights["risk"] * data.get("risk_score", 0.0)
+                      + weights["age"] * age
+                      + weights["repair"] * data.get("repair_confirmation", False))
         expected_reward += reward
         if not math.isclose(row["priority_score"], reward, rel_tol=1e-12, abs_tol=1e-9):
             report("PRIORITY_SCORE", "Reported priority differs from independent parameter arithmetic.", row)

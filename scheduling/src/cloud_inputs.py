@@ -21,7 +21,7 @@ def _distance_km(lat1, lon1, lat2, lon2):
     return 2 * EARTH_RADIUS_KM * math.asin(min(1.0, math.sqrt(a)))
 
 
-def window_cloud_from_grid(rows, facilities, windows, max_distance_km=10.0, max_age_s=3600.0):
+def window_cloud_from_grid(rows, facilities, windows, max_distance_km=12.0, max_age_s=600.0):
     """Return {window_id: cloud_fraction} using, for each window, the latest grid
     time not after the window start (and not older than max_age_s), then the
     nearest cell within max_distance_km of the facility. Windows without such a

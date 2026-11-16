@@ -1,0 +1,225 @@
+{
+  "description": "매립지 표적 20곳 (팀 문서 '매립지 표적 목록과 우선순위 점수식', 2026-11-16). 위치는 Google 지도 검색 값(약 1 km 오차). facility_id는 adcs/src/priority.py와 같음",
+  "sources": {
+    "detections": "기후솔루션 자료(Carbon Mapper Tanager-1 검출값), https://content.forourclimate.org/files/research/QmntuLf.pdf",
+    "field_survey": "기후솔루션 자료(환경부 현장조사), https://content.forourclimate.org/files/research/p1R6oCf.pdf",
+    "prior": "Cusworth et al., Science 383 (2024), DOI 10.1126/science.adi7735"
+  },
+  "targets": [
+    {
+      "facility_id": "lf-busan-saenggok",
+      "name": "부산 생곡쓰레기매립장",
+      "region": "부산 강서구",
+      "latitude_deg": 35.132,
+      "longitude_deg": 128.878,
+      "detections": [
+        {
+          "date": "2025-08-22",
+          "kg_per_h": 772
+        },
+        {
+          "date": "2025-11-05",
+          "kg_per_h": 1121
+        }
+      ],
+      "note": "위성 검출 2회"
+    },
+    {
+      "facility_id": "lf-gwangju",
+      "name": "광주 광역위생매립장",
+      "region": "광주 남구",
+      "latitude_deg": 35.089,
+      "longitude_deg": 126.886,
+      "detections": [
+        {
+          "date": "2025-02-14",
+          "kg_per_h": 1468
+        },
+        {
+          "date": "2025-05-30",
+          "kg_per_h": 895
+        },
+        {
+          "date": "2025-07-27",
+          "kg_per_h": 562
+        }
+      ],
+      "note": "위성 검출 3회"
+    },
+    {
+      "facility_id": "lf-sudokwon",
+      "name": "수도권매립지",
+      "region": "인천 서구",
+      "latitude_deg": 37.573,
+      "longitude_deg": 126.622,
+      "detections": [
+        {
+          "date": "2025-04-06",
+          "kg_per_h": 763
+        },
+        {
+          "date": "2025-06-22",
+          "kg_per_h": 410
+        },
+        {
+          "date": "2025-08-24",
+          "kg_per_h": 514
+        }
+      ],
+      "note": "위성 검출 3회"
+    },
+    {
+      "facility_id": "lf-daegu-bangcheon",
+      "name": "대구 방천리 위생매립장",
+      "region": "대구 달성군 다사읍",
+      "latitude_deg": 35.875,
+      "longitude_deg": 128.513,
+      "detections": [],
+      "note": "주요 배출원으로 지목, 수치 미공개"
+    },
+    {
+      "facility_id": "lf-daejeon-geumgo",
+      "name": "대전 금고동 위생매립장",
+      "region": "대전 유성구",
+      "latitude_deg": 36.465,
+      "longitude_deg": 127.396,
+      "detections": [],
+      "note": "환경부 현장조사 대상(가스 자원화 있음)"
+    },
+    {
+      "facility_id": "lf-wonju",
+      "name": "원주 광역쓰레기매립장",
+      "region": "강원 원주시 흥업면",
+      "latitude_deg": 37.323,
+      "longitude_deg": 127.873,
+      "detections": [],
+      "note": "환경부 현장조사 대상(가스 자원화 있음)"
+    },
+    {
+      "facility_id": "lf-yeosu-manheung",
+      "name": "여수 만흥위생매립장",
+      "region": "전남 여수시",
+      "latitude_deg": 34.77,
+      "longitude_deg": 127.734,
+      "detections": [],
+      "note": "환경부 현장조사 대상(가스 자원화 없음)"
+    },
+    {
+      "facility_id": "lf-yeonggwang",
+      "name": "영광군 환경관리센터",
+      "region": "전남 영광군 홍농읍",
+      "latitude_deg": 35.425,
+      "longitude_deg": 126.432,
+      "detections": [],
+      "note": "공개 배출 자료 없음(2025-03 매립장 화재)"
+    },
+    {
+      "facility_id": "lf-changwon",
+      "name": "창원시 생활폐기물매립장",
+      "region": "경남 창원시 성산구",
+      "latitude_deg": 35.172,
+      "longitude_deg": 128.697,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-jeonju",
+      "name": "전주권 광역쓰레기매립장",
+      "region": "전북 전주권",
+      "latitude_deg": 35.802,
+      "longitude_deg": 127.063,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-pohang-hodong",
+      "name": "포항 호동쓰레기매립장",
+      "region": "경북 포항시",
+      "latitude_deg": 35.978,
+      "longitude_deg": 129.392,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-jeju",
+      "name": "제주 환경자원순환센터",
+      "region": "제주 구좌읍",
+      "latitude_deg": 33.539,
+      "longitude_deg": 126.707,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-suncheon",
+      "name": "순천 생활폐기물매립장",
+      "region": "전남 순천시",
+      "latitude_deg": 34.968,
+      "longitude_deg": 127.542,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-mokpo",
+      "name": "목포시 위생매립장",
+      "region": "전남 목포시",
+      "latitude_deg": 34.834,
+      "longitude_deg": 126.412,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-gyeongju-cheongun",
+      "name": "경주 천군매립장",
+      "region": "경북 경주시",
+      "latitude_deg": 35.855,
+      "longitude_deg": 129.223,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-gangneung",
+      "name": "강릉시 쓰레기매립장",
+      "region": "강원 강릉시 강동면",
+      "latitude_deg": 37.694,
+      "longitude_deg": 128.985,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-cheonan",
+      "name": "천안 폐기물매립장",
+      "region": "충남 천안시 서북구",
+      "latitude_deg": 36.836,
+      "longitude_deg": 127.105,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-andong",
+      "name": "안동시 광역매립장",
+      "region": "경북 안동시",
+      "latitude_deg": 36.55,
+      "longitude_deg": 128.672,
+      "detections": [],
+      "note": "공개 배출 자료 없음"
+    },
+    {
+      "facility_id": "lf-ulsan-samsan",
+      "name": "울산 삼산매립장",
+      "region": "울산 남구",
+      "latitude_deg": 35.537,
+      "longitude_deg": 129.356,
+      "detections": [],
+      "note": "공개 배출 자료 없음(운영 여부 확인 필요)"
+    },
+    {
+      "facility_id": "lf-cheongju-hakcheon",
+      "name": "청주 학천 매립장 일대",
+      "region": "충북 청주시 강내면",
+      "latitude_deg": 36.634,
+      "longitude_deg": 127.385,
+      "detections": [],
+      "note": "공개 배출 자료 없음(좌표는 마을 중심)"
+    }
+  ]
+}

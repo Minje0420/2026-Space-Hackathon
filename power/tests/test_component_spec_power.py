@@ -17,16 +17,16 @@ _spec.loader.exec_module(check)
 
 
 class AdcsLoadTests(unittest.TestCase):
-    def test_spec_total_and_gnss_rule(self):
+    def test_team_parts_total_and_gnss_rule(self):
+        # ADCS_POWER.md: 6.3-8.5 W without GNSS; with the spec's 1 W GNSS 7.3-9.5 W.
         s = adcs_load_summary(8.0)
-        self.assertAlmostEqual(6.3, s["average_low_w"])
-        self.assertAlmostEqual(7.9, s["average_high_w"])
-        self.assertEqual("fits_budget", s["action"])
-        self.assertEqual("move_gnss_to_bus", adcs_load_summary(7.5)["action"])
-        self.assertEqual(1.0, adcs_load_summary(7.5)["extra_bus_load_w"])
-        self.assertEqual("raise_adcs_budget", adcs_load_summary(6.0)["action"])
-        self.assertEqual({"star_tracker", "reaction_wheel", "gyro_imu", "magnetorquer",
-                          "sun_sensor_magnetometer", "gnss"}, {c[0] for c in COMPONENTS})
+        self.assertAlmostEqual(7.3, s["average_low_w"])
+        self.assertAlmostEqual(9.5, s["average_high_w"])
+        self.assertEqual("raise_adcs_budget", s["action"])          # 8.5 W even without GNSS
+        self.assertEqual("move_gnss_to_bus", adcs_load_summary(8.6)["action"])
+        self.assertEqual("fits_budget", adcs_load_summary(9.5)["action"])
+        self.assertEqual({"star_tracker", "reaction_wheel", "mems_gyro", "fog_gyro_duty_average",
+                          "magnetorquer_and_sensors", "gnss"}, {c[0] for c in COMPONENTS})
 
 
 class SlewEnergyTests(unittest.TestCase):

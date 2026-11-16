@@ -10,6 +10,7 @@ import math
 from _interface.errors import InterfaceError
 from _interface.semantics import validate_relations
 from _interface.validation import validate_artifact
+from . import priority as edm
 
 
 def _require(condition, message):
@@ -90,6 +91,15 @@ class Planner:
         self.facility_data = self.p.get("facility_priorities", {})
         self.overrides = self.p.get("window_parameters", {})
         _require(isinstance(self.facility_data, dict), "facility_priorities must be an object")
+        # Team decision 2026-11-16: score = expected detectable emission Q x D x P x A [kg/h]
+        # (src/priority.py). The 1.1.0 additive score stays available for comparison.
+        self.priority_model = self.p.get("priority_model", "additive")
+        _require(self.priority_model in {"additive", "expected_detectable_emission"},
+                 "priority_model must be additive or expected_detectable_emission")
+        try:
+            self.edm_cfg = edm.settings(self.p.get("priority_settings"), len(self.mission["facilities"]))
+        except ValueError as exc:
+            raise InterfaceError("INVALID_PARAMETERS", str(exc))
         _require(isinstance(self.overrides, dict), "window_parameters must be an object")
         facilities = {f["facility_id"] for f in self.mission["facilities"]}
         windows = {w["window_id"] for w in inputs["observation_windows"]}
@@ -207,8 +217,15 @@ class Planner:
         _require(set(value) <= allowed, f"{name} references unknown window")
         return set(value)
 
-    def _priority(self, facility):
+    def _priority(self, facility, off_nadir_deg=0.):
         data = self.facility_data.get(facility, {})
+        if self.priority_model == "expected_detectable_emission":
+            off = _number(off_nadir_deg, "off_nadir_deg")
+            _require(off <= 90, "off_nadir_deg must be <= 90")
+            try:
+                return edm.score(data, self.now, self.edm_cfg, off)
+            except ValueError as exc:
+                raise InterfaceError("INVALID_PARAMETERS", f"facility_priorities.{facility}: {exc}")
         fields = {"base_priority", "risk_score", "last_observed_s", "repair_confirmation"}
         _require(isinstance(data, dict) and set(data) <= fields | {"leak_suspected"},
                  f"Invalid priority data for {facility}")
@@ -237,7 +254,8 @@ class Planner:
         wid, sat = w["window_id"], w["satellite_id"]
         override = self.overrides.get(wid, {})
         _require(isinstance(override, dict) and set(override) <= {
-            "mode", "requested_duration_s", "observation_extra_power_w"}, f"Invalid window_parameters.{wid}")
+            "mode", "requested_duration_s", "observation_extra_power_w", "off_nadir_deg"},
+            f"Invalid window_parameters.{wid}")
         auto_note = None
         if self.mode_policy == "auto" and "mode" not in override:
             mode, auto_note = self._auto_mode(w, self.facility_data.get(w["facility_id"], {}))
@@ -251,7 +269,7 @@ class Planner:
                            "requested_duration_s", positive=True)
         power = _number(override.get("observation_extra_power_w", self.p.get("observation_extra_power_w", 20.)),
                         "observation_extra_power_w")
-        reward, basis = self._priority(w["facility_id"])
+        reward, basis = self._priority(w["facility_id"], override.get("off_nadir_deg", 0.))
         if "observation_extra_power_w" not in override and "observation_extra_power_w" not in self.p:
             basis += "; synthetic_observation_extra_power_w=20"
         if auto_note:

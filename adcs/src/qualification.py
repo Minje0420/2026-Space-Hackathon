@@ -11,6 +11,68 @@ import numpy as np
 
 from .dynamics import State, simulate
 
+RATE_CRITERIA = ('mission_target', 'hardware_capability')
+
+
+def wheel_rate_capacity_rad_s(config, directions=600):
+    """Worst-direction steady body rate the wheel set can absorb from h0.
+
+    For body rate w along unit d, momentum exchange requires
+    A(h-h0) = -|w| J d with |h_i| <= h_limit.  Each direction is an exact LP
+    (scipy HiGHS); directions are a deterministic Fibonacci sphere, so the
+    minimum is a sampled worst case.  Gyroscopic coupling, friction and
+    momentum already used by an earlier manoeuvre are not included.
+    """
+    from scipy.optimize import linprog
+    n = config.A.shape[1]
+    i = np.arange(directions)+.5
+    phi = np.arccos(1-2*i/directions); theta = np.pi*(1+5**.5)*i
+    dirs = np.column_stack([np.cos(theta)*np.sin(phi), np.sin(theta)*np.sin(phi), np.cos(phi)])
+    worst, worst_dir = np.inf, None
+    for d in dirs:
+        v = config.J@d
+        # variables: dh (n) and s; maximise s subject to A dh + s v = 0
+        res = linprog(np.r_[np.zeros(n), -1.], A_eq=np.hstack([config.A, v[:, None]]), b_eq=np.zeros(3),
+                      bounds=[(-hl-h0, hl-h0) for hl, h0 in zip(config.h_limit, config.h0)]+[(0, None)],
+                      method='highs')
+        if not res.success:
+            raise ValueError('Wheel capacity LP failed')
+        if res.x[-1] < worst:
+            worst, worst_dir = float(res.x[-1]), d
+    return worst, worst_dir
+
+
+def tracking_rate_limit(config, mission, parameters):
+    """Rate limit used to qualify staring, with its basis.
+
+    mission_target (default, historical behaviour): the mission
+    stare_peak_rate_target_deg_s is a hard limit for factor*peak rate.
+    hardware_capability: the mission value is reported as the expected
+    required rate only; factor*peak rate must stay below the smaller of the
+    wheel-set rate capacity and the declared star tracker tracking limit.
+    Image smear / exposure jitter are NOT assessed by either criterion.
+    """
+    criterion = parameters.get('tracking_rate_criterion', 'mission_target')
+    if criterion not in RATE_CRITERIA:
+        raise ValueError(f'tracking_rate_criterion must be one of {RATE_CRITERIA}')
+    target = float(np.deg2rad(mission['constraints']['stare_peak_rate_target_deg_s']))
+    if criterion == 'mission_target':
+        return target, {'criterion': criterion, 'limit_rad_s': target, 'mission_expected_rate_rad_s': target}
+    tracker = float(np.deg2rad(float(parameters.get('star_tracker_max_rate_deg_s', 3.0))))
+    if not np.isfinite(tracker) or tracker <= 0:
+        raise ValueError('star_tracker_max_rate_deg_s must be positive')
+    cache = getattr(config, '_rate_capacity_cache', None)
+    if cache is None:
+        cache = wheel_rate_capacity_rad_s(config)
+        config._rate_capacity_cache = cache
+    wheel, direction = cache
+    limit = min(wheel, tracker)
+    return limit, {'criterion': criterion, 'limit_rad_s': limit, 'mission_expected_rate_rad_s': target,
+                   'wheel_rate_capacity_rad_s': wheel, 'wheel_worst_direction_body': [float(x) for x in direction],
+                   'star_tracker_max_rate_rad_s': tracker,
+                   'binding': 'wheel' if wheel < tracker else 'star_tracker',
+                   'not_assessed': 'image smear / exposure jitter'}
+
 
 def sampled_intervals(times, margins, boundary_guard_s=0.0):
     """Return separate nonnegative regions of a linearly interpolated margin.
@@ -91,7 +153,7 @@ def validate_tracking_interval(config,reference,start_s,end_s,mission,parameters
     maximum_attitude=float(np.max(trace['attitude_error_rad']))
     maximum_pointing=float(np.max(trace['pointing_error_rad']))
     maximum_h=np.max(np.abs(trace['h']),axis=0)
-    rate_limit=float(np.deg2rad(mission['constraints']['stare_peak_rate_target_deg_s']))
+    rate_limit,rate_basis=tracking_rate_limit(config,mission,parameters)
     off_nadir_limit=mission['constraints']['off_nadir_max_deg']
     if off_nadir_max_deg is not None:
         off_nadir_limit=min(off_nadir_limit,off_nadir_max_deg)
@@ -104,6 +166,7 @@ def validate_tracking_interval(config,reference,start_s,end_s,mission,parameters
             'geometry_pass':geometry,'tracking_rate_target_pass':rate_pass,
             'attitude_pass':attitude_pass,'wheel_headroom_pass':wheel_pass,
             'peak_rate_rad_s':factor*maximum_rate,'raw_peak_rate_rad_s':maximum_rate,
+            'tracking_rate_basis':rate_basis,
             'pointing_error_rad':factor*maximum_pointing,
             'attitude_error_rad':factor*maximum_attitude,
             'peak_torque_nm':factor*float(np.max(np.abs(trace['u']))),
@@ -125,7 +188,7 @@ def qualified_tracking_intervals(config,reference,window,mission,parameters,
     step=float(parameters.get('qualification_step_s',.1))
     factor=float(parameters.get('cost_safety_factor',1.15))
     a,b=float(window['start_s']),float(window['end_s'])
-    limit=float(np.deg2rad(mission['constraints']['stare_peak_rate_target_deg_s']))
+    limit,_=tracking_rate_limit(config,mission,parameters)
     screen=candidate_tracking_intervals(reference,a,b,limit,factor,step)
     record={'parent_window_id':window['window_id'],'satellite_id':window['satellite_id'],
             'facility_id':window['facility_id'],'parent_start_s':a,'parent_end_s':b,

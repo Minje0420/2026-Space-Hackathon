@@ -235,6 +235,14 @@ def _config(parameters):
     _require(p["pointing_power_loss_model"] in POINTING_MODELS,
              "pointing_power_loss_model must be none, zenith_fixed_panel or single_axis_yaw_frozen_stare")
     p["maneuver_energy_model"] = p.get("maneuver_energy_model", "adcs_estimate")
+    # Handoff 2026-11-16: loads switched on before each imaging pass (FOG, detector cooling).
+    loads = p.get("pass_auxiliary_loads", [])
+    _require(isinstance(loads, list) and all(isinstance(x, dict) and set(x) == {"name", "power_w", "lead_s"}
+                                             and isinstance(x["name"], str) for x in loads),
+             "pass_auxiliary_loads must be a list of {name, power_w, lead_s}")
+    p["pass_auxiliary_loads"] = [dict(x, power_w=_number(x["power_w"], "pass_auxiliary_loads.power_w"),
+                                      lead_s=_number(x["lead_s"], "pass_auxiliary_loads.lead_s")) for x in loads]
+    p["pass_gap_s"] = _number(p.get("pass_gap_s", 1200.0), "pass_gap_s", positive=True)
     _require(p["maneuver_energy_model"] in MANEUVER_ENERGY_MODELS,
              "maneuver_energy_model must be adcs_estimate, datasheet_scaled or datasheet_peak")
     if "max_bus_load_w" in p:
@@ -292,6 +300,20 @@ def _events(request, inputs, p, sat):
         if seconds > 0:
             events.append((obs["start_s"]-seconds, obs["start_s"], wh*3600/seconds, "maneuver"))
         prior = obs
+    if p["pass_auxiliary_loads"] and schedule:
+        # A pass = observations whose gaps are <= pass_gap_s. Each load runs from lead_s before the
+        # pass's first observation until its last observation ends (on-board scheduler, 2026-11-16).
+        passes, first, last = [], schedule[0]["start_s"], schedule[0]["end_s"]
+        for obs in schedule[1:]:
+            if obs["start_s"]-last > p["pass_gap_s"]:
+                passes.append((first, last))
+                first = obs["start_s"]
+            last = max(last, obs["end_s"])
+        passes.append((first, last))
+        for first, last in passes:
+            for load in p["pass_auxiliary_loads"]:
+                if load["power_w"] > 0:
+                    events.append((max(0.0, first-load["lead_s"]), last, load["power_w"], "auxiliary"))
     return events
 
 
@@ -447,6 +469,9 @@ def simulate(request, inputs):
                if p["pointing_power_loss_model"] == "single_axis_yaw_frozen_stare" else "")
             + (f"Maneuver Wh recomputed with maneuver_energy_model={p['maneuver_energy_model']} "
                "from RW-0.06 datasheet peak power. " if p["maneuver_energy_model"] != "adcs_estimate" else "") +
+            ("Pass loads before each imaging pass: " + ", ".join(
+                f"{x['name']} {x['power_w']:g} W from {x['lead_s']:g} s before the first observation"
+                for x in p["pass_auxiliary_loads"]) + ". " if p["pass_auxiliary_loads"] else "") +
             "Maneuver Wh is incremental above baseline, uniformly spread immediately before next observation; "
             "initial acquisition uses explicit parameters (zero if omitted). Component ratings are scenario assumptions.")}
     return dict(outputs=outputs, diagnostics=diagnostics, trace=trace)

@@ -8,14 +8,17 @@ Concept-design numbers only; manufacturer confirmation is still required.
 import math
 
 # name, quantity, average W per unit (low, high), peak W per unit, source
+# Updated 2026-11-16 to the ADCS team's parts (adcs/docs/ADCS_POWER.md): MEMS gyro always on,
+# FOG only around imaging passes (7 W x 6-8 % duty), RW4-0.4 wheels (datasheet power TBD,
+# estimated from sibling models). GNSS stays from the component spec (not in the ADCS list).
 COMPONENTS = (
-    ("star_tracker", 2, (0.5, 0.5), 1.0, "Rocket Lab ST-16RT2 datasheet: <0.5 W average, 1.0 W max"),
-    ("reaction_wheel", 4, (0.5, 0.9), 60.0,
-     "Rocket Lab RW-0.06 datasheet: 0.5 W at 0.06 Nms, 0.9 W at 0.12 Nms; 60 W peak at max torque (satsearch listing)"),
-    ("gyro_imu", 1, (1.5, 1.5), 1.5, "estimate; manufacturer confirmation needed"),
-    ("magnetorquer", 1, (0.5, 0.5), 0.5, "estimate; only while dumping / B-dot"),
-    ("sun_sensor_magnetometer", 1, (0.3, 0.3), 0.3, "estimate"),
-    ("gnss", 1, (1.0, 1.0), 1.0, "estimate"),
+    ("star_tracker", 2, (1.0, 1.0), 1.0, "Rocket Lab ST-16RT2: max 1 W each (ADCS_POWER.md uses the max)"),
+    ("reaction_wheel", 4, (0.5, 1.0), None,
+     "Rocket Lab RW4-0.4: datasheet TBD; RW3-0.06 0.5 W @0.06 Nms, RW4-1.0 1.4 W @0.2 Nms (ADCS_POWER.md)"),
+    ("mems_gyro", 1, (1.5, 1.5), 2.0, "Safran STIM300: 1.5 W typical, 2 W max"),
+    ("fog_gyro_duty_average", 1, (0.4, 0.6), 7.0, "Astrix NS 7 W, on 15-20 min per pass, 6-8 % duty"),
+    ("magnetorquer_and_sensors", 1, (0.4, 0.4), 0.4, "magnetorquers ~0.1 W average + magnetometer/sun sensors 0.3 W (estimate)"),
+    ("gnss", 1, (1.0, 1.0), 1.0, "component spec 2026-11-15 estimate"),
 )
 
 RW_TORQUE_MAX_NM = 0.020      # at 0.12 Nms, 28 V

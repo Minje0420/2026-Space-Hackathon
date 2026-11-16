@@ -1,0 +1,464 @@
+"""위성 탑재 스케줄러 (2026-11-16, 전력·스케줄링 담당: 여수환)
+
+팀 결정: 지상은 표적 목록과 점수만 올리고, 위성이 통과 직전과 통과 중에
+스스로 판단해서 찍을 표적·순서·응시 시간을 정한다. 건너뛴 표적과 이유는
+내려보내서 지상이 다음 점수에 반영한다.
+
+흐름
+  1. 지상   : make_uplink()      표적별 점수(score)와 요청 모드(점검/정량)
+  2. 통과 전 : plan_pass()        이번 통과에 보이는 표적 고르기, FOG 켤 시각, 배터리 사전 확인
+                                 (촬영은 점검 모드 하나: 표적당 응시 10 s, 3장 — 팀 결정 2026-11-16)
+  3. 통과 중 : run_onboard_pass() 명제누나의 run_pass + SelectionChecks(휠, 별추적기)
+                                 위에 구름·FOG·배터리 판단을 OnboardChecks.extra로 추가
+  4. 통과 후 : pass_report()      찍은 것 / 건너뛴 것(이유) / 시간 부족 → 다운링크
+  5. 지상   : update_ground_table() 건너뛴 표적 점수 올리기
+
+전력 판단은 보수적이다: 판단 시점부터 통과가 끝날 때까지 **발전이 0**이라고
+가정하고, 그래도 다음 그림자(최대 35.8분)와 밤 다운링크를 버틸 만큼
+(reserve_bus_wh) 최소 SOC 위에 남는지 본다. 실제로는 낮 통과 중 발전이
+소비보다 크므로(전력_상황별_계산 사례 B·C), 이 규칙은 안전 모드 복귀 직후처럼
+SOC가 낮을 때만 걸리는 안전장치다.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from dataclasses import dataclass, field
+
+from .dynamics import quat_rotate
+from .sequence import SelectionChecks, run_pass
+
+INSPECTION = 'inspection'
+STARE_S = 10.0      # 점검 응시 시간 [s]. 메탄 팀이 필요한 장수·시간을 정하면 바꾼다
+
+
+# --------------------------------------------------------------------------- 정책값
+@dataclass
+class PowerPolicy:
+    """버스 측 전력 가정 (전력_상황별_계산.md, ADCS_POWER.md). 모두 가정값."""
+    battery_wh: float = 120.0
+    soc_min: float = 0.30
+    discharge_eff: float = 0.90
+    standby_w: float = 18.0          # 대기(일조): 자세제어 8(MEMS 포함) + 컴퓨터 8 + 열 1 + S밴드 1
+    wheel_w: float = 1.0             # tracking_power_timeline 통과 평균 0.94 W
+    fog_w: float = 7.0               # Astrix NS급
+    cooling_w: float = 12.0          # 검출기 냉각
+    cooling_lead_s: float = 300.0    # 첫 관측창 5분 전부터 냉각
+    payload_w: float = 20.0          # 응시 중 탑재체 추가 부하
+    reserve_bus_wh: float = 16.3     # 다음 그림자 35.8분 x 22 W = 13.1 + 밤 다운링크 8분 x 24 W = 3.2
+
+    def available_bus_wh(self, soc):
+        """최소 SOC 위에서 버스로 꺼낼 수 있는 에너지 [Wh]."""
+        return max(0.0, soc-self.soc_min)*self.battery_wh*self.discharge_eff
+
+
+@dataclass
+class FogPolicy:
+    """팀 결정 (2026-11-16): FOG는 낮 촬영 통과 10~15분 전에 켜고 촬영이 끝나면 끈다."""
+    lead_s: float = 720.0            # 첫 관측창 12분 전 (10~15분의 가운데)
+    warmup_s: float = 600.0          # 켠 뒤 안정까지 (가정, 제조사 확인 필요)
+    failed: bool = False             # FOG 고장 → MEMS만 사용
+
+
+@dataclass
+class CloudPolicy:
+    max_cloud_fraction: float = 0.5  # 레포 지상 스케줄러 기본값과 같음 (민제형 AI 출력 형식 확정 후 조정)
+
+
+# --------------------------------------------------------------------------- 1. 지상
+@dataclass
+class GroundEntry:
+    facility_id: str
+    base_priority: float = 1.0       # 지상이 정함: 누출 경보 3, 수리 확인 2, 평소 1 등
+    last_observed_s: float | None = None
+    consecutive_skips: int = 0
+    last_skip_reason: str | None = None
+
+
+def score(entry: GroundEntry, now_s: float, *, age_weight_per_day=0.2, skip_bonus=0.5, max_skips_counted=3):
+    """점수 = 기본 우선순위 x (1 + 0.2 x 마지막 관측 후 지난 날) + 0.5 x 연속 건너뜀(최대 3회)."""
+    days = 0.0 if entry.last_observed_s is None else max(0.0, (now_s-entry.last_observed_s)/86400.0)
+    return entry.base_priority*(1+age_weight_per_day*days)+skip_bonus*min(entry.consecutive_skips, max_skips_counted)
+
+
+def make_uplink(table: dict[str, GroundEntry], now_s: float, clouds: dict | None = None, cloud_obs_s: float | None = None):
+    """업링크 목록: [{facility_id, score, cloud_fraction, cloud_obs_s, cloud_source}] 점수 높은 순.
+    clouds: 지상이 천리안 2A 영상으로 계산한 표적 주변 운량 {facility_id: 0~1}. 없는 표적은 None(모름).
+    cloud_obs_s: 그 천리안 영상의 관측 시각 [epoch 후 초]. 위성은 이 시각부터 10분이 지나면 '모름'으로 처리."""
+    clouds = clouds or {}
+    up = []
+    for e in table.values():
+        c = clouds.get(e.facility_id)
+        up.append({'facility_id': e.facility_id, 'score': round(score(e, now_s), 4),
+                   'cloud_fraction': None if c is None else float(c),
+                   'cloud_obs_s': None if c is None else cloud_obs_s,
+                   'cloud_source': None if c is None else 'GK2A'})
+    return sorted(up, key=lambda u: (-u['score'], u['facility_id']))
+
+
+def cloud_book_from_uplink(uplink):
+    """업링크의 천리안 운량을 위성의 구름 장부(CloudBook)에 넣는다. 탑재 카메라 판단은 나중에 같은 장부에 덮어쓴다."""
+    from .cloud_ocm import CloudBook
+    book = CloudBook()
+    for u in uplink:
+        if u.get('cloud_fraction') is not None and u.get('cloud_obs_s') is not None:
+            book.put(u['facility_id'], float(u['cloud_obs_s']), {'cloud_fraction': u['cloud_fraction']}, source='GK2A')
+    return book
+
+
+def update_ground_table(table: dict[str, GroundEntry], report: dict, now_s: float):
+    """다운링크 보고를 받아 다음 업링크 점수에 반영. 찍었으면 초기화, 못 찍었으면 연속 건너뜀 +1."""
+    for o in report['observed']:
+        e = table[o['facility_id']]
+        e.last_observed_s = o['stare_end_s']; e.consecutive_skips = 0; e.last_skip_reason = None
+    for s in report['not_observed']:
+        e = table[s['facility_id']]
+        e.consecutive_skips += 1; e.last_skip_reason = s['reason']
+    return table
+
+
+# --------------------------------------------------------------------------- 2. 통과 전
+@dataclass
+class PassPlan:
+    targets: list                    # run_pass용 표적
+    t_start: float
+    t_end: float
+    first_window_s: float
+    fog_on_s: float | None
+    fog_ready_s: float | None
+    cooling_on_s: float
+    decision_s: float                # 통과 전 판단 시각 (이 시각의 SOC를 기준으로 계산)
+    soc_at_decision: float
+    decisions: list = field(default_factory=list)   # 통과 전 판단 기록
+    go: bool = True
+
+
+def plan_pass(uplink, windows, references, *, now_s, soc_now, power: PowerPolicy, fog: FogPolicy,
+              lead_s=90.0, tail_s=90.0):
+    """windows: [{facility_id, start_s, end_s}] 이번 통과 관측창 (궤도 모듈 출력, 해 높이 30° 이상 이미 반영)
+    references: facility_id -> 자세 기준(TiltLimitedReference)
+    now_s: 판단 시각(보통 첫 관측창 12분 전 이전). soc_now: 그 시각의 SOC."""
+    up = {u['facility_id']: u for u in uplink}
+    wins = [w for w in windows if w['facility_id'] in up]
+    first = min(w['start_s'] for w in wins); last = max(w['end_s'] for w in wins)
+    t_start, t_end = first-lead_s, last+tail_s
+    decisions = []
+    # FOG: 첫 관측창 lead_s 전에 켬. 이미 그 시각이 지났으면(늦은 업링크 등) 지금 켬.
+    fog_on = None if fog.failed else max(now_s, first-fog.lead_s)
+    if fog.failed:
+        decisions.append({'item': 'fog', 'decision': 'off', 'reason': 'FOG failed: MEMS only, images flagged degraded pointing'})
+    cooling_on = first-power.cooling_lead_s
+    targets = []
+    for w in sorted(wins, key=lambda w: w['start_s']):
+        u = up[w['facility_id']]
+        tg = {'id': w['facility_id'], 'priority': float(u['score']), 'window': (float(w['start_s']), float(w['end_s'])),
+              'reference': references[w['facility_id']]}
+        for k in ('q_kg_h', 'p_leak', 'a_gap'):
+            if k in u:
+                tg[k] = float(u[k])
+        targets.append(tg)
+    plan = PassPlan(targets, t_start, t_end, first, fog_on, None if fog_on is None else fog_on+fog.warmup_s,
+                    cooling_on, now_s, soc_now, decisions)
+    # 배터리 사전 확인: 발전 0 가정으로 통과 끝까지 + 점검 1회 + 예비를 버틸 수 있나?
+    need = plan_energy_wh(plan, power, now_s, t_end)+power.payload_w*STARE_S/3600+power.reserve_bus_wh
+    avail = power.available_bus_wh(soc_now)
+    if avail < need and fog_on is not None:          # FOG를 끄면 버틸 수 있나? (점검만, 정밀도 저하)
+        plan.fog_on_s = plan.fog_ready_s = None
+        need2 = plan_energy_wh(plan, power, now_s, t_end)+power.payload_w*STARE_S/3600+power.reserve_bus_wh
+        if avail >= need2:
+            decisions.append({'item': 'fog', 'decision': 'off', 'reason': f'battery: {avail:.1f} Wh < {need:.1f} Wh with FOG'})
+            need = need2
+        else:
+            plan.fog_on_s, plan.fog_ready_s = fog_on, fog_on+fog.warmup_s
+    if avail < need:
+        plan.go = False
+        decisions.append({'item': 'pass', 'decision': 'skip whole pass',
+                          'reason': f'battery: available {avail:.1f} Wh < needed {need:.1f} Wh (no generation assumed)'})
+    else:
+        decisions.append({'item': 'pass', 'decision': 'go', 'battery_margin_wh': round(avail-need, 2),
+                          'fog_on_s': plan.fog_on_s, 'fog_ready_s': plan.fog_ready_s})
+    return plan
+
+
+def _overlap(a0, a1, b0, b1):
+    return max(0.0, min(a1, b1)-max(a0, b0))
+
+
+def plan_energy_wh(plan: PassPlan, power: PowerPolicy, t0, t1):
+    """t0~t1 동안 대기·휠·FOG·냉각 소비 [버스 Wh] (탑재체 응시 에너지는 따로)."""
+    e = (power.standby_w+power.wheel_w)*max(0.0, t1-t0)
+    if plan.fog_on_s is not None:
+        e += power.fog_w*_overlap(t0, t1, plan.fog_on_s, plan.t_end)
+    e += power.cooling_w*_overlap(t0, t1, plan.cooling_on_s, plan.t_end)
+    return e/3600.0
+
+
+# --------------------------------------------------------------------------- 3. 통과 중
+class OnboardChecks(SelectionChecks):
+    """명제누나 SelectionChecks(휠 90%, 별추적기 최소 1기) + 구름·FOG·배터리.
+
+    cloud_fn(facility_id, t) -> 운량 0~1 또는 None(모름). None이면 찍으러 간다(가시광 판단 없음으로 기록).
+    """
+
+    def __init__(self, plan: PassPlan, power: PowerPolicy, cloud: CloudPolicy, cloud_fn=None,
+                 camera_fn=None, cloud_book=None, **kw):
+        super().__init__(**kw)
+        self.plan, self.power, self.cloud, self.cloud_fn = plan, power, cloud, cloud_fn
+        self.camera_fn, self.cloud_book = camera_fn, cloud_book
+
+    def on_arrival(self, t, tg, events):
+        """도착 후 카메라 확인 (2026-11-16 추가, 팀 미구현 사례 G).
+        표적에 도착해 안정된 순간 가시광 카메라 첫 영상을 OmniCloudMask로 판단한다.
+        camera_fn(facility_id, t) -> {'cloud_fraction': 0~1, ...} 또는 None(카메라 실패 = 그냥 찍음).
+        운량이 기준을 넘으면 응시(탑재체 20 W × 10 s)를 하지 않고 다음 표적으로 다시 계획한다.
+        판단은 CloudBook에 'onboard_camera'로 남겨 남은 경로 계획(같은 통과 10분 안)에도 쓴다."""
+        if self.camera_fn is None:
+            return None
+        res = self.camera_fn(tg['id'], t)
+        if res is None:
+            return None, {'arrival_cloud_fraction': None}
+        if self.cloud_book is not None:
+            self.cloud_book.put(tg['id'], t, res, source='onboard_camera')
+        c = float(res['cloud_fraction'])
+        detail = {'arrival_cloud_fraction': round(c, 4), 'cloud_source': 'onboard_camera'}
+        if c > self.cloud.max_cloud_fraction:
+            return 'cloud (camera on arrival)', detail
+        return None, detail
+
+    def fog_ready(self, t):
+        return self.plan.fog_ready_s is not None and t >= self.plan.fog_ready_s
+
+    def spent_wh(self, t, events):
+        """판단 시각부터 t까지 쓴 에너지(발전 0 가정) = 기본 소비 + 이미 고른 응시의 탑재체 소비."""
+        e = plan_energy_wh(self.plan, self.power, self.plan.decision_s, t)
+        e += sum(self.power.payload_w*ev.get('stare_s', 0.0)/3600 for ev in events if ev['event'] == 'select')
+        return e
+
+    def extra(self, t, state, tg, begin, stare_len, detail, events):
+        out = {}
+        # (1) 구름
+        c = None if self.cloud_fn is None else self.cloud_fn(tg['id'], t)
+        out['cloud_fraction'] = c
+        if c is not None and c > self.cloud.max_cloud_fraction:
+            return 'cloud', out
+        # (2) FOG: 안정 전이면 MEMS로 찍고 '지향 정밀도 저하'로 표시 (건너뛰지는 않음)
+        out['fog_ready'] = self.fog_ready(begin)
+        # (3) 배터리: 이 응시 + 남은 통과 + 예비를 발전 0으로도 버틸 수 있나
+        avail = self.power.available_bus_wh(self.plan.soc_at_decision)-self.spent_wh(t, events)
+        need = (self.power.payload_w*stare_len/3600
+                + plan_energy_wh(self.plan, self.power, t, self.plan.t_end)+self.power.reserve_bus_wh)
+        out['battery_margin_wh'] = round(avail-need, 3)
+        if avail < need:
+            return 'battery', out
+        return None, out
+
+
+def run_onboard_pass(config, plan: PassPlan, standby, *, power, cloud, cloud_fn, base_checks: dict,
+                     max_slew_rate_deg_s=2.0, wheel_manager=None, optimize=True, wheel_friction=None,
+                     camera_fn=None, cloud_book=None):
+    """통과 하나 실행. base_checks: SelectionChecks 인자(휠 여유, 별추적기 등).
+    optimize=True: PassOptimizer로 경로 전체를 계획(기본). False: 예전 방식(점수 높은 것부터 하나씩)."""
+    if not plan.go:
+        return None, [], None
+    chk = OnboardChecks(plan, power, cloud, cloud_fn, camera_fn=camera_fn, cloud_book=cloud_book, **base_checks)
+    planner = PassOptimizer(config, chk, slew_rate_check_rad_s=math.radians(max_slew_rate_deg_s)) if optimize else None
+    trace, events, final = run_pass(config, plan.targets, standby, plan.t_start, plan.t_end,
+                                    stare_s=STARE_S, max_slew_rate_deg_s=max_slew_rate_deg_s,
+                                    selection='priority_deadline', checks=chk, wheel_manager=wheel_manager,
+                                    planner=planner, wheel_friction=wheel_friction)
+    if planner is not None and trace is not None:
+        trace['planner_stats'] = planner.stats
+    return trace, events, final
+
+
+def camera_fn_from_judge(judge, capture_fn):
+    """OmniCloudJudge + 카메라 촬영 함수를 OnboardChecks.camera_fn 형태로 묶는다.
+    capture_fn(facility_id, t) -> (rgnir (3,H,W), gsd_m, target_rc) 또는 None(촬영 실패)."""
+    def camera_fn(facility_id, t):
+        shot = capture_fn(facility_id, t)
+        if shot is None:
+            return None
+        img, gsd, rc = shot
+        return judge.judge(img, gsd, rc)
+    return camera_fn
+
+
+# --------------------------------------------------------------------------- 4. 통과 후 보고
+def pass_report(plan: PassPlan, events, *, pass_id):
+    """다운링크 보고: 찍은 것, 못 찍은 것(마지막 이유), 통과 전 판단."""
+    sel = {}
+    observed = []
+    for e in events:
+        if e['event'] == 'select':
+            sel[e['target']] = e
+        if e['event'] == 'observed':
+            s = sel.get(e['target'], {})
+            observed.append({'facility_id': e['target'], 'stare_s': e['stare_s'],
+                             'stare_start_s': round(e['stare_start'], 2), 'stare_end_s': round(e['stare_end'], 2),
+                             'cloud_fraction': s.get('cloud_fraction'), 'fog_ready': s.get('fog_ready'),
+                             'degraded_pointing': not s.get('fog_ready', True)})
+    got = {o['facility_id'] for o in observed}
+    reasons = {}
+    for e in events:
+        if e['event'] in ('skip', 'missed') and e['target'] not in got:
+            reasons.setdefault(e['target'], []).append(e['reason'])
+    not_obs = []
+    for tg in plan.targets:
+        if tg['id'] in got:
+            continue
+        rs = reasons.get(tg['id'])
+        if not plan.go:
+            rs = ['battery (pass skipped before start)']
+        not_obs.append({'facility_id': tg['id'], 'reason': (rs[-1] if rs else 'no time left in window'),
+                        'all_reasons': sorted(set(rs)) if rs else ['no time left in window']})
+    return {'pass_id': pass_id, 'go': plan.go, 'pre_pass_decisions': plan.decisions,
+            'fog_on_s': plan.fog_on_s, 'fog_ready_s': plan.fog_ready_s, 'fog_off_s': plan.t_end if plan.fog_on_s is not None else None,
+            'observed': observed, 'not_observed': not_obs}
+
+
+# --------------------------------------------------------------------------- 3b. 최적 경로 계획기
+class PassOptimizer:
+    """가능한 촬영 순서를 전부 계산해서 하나를 고른다 (팀 결정 2026-11-16).
+
+    조건(하나라도 어기면 그 경로는 버림)
+      - 관측창: 응시 [시작, 시작+10 s]가 창 안
+      - 휠: 회전 경로와 응시 동안 예측 휠 운동량 <= 0.9 x 한계 (각운동량 보존으로 예측)
+      - 별추적기: 회전 경로·응시 동안 태양 34°, 지구 +20°를 피한 별추적기 >= 1기
+      - 구름: 운량 <= 0.5 (모르면 통과)
+      - 배터리: 발전 0 가정으로 남은 통과 + 응시 수 x 탑재체 + 예비 16.3 Wh를 SOC 30% 위에서 버팀
+    고르는 기준(앞에서부터 비교, 같으면 다음)
+      1) 찍는 표적의 점수 합 최대
+      2) 가장 빠듯한 시간 여유(창 끝 - 응시 끝) 최대  → 예측보다 회전이 늦어도 성공
+      3) 총 회전 각도 최소 → 휠 운동량·전력 절약
+    회전 시간 예측은 run_pass와 같은 단순 모델(8 s + 각도/1.5°/s, 실제보다 보수적).
+    """
+
+    def __init__(self, config, checks: OnboardChecks, *, stare_s=STARE_S, slew_rate_est_rad_s=math.radians(1.5),
+                 slew_overhead_s=8.0, slew_rate_check_rad_s=math.radians(2.0), max_targets=12, cache_s=1.0):
+        self.config, self.chk = config, checks
+        self.stare_s = float(stare_s)
+        self.rate_est, self.overhead, self.rate_chk = slew_rate_est_rad_s, slew_overhead_s, slew_rate_check_rad_s
+        self.max_targets, self.cache_s = max_targets, cache_s
+        self._cache = {}
+        self.stats = {'calls': 0, 'sequences_evaluated': 0, 'feasible_sequences': 0}
+        self.last = None
+        self._logged = set()
+
+    def _log(self, events, t, fid, reason, **kw):
+        if (fid, reason) not in self._logged:
+            self._logged.add((fid, reason))
+            events.append({'event': 'skip', 't': t, 'target': fid, 'reason': reason, 'by': 'planner', **kw})
+
+    # ---- 한 구간(현재 자세 → 표적 응시) 평가
+    def _leg(self, t, q, state, tg):
+        from .sequence import _slerp, attitude_angle
+        a, b = tg['window']
+        ang = attitude_angle(q, tg['reference'](max(t, a))[0])
+        begin = max(t+self.overhead+ang/self.rate_est, a)
+        end = begin+self.stare_s
+        if end > b:
+            return 'no time left in window'
+        chk = self.chk
+        qb = tg['reference'](begin)[0]
+        path = []
+        for i in range(1, chk.path_samples+1):
+            f = i/(chk.path_samples+1)
+            qm, d = _slerp(q, qb, f)
+            n = float(np.linalg.norm(d))
+            path.append((qm, d/n if n > 1e-12 else np.zeros(3), t+f*(begin-t)))
+        stare = []
+        for i in range(chk.stare_samples):
+            ts = begin+self.stare_s*i/max(chk.stare_samples-1, 1)
+            qr, wr, _ = tg['reference'](ts)
+            stare.append((qr, np.asarray(wr, dtype=float), ts))
+        if chk.wheel_margin is not None:
+            fr = chk.wheel_peak_fraction(self.config, state, [(x, ax) for x, ax, _ in path], [(x, w) for x, w, _ in stare], self.rate_chk)
+            if fr > chk.wheel_margin:
+                return 'wheel momentum'
+        if chk.trackers_on:
+            low = min([chk.trackers_available(x, ts) for x, _, ts in path]+[chk.trackers_available(x, ts) for x, _, ts in stare])
+            if low < chk.min_trackers:
+                return 'star tracker sun/earth avoidance'
+        val, off = tg['priority'], None
+        if 'q_kg_h' in tg and chk.pos_fn is not None:   # 매립지 점수식: 관측창별 D(기울임 → 해상도 → 탐지 한계)
+            from .priority import window_value
+            mid = begin+self.stare_s/2
+            qm = tg['reference'](mid)[0]
+            bore = quat_rotate(qm, np.asarray(getattr(self.config, 'boresight', (0, 0, 1)), dtype=float))
+            r = chk.pos_fn(mid); nadir = -r/np.linalg.norm(r)
+            off = math.acos(float(np.clip(bore@nadir, -1, 1)))
+            val = window_value(tg['q_kg_h'], tg['p_leak'], tg['a_gap'], off)
+        return {'begin': begin, 'end': end, 'slack': b-end, 'angle': ang, 'q_end': tg['reference'](end)[0],
+                'value': val, 'off_nadir_deg': None if off is None else math.degrees(off)}
+
+    def __call__(self, t, state, cands, events):
+        key = (tuple(sorted(c['id'] for c in cands)), int(t//self.cache_s), len(events))
+        if key in self._cache:
+            return self._cache[key]
+        self.stats['calls'] += 1
+        chk = self.chk
+        # 구름: 경로와 무관하므로 먼저 거른다
+        pool = []
+        for tg in cands:
+            c = None if chk.cloud_fn is None else chk.cloud_fn(tg['id'], t)
+            if c is None or c <= chk.cloud.max_cloud_fraction:
+                pool.append(tg)
+            else:
+                self._log(events, t, tg['id'], 'cloud', cloud_fraction=c)
+        pool = sorted(pool, key=lambda x: -x['priority'])[:self.max_targets]
+        # 배터리: 최대 몇 장까지 찍을 수 있나
+        p = chk.power
+        avail = p.available_bus_wh(chk.plan.soc_at_decision)-chk.spent_wh(t, events)
+        base = plan_energy_wh(chk.plan, p, t, chk.plan.t_end)+p.reserve_bus_wh
+        per = p.payload_w*self.stare_s/3600
+        n_max = int(max(0.0, (avail-base)/per)+1e-9) if avail > base else 0
+        if n_max == 0:
+            for tg in pool:
+                self._log(events, t, tg['id'], 'battery')
+        best = {'key': None, 'seq': []}
+        legs = {}
+
+        def leg(tprev, qprev, tg, prev_id):
+            k = (prev_id, tg['id'], round(tprev, 1))
+            if k not in legs:
+                legs[k] = self._leg(tprev, qprev, state, tg)
+            return legs[k] if isinstance(legs[k], dict) else None
+
+        # 지금 자세에서 바로 갈 때 휠·별추적기에 걸리는 표적은 이유를 남긴다
+        for tg in pool:
+            r = self._leg(t, state.q, state, tg)
+            legs[(None, tg['id'], round(t, 1))] = r
+            if isinstance(r, str) and r != 'no time left in window':
+                self._log(events, t, tg['id'], r)
+
+        def dfs(tcur, qcur, prev_id, used, seq, score_sum, min_slack, total_ang):
+            if seq:
+                self.stats['sequences_evaluated'] += 1
+                self.stats['feasible_sequences'] += 1
+                k = (round(score_sum, 9), round(min_slack, 3), -round(total_ang, 6))
+                if best['key'] is None or k > best['key']:
+                    best['key'], best['seq'] = k, list(seq)
+            if len(seq) >= n_max:
+                return
+            # 분기 한정: 남은 표적을 천저 점수(관측창 가치의 상한)로 다 더해도 지금 최고를 못 넘으면 그만
+            if best['key'] is not None:
+                rest = sorted((x['priority'] for x in pool if x['id'] not in used), reverse=True)[:max(0, n_max-len(seq))]
+                if score_sum+sum(rest) < best['key'][0]-1e-9:
+                    return
+            for tg in pool:
+                if tg['id'] in used:
+                    continue
+                lg = leg(tcur, qcur, tg, prev_id)
+                if lg is None:
+                    continue
+                seq.append((tg, lg['begin'], self.stare_s))
+                used.add(tg['id'])
+                dfs(lg['end'], lg['q_end'], tg['id'], used, seq, score_sum+lg['value'],
+                    min(min_slack, lg['slack']), total_ang+lg['angle'])
+                used.discard(tg['id']); seq.pop()
+
+        dfs(t, state.q, None, set(), [], 0.0, math.inf, 0.0)
+        self.last = {'t': t, 'key': best['key'], 'order': [x[0]['id'] for x in best['seq']], 'n_max_battery': n_max}
+        self._cache[key] = best['seq']
+        return best['seq']

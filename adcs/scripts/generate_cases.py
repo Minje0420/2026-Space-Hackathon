@@ -11,6 +11,7 @@ from copy import deepcopy
 import csv
 import json
 import math
+from src.dynamics import PYRAMID_WHEEL_AXES
 from pathlib import Path
 import sys
 
@@ -90,16 +91,13 @@ def parameters():
     return dict(
         configuration_status="illustrative assumptions only; no verified 50kg hardware",
         earth_rotation_model="iau2006_2000a", frame_interpolation_step_s=60.,
-        inertia_diagonal_kg_m2=[2.0, 2.5, 3.0],
-        wheel_axes_body=[[1/math.sqrt(3), 1/math.sqrt(3), 1/math.sqrt(3)],
-                         [1/math.sqrt(3), -1/math.sqrt(3), -1/math.sqrt(3)],
-                         [-1/math.sqrt(3), 1/math.sqrt(3), -1/math.sqrt(3)],
-                         [-1/math.sqrt(3), -1/math.sqrt(3), 1/math.sqrt(3)]],
+        inertia_diagonal_kg_m2=[3.0038, 2.4368, 2.6087],   # scripts/mass_properties.py (2026-11-15; was 2.0/2.5/3.0)
+        wheel_axes_body=PYRAMID_WHEEL_AXES,
         wheel_inertia_kg_m2=1e-4, wheel_torque_limit_nm=0.05,
         wheel_momentum_limit_nms=0.4, wheel_speed_limit_rad_s=6000,
         initial_quaternion_wxyz=[1, 0, 0, 0], initial_body_rate_rad_s=[0, 0, 0],
         initial_wheel_momentum_nms=[0, 0, 0, 0],
-        kp_nm_rad=[0.5, 0.625, 0.75], kd_nms_rad=[2.0, 2.5, 3.0], controller_mode="full_ff",
+        kp_nm_rad=[0.75095, 0.6092, 0.652175], kd_nms_rad=[3.0038, 2.4368, 2.6087], controller_mode="full_ff",   # J*0.5^2, 2*1*J*0.5
         integration_step_s=0.1, motor_efficiency=0.8,
         torque_loss_w_per_nm2=50.0, speed_loss_w_per_rad_s2=1e-7,
         pointing_tolerance_rad=0.001, rate_tolerance_rad_s=0.0005,

@@ -172,8 +172,22 @@
       "timing_assumption": "Profiles apply independently to each mission satellite. Each nominal 500 km orbit block uses the specified phase and duty fractions. The last partial block is time-scaled so the declared duty fractions hold over the evaluated horizon. This is synthetic electrical timing, not a real contact/thermal plan.",
       "hardware_source_status": "0.24 m2, 120 Wh, conversion efficiencies and SOC limits are inherited engineering assumptions, not derived from selected component datasheets"
     },
-    "maneuver_energy_model": "datasheet_scaled",
-    "maneuver_energy_basis_note": "부품 요구 스펙 전력 과제 1: 표적 전환 기동 에너지를 Rocket Lab RW-0.06 피크 전력 60 W(최대 토크·최대 운동량 기준)에서 휠당 토크비(피라미드 4기 분담)와 운동량비로 비례 축소해 다시 계산. 레포 명목 0.047 Wh -> 18.2 s·28 mN·m 전환 약 0.34 Wh. 상한(모든 휠 60 W)은 maneuver_energy_model=datasheet_peak"
+    "maneuver_energy_model": "adcs_estimate",
+    "maneuver_energy_basis_note": "팀 결정(2026-11-16): 휠 전력은 자세제어 모듈이 손실식(회전자 관성 6.4e-4 kg·m², 효율 0.8, 회생 0, 마찰 0.5 mN·m)으로 직접 계산해 기동 비용표에 넣는다(통과당 휠 0.05~0.08 Wh). RW-0.06 데이터시트 비례식(datasheet_scaled)은 0.4 N·m·s급 휠 선정 이후 비교용으로만 남김",
+    "pass_auxiliary_loads": [
+      {
+        "name": "FOG",
+        "power_w": 7.0,
+        "lead_s": 720.0
+      },
+      {
+        "name": "detector_cooling",
+        "power_w": 12.0,
+        "lead_s": 300.0
+      }
+    ],
+    "pass_auxiliary_loads_basis": "넘김 자료(2026-11-16): FOG 7 W를 첫 관측창 12분 전부터, 검출기 냉각 12 W를 5분 전부터 통과 끝까지 켬. 가정값",
+    "pass_gap_s": 1200.0
   },
   "operation": "verify",
   "inputs": {

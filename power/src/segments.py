@@ -28,12 +28,21 @@ def period_s(altitude_km):
 def generation_w(cfg):
     """Panel facing the Sun, end of life, aphelion (the 69.2 W of the hand calc)."""
     g = cfg["generation"]
+    if g.get("full_generation_w") is not None:      # handoff 2026-11-16: 0.35 m^2 wings, about 85.8 W
+        return float(g["full_generation_w"])
     flux = g["solar_constant_w_m2"]/g["sun_distance_au"]**2
     return flux*g["panel_area_m2"]*g["cell_efficiency"]*g["transfer_efficiency"]*g["degradation_factor"]
 
 
-def tracking_w(cfg):
-    return generation_w(cfg)*math.cos(math.radians(cfg["generation"]["tracking_offset_deg"]))
+def tracking_w(cfg, beta_deg=None):
+    """1-axis drive (+Y). With yaw_steering_threshold_deg set, standby yaw steering is off for
+    |beta| <= threshold (adcs/docs/SOLAR_ARRAY_TRACKERS.md) and the panel loses cos(beta)."""
+    g = cfg["generation"]
+    w = generation_w(cfg)*math.cos(math.radians(g["tracking_offset_deg"]))
+    limit = g.get("yaw_steering_threshold_deg")
+    if limit is not None and beta_deg is not None and abs(beta_deg) <= limit:
+        w *= math.cos(math.radians(beta_deg))
+    return w
 
 
 def stare_w(cfg, beta_deg):
@@ -74,6 +83,10 @@ def event_loads(cfg):
         "quantification": l["payload"] + l["wheel_tracking"],
         "downlink": l["x_band_tx"] + l["s_band_tx_extra"],
         "dump": l["magnetorquer_dump"],
+        # handoff 2026-11-16 (on-board scheduler pass): FOG, detector cooling, imaging window average
+        "fog": l.get("fog", 0.0),
+        "cooling": l["detector_precool"],
+        "onboard_imaging": l.get("onboard_imaging_avg", 0.0),
     }
 
 
@@ -83,7 +96,7 @@ def segment_table(cfg, beta_deg=0.0):
     f = eclipse_fraction(o["altitude_km"], beta_deg)
     sunlit_s, eclipse_s = period*(1 - f), period*f
     sun, ecl = base_load_w(cfg, False), base_load_w(cfg, True)
-    trk, stare = tracking_w(cfg), stare_w(cfg, beta_deg)
+    trk, stare = tracking_w(cfg, beta_deg), stare_w(cfg, beta_deg)
     x = event_loads(cfg)
     rows = [
         _row(cfg, "1", "대기, 일조", sunlit_s, sun, trk, "충전량은 SOC 상한에서 잘림"),
@@ -156,6 +169,22 @@ def _day_events(cfg, period, sunlit_s):
     out = []
     for p in w["day_passes"]:
         t = p["orbit"]*period + 600.0          # 10 min after the orbit's sunrise
+        if p["mode"] == "onboard":
+            # FOG on fog_lead_s before the first window, cooling cooling_lead_s before it, then the
+            # imaging simulation window (slews + 10 s stares) whose panel output is pass_generation_factor
+            # of tracking (sun near the drive axis while pointing at targets; power/src/handoff.py).
+            first = t + e["fog_lead_s"]
+            sim0 = first - e["sim_lead_s"]
+            end = sim0 + e["pass_sim_s"]
+            out.append((t, end, x["fog"], False, "fog"))
+            out.append((first - e["cooling_lead_s"], end, x["cooling"], False, "cooling"))
+            out.append((sim0, end, x["onboard_imaging"], float(e["pass_generation_factor"]), "onboard_imaging"))
+            if e.get("downlink_day_s", 0) > 0:
+                out.append((end, end + e["downlink_day_s"], x["downlink"], False, "downlink"))
+                end += e["downlink_day_s"]
+            if end > p["orbit"]*period + sunlit_s:
+                raise ValueError(f"day pass on orbit {p['orbit']} does not fit in sunlight")
+            continue
         for name, length, stare in (("prep", e["precool_s"], False), ("acquisition", e["acquisition_s"], True),
                                     (p["mode"], e[f"{p['mode']}_s"], True), ("downlink", e["downlink_day_s"], False)):
             out.append((t, t + length, x[name], stare, name))
@@ -184,7 +213,7 @@ def worst_day(cfg, beta_deg=0.0, timeline_every_s=None):
     events.sort()
     cap, emin, emax = b["capacity_wh"], b["soc_min"]*b["capacity_wh"], b["soc_max"]*b["capacity_wh"]
     energy = b["initial_soc"]*cap
-    trk, stare = tracking_w(cfg), stare_w(cfg, beta_deg)
+    trk, stare = tracking_w(cfg, beta_deg), stare_w(cfg, beta_deg)
     report_start = (days - 1)*day
     stats = {"min_soc": 1.0, "min_soc_time_s": None, "shortfall_wh": 0.0, "consumed_wh": 0.0,
              "available_wh": 0.0, "curtailed_wh": 0.0, "peak_load_w": 0.0}
@@ -198,7 +227,13 @@ def worst_day(cfg, beta_deg=0.0, timeline_every_s=None):
         active = [ev for ev in active if ev[1] > mid]
         sunlit = (mid % period) < sunlit_s
         load = base_load_w(cfg, not sunlit) + sum(ev[2] for ev in active)
-        gen = 0.0 if not sunlit else (stare if any(ev[3] for ev in active) else trk)
+        factors = [ev[3] for ev in active if isinstance(ev[3], float)]
+        if not sunlit:
+            gen = 0.0
+        elif factors:
+            gen = trk*min(factors)
+        else:
+            gen = stare if any(ev[3] is True for ev in active) else trk
         net = gen - load
         hours = dt/3600.0
         shortfall = curtailed = 0.0

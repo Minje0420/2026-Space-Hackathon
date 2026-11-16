@@ -28,6 +28,25 @@ def profiles():
     ]
 
 
+def pass_load_wh(config, schedule, sat, duration):
+    """Independent integral of pass_auxiliary_loads (handoff 2026-11-16: FOG, detector cooling)."""
+    rows = sorted((r for r in schedule if r["satellite_id"] == sat), key=lambda r: r["start_s"])
+    if not rows:
+        return 0.0
+    groups, first, last = [], rows[0]["start_s"], rows[0]["end_s"]
+    for r in rows[1:]:
+        if r["start_s"] - last > config.get("pass_gap_s", 1200.0):
+            groups.append((first, last))
+            first = r["start_s"]
+        last = max(last, r["end_s"])
+    groups.append((first, last))
+    total = 0.0
+    for load in config.get("pass_auxiliary_loads", []):
+        for a, b in groups:
+            total += load["power_w"] * (min(b, duration) - max(0.0, a - load["lead_s"])) / 3600
+    return total
+
+
 class ProposalBudgetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -67,16 +86,18 @@ class ProposalBudgetTests(unittest.TestCase):
         self.assertEqual(self.cases["budget"][0]["run_id"], self.cases["verify"][0]["run_id"])
 
     def test_24_hour_demand_matches_component_duty_integrals(self):
-        _, _, calculated = self.cases["verify"]
+        request, inputs, calculated = self.cases["verify"]
         self.assertTrue(calculated["outputs"]["power_assessment"]["feasible"])
         for sat, diagnostic in calculated["diagnostics"].items():
             with self.subTest(satellite=sat):
+                extra = pass_load_wh(self.config, inputs["observation_schedule"], sat, request["mission"]["duration_s"])
+                self.assertGreater(extra, 0)
                 self.assertAlmostEqual(8 * 24 + 8 * 24, diagnostic["baseline_wh"], places=7)
                 self.assertAlmostEqual(20 * .15 * 24, diagnostic["imaging_wh"], places=7)
                 self.assertAlmostEqual((5 * .30 + 20 * .10) * 24, diagnostic["communication_wh"], places=7)
-                self.assertAlmostEqual(5 * .50 * 24, diagnostic["auxiliary_wh"], places=7)
+                self.assertAlmostEqual(5 * .50 * 24 + extra, diagnostic["auxiliary_wh"], places=7)
                 self.assertAlmostEqual(0, diagnostic["maneuver_wh"], places=10)
-                self.assertAlmostEqual(25 * 24, diagnostic["load_wh"], places=7)
+                self.assertAlmostEqual(25 * 24 + extra, diagnostic["load_wh"], places=7)
                 self.assertAlmostEqual(0, diagnostic["energy_balance_residual_wh"], places=7)
 
     def test_budget_includes_radio_and_heater_but_defers_actual_imaging(self):
@@ -86,8 +107,10 @@ class ProposalBudgetTests(unittest.TestCase):
                 self.assertAlmostEqual(0, diagnostic["imaging_wh"])
                 self.assertAlmostEqual(60, diagnostic["auxiliary_wh"], places=7)
                 self.assertAlmostEqual(84, diagnostic["communication_wh"], places=7)
-                actual = self.cases["verify"][2]["diagnostics"][sat]["load_wh"]
-                self.assertAlmostEqual(72, actual - diagnostic["load_wh"], places=7)
+                request, inputs, verify = self.cases["verify"]
+                extra = pass_load_wh(self.config, inputs["observation_schedule"], sat, request["mission"]["duration_s"])
+                actual = verify["diagnostics"][sat]["load_wh"]
+                self.assertAlmostEqual(72 + extra, actual - diagnostic["load_wh"], places=7)
 
 
 class PeriodicLoadTests(unittest.TestCase):

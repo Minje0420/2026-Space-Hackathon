@@ -16,7 +16,7 @@
   "expected_budget_load_wh": 528,
   "expected_verify_load_wh": 600,
   "expected_verify_mean_load_w": 25,
-  "parameters_sha256": "cb48d25a907970253b2cb1f36dca1457396b7624c23ce4d5e77b7644c45abc84",
+  "parameters_sha256": "bc5ef1c1a1321cb09b60c2d9cfed0a0a579d62a72599a614f8bfe57059c7d5f7",
   "mission_sha256": "a1703cde7d43652744e95f187de8d24acc6d4a7dbdd92a8d96527785fcca38f4",
   "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
   "source": "Proposal Table 11, PDF pages 23-24; concept assumptions, not measured hardware"

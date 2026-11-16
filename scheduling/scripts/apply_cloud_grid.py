@@ -22,8 +22,8 @@ def main(argv=None):
     ap.add_argument("--windows", required=True, type=Path, help="observation_windows.csv")
     ap.add_argument("--grid", required=True, type=Path, help="CSV: time_s,latitude_deg,longitude_deg,cloud_fraction")
     ap.add_argument("--target", choices=("pre_pass", "lookahead"), default="pre_pass")
-    ap.add_argument("--max-distance-km", type=float, default=10.0)
-    ap.add_argument("--max-age-s", type=float, default=3600.0)
+    ap.add_argument("--max-distance-km", type=float, default=12.0)   # team: cloud judged within 12 km of the target
+    ap.add_argument("--max-age-s", type=float, default=600.0)   # team 2026-11-16: older than 10 min = unknown
     ap.add_argument("--output", required=True, type=Path)
     a = ap.parse_args(argv)
     if a.output.exists():

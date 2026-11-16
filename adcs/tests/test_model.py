@@ -161,10 +161,10 @@ class QuaternionDynamicsTests(unittest.TestCase):
 
     def test_nullspace_wheel_spin_costs_energy_with_body_at_rest(self):
         cfg = Config.from_parameters(parameters())
-        # Equal torques on this tetrahedron sum to zero body torque, yet the
-        # wheel motors still perform positive shaft work and consume bus power.
-        u = np.full(4, .01)
-        state = State(np.array([1., 0, 0, 0]), np.zeros(3), np.full(4, .01))
+        # Alternating torques (+,-,+,-) on the 54.7 deg pyramid sum to zero body
+        # torque, yet the wheel motors still do shaft work and consume bus power.
+        u = .01*np.array([1., -1, 1, -1])
+        state = State(np.array([1., 0, 0, 0]), np.zeros(3), .01*np.array([1., -1, 1, -1]))
         np.testing.assert_allclose(cfg.A@u, np.zeros(3), atol=1e-15)
         updated = step(cfg, state, u, .1)
         self.assertLess(np.linalg.norm(updated.w), 1e-14)
@@ -210,3 +210,16 @@ class SharedModelContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PyramidLayoutTests(unittest.TestCase):
+    def test_default_layout_is_proposal_pyramid(self):
+        import math
+        from src.dynamics import PYRAMID_WHEEL_AXES
+        cfg = Config.from_parameters(parameters())
+        np.testing.assert_allclose(cfg.A, np.array(PYRAMID_WHEEL_AXES).T, atol=1e-12)
+        for k in range(4):
+            self.assertAlmostEqual(math.degrees(math.acos(cfg.A[2, k])), 54.7356, places=3)
+        np.testing.assert_allclose(cfg.A@cfg.A.T, 4/3*np.eye(3), atol=1e-12)
+        for k in range(4):  # any single wheel failure keeps 3-axis control
+            self.assertEqual(np.linalg.matrix_rank(np.delete(cfg.A, k, axis=1)), 3)

@@ -6,7 +6,7 @@
 
 | 파일 | 바뀐 값 |
 |---|---|
-| `config/mission_proposal_500km.json` | `stare_peak_rate_target_deg_s` 1.0 → **1.1**, `mission_id` `methane-demo-v1-proposal-rate1p1` |
+| `config/mission.json` (2026-11-16 팀 합의로 공용 파일에 반영, 따로 두었던 `mission_proposal_500km.json`은 삭제) | `stare_peak_rate_target_deg_s` **1.1** |
 | `tools/run_qualified_observations.py` | `--rate-limit-deg-s` 기본값 1.1 |
 | `tools/validate_selected_observations.py` | `--max-rate-limit-deg-s` 기본값 1.1 |
 
