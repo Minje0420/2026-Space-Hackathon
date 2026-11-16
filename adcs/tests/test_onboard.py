@@ -113,7 +113,7 @@ class OptimizerTests(unittest.TestCase):
         up = [{'facility_id': 'A', 'score': 3.0}, {'facility_id': 'B', 'score': 2.0}, {'facility_id': 'C', 'score': 2.0}]
         self.p = plan_pass(up, wins, refs, now_s=1000.0-720, soc_now=0.85, power=PowerPolicy(), fog=FogPolicy())
         chk = OnboardChecks(self.p, PowerPolicy(), CloudPolicy(), None)       # 휠·별추적기 확인 끔
-        self.opt = PassOptimizer(None, chk)
+        self.opt = PassOptimizer(None, chk, stare_s=10.0)          # 장난감 문제는 10 s 응시 기준
         self.state = types.SimpleNamespace(q=np.array([1.0, 0, 0, 0]))
 
     def test_picks_max_score_sum(self):
@@ -142,3 +142,11 @@ class UplinkCloudTests(unittest.TestCase):
         self.assertEqual(book.cloud_fn('a', 1599.0), 0.8)
         self.assertIsNone(book.cloud_fn('a', 1601.0))
         self.assertIsNone(book.cloud_fn('b', 1100.0))
+
+
+class StareTimingTests(unittest.TestCase):
+    def test_default_stare_40s_frames_every_15s(self):
+        from src.onboard import FRAME_INTERVAL_S, STARE_S
+        self.assertEqual((STARE_S, FRAME_INTERVAL_S), (40.0, 15.0))
+        n = int(STARE_S/FRAME_INTERVAL_S+1e-9)+1
+        self.assertEqual([i*FRAME_INTERVAL_S for i in range(n)], [0.0, 15.0, 30.0])
