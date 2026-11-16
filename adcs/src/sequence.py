@@ -221,7 +221,7 @@ def attitude_angle(qa, qb):
 def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, attitude_tol=1e-3,
              rate_tol=5e-4, hold_s=2.0, slew_rate_est_rad_s=math.radians(1.5), slew_overhead_s=8.0,
              max_slew_rate_deg_s=None, selection='priority_angle', dt=None, checks=None,
-             wheel_manager=None, wheel_friction=None, planner=None):
+             wheel_manager=None, wheel_friction=None, planner=None, frame_interval_s=None):
     """targets: list of dict(id, priority, window=(a,b), reference=callable).
 
     checks: optional SelectionChecks (wheel momentum / star tracker rules);
@@ -244,6 +244,8 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
       the slew has settled on a target, just before the stare starts. Returns
       (reason, detail); a reason cancels the stare (e.g. the visible camera
       sees cloud on arrival) and the remaining targets are re-planned.
+    frame_interval_s (2026-11-16, optional): frames every frame_interval_s from the stare start
+      while inside the stare (e.g. 40 s stare, 15 s -> 0, 15, 30 s). Default: `frames` evenly spaced.
     """
     dt = config.dt if dt is None else float(dt)
     q0, w0, _ = standby(start_s)
@@ -405,7 +407,10 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
                 events.append({'event': 'missed', 't': t, 'target': cur['id'], 'reason': 'lost lock during stare'})
                 remaining.pop(cur['id'], None); mode, cur, ref = 'standby', None, standby
             elif t-stare_start >= cur_stare-1e-9:
-                frames_t = [stare_start+i*cur_stare/(frames-1) for i in range(frames)]
+                if frame_interval_s:
+                    frames_t = [stare_start+i*frame_interval_s for i in range(int(cur_stare/frame_interval_s+1e-9)+1)]
+                else:
+                    frames_t = [stare_start+i*cur_stare/(frames-1) for i in range(frames)]
                 events.append({'event': 'observed', 't': t, 'target': cur['id'], 'stare_start': stare_start,
                                'stare_end': t, 'stare_s': cur_stare, 'frame_times': frames_t})
                 remaining.pop(cur['id'], None)

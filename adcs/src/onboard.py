@@ -7,7 +7,7 @@
 흐름
   1. 지상   : make_uplink()      표적별 점수(score)와 요청 모드(점검/정량)
   2. 통과 전 : plan_pass()        이번 통과에 보이는 표적 고르기, FOG 켤 시각, 배터리 사전 확인
-                                 (촬영은 점검 모드 하나: 표적당 응시 10 s, 3장 — 팀 결정 2026-11-16)
+                                 (촬영 모드 하나: 표적당 응시 STARE_S = 40 s, 15 s 간격 3장 — 팀 결정 2026-11-16)
   3. 통과 중 : run_onboard_pass() 명제누나의 run_pass + SelectionChecks(휠, 별추적기)
                                  위에 구름·FOG·배터리 판단을 OnboardChecks.extra로 추가
   4. 통과 후 : pass_report()      찍은 것 / 건너뛴 것(이유) / 시간 부족 → 다운링크
@@ -30,7 +30,8 @@ from .dynamics import quat_rotate
 from .sequence import SelectionChecks, run_pass
 
 INSPECTION = 'inspection'
-STARE_S = 10.0      # 점검 응시 시간 [s]. 메탄 팀이 필요한 장수·시간을 정하면 바꾼다
+STARE_S = 40.0          # 응시 시간 [s] (2026-11-16 변경 10 → 40: 풍속 추정에 사진 간격 15 s 필요, 민제형 시뮬레이션)
+FRAME_INTERVAL_S = 15.0  # 사진 간격 [s] → 응시 40 s 동안 0, 15, 30 s에 3장 (남은 10 s는 여유)
 
 
 # --------------------------------------------------------------------------- 정책값
@@ -211,7 +212,7 @@ class OnboardChecks(SelectionChecks):
         """도착 후 카메라 확인 (2026-11-16 추가, 팀 미구현 사례 G).
         표적에 도착해 안정된 순간 가시광 카메라 첫 영상을 OmniCloudMask로 판단한다.
         camera_fn(facility_id, t) -> {'cloud_fraction': 0~1, ...} 또는 None(카메라 실패 = 그냥 찍음).
-        운량이 기준을 넘으면 응시(탑재체 20 W × 10 s)를 하지 않고 다음 표적으로 다시 계획한다.
+        운량이 기준을 넘으면 응시(탑재체 20 W × STARE_S)를 하지 않고 다음 표적으로 다시 계획한다.
         판단은 CloudBook에 'onboard_camera'로 남겨 남은 경로 계획(같은 통과 10분 안)에도 쓴다."""
         if self.camera_fn is None:
             return None
@@ -262,9 +263,9 @@ def run_onboard_pass(config, plan: PassPlan, standby, *, power, cloud, cloud_fn,
     if not plan.go:
         return None, [], None
     chk = OnboardChecks(plan, power, cloud, cloud_fn, camera_fn=camera_fn, cloud_book=cloud_book, **base_checks)
-    planner = PassOptimizer(config, chk, slew_rate_check_rad_s=math.radians(max_slew_rate_deg_s)) if optimize else None
+    planner = PassOptimizer(config, chk, stare_s=STARE_S, slew_rate_check_rad_s=math.radians(max_slew_rate_deg_s)) if optimize else None
     trace, events, final = run_pass(config, plan.targets, standby, plan.t_start, plan.t_end,
-                                    stare_s=STARE_S, max_slew_rate_deg_s=max_slew_rate_deg_s,
+                                    stare_s=STARE_S, frame_interval_s=FRAME_INTERVAL_S, max_slew_rate_deg_s=max_slew_rate_deg_s,
                                     selection='priority_deadline', checks=chk, wheel_manager=wheel_manager,
                                     planner=planner, wheel_friction=wheel_friction)
     if planner is not None and trace is not None:
@@ -322,7 +323,7 @@ class PassOptimizer:
     """가능한 촬영 순서를 전부 계산해서 하나를 고른다 (팀 결정 2026-11-16).
 
     조건(하나라도 어기면 그 경로는 버림)
-      - 관측창: 응시 [시작, 시작+10 s]가 창 안
+      - 관측창: 응시 [시작, 시작+STARE_S]가 창 안
       - 휠: 회전 경로와 응시 동안 예측 휠 운동량 <= 0.9 x 한계 (각운동량 보존으로 예측)
       - 별추적기: 회전 경로·응시 동안 태양 34°, 지구 +20°를 피한 별추적기 >= 1기
       - 구름: 운량 <= 0.5 (모르면 통과)
