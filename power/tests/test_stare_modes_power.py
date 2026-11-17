@@ -17,7 +17,8 @@ class OnboardImagingTests(unittest.TestCase):
         e = PROFILE["events"]
         self.assertEqual([40.0, 1.0, 1.0, 1.0], e["onboard_pass_stares_s"])
         self.assertEqual(40.0, e["quantification_s"])
-        self.assertEqual(10.0, e["inspection_s"])                 # segment table (4) reproduction only
+        # segment table (4): 4 rapid observations x (21.5 s slew + 2 s settle + 1 s stare)
+        self.assertAlmostEqual(4*(21.5 + 2 + 1), e["inspection_s"])
         # (20 W x 43 s + 0.02 Wh x 4 x 3600) / 310 s = 3.70 W
         self.assertAlmostEqual((20*43 + 0.02*4*3600)/310, onboard_imaging_w(PROFILE), places=9)
         self.assertAlmostEqual(onboard_imaging_w(PROFILE), event_loads(PROFILE)["onboard_imaging"])

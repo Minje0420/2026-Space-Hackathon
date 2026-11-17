@@ -83,7 +83,7 @@ def summary_markdown(res):
               f"패널 펼친 채 회전(평균 {sep['tumbling']['drain_wh_per_h']:.2f} Wh/h 방전) **{sep['tumbling']['hours']:.1f}시간**",
               "", "## 민감도: 휠 전환 에너지를 데이터시트 기준 0.34 Wh로 바꾸면", ""]
     for r, s in zip(res["sensitivity_datasheet_slew"]["inspection_rows"], res["sensitivity_datasheet_slew"]["worst_day"]):
-        lines.append(f"- 베타각 {s['beta_deg']:g}°: 점검 촬영 부하 {r['load_w']:.1f} W, 배터리 {_pct(r['soc_change'])}, "
+        lines.append(f"- 베타각 {s['beta_deg']:g}°: 신속 관측 구간 부하 {r['load_w']:.1f} W, 배터리 {_pct(r['soc_change'])}, "
                      f"하루 최저 잔량 {s['min_soc']*100:.1f}%")
     return "\n".join(lines) + "\n"
 

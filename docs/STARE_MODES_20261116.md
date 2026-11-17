@@ -42,7 +42,7 @@
 | 전력 | `power/src/segments.py`, `config/segment_profile_20261116.json` | 통과 하나 = 정밀 40 s + 신속 1 s × 3곳(가정). 촬영 구간 평균 4.2 → 3.7 W |
 | | `power/config/model_parameters.json` | 그대로: 탑재체 20 W × 일정표의 실제 응시 시간이라 40/1 s가 자동 반영 |
 
-구간표 ④ "점검 촬영 10 s"(`inspection_s`)는 김경은 전력 구간 원문(2026-11-15) 재현용이라 그대로 두었다. 운용 계산은 `onboard_pass_stares_s`를 쓴다.
+구간표 ④ "점검 촬영"(`inspection_s`)은 신속 관측 4곳을 도는 전체 시간이다: 1곳당 전환 21.5 s + 안정 2 s + 촬영 1 s, × 4 = **98 s**(원문 `segment_profile.json`은 105 s). 2026-11-17 전에는 응시 10 s 하나만 들어가 있어서, 휠 전환 에너지 4번이 10 s에 몰려 ④의 부하가 66.8 W(데이터시트 휠 에너지 민감도에서는 527.6 W)로 지나치게 크게 나왔다. 하루 에너지·최저 SOC 계산은 `onboard_pass_stares_s`를 쓰므로 바뀌지 않는다.
 
 ## 결과 (이 환경)
 

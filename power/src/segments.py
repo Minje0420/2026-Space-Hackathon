@@ -120,7 +120,7 @@ def segment_table(cfg, beta_deg=0.0):
         _row(cfg, "1", "대기, 일조", sunlit_s, sun, trk, "충전량은 SOC 상한에서 잘림"),
         _row(cfg, "2", "대기, 식", eclipse_s, ecl, 0.0),
         _row(cfg, "3", "통과 준비 (S밴드 송신 + 검출기 냉각)", e["precool_s"], sun + x["prep"], trk),
-        _row(cfg, "4", f"점검 촬영 (표적 {e['inspection_targets']}곳)", e["inspection_s"], sun + x["inspection"], stare,
+        _row(cfg, "4", f"신속 관측 (표적 {e['inspection_targets']}곳, 전환 포함)", e["inspection_s"], sun + x["inspection"], stare,
              "패널 구동 정지"),
         _row(cfg, "5", "초기 표적 포착", e["acquisition_s"], sun + x["acquisition"], stare, "패널 구동 정지"),
         _row(cfg, "6", "정량 촬영", e["quantification_s"], sun + x["quantification"], stare, "패널 구동 정지"),
