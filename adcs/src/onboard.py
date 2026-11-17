@@ -267,19 +267,23 @@ class OnboardChecks(SelectionChecks):
 
 def run_onboard_pass(config, plan: PassPlan, standby, *, power, cloud, cloud_fn, base_checks: dict,
                      max_slew_rate_deg_s=2.0, wheel_manager=None, optimize=True, wheel_friction=None,
-                     camera_fn=None, cloud_book=None):
+                     camera_fn=None, cloud_book=None, record_top=0):
     """통과 하나 실행. base_checks: SelectionChecks 인자(휠 여유, 별추적기 등).
-    optimize=True: PassOptimizer로 경로 전체를 계획(기본). False: 예전 방식(점수 높은 것부터 하나씩)."""
+    optimize=True: PassOptimizer로 경로 전체를 계획(기본). False: 예전 방식(점수 높은 것부터 하나씩).
+    record_top: 발표·검증용 후보 루트 기록 개수 (기본 0 = 끔, 실제 운영에서는 쓰지 않음) → trace['route_records']"""
     if not plan.go:
         return None, [], None
     chk = OnboardChecks(plan, power, cloud, cloud_fn, camera_fn=camera_fn, cloud_book=cloud_book, **base_checks)
-    planner = PassOptimizer(config, chk, stare_s=STARE_S, slew_rate_check_rad_s=math.radians(max_slew_rate_deg_s)) if optimize else None
+    planner = PassOptimizer(config, chk, stare_s=STARE_S, slew_rate_check_rad_s=math.radians(max_slew_rate_deg_s),
+                            record_top=record_top) if optimize else None
     trace, events, final = run_pass(config, plan.targets, standby, plan.t_start, plan.t_end,
                                     stare_s=STARE_S, frame_interval_s=FRAME_INTERVAL_S, max_slew_rate_deg_s=max_slew_rate_deg_s,
                                     selection='priority_deadline', checks=chk, wheel_manager=wheel_manager,
                                     planner=planner, wheel_friction=wheel_friction)
     if planner is not None and trace is not None:
         trace['planner_stats'] = planner.stats
+        if planner.record_top:
+            trace['route_records'] = planner.records
     return trace, events, final
 
 
@@ -347,10 +351,24 @@ class PassOptimizer:
       2) 가장 빠듯한 시간 여유(창 끝 - 응시 끝) 최대  → 예측보다 회전이 늦어도 성공
       3) 총 회전 각도 최소 → 휠 운동량·전력 절약
     회전 시간 예측은 run_pass와 같은 단순 모델(8 s + 각도/1.5°/s, 실제보다 보수적).
+
+    후보 루트 기록 (record_top, 2026-11-17 추가) — 발표·검증용, 실제 운영에서는 뺀다
+      record_top=N(> 0)이면 계획할 때마다 self.records에 하나씩 남긴다:
+        - 조건을 다 지킨 루트 상위 N개: 순위, 비교 키 4개, 최적 루트에 몇 번째 기준에서 졌는지, 표적별 응시 시각
+        - 조건에 걸려 버린 루트: 이유별 개수와 예시 (관측창 시간 부족, 휠, 별추적기, 배터리)
+        - 처음부터 뺀 표적: 구름, 배터리, 후보 수 제한
+      기록할 때는 모든 루트를 끝까지 계산하려고 분기 한정(가지치기)을 끈다. 고르는 루트는 같다
+      (tests/test_route_records.py). 기본값 0(끔)이면 예전과 똑같이 동작한다.
+      위성 탑재 비행 소프트웨어에서는 record_top을 쓰지 않고, 이 기록 코드(_note_rejected, _make_record)와
+      src/route_records.py를 뺀다. 위성은 루트 하나만 고르면 되고, 후보 표는 지상 시뮬레이션에서 보여줄 때만
+      필요하기 때문이다 (계산 시간·메모리 절약). 설명: docs/ROUTE_RECORDS.md
     """
 
+    TIERS = ('정밀 개수', '점수 합', '가장 빠듯한 여유', '총 회전각')   # 비교 순서 (기록에서 '몇 번째 기준에서 졌나'에 씀)
+
     def __init__(self, config, checks: OnboardChecks, *, stare_s=STARE_S, slew_rate_est_rad_s=math.radians(1.5),
-                 slew_overhead_s=8.0, slew_rate_check_rad_s=math.radians(2.0), max_targets=12, cache_s=1.0):
+                 slew_overhead_s=8.0, slew_rate_check_rad_s=math.radians(2.0), max_targets=12, cache_s=1.0,
+                 record_top=0):
         self.config, self.chk = config, checks
         self.stare_s = float(stare_s)
         self.rate_est, self.overhead, self.rate_chk = slew_rate_est_rad_s, slew_overhead_s, slew_rate_check_rad_s
@@ -359,6 +377,9 @@ class PassOptimizer:
         self.stats = {'calls': 0, 'sequences_evaluated': 0, 'feasible_sequences': 0}
         self.last = None
         self._logged = set()
+        # 발표·검증용 후보 루트 기록 (기본 0 = 끔). 실제 운영에서는 쓰지 않는다 (위 설명, docs/ROUTE_RECORDS.md)
+        self.record_top = int(record_top)
+        self.records = []
 
     def _log(self, events, t, fid, reason, **kw):
         if (fid, reason) not in self._logged:
@@ -415,6 +436,8 @@ class PassOptimizer:
             return self._cache[key]
         self.stats['calls'] += 1
         chk = self.chk
+        rec = self.record_top > 0          # 발표·검증용 기록 (실제 운영에서는 끔)
+        excluded, rejected = [], {}
         # 구름: 경로와 무관하므로 먼저 거른다
         pool = []
         for tg in cands:
@@ -423,9 +446,14 @@ class PassOptimizer:
                 pool.append(tg)
             else:
                 self._log(events, t, tg['id'], 'cloud', cloud_fraction=c)
+                if rec:
+                    excluded.append({'target': tg['id'], 'reason': 'cloud', 'cloud_fraction': c})
         def is_quant(x):
             return x.get('mode', 'quantification') == 'quantification'
-        pool = sorted(pool, key=lambda x: (not is_quant(x), -x['priority']))[:self.max_targets]
+        ordered = sorted(pool, key=lambda x: (not is_quant(x), -x['priority']))
+        pool = ordered[:self.max_targets]
+        if rec:
+            excluded += [{'target': x['id'], 'reason': 'over max_targets'} for x in ordered[self.max_targets:]]
         # 배터리: 탑재체에 쓸 수 있는 에너지 (응시마다 20 W x 그 표적의 응시 시간)
         p = chk.power
         avail = p.available_bus_wh(chk.plan.soc_at_decision)-chk.spent_wh(t, events)
@@ -437,14 +465,17 @@ class PassOptimizer:
         for tg in pool:
             if stare_wh(tg) > budget+1e-12:
                 self._log(events, t, tg['id'], 'battery')
-        best = {'key': None, 'seq': []}
+                if rec:
+                    excluded.append({'target': tg['id'], 'reason': 'battery'})
+        best = {'key': None, 'seq': [], 'trail': []}
         legs = {}
+        found, trail = [], []              # found: 기록용 (더 붙일 표적이 없는 루트), trail: 지금 루트의 구간 정보
 
         def leg(tprev, qprev, tg, prev_id):
             k = (prev_id, tg['id'], round(tprev, 1))
             if k not in legs:
                 legs[k] = self._leg(tprev, qprev, state, tg)
-            return legs[k] if isinstance(legs[k], dict) else None
+            return legs[k]                 # dict(가능) 또는 탈락 이유 문자열
 
         # 지금 자세에서 바로 갈 때 휠·별추적기에 걸리는 표적은 이유를 남긴다
         for tg in pool:
@@ -461,9 +492,11 @@ class PassOptimizer:
                 k = (n_quant, round(total, 9), round(min_slack, 3), -round(total_ang, 6))
                 if best['key'] is None or k > best['key']:
                     best['key'], best['seq'] = k, list(seq)
+                    if rec:
+                        best['trail'] = list(trail)
             # 분기 한정: 남은 정밀 표적을 다 찍고 남은 표적 점수를 천저 점수(관측창 가치의 상한)로 다 더해도
-            # 지금 최고를 못 넘으면 그만
-            if best['key'] is not None:
+            # 지금 최고를 못 넘으면 그만 (기록할 때는 모든 루트를 보려고 끔 — 고르는 루트는 같음)
+            if best['key'] is not None and not rec:
                 rest = [x for x in pool if x['id'] not in used]
                 ub_n = n_quant+sum(1 for x in rest if is_quant(x))
                 ub_total = total+sum(x['priority'] for x in rest)
@@ -471,21 +504,69 @@ class PassOptimizer:
                     return
                 if ub_n == best['key'][0] and ub_total < best['key'][1]-1e-9:
                     return
+            extended = False
             for tg in pool:
-                if tg['id'] in used or wh+stare_wh(tg) > budget+1e-12:
+                if tg['id'] in used:
+                    continue
+                if wh+stare_wh(tg) > budget+1e-12:
+                    if rec:
+                        self._note_rejected(rejected, seq, tg, 'battery')
                     continue
                 lg = leg(tcur, qcur, tg, prev_id)
-                if lg is None:
+                if not isinstance(lg, dict):
+                    if rec:
+                        self._note_rejected(rejected, seq, tg, lg)
                     continue
-                seq.append((tg, lg['begin'], lg['stare_s']))
+                extended = True
+                seq.append((tg, lg['begin'], lg['stare_s'])); trail.append(lg)
                 used.add(tg['id'])
                 dfs(lg['end'], lg['q_end'], tg['id'], used, seq,
                     n_quant+(1 if lg['quant'] else 0), total+lg['value'],
                     min(min_slack, lg['slack']), total_ang+lg['angle'], wh+stare_wh(tg))
-                used.discard(tg['id']); seq.pop()
+                used.discard(tg['id']); seq.pop(); trail.pop()
+            if rec and seq and not extended:   # 더 붙일 표적이 없는 루트 = 후보 루트 하나
+                found.append((k, list(seq), list(trail)))
 
         dfs(t, state.q, None, set(), [], 0, 0.0, math.inf, 0.0, 0.0)
         self.last = {'t': t, 'key': best['key'], 'order': [x[0]['id'] for x in best['seq']],
                      'payload_budget_wh': round(budget, 3)}
+        if rec:
+            self.records.append(self._make_record(t, cands, budget, best, found, rejected, excluded))
         self._cache[key] = best['seq']
         return best['seq']
+
+    # ---- 발표·검증용 기록 (record_top > 0일 때만 부름. 실제 운영 소프트웨어에서는 뺀다)
+    def _note_rejected(self, rejected, seq, tg, reason, max_examples=3):
+        """조건에 걸려 버린 루트(지금 루트 + tg)를 이유별로 센다. 이유마다 예시는 max_examples개까지."""
+        r = rejected.setdefault(reason, {'count': 0, 'examples': []})
+        r['count'] += 1
+        if len(r['examples']) < max_examples:
+            r['examples'].append([x[0]['id'] for x in seq]+[tg['id']])
+
+    def _make_record(self, t, cands, budget, best, found, rejected, excluded):
+        """계획 한 번의 기록: 상위 record_top개 루트, 버린 루트 이유, 처음부터 뺀 표적."""
+        best_ids = [x[0]['id'] for x in best['seq']]
+        if best['seq'] and not any([x[0]['id'] for x in s] == best_ids for _, s, _ in found):
+            found.append((best['key'], best['seq'], best['trail']))   # 고른 루트가 더 늘릴 수 있는 루트였던 경우
+        found.sort(key=lambda f: f[0], reverse=True)                  # 같은 키는 먼저 찾은 순서 유지
+        rows = []
+        for rank, (k, seq, trail) in enumerate(found, 1):
+            ids = [x[0]['id'] for x in seq]
+            chosen = ids == best_ids
+            if rank > self.record_top and not chosen:
+                continue
+            tier = None if chosen else next((i+1 for i in range(4) if k[i] != best['key'][i]), 0)
+            rows.append({'rank': rank, 'route': ids, 'chosen': chosen,
+                         'n_quantification': k[0], 'total_value': round(k[1], 3), 'min_slack_s': round(k[2], 2),
+                         'total_slew_deg': round(math.degrees(-k[3]), 2),
+                         'lost_at_tier': tier, 'lost_at': None if chosen else (self.TIERS[tier-1] if tier else '동률'),
+                         'legs': [{'target': x[0]['id'], 'mode': x[0].get('mode', 'quantification'),
+                                   'stare_start_s': round(lg['begin'], 2), 'stare_end_s': round(lg['end'], 2),
+                                   'stare_s': lg['stare_s'], 'slew_deg': round(math.degrees(lg['angle']), 2),
+                                   'slack_s': round(lg['slack'], 2), 'value': round(lg['value'], 3),
+                                   'off_nadir_deg': None if lg['off_nadir_deg'] is None else round(lg['off_nadir_deg'], 2)}
+                                  for x, lg in zip(seq, trail)]})
+        return {'t': round(t, 2), 'candidates': [x['id'] for x in cands], 'excluded_targets': excluded,
+                'payload_budget_wh': round(budget, 3), 'chosen': best_ids,
+                'n_feasible_routes': len(found), 'n_rejected_routes': sum(r['count'] for r in rejected.values()),
+                'rejected_by_reason': rejected, 'top_routes': rows}
