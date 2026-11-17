@@ -1,6 +1,6 @@
 """Team decision 2026-11-16 (afternoon): 40 s quantification vs 1 s one-photo inspection, quantification first.
 
-quantification (40 s, frames 0/15/30 s + 10 s margin): active leak (latest look a detection, within
+quantification (40 s, frames 0/16/32 s + 8 s margin): active leak (latest look a detection, within
 730 days) or a reported repair awaiting confirmation. inspection (1 s, one photo): every other facility.
 With priority_tiers the plan with the larger quantification value wins, then the larger total.
 """

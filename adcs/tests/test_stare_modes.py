@@ -1,6 +1,6 @@
 """촬영 모드 둘 (팀 결정 2026-11-16 오후, 김경은).
 
-정밀 40 s (사진 0·15·30 s + 여유 10 s): 지금 새는 곳·수리 확인 대기
+정밀 40 s (사진 0·16·32 s + 여유 8 s, 2026-11-17): 지금 새는 곳·수리 확인 대기
 신속 관측 1 s (사진 1장, 메탄 농도만): 그 외 매립지
 정밀 대상을 먼저 최대한 찍고 남는 시간에 신속 관측. 궤도 계산(erfa) 없이 도는 장난감 문제로 시험한다.
 """
@@ -85,7 +85,7 @@ class TierPlannerTests(unittest.TestCase):
 
     def test_targets_carry_mode(self):
         tg = {x['id']: x for x in self.p.targets}
-        self.assertEqual((40.0, [40.0], 15.0), (tg['Q']['stare_s'], tg['Q']['stare_options'], tg['Q']['frame_interval_s']))
+        self.assertEqual((40.0, [40.0], 16.0), (tg['Q']['stare_s'], tg['Q']['stare_options'], tg['Q']['frame_interval_s']))
         self.assertEqual((1.0, None, 1), (tg['I1']['stare_s'], tg['I1']['frame_interval_s'], tg['I1']['frames']))
 
     def test_quantification_first(self):
@@ -141,7 +141,7 @@ class CountFirstTests(unittest.TestCase):
 
 
 class FrameTimesTests(unittest.TestCase):
-    """run_pass: 정밀은 0·15·30 s에 3장, 신속 관측은 응시 시작에 1장 (표적별 frame_interval_s·frames)."""
+    """run_pass: 정밀은 0·16·32 s에 3장, 신속 관측은 응시 시작에 1장 (표적별 frame_interval_s·frames)."""
 
     @classmethod
     def setUpClass(cls):
@@ -149,16 +149,16 @@ class FrameTimesTests(unittest.TestCase):
 
     def test_per_target_frames_and_report(self):
         targets = [{'id': 'q', 'priority': 2.0, 'window': (0.0, 300.0), 'reference': fixed(deg_x=8),
-                    'stare_options': [40.0], 'frame_interval_s': 15.0, 'mode': 'quantification'},
+                    'stare_options': [40.0], 'frame_interval_s': 16.0, 'mode': 'quantification'},
                    {'id': 'i', 'priority': 1.0, 'window': (0.0, 300.0), 'reference': fixed(deg_z=8),
                     'stare_options': [1.0], 'frame_interval_s': None, 'frames': 1, 'mode': 'inspection'}]
-        _, ev, _ = run_pass(self.config, targets, fixed(), 0.0, 300.0, stare_s=40.0, frame_interval_s=15.0,
+        _, ev, _ = run_pass(self.config, targets, fixed(), 0.0, 300.0, stare_s=40.0, frame_interval_s=16.0,
                             max_slew_rate_deg_s=2.0, selection='priority_deadline', checks=SelectionChecks())
         obs = {e['target']: e for e in ev if e['event'] == 'observed'}
         self.assertEqual({'q', 'i'}, set(obs))
         q, i = obs['q'], obs['i']
         self.assertEqual(40.0, q['stare_s'])
-        self.assertEqual([0.0, 15.0, 30.0], [round(x-q['stare_start'], 6) for x in q['frame_times']])
+        self.assertEqual([0.0, 16.0, 32.0], [round(x-q['stare_start'], 6) for x in q['frame_times']])
         self.assertEqual(1.0, i['stare_s'])
         self.assertEqual([0.0], [round(x-i['stare_start'], 6) for x in i['frame_times']])
         plan = types.SimpleNamespace(targets=targets, go=True, decisions=[], fog_on_s=None, fog_ready_s=None,

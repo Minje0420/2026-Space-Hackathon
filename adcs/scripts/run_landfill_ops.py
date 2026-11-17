@@ -166,7 +166,7 @@ def main(argv=None):
     import src.onboard as O
     res = {'description': '매립지 20곳, 점수 S=QxDxPxA (김경은), 위성 탑재 최적 경로 계획',
            'stare_policy': (f'single {O.STARE_S:g} s' if SINGLE_STARE else
-                            'per target: quantification 40 s (0/15/30 s) for active leaks and pending repairs, '
+                            'per target: quantification 40 s (0/16/32 s + 8 s margin) for active leaks and pending repairs, '
                             'inspection 1 s (one photo, methane concentration only) otherwise, quantification first'),
            'stare_s': O.STARE_S,
            'frame_interval_s': O.FRAME_INTERVAL_S, 'passes_found': passes,

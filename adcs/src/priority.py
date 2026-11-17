@@ -27,14 +27,14 @@ GSD_NADIR_M = 25.0
 REVISIT_DAYS = 20/6         # 표적 20곳 / 하루 6곳
 A_MAX = 3.0
 # 촬영 모드 (팀 결정 2026-11-16 오후)
-#   정밀(quantification) 40 s: 사진 0·15·30 s 3장 + 여유 10 s (풍속 → 배출량). 지금 새는 곳·수리 확인 대기
+#   정밀(quantification) 40 s: 사진 0·16·32 s 3장 + 여유 8 s (풍속 → 배출량, 2026-11-17 팀 결정, 예전 0·15·30 s + 10 s). 지금 새는 곳·수리 확인 대기
 #   신속 관측(inspection)      1 s: 사진 1장 (메탄 농도만 — 팀 결정 2026-11-16 오후). 그 외 매립지
 #     노출은 흔들림 0.2화소 기준상 약 0.07~0.4 s 이하여야 한다(docs/METHANE_HANDOFF_500KM.md 4-2).
 #     응시 전 자세 안정 2 s 확인은 따로 하므로, 1 s는
 #     사진 한 장의 촬영 신호·노출·읽기와 지향 흔들림 여유다 (가정값, 탑재체 팀 확인).
 #   정밀 대상을 먼저 최대한 많이 찍고 남는 시간에 신속 관측 (onboard.PassOptimizer 비교 순서:
 #   정밀 개수 → 정밀+신속 전체 점수 합 → 가장 빠듯한 여유 → 총 회전각, 팀 결정 2026-11-17)
-QUANT_STARE_S, QUANT_FRAME_INTERVAL_S = 40.0, 15.0
+QUANT_STARE_S, QUANT_FRAME_INTERVAL_S = 40.0, 16.0
 INSPECT_STARE_S, INSPECT_FRAMES = 1.0, 1
 ACTIVE_LEAK_DAYS = 730.0    # 마지막 관측이 검출이고 이 기간 안이면 '지금 새는 곳' (Cusworth 2024: 수개월~수년 지속)
 EPOCH = date(2026, 11, 16)

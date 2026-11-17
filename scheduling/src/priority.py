@@ -114,7 +114,7 @@ def terms(data, now_s, cfg):
 def observation_mode(data, now_s, cfg):
     """Team decision 2026-11-16: which stare a facility gets.
 
-    quantification (40 s, frames 0/15/30 s + 10 s margin; wind speed for the emission rate) when
+    quantification (40 s, frames 0/16/32 s + 8 s margin; wind speed for the emission rate) when
       a) a repair was reported and not yet confirmed (the reduction must be measured), or
       b) a leak is going on: the latest look at the facility (any satellite) was a detection,
          no more than active_leak_days ago (default 730 days: landfill plumes typically persist

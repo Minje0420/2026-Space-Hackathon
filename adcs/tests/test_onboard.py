@@ -152,6 +152,7 @@ class UplinkCloudTests(unittest.TestCase):
 class StareTimingTests(unittest.TestCase):
     def test_default_stare_40s_frames_every_15s(self):
         from src.onboard import FRAME_INTERVAL_S, STARE_S
-        self.assertEqual((STARE_S, FRAME_INTERVAL_S), (40.0, 15.0))
+        self.assertEqual((STARE_S, FRAME_INTERVAL_S), (40.0, 16.0))
         n = int(STARE_S/FRAME_INTERVAL_S+1e-9)+1
-        self.assertEqual([i*FRAME_INTERVAL_S for i in range(n)], [0.0, 15.0, 30.0])
+        self.assertEqual([i*FRAME_INTERVAL_S for i in range(n)], [0.0, 16.0, 32.0])
+        self.assertEqual(8.0, STARE_S - 2*FRAME_INTERVAL_S)       # 여유 8 s

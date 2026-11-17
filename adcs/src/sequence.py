@@ -246,10 +246,10 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
       (reason, detail); a reason cancels the stare (e.g. the visible camera
       sees cloud on arrival) and the remaining targets are re-planned.
     frame_interval_s (2026-11-16, optional): frames every frame_interval_s from the stare start
-      while inside the stare (e.g. 40 s stare, 15 s -> 0, 15, 30 s). Default: `frames` evenly spaced.
+      while inside the stare (e.g. 40 s stare, 16 s -> 0, 16, 32 s). Default: `frames` evenly spaced.
       target['frame_interval_s'] (2026-11-16, optional) overrides it per target; None = `frames` evenly
       spaced, and target['frames'] overrides that count (e.g. a 1 s inspection target with frames=1 -> one
-      photo at the stare start, while 40 s quantification targets use 15 s -> 0, 15, 30 s).
+      photo at the stare start, while 40 s quantification targets use 16 s -> 0, 16, 32 s).
 
     Slew-time predictor (2026-11-17, fitted over every Korea pass of the day): stare start =
     t + slew_overhead_s + angle/slew_rate_est_rad_s; if that is before the window opens, the

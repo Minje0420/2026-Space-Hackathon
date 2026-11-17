@@ -4,7 +4,7 @@
 
 | 모드 | 코드 이름 | 응시 | 사진 | 대상 | 목적 |
 |---|---|---|---|---|---|
-| 정밀 관측 | `quantification` | 40 s | 0·15·30 s 3장 + 여유 10 s | 지금 새는 곳, 수리 후 확인 대기 | 풍속 → 배출량(kg/h), 감소 확인 |
+| 정밀 관측 | `quantification` | 40 s | 0·16·32 s 3장 + 여유 8 s (2026-11-17, 예전 0·15·30 s + 10 s) | 지금 새는 곳, 수리 후 확인 대기 | 풍속 → 배출량(kg/h), 감소 확인 |
 | 신속 관측 | `inspection` | 1 s | 1장 | 그 외 주요 매립지 | 메탄 농도(누출 유무)만 |
 
 응시 시간에는 자세제어 시간이 들어가지 않는다. 표적 하나 = **회전(각도에 따라 약 18~21.5 s, 매번 계산) + 안정 확인 2 s + 응시(40 s 또는 1 s)**. 회전 에너지(휠)와 촬영 에너지(탑재체 20 W × 응시 시간)도 따로 계산한다.
@@ -34,7 +34,7 @@
 |---|---|---|
 | 자세제어(위성 탑재) | `adcs/src/priority.py` | `Landfill.mode`, 업링크에 `mode`·`stare_s`·`frame_interval_s`·`frames`, 정밀이 목록 앞 |
 | | `adcs/src/onboard.py` | 표적별 응시 시간·사진 장수, 배터리를 응시 시간만큼 계산, 비교 순서(정밀 개수 → 전체 점수 합 → 여유 → 회전각) |
-| | `adcs/src/sequence.py` | 표적별 사진 시각: 정밀 15 s 간격 3장, 신속 관측 응시 시작 1장. `frames`가 없는 예전 업링크는 그대로 3장 |
+| | `adcs/src/sequence.py` | 표적별 사진 시각: 정밀 16 s 간격 3장(0·16·32 s), 신속 관측 응시 시작 1장. `frames`가 없는 예전 업링크는 그대로 3장 |
 | 스케줄링(지상) | `scheduling/src/priority.py` | `observation_mode` (같은 규칙), 설정 `active_leak_days` 730 |
 | | `scheduling/src/model.py`, `src/audit.py` | `mode_policy: "status"`(시설 상태로 40/1 s), `priority_tiers: true`(정밀 개수 → 전체 점수 합). 감사도 같은 규칙으로 확인 |
 | | `scheduling/config/model_parameters.json` | 위 두 설정, `mode_durations_s` 신속 1·정밀 40 |
@@ -67,3 +67,4 @@
 - 새 운용 결과로 바꾸기: `power` 폴더에서 `python scripts/segment_analysis.py --output outputs/segments_routes --config config/segment_profile_20261116.json --routes ../adcs/outputs/landfill_ops_modes/summary.json` → `summary.md` 끝에 루트별 표.
 - **자세제어 전력 9.5 W(팀 결정, 김경은):** 부품 합계 7.3~9.5 W(`power/src/adcs_load.py`)의 상한으로 예산을 8 → 9.5 W로 올림. 제안서 표 11 평균 소비 25 → 26.5 W, 개념 발전 요구 75 → 79.5 W. 시뮬레이션에는 FOG 평균 0.6 W를 뺀 상시 8.9 W를 넣음(FOG 7 W는 통과 전후 부하로 따로 계산, 이중 계산 방지). 하루 최저 SOC β 0° 79.9 → 79.4%, 부족 0.
 - **발전량 85.8 W로 통일(팀 결정, 김경은):** 0.35 m² × 0.28 × 0.92 × 0.85(열화) × 0.85(셀 배치 비율·온도 등, 가정) = 원일점 85.8 W(1 AU 88.7 W). `power/config/model_parameters.json`의 예전 0.24 m²(71.5 W)를 바꾸고 제안서 대조 사례(`power/examples/proposal_cases`)를 다시 생성. 2배 여유: 제안서 식(26.5 ÷ 2/3 × 2 = 79.5 W)은 만족, 그림자·배터리 손실까지 넣은 엄격한 식(92.7 W)은 1년 중 119~122일만 만족(`scripts/season_analysis.py`), 하루 시간 시뮬레이션의 발전÷소비는 2.45~3.47배.
+- **정밀 사진 시각 0·16·32 s + 여유 8 s(팀 결정, 김경은):** 메탄 AI의 LES 저장값(0·16·32 s)에 맞춰 사진 간격을 15 → 16 s로 바꿈(`adcs/src/onboard.py` `FRAME_INTERVAL_S`, `adcs/src/priority.py` `QUANT_FRAME_INTERVAL_S`). 응시 길이 40 s, 사진 3장은 그대로라 경로 계획·관측창 판정·전력(탑재체 20 W × 40 s)은 바뀌지 않음.
