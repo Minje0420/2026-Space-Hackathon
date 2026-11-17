@@ -38,6 +38,7 @@ from src.onboard import (CloudPolicy, FogPolicy, PowerPolicy, cloud_book_from_up
 from src.priority import SHORT, detect_limit_kg_h, landfill_table, make_landfill_uplink  # noqa: E402
 
 SINGLE_STARE = False    # main(--stare-s)에서 켬
+RECORD_TOP = 0          # main(--record-routes)에서 켬: 발표용 후보 루트 기록 (실제 운영에서는 쓰지 않음, docs/ROUTE_RECORDS.md)
 from scripts.run_selection_checks import setup  # noqa: E402
 
 ORBIT_DIR = '../outputs/landfill20_orbit_500km_20261116_7d'
@@ -93,8 +94,10 @@ def run_one(ctx, table, *, clouds=None, cloud_age_s=420.0, soc=0.85, decision_le
     t0c = time.time()
     tr, ev, _ = run_onboard_pass(cfg, plan, ctx['standby'], power=power, cloud=cloud, cloud_fn=cloud_book_from_uplink(up).cloud_fn,
                                  base_checks=base, max_slew_rate_deg_s=2.0, wheel_manager=NullspaceManager(cfg), optimize=optimize,
-                                 wheel_friction=wheel_friction)
+                                 wheel_friction=wheel_friction, record_top=RECORD_TOP)
     rep = pass_report(plan, ev, pass_id=f"{ctx['sat']}@{first:.0f}")
+    if RECORD_TOP and tr is not None:
+        rep['route_records'] = tr.get('route_records', [])
     rep['compute_s'] = round(time.time()-t0c, 1)
     upd = {u['facility_id']: u for u in up}
     total = 0.0
@@ -148,9 +151,12 @@ def main(argv=None):
     ap.add_argument('--output', required=True)
     ap.add_argument('--stare-s', type=float, default=None,
                     help='비교용: 모든 표적을 이 응시 시간 하나로 (기본: 표적별 정밀 40 s / 신속 관측 1 s(사진 1장), 2026-11-16 오후 팀 결정)')
+    ap.add_argument('--record-routes', type=int, default=0,
+                    help='발표용: 계획마다 후보 루트 상위 N개와 탈락 이유를 route_records/에 저장 (기본 0 = 끔, 실제 운영에서는 쓰지 않음)')
     a = ap.parse_args(argv)
-    global SINGLE_STARE
+    global SINGLE_STARE, RECORD_TOP
     SINGLE_STARE = bool(a.stare_s)
+    RECORD_TOP = int(a.record_routes)
     if a.stare_s:
         import src.onboard as O
         O.STARE_S = float(a.stare_s)
@@ -212,6 +218,13 @@ def main(argv=None):
     res['never_observed_7d'] = [SHORT[f] for f in SHORT if SHORT[f] not in seen]
     print('7일 관측 횟수', res['times_observed_7d'], '못 본 곳', res['never_observed_7d'])
     res['elapsed_s'] = round(time.time()-started, 1)
+    if RECORD_TOP:   # 발표용 후보 루트 기록: summary.json에는 넣지 않고 통과마다 따로 저장
+        from src.route_records import write_records
+        for name, r in [(f'rule_{k}', v) for k, v in res['rule_demos'].items()]+[(f'pass{k+1:02d}', v) for k, v in enumerate(res['chain'])]:
+            recs = r.pop('route_records', None)
+            if recs:
+                write_records(recs, out/'route_records'/name, names=SHORT)
+        print('route records ->', out/'route_records')
     (out/'summary.json').write_text(json.dumps(res, indent=1, ensure_ascii=False, default=float), encoding='utf-8')
     plot(out, res)
     print('wrote', out, res['elapsed_s'], 's')
