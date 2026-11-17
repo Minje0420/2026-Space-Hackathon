@@ -219,8 +219,9 @@ def attitude_angle(qa, qb):
 
 
 def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, attitude_tol=1e-3,
-             rate_tol=5e-4, hold_s=2.0, slew_rate_est_rad_s=math.radians(1.5), slew_overhead_s=8.0,
+             rate_tol=5e-4, hold_s=2.0, slew_rate_est_rad_s=math.radians(1.85), slew_overhead_s=8.7,
              max_slew_rate_deg_s=None, selection='priority_angle', dt=None, checks=None,
+             entry_settle_s=7.0, rate_limit_total=False,
              wheel_manager=None, wheel_friction=None, planner=None, frame_interval_s=None):
     """targets: list of dict(id, priority, window=(a,b), reference=callable).
 
@@ -249,6 +250,12 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
       target['frame_interval_s'] (2026-11-16, optional) overrides it per target; None = `frames` evenly
       spaced, and target['frames'] overrides that count (e.g. a 1 s inspection target with frames=1 -> one
       photo at the stare start, while 40 s quantification targets use 15 s -> 0, 15, 30 s).
+
+    Slew-time predictor (2026-11-17, fitted over every Korea pass of the day): stare start =
+    t + slew_overhead_s + angle/slew_rate_est_rad_s; if that is before the window opens, the
+    attitude waits on the tilt cone and starts entry_settle_s after it opens.
+    rate_limit_total (2026-11-17): cap the whole body rate (target tracking + slew) at max_slew_rate_deg_s;
+    recommended max_slew_rate_deg_s=2.5 with rate_limit_total=True (peak <= 2.45 deg/s, star tracker 3 deg/s).
     """
     dt = config.dt if dt is None else float(dt)
     q0, w0, _ = standby(start_s)
@@ -262,6 +269,7 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
     theta_max = None
     if max_slew_rate_deg_s:
         ratio = float(np.min(config.kd/np.maximum(config.kp, 1e-12)))
+        lim = math.radians(max_slew_rate_deg_s)
         theta_max = 2*math.asin(min(1.0, math.radians(max_slew_rate_deg_s)*ratio/2))
 
     def command(t, q):
@@ -270,9 +278,15 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
             return qr, wr, ar
         e = quat_log(quat_multiply(quat_conjugate(q), qr))
         ang = float(np.linalg.norm(e))
-        if ang <= theta_max:
+        th = theta_max
+        if rate_limit_total:
+            # the reference itself moves (target tracking ~0.8 deg/s); leave room for it so that
+            # tracking rate + slew rate stays under the limit (2026-11-17: peaks reached 2.3-2.5 deg/s)
+            allow = max(lim-float(np.linalg.norm(wr)), 0.25*lim)
+            th = 2*math.asin(min(1.0, allow*ratio/2))
+        if ang <= th:
             return qr, wr, ar
-        qc = quat_multiply(q, quat_from_rotvec(e/ang*theta_max))
+        qc = quat_multiply(q, quat_from_rotvec(e/ang*th))
         return quat_normalize(qc), quat_rotate(quat_multiply(quat_conjugate(qc), qr), wr), np.zeros(3)
 
     cache, skipped = {}, set()
@@ -333,6 +347,7 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
             ang = attitude_angle(q, tg['reference'](max(t, tg['window'][0]))[0])
             det = dict(res[1]) if res is not None else {}
             det['planned_sequence'] = [x[0]['id'] for x in seq]
+            det['predicted_stare_start_s'] = begin
             return None, tg, begin-t, ang, det, so
 
     def choose(t, q):
@@ -343,7 +358,9 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
             a, b = tg['window']
             ang = attitude_angle(q, tg['reference'](max(t, a))[0])
             est = slew_overhead_s+ang/slew_rate_est_rad_s
-            begin = max(t+est, a)
+            # arriving before the window opens: the attitude waits on the tilt cone and
+            # needs entry_settle_s after the window opens to settle on the target track
+            begin = t+est if t+est >= a+entry_settle_s else a+entry_settle_s
             opts = [float(x) for x in (tg.get('stare_options') or [stare_s]) if begin+float(x) <= b]
             if not opts:
                 continue
@@ -357,7 +374,9 @@ def run_pass(config, targets, standby, start_s, end_s, *, stare_s, frames=3, att
                         skipped.add((tg['id'], res[0]))
                         events.append({'event': 'skip', 't': t, 'target': tg['id'], 'reason': res[0], 'stare_s': so, **res[1]})
                     continue
-                return key, tg, est, ang, (None if res is None else res[1]), so
+                det = dict(res[1]) if res is not None else {}
+                det['predicted_stare_start_s'] = begin
+                return key, tg, est, ang, det, so
         return None
 
     for k in range(n):

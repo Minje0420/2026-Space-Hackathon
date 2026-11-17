@@ -366,13 +366,16 @@ class PassOptimizer:
 
     TIERS = ('정밀 개수', '점수 합', '가장 빠듯한 여유', '총 회전각')   # 비교 순서 (기록에서 '몇 번째 기준에서 졌나'에 씀)
 
-    def __init__(self, config, checks: OnboardChecks, *, stare_s=STARE_S, slew_rate_est_rad_s=math.radians(1.5),
-                 slew_overhead_s=8.0, slew_rate_check_rad_s=math.radians(2.0), max_targets=12, cache_s=1.0,
-                 record_top=0):
+    def __init__(self, config, checks: OnboardChecks, *, stare_s=STARE_S, slew_rate_est_rad_s=math.radians(1.85),
+                 slew_overhead_s=8.7, slew_rate_check_rad_s=math.radians(2.0), max_targets=12, cache_s=1.0,
+                 record_top=0, entry_settle_s=7.0):
         self.config, self.chk = config, checks
         self.stare_s = float(stare_s)
         self.rate_est, self.overhead, self.rate_chk = slew_rate_est_rad_s, slew_overhead_s, slew_rate_check_rad_s
         self.max_targets, self.cache_s = max_targets, cache_s
+        # 2026-11-17 회전 시간 예측 보정 (docs/SLEW_TIMING.md): 1.85°/s + 8.7 s, 창이 열리기 전에 도착하면
+        # 창이 열린 뒤 entry_settle_s(7 s) 뒤에 응시 시작 — src/sequence.run_pass와 같은 규칙
+        self.entry_settle = float(entry_settle_s)
         self._cache = {}
         self.stats = {'calls': 0, 'sequences_evaluated': 0, 'feasible_sequences': 0}
         self.last = None
@@ -391,7 +394,8 @@ class PassOptimizer:
         from .sequence import _slerp, attitude_angle
         a, b = tg['window']
         ang = attitude_angle(q, tg['reference'](max(t, a))[0])
-        begin = max(t+self.overhead+ang/self.rate_est, a)
+        est = t+self.overhead+ang/self.rate_est
+        begin = est if est >= a+self.entry_settle else a+self.entry_settle
         st = float(tg.get('stare_s', self.stare_s))
         end = begin+st
         if end > b:

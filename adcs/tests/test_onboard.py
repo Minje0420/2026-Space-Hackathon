@@ -1,8 +1,13 @@
 """위성 탑재 스케줄러 판단 규칙 단위 테스트 (시뮬레이션 없이 빠르게)."""
+import math
 import unittest
 
 from src.onboard import (CloudPolicy, cloud_book_from_uplink, FogPolicy, GroundEntry, OnboardChecks, PowerPolicy,
                          make_uplink, pass_report, plan_pass, score, update_ground_table)
+
+# 장난감 문제의 창 길이는 2026-11-16 회전 예측(1.5°/s + 8 s, 진입 안정화 0 s)에 맞춰 만든 것이라 그 값을 그대로 쓴다.
+# (2026-11-17 기본값 1.85°/s + 8.7 s + 진입 7 s는 tests/test_slew_predictor.py에서 따로 확인)
+OLD_PREDICTOR = dict(slew_rate_est_rad_s=math.radians(1.5), slew_overhead_s=8.0, entry_settle_s=0.0)
 
 WINS = [{'facility_id': 'a', 'start_s': 1000.0, 'end_s': 1090.0}, {'facility_id': 'b', 'start_s': 1020.0, 'end_s': 1070.0}]
 REFS = {'a': None, 'b': None}
@@ -113,7 +118,7 @@ class OptimizerTests(unittest.TestCase):
         up = [{'facility_id': 'A', 'score': 3.0}, {'facility_id': 'B', 'score': 2.0}, {'facility_id': 'C', 'score': 2.0}]
         self.p = plan_pass(up, wins, refs, now_s=1000.0-720, soc_now=0.85, power=PowerPolicy(), fog=FogPolicy())
         chk = OnboardChecks(self.p, PowerPolicy(), CloudPolicy(), None)       # 휠·별추적기 확인 끔
-        self.opt = PassOptimizer(None, chk, stare_s=10.0)          # 장난감 문제는 10 s 응시 기준
+        self.opt = PassOptimizer(None, chk, stare_s=10.0, **OLD_PREDICTOR)          # 장난감 문제는 10 s 응시 기준
         self.state = types.SimpleNamespace(q=np.array([1.0, 0, 0, 0]))
 
     def test_picks_max_score_sum(self):

@@ -20,6 +20,10 @@ from src.priority import (INSPECT_FRAMES, INSPECT_STARE_S, QUANT_FRAME_INTERVAL_
                           landfill_table, make_landfill_uplink)
 from src.sequence import SelectionChecks, run_pass
 
+# 장난감 문제의 창 길이는 2026-11-16 회전 예측(1.5°/s + 8 s, 진입 안정화 0 s)에 맞춰 만든 것이라 그 값을 그대로 쓴다.
+# (2026-11-17 기본값 1.85°/s + 8.7 s + 진입 7 s는 tests/test_slew_predictor.py에서 따로 확인)
+OLD_PREDICTOR = dict(slew_rate_est_rad_s=math.radians(1.5), slew_overhead_s=8.0, entry_settle_s=0.0)
+
 CASE = Path(__file__).resolve().parents[1]/'validation'/'basilisk'/'cases'/'proposal_500km'/'adcs_request.json'
 
 
@@ -76,7 +80,7 @@ class TierPlannerTests(unittest.TestCase):
         self.up = [quant('Q', 1.0), inspect('I1', 2.0), inspect('I2', 2.0)]
         self.p = plan_pass(self.up, wins, refs, now_s=1000.0-720, soc_now=0.85, power=PowerPolicy(), fog=FogPolicy())
         self.chk = OnboardChecks(self.p, PowerPolicy(), CloudPolicy(), None)
-        self.opt = PassOptimizer(None, self.chk)
+        self.opt = PassOptimizer(None, self.chk, **OLD_PREDICTOR)
         self.state = types.SimpleNamespace(q=np.array([1.0, 0, 0, 0]))
 
     def test_targets_carry_mode(self):
@@ -115,7 +119,7 @@ class CountFirstTests(unittest.TestCase):
 
     def run_opt(self, wins, refs, up):
         p = plan_pass(up, wins, refs, now_s=1000.0-720, soc_now=0.85, power=PowerPolicy(), fog=FogPolicy())
-        opt = PassOptimizer(None, OnboardChecks(p, PowerPolicy(), CloudPolicy(), None))
+        opt = PassOptimizer(None, OnboardChecks(p, PowerPolicy(), CloudPolicy(), None), **OLD_PREDICTOR)
         seq = opt(940.0, types.SimpleNamespace(q=np.array([1.0, 0, 0, 0])), p.targets, [])
         return [x[0]['id'] for x in seq]
 

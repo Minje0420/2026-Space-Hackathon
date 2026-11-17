@@ -15,6 +15,10 @@ from src.onboard import CloudPolicy, FogPolicy, OnboardChecks, PassOptimizer, Po
 from src.priority import INSPECT_FRAMES, INSPECT_STARE_S, QUANT_FRAME_INTERVAL_S, QUANT_STARE_S
 from src.route_records import route_rows, to_markdown, write_records
 
+# 장난감 문제의 창 길이는 2026-11-16 회전 예측(1.5°/s + 8 s, 진입 안정화 0 s)에 맞춰 만든 것이라 그 값을 그대로 쓴다.
+# (2026-11-17 기본값 1.85°/s + 8.7 s + 진입 7 s는 tests/test_slew_predictor.py에서 따로 확인)
+OLD_PREDICTOR = dict(slew_rate_est_rad_s=math.radians(1.5), slew_overhead_s=8.0, entry_settle_s=0.0)
+
 STATE = types.SimpleNamespace(q=np.array([1.0, 0, 0, 0]))
 
 
@@ -38,7 +42,7 @@ def inspect(fid, score):
 
 def make(wins, refs, up, record_top=0, cloud_fn=None):
     p = plan_pass(up, wins, refs, now_s=1000.0-720, soc_now=0.85, power=PowerPolicy(), fog=FogPolicy())
-    return p, PassOptimizer(None, OnboardChecks(p, PowerPolicy(), CloudPolicy(), cloud_fn), record_top=record_top)
+    return p, PassOptimizer(None, OnboardChecks(p, PowerPolicy(), CloudPolicy(), cloud_fn), record_top=record_top, **OLD_PREDICTOR)
 
 
 def ids(seq):
