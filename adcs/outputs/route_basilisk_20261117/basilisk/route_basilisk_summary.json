@@ -1,0 +1,1179 @@
+{
+ "runtime": {
+  "distribution": "bsk",
+  "import_namespace": "Basilisk",
+  "version": "2.12.2",
+  "namespace_path": "/home/claude/venv/lib/python3.13/site-packages/Basilisk/__init__.py",
+  "spacecraft_module": "/home/claude/venv/lib/python3.13/site-packages/Basilisk/simulation/spacecraft.py",
+  "wheel_module": "/home/claude/venv/lib/python3.13/site-packages/Basilisk/simulation/reactionWheelStateEffector.py",
+  "official_source": "https://github.com/AVSLab/basilisk",
+  "integrating_modules": [
+   "Basilisk.simulation.spacecraft.Spacecraft",
+   "Basilisk.simulation.reactionWheelStateEffector.ReactionWheelStateEffector"
+  ]
+ },
+ "source_ops": "outputs/landfill_ops_modes",
+ "passes": [
+  {
+   "pass": 1,
+   "pass_id": "sat-B@13029",
+   "route": [
+    "수도권",
+    "부산"
+   ],
+   "scheduler_stare_start_s": {
+    "수도권": 13035.62,
+    "부산": 13103.92
+   },
+   "basilisk": {
+    "targets": [
+     {
+      "target": "lf-sudokwon",
+      "name": "수도권",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       13029.42,
+       13113.09
+      ],
+      "observed": true,
+      "stare_start_s": 13035.62,
+      "stare_end_s": 13075.62,
+      "slack_s": 37.47,
+      "slew_and_settle_s": 96.2,
+      "stare_max_rate_deg_s": 0.8268,
+      "stare_max_attitude_error_arcsec": 28.71,
+      "stare_max_off_nadir_deg": 26.55
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "name": "부산",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       13073.0,
+       13152.31
+      ],
+      "observed": true,
+      "stare_start_s": 13103.92,
+      "stare_end_s": 13143.92,
+      "slack_s": 8.39,
+      "slew_and_settle_s": 28.2,
+      "stare_max_rate_deg_s": 0.8143,
+      "stare_max_attitude_error_arcsec": 26.65,
+      "stare_max_off_nadir_deg": 25.59
+     }
+    ],
+    "wheel_peak_fraction": 0.393,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.001,
+    "torque_saturation_steps": 18,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 3.3
+   },
+   "model": {
+    "targets": [
+     {
+      "target": "lf-sudokwon",
+      "name": "수도권",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       13029.42,
+       13113.09
+      ],
+      "observed": true,
+      "stare_start_s": 13035.62,
+      "stare_end_s": 13075.62,
+      "slack_s": 37.47,
+      "slew_and_settle_s": 96.2,
+      "stare_max_rate_deg_s": 0.8268,
+      "stare_max_attitude_error_arcsec": 28.71,
+      "stare_max_off_nadir_deg": 26.55
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "name": "부산",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       13073.0,
+       13152.31
+      ],
+      "observed": true,
+      "stare_start_s": 13103.92,
+      "stare_end_s": 13143.92,
+      "slack_s": 8.39,
+      "slew_and_settle_s": 28.2,
+      "stare_max_rate_deg_s": 0.8143,
+      "stare_max_attitude_error_arcsec": 26.65,
+      "stare_max_off_nadir_deg": 25.59
+     }
+    ],
+    "wheel_peak_fraction": 0.393,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.001,
+    "torque_saturation_steps": 18,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 1.6
+   },
+   "basilisk_minus_model_stare_start_s": {
+    "수도권": 0.0,
+    "부산": 0.0
+   }
+  },
+  {
+   "pass": 2,
+   "pass_id": "sat-B@97958",
+   "route": [
+    "수도권",
+    "부산"
+   ],
+   "scheduler_stare_start_s": {
+    "수도권": 97963.93,
+    "부산": 98032.33
+   },
+   "basilisk": {
+    "targets": [
+     {
+      "target": "lf-sudokwon",
+      "name": "수도권",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       97957.73,
+       98040.11
+      ],
+      "observed": true,
+      "stare_start_s": 97963.93,
+      "stare_end_s": 98003.93,
+      "slack_s": 36.18,
+      "slew_and_settle_s": 96.2,
+      "stare_max_rate_deg_s": 0.8207,
+      "stare_max_attitude_error_arcsec": 28.29,
+      "stare_max_off_nadir_deg": 26.63
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "name": "부산",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       97999.71,
+       98081.33
+      ],
+      "observed": true,
+      "stare_start_s": 98032.33,
+      "stare_end_s": 98072.33,
+      "slack_s": 9.0,
+      "slew_and_settle_s": 28.3,
+      "stare_max_rate_deg_s": 0.8197,
+      "stare_max_attitude_error_arcsec": 26.0,
+      "stare_max_off_nadir_deg": 25.1
+     }
+    ],
+    "wheel_peak_fraction": 0.3927,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.007,
+    "torque_saturation_steps": 19,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 3.0
+   },
+   "model": {
+    "targets": [
+     {
+      "target": "lf-sudokwon",
+      "name": "수도권",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       97957.73,
+       98040.11
+      ],
+      "observed": true,
+      "stare_start_s": 97963.93,
+      "stare_end_s": 98003.93,
+      "slack_s": 36.18,
+      "slew_and_settle_s": 96.2,
+      "stare_max_rate_deg_s": 0.8207,
+      "stare_max_attitude_error_arcsec": 28.29,
+      "stare_max_off_nadir_deg": 26.63
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "name": "부산",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       97999.71,
+       98081.33
+      ],
+      "observed": true,
+      "stare_start_s": 98032.33,
+      "stare_end_s": 98072.33,
+      "slack_s": 9.0,
+      "slew_and_settle_s": 28.3,
+      "stare_max_rate_deg_s": 0.8197,
+      "stare_max_attitude_error_arcsec": 26.0,
+      "stare_max_off_nadir_deg": 25.1
+     }
+    ],
+    "wheel_peak_fraction": 0.3927,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.007,
+    "torque_saturation_steps": 19,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 1.6
+   },
+   "basilisk_minus_model_stare_start_s": {
+    "수도권": 0.0,
+    "부산": 0.0
+   }
+  },
+  {
+   "pass": 3,
+   "pass_id": "sat-B@182886",
+   "route": [
+    "영광",
+    "광주",
+    "순천",
+    "여수",
+    "창원",
+    "경주"
+   ],
+   "scheduler_stare_start_s": {
+    "영광": 182902.08,
+    "광주": 182912.88,
+    "순천": 182963.78,
+    "여수": 182974.18,
+    "창원": 182989.98,
+    "경주": 183007.28
+   },
+   "basilisk": {
+    "targets": [
+     {
+      "target": "lf-yeonggwang",
+      "name": "영광",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182895.92,
+       182974.85
+      ],
+      "observed": true,
+      "stare_start_s": 182902.08,
+      "stare_end_s": 182903.08,
+      "slack_s": 71.77,
+      "slew_and_settle_s": 105.9,
+      "stare_max_rate_deg_s": 0.6798,
+      "stare_max_attitude_error_arcsec": 29.74,
+      "stare_max_off_nadir_deg": 26.83
+     },
+     {
+      "target": "lf-gwangju",
+      "name": "광주",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       182905.26,
+       182980.75
+      ],
+      "observed": true,
+      "stare_start_s": 182912.88,
+      "stare_end_s": 182952.88,
+      "slack_s": 27.87,
+      "slew_and_settle_s": 9.7,
+      "stare_max_rate_deg_s": 0.7992,
+      "stare_max_attitude_error_arcsec": 30.5,
+      "stare_max_off_nadir_deg": 26.28
+     },
+     {
+      "target": "lf-suncheon",
+      "name": "순천",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182913.82,
+       182990.4
+      ],
+      "observed": true,
+      "stare_start_s": 182963.78,
+      "stare_end_s": 182964.78,
+      "slack_s": 25.62,
+      "slew_and_settle_s": 10.8,
+      "stare_max_rate_deg_s": 0.7807,
+      "stare_max_attitude_error_arcsec": 26.59,
+      "stare_max_off_nadir_deg": 17.95
+     },
+     {
+      "target": "lf-yeosu-manheung",
+      "name": "여수",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182918.67,
+       182992.67
+      ],
+      "observed": true,
+      "stare_start_s": 182974.18,
+      "stare_end_s": 182975.18,
+      "slack_s": 17.48,
+      "slew_and_settle_s": 9.3,
+      "stare_max_rate_deg_s": 0.7504,
+      "stare_max_attitude_error_arcsec": 23.49,
+      "stare_max_off_nadir_deg": 21.87
+     },
+     {
+      "target": "lf-changwon",
+      "name": "창원",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182924.08,
+       183007.52
+      ],
+      "observed": true,
+      "stare_start_s": 182989.98,
+      "stare_end_s": 182990.98,
+      "slack_s": 16.54,
+      "slew_and_settle_s": 14.7,
+      "stare_max_rate_deg_s": 0.7434,
+      "stare_max_attitude_error_arcsec": 25.93,
+      "stare_max_off_nadir_deg": 20.52
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "name": "경주",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182925.17,
+       183012.04
+      ],
+      "observed": true,
+      "stare_start_s": 183007.28,
+      "stare_end_s": 183008.28,
+      "slack_s": 3.76,
+      "slew_and_settle_s": 16.2,
+      "stare_max_rate_deg_s": 0.6544,
+      "stare_max_attitude_error_arcsec": 26.2,
+      "stare_max_off_nadir_deg": 27.86
+     }
+    ],
+    "wheel_peak_fraction": 0.3759,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.101,
+    "torque_saturation_steps": 46,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 4.2
+   },
+   "model": {
+    "targets": [
+     {
+      "target": "lf-yeonggwang",
+      "name": "영광",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182895.92,
+       182974.85
+      ],
+      "observed": true,
+      "stare_start_s": 182902.08,
+      "stare_end_s": 182903.08,
+      "slack_s": 71.77,
+      "slew_and_settle_s": 105.9,
+      "stare_max_rate_deg_s": 0.6798,
+      "stare_max_attitude_error_arcsec": 29.74,
+      "stare_max_off_nadir_deg": 26.83
+     },
+     {
+      "target": "lf-gwangju",
+      "name": "광주",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       182905.26,
+       182980.75
+      ],
+      "observed": true,
+      "stare_start_s": 182912.88,
+      "stare_end_s": 182952.88,
+      "slack_s": 27.87,
+      "slew_and_settle_s": 9.7,
+      "stare_max_rate_deg_s": 0.7992,
+      "stare_max_attitude_error_arcsec": 30.5,
+      "stare_max_off_nadir_deg": 26.28
+     },
+     {
+      "target": "lf-suncheon",
+      "name": "순천",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182913.82,
+       182990.4
+      ],
+      "observed": true,
+      "stare_start_s": 182963.78,
+      "stare_end_s": 182964.78,
+      "slack_s": 25.62,
+      "slew_and_settle_s": 10.8,
+      "stare_max_rate_deg_s": 0.7807,
+      "stare_max_attitude_error_arcsec": 26.59,
+      "stare_max_off_nadir_deg": 17.95
+     },
+     {
+      "target": "lf-yeosu-manheung",
+      "name": "여수",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182918.67,
+       182992.67
+      ],
+      "observed": true,
+      "stare_start_s": 182974.18,
+      "stare_end_s": 182975.18,
+      "slack_s": 17.48,
+      "slew_and_settle_s": 9.3,
+      "stare_max_rate_deg_s": 0.7504,
+      "stare_max_attitude_error_arcsec": 23.49,
+      "stare_max_off_nadir_deg": 21.87
+     },
+     {
+      "target": "lf-changwon",
+      "name": "창원",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182924.08,
+       183007.52
+      ],
+      "observed": true,
+      "stare_start_s": 182989.98,
+      "stare_end_s": 182990.98,
+      "slack_s": 16.54,
+      "slew_and_settle_s": 14.7,
+      "stare_max_rate_deg_s": 0.7434,
+      "stare_max_attitude_error_arcsec": 25.93,
+      "stare_max_off_nadir_deg": 20.52
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "name": "경주",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       182925.17,
+       183012.04
+      ],
+      "observed": true,
+      "stare_start_s": 183007.28,
+      "stare_end_s": 183008.28,
+      "slack_s": 3.76,
+      "slew_and_settle_s": 16.2,
+      "stare_max_rate_deg_s": 0.6544,
+      "stare_max_attitude_error_arcsec": 26.2,
+      "stare_max_off_nadir_deg": 27.86
+     }
+    ],
+    "wheel_peak_fraction": 0.3759,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.101,
+    "torque_saturation_steps": 46,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 1.9
+   },
+   "basilisk_minus_model_stare_start_s": {
+    "영광": 0.0,
+    "광주": 0.0,
+    "순천": 0.0,
+    "여수": 0.0,
+    "창원": 0.0,
+    "경주": 0.0
+   }
+  },
+  {
+   "pass": 4,
+   "pass_id": "sat-B@267815",
+   "route": [
+    "수도권",
+    "청주",
+    "대전",
+    "대구",
+    "울산",
+    "포항"
+   ],
+   "scheduler_stare_start_s": {
+    "수도권": 267820.88,
+    "청주": 267876.88,
+    "대전": 267887.08,
+    "대구": 267902.68,
+    "울산": 267916.08,
+    "포항": 267929.38
+   },
+   "basilisk": {
+    "targets": [
+     {
+      "target": "lf-sudokwon",
+      "name": "수도권",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       267814.78,
+       267893.47
+      ],
+      "observed": true,
+      "stare_start_s": 267820.88,
+      "stare_end_s": 267860.88,
+      "slack_s": 32.6,
+      "slew_and_settle_s": 96.1,
+      "stare_max_rate_deg_s": 0.8059,
+      "stare_max_attitude_error_arcsec": 28.49,
+      "stare_max_off_nadir_deg": 26.89
+     },
+     {
+      "target": "lf-cheongju-hakcheon",
+      "name": "청주",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267825.82,
+       267911.68
+      ],
+      "observed": true,
+      "stare_start_s": 267876.88,
+      "stare_end_s": 267877.88,
+      "slack_s": 33.81,
+      "slew_and_settle_s": 15.9,
+      "stare_max_rate_deg_s": 0.8169,
+      "stare_max_attitude_error_arcsec": 26.74,
+      "stare_max_off_nadir_deg": 8.95
+     },
+     {
+      "target": "lf-daejeon-geumgo",
+      "name": "대전",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267826.53,
+       267913.12
+      ],
+      "observed": true,
+      "stare_start_s": 267887.08,
+      "stare_end_s": 267888.08,
+      "slack_s": 25.04,
+      "slew_and_settle_s": 9.1,
+      "stare_max_rate_deg_s": 0.7879,
+      "stare_max_attitude_error_arcsec": 21.54,
+      "stare_max_off_nadir_deg": 14.18
+     },
+     {
+      "target": "lf-daegu-bangcheon",
+      "name": "대구",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267843.68,
+       267930.75
+      ],
+      "observed": true,
+      "stare_start_s": 267902.68,
+      "stare_end_s": 267903.68,
+      "slack_s": 27.07,
+      "slew_and_settle_s": 14.5,
+      "stare_max_rate_deg_s": 0.7951,
+      "stare_max_attitude_error_arcsec": 26.57,
+      "stare_max_off_nadir_deg": 12.45
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "name": "울산",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267856.31,
+       267943.34
+      ],
+      "observed": true,
+      "stare_start_s": 267916.08,
+      "stare_end_s": 267917.08,
+      "slack_s": 26.26,
+      "slew_and_settle_s": 12.3,
+      "stare_max_rate_deg_s": 0.7914,
+      "stare_max_attitude_error_arcsec": 25.43,
+      "stare_max_off_nadir_deg": 13.03
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "name": "포항",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267854.65,
+       267940.74
+      ],
+      "observed": true,
+      "stare_start_s": 267929.38,
+      "stare_end_s": 267930.38,
+      "slack_s": 10.36,
+      "slew_and_settle_s": 12.2,
+      "stare_max_rate_deg_s": 0.7025,
+      "stare_max_attitude_error_arcsec": 26.56,
+      "stare_max_off_nadir_deg": 23.95
+     }
+    ],
+    "wheel_peak_fraction": 0.3876,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.268,
+    "torque_saturation_steps": 39,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 2.9
+   },
+   "model": {
+    "targets": [
+     {
+      "target": "lf-sudokwon",
+      "name": "수도권",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       267814.78,
+       267893.47
+      ],
+      "observed": true,
+      "stare_start_s": 267820.88,
+      "stare_end_s": 267860.88,
+      "slack_s": 32.6,
+      "slew_and_settle_s": 96.1,
+      "stare_max_rate_deg_s": 0.8059,
+      "stare_max_attitude_error_arcsec": 28.49,
+      "stare_max_off_nadir_deg": 26.89
+     },
+     {
+      "target": "lf-cheongju-hakcheon",
+      "name": "청주",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267825.82,
+       267911.68
+      ],
+      "observed": true,
+      "stare_start_s": 267876.88,
+      "stare_end_s": 267877.88,
+      "slack_s": 33.81,
+      "slew_and_settle_s": 15.9,
+      "stare_max_rate_deg_s": 0.8169,
+      "stare_max_attitude_error_arcsec": 26.74,
+      "stare_max_off_nadir_deg": 8.95
+     },
+     {
+      "target": "lf-daejeon-geumgo",
+      "name": "대전",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267826.53,
+       267913.12
+      ],
+      "observed": true,
+      "stare_start_s": 267887.08,
+      "stare_end_s": 267888.08,
+      "slack_s": 25.04,
+      "slew_and_settle_s": 9.1,
+      "stare_max_rate_deg_s": 0.7879,
+      "stare_max_attitude_error_arcsec": 21.54,
+      "stare_max_off_nadir_deg": 14.18
+     },
+     {
+      "target": "lf-daegu-bangcheon",
+      "name": "대구",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267843.68,
+       267930.75
+      ],
+      "observed": true,
+      "stare_start_s": 267902.68,
+      "stare_end_s": 267903.68,
+      "slack_s": 27.07,
+      "slew_and_settle_s": 14.5,
+      "stare_max_rate_deg_s": 0.7951,
+      "stare_max_attitude_error_arcsec": 26.57,
+      "stare_max_off_nadir_deg": 12.45
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "name": "울산",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267856.31,
+       267943.34
+      ],
+      "observed": true,
+      "stare_start_s": 267916.08,
+      "stare_end_s": 267917.08,
+      "slack_s": 26.26,
+      "slew_and_settle_s": 12.3,
+      "stare_max_rate_deg_s": 0.7914,
+      "stare_max_attitude_error_arcsec": 25.43,
+      "stare_max_off_nadir_deg": 13.03
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "name": "포항",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       267854.65,
+       267940.74
+      ],
+      "observed": true,
+      "stare_start_s": 267929.38,
+      "stare_end_s": 267930.38,
+      "slack_s": 10.36,
+      "slew_and_settle_s": 12.2,
+      "stare_max_rate_deg_s": 0.7025,
+      "stare_max_attitude_error_arcsec": 26.56,
+      "stare_max_off_nadir_deg": 23.95
+     }
+    ],
+    "wheel_peak_fraction": 0.3876,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.268,
+    "torque_saturation_steps": 39,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 1.6
+   },
+   "basilisk_minus_model_stare_start_s": {
+    "수도권": 0.0,
+    "청주": 0.0,
+    "대전": 0.0,
+    "대구": 0.0,
+    "울산": 0.0,
+    "포항": 0.0
+   }
+  },
+  {
+   "pass": 5,
+   "pass_id": "sat-B@352749",
+   "route": [
+    "영광",
+    "목포",
+    "전주",
+    "순천",
+    "부산"
+   ],
+   "scheduler_stare_start_s": {
+    "영광": 352755.51,
+    "목포": 352767.91,
+    "전주": 352784.81,
+    "순천": 352800.01,
+    "부산": 352816.01
+   },
+   "basilisk": {
+    "targets": [
+     {
+      "target": "lf-yeonggwang",
+      "name": "영광",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       352749.31,
+       352832.62
+      ],
+      "observed": true,
+      "stare_start_s": 352755.51,
+      "stare_end_s": 352756.51,
+      "slack_s": 76.1,
+      "slew_and_settle_s": 96.2,
+      "stare_max_rate_deg_s": 0.6709,
+      "stare_max_attitude_error_arcsec": 28.19,
+      "stare_max_off_nadir_deg": 26.63
+     },
+     {
+      "target": "lf-mokpo",
+      "name": "목포",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       352756.47,
+       352831.4
+      ],
+      "observed": true,
+      "stare_start_s": 352767.91,
+      "stare_end_s": 352768.91,
+      "slack_s": 62.48,
+      "slew_and_settle_s": 11.3,
+      "stare_max_rate_deg_s": 0.7174,
+      "stare_max_attitude_error_arcsec": 26.56,
+      "stare_max_off_nadir_deg": 24.54
+     },
+     {
+      "target": "lf-jeonju",
+      "name": "전주",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       352753.51,
+       352840.36
+      ],
+      "observed": true,
+      "stare_start_s": 352784.81,
+      "stare_end_s": 352785.81,
+      "slack_s": 54.55,
+      "slew_and_settle_s": 15.8,
+      "stare_max_rate_deg_s": 0.8112,
+      "stare_max_attitude_error_arcsec": 25.6,
+      "stare_max_off_nadir_deg": 9.81
+     },
+     {
+      "target": "lf-suncheon",
+      "name": "순천",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       352766.8,
+       352848.64
+      ],
+      "observed": true,
+      "stare_start_s": 352800.01,
+      "stare_end_s": 352801.01,
+      "slack_s": 47.63,
+      "slew_and_settle_s": 14.1,
+      "stare_max_rate_deg_s": 0.8058,
+      "stare_max_attitude_error_arcsec": 26.77,
+      "stare_max_off_nadir_deg": 12.81
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "name": "부산",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       352780.68,
+       352866.98
+      ],
+      "observed": true,
+      "stare_start_s": 352816.01,
+      "stare_end_s": 352856.01,
+      "slack_s": 10.97,
+      "slew_and_settle_s": 14.9,
+      "stare_max_rate_deg_s": 0.8295,
+      "stare_max_attitude_error_arcsec": 25.94,
+      "stare_max_off_nadir_deg": 23.58
+     }
+    ],
+    "wheel_peak_fraction": 0.3838,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.093,
+    "torque_saturation_steps": 42,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 2.9
+   },
+   "model": {
+    "targets": [
+     {
+      "target": "lf-yeonggwang",
+      "name": "영광",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       352749.31,
+       352832.62
+      ],
+      "observed": true,
+      "stare_start_s": 352755.51,
+      "stare_end_s": 352756.51,
+      "slack_s": 76.1,
+      "slew_and_settle_s": 96.2,
+      "stare_max_rate_deg_s": 0.6709,
+      "stare_max_attitude_error_arcsec": 28.19,
+      "stare_max_off_nadir_deg": 26.63
+     },
+     {
+      "target": "lf-mokpo",
+      "name": "목포",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       352756.47,
+       352831.4
+      ],
+      "observed": true,
+      "stare_start_s": 352767.91,
+      "stare_end_s": 352768.91,
+      "slack_s": 62.48,
+      "slew_and_settle_s": 11.3,
+      "stare_max_rate_deg_s": 0.7174,
+      "stare_max_attitude_error_arcsec": 26.56,
+      "stare_max_off_nadir_deg": 24.54
+     },
+     {
+      "target": "lf-jeonju",
+      "name": "전주",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       352753.51,
+       352840.36
+      ],
+      "observed": true,
+      "stare_start_s": 352784.81,
+      "stare_end_s": 352785.81,
+      "slack_s": 54.55,
+      "slew_and_settle_s": 15.8,
+      "stare_max_rate_deg_s": 0.8112,
+      "stare_max_attitude_error_arcsec": 25.6,
+      "stare_max_off_nadir_deg": 9.81
+     },
+     {
+      "target": "lf-suncheon",
+      "name": "순천",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       352766.8,
+       352848.64
+      ],
+      "observed": true,
+      "stare_start_s": 352800.01,
+      "stare_end_s": 352801.01,
+      "slack_s": 47.63,
+      "slew_and_settle_s": 14.1,
+      "stare_max_rate_deg_s": 0.8058,
+      "stare_max_attitude_error_arcsec": 26.77,
+      "stare_max_off_nadir_deg": 12.81
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "name": "부산",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       352780.68,
+       352866.98
+      ],
+      "observed": true,
+      "stare_start_s": 352816.01,
+      "stare_end_s": 352856.01,
+      "slack_s": 10.97,
+      "slew_and_settle_s": 14.9,
+      "stare_max_rate_deg_s": 0.8295,
+      "stare_max_attitude_error_arcsec": 25.94,
+      "stare_max_off_nadir_deg": 23.58
+     }
+    ],
+    "wheel_peak_fraction": 0.3838,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 2.093,
+    "torque_saturation_steps": 42,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 1.3
+   },
+   "basilisk_minus_model_stare_start_s": {
+    "영광": 0.0,
+    "목포": 0.0,
+    "전주": 0.0,
+    "순천": 0.0,
+    "부산": 0.0
+   }
+  },
+  {
+   "pass": 6,
+   "pass_id": "sat-B@437694",
+   "route": [
+    "제주",
+    "부산"
+   ],
+   "scheduler_stare_start_s": {
+    "제주": 437717.73,
+    "부산": 437743.03
+   },
+   "basilisk": {
+    "targets": [
+     {
+      "target": "lf-jeju",
+      "name": "제주",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       437712.16,
+       437753.43
+      ],
+      "observed": true,
+      "stare_start_s": 437717.73,
+      "stare_end_s": 437718.73,
+      "slack_s": 34.71,
+      "slew_and_settle_s": 114.2,
+      "stare_max_rate_deg_s": 0.7105,
+      "stare_max_attitude_error_arcsec": 20.31,
+      "stare_max_off_nadir_deg": 28.69
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "name": "부산",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       437707.95,
+       437795.05
+      ],
+      "observed": true,
+      "stare_start_s": 437743.03,
+      "stare_end_s": 437783.03,
+      "slack_s": 12.03,
+      "slew_and_settle_s": 24.2,
+      "stare_max_rate_deg_s": 0.8303,
+      "stare_max_attitude_error_arcsec": 25.86,
+      "stare_max_off_nadir_deg": 22.86
+     }
+    ],
+    "wheel_peak_fraction": 0.3779,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 1.977,
+    "torque_saturation_steps": 22,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 2.6
+   },
+   "model": {
+    "targets": [
+     {
+      "target": "lf-jeju",
+      "name": "제주",
+      "mode": "inspection",
+      "stare_s": 1.0,
+      "window": [
+       437712.16,
+       437753.43
+      ],
+      "observed": true,
+      "stare_start_s": 437717.73,
+      "stare_end_s": 437718.73,
+      "slack_s": 34.71,
+      "slew_and_settle_s": 114.2,
+      "stare_max_rate_deg_s": 0.7105,
+      "stare_max_attitude_error_arcsec": 20.31,
+      "stare_max_off_nadir_deg": 28.69
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "name": "부산",
+      "mode": "quantification",
+      "stare_s": 40.0,
+      "window": [
+       437707.95,
+       437795.05
+      ],
+      "observed": true,
+      "stare_start_s": 437743.03,
+      "stare_end_s": 437783.03,
+      "slack_s": 12.03,
+      "slew_and_settle_s": 24.2,
+      "stare_max_rate_deg_s": 0.8303,
+      "stare_max_attitude_error_arcsec": 25.86,
+      "stare_max_off_nadir_deg": 22.86
+     }
+    ],
+    "wheel_peak_fraction": 0.3779,
+    "min_star_trackers": 1,
+    "peak_body_rate_deg_s": 1.977,
+    "torque_saturation_steps": 22,
+    "verdict": {
+     "all_targets_observed": true,
+     "stare_rate_ok": true,
+     "off_nadir_ok": true,
+     "wheel_ok": true,
+     "star_tracker_ok": true,
+     "passed": true
+    },
+    "compute_s": 1.5
+   },
+   "basilisk_minus_model_stare_start_s": {
+    "제주": 0.0,
+    "부산": 0.0
+   }
+  }
+ ]
+}

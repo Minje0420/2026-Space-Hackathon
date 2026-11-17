@@ -1,1 +1,53 @@
-placeholder
+{
+ "planned": [
+  [
+   "영광",
+   "inspection",
+   182895.92,
+   182896.92,
+   77.93
+  ],
+  [
+   "광주",
+   "quantification",
+   182906.95,
+   182946.95,
+   33.8
+  ],
+  [
+   "부산",
+   "quantification",
+   182968.84,
+   183008.84,
+   1.28
+  ]
+ ],
+ "basilisk_events": [
+  [
+   "observed",
+   "영광",
+   182903.08,
+   null
+  ],
+  [
+   "observed",
+   "광주",
+   182952.88,
+   null
+  ],
+  [
+   "missed",
+   "부산",
+   182970.18,
+   "window cannot hold the stare after slew"
+  ]
+ ],
+ "verdict": {
+  "all_targets_observed": false,
+  "stare_rate_ok": true,
+  "off_nadir_ok": true,
+  "wheel_ok": true,
+  "star_tracker_ok": true,
+  "passed": false
+ }
+}

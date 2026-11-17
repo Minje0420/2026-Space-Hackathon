@@ -1,0 +1,8508 @@
+{
+ "description": "매립지 20곳, 점수 S=QxDxPxA (김경은), 위성 탑재 최적 경로 계획",
+ "stare_policy": "per target: quantification 40 s (0/15/30 s) for active leaks and pending repairs, inspection 1 s (one photo, methane concentration only) otherwise, quantification first",
+ "stare_s": 40.0,
+ "frame_interval_s": 15.0,
+ "passes_found": [
+  {
+   "sat": "sat-B",
+   "start": 13029.416140245643,
+   "end": 13158.904326444797,
+   "n": 19
+  },
+  {
+   "sat": "sat-B",
+   "start": 97957.73451895661,
+   "end": 98087.26893879079,
+   "n": 19
+  },
+  {
+   "sat": "sat-B",
+   "start": 182886.18093147414,
+   "end": 183015.41520417188,
+   "n": 19
+  },
+  {
+   "sat": "sat-B",
+   "start": 267814.77633258404,
+   "end": 267943.33580545156,
+   "n": 19
+  },
+  {
+   "sat": "sat-B",
+   "start": 352749.3143671116,
+   "end": 352871.0216769784,
+   "n": 19
+  },
+  {
+   "sat": "sat-B",
+   "start": 437693.5251823597,
+   "end": 437798.4617082883,
+   "n": 8
+  }
+ ],
+ "truth_for_demo": {
+  "lf-busan-saenggok": 964.0,
+  "lf-gwangju": 908.0,
+  "lf-sudokwon": 547.0,
+  "lf-daegu-bangcheon": 300.0
+ },
+ "rule_demos": {
+  "A_nominal": {
+   "pass_id": "sat-B@13029",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.58,
+     "fog_on_s": 12309.416140245643,
+     "fog_ready_s": 12909.416140245643
+    }
+   ],
+   "fog_on_s": 12309.416140245643,
+   "fog_ready_s": 12909.416140245643,
+   "fog_off_s": 13248.904326444797,
+   "observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13035.62,
+      13050.62,
+      13065.62
+     ],
+     "stare_start_s": 13035.62,
+     "stare_end_s": 13075.62,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 14.6,
+     "detect_limit_kg_h": 105.0,
+     "value_kg_h": 1064.7,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 547.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13103.92,
+      13118.92,
+      13133.92
+     ],
+     "stare_start_s": 13103.92,
+     "stare_end_s": 13143.92,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 15.6,
+     "detect_limit_kg_h": 105.8,
+     "value_kg_h": 1844.1,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 964.0,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 31.6,
+   "expected_kg_h_sum": 2908.8,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 1843.986,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.37,
+     "p_leak": 0.6374,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1747.16,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6411,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 1064.585,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.57,
+     "p_leak": 0.6493,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.39297214225562843,
+   "events": [
+    {
+     "event": "select",
+     "t": 12939.416,
+     "target": "lf-sudokwon",
+     "slew_angle_deg": 68.759,
+     "estimated_slew_s": 90.0,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.151,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.361
+    },
+    {
+     "event": "settled",
+     "t": 13035.616,
+     "target": "lf-sudokwon",
+     "slew_s": 96.2
+    },
+    {
+     "event": "observed",
+     "t": 13075.616,
+     "target": "lf-sudokwon",
+     "stare_start": 13035.616,
+     "stare_end": 13075.616,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 13075.716,
+     "target": "lf-busan-saenggok",
+     "slew_angle_deg": 41.371,
+     "estimated_slew_s": 35.581,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.303,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.139
+    },
+    {
+     "event": "settled",
+     "t": 13103.916,
+     "target": "lf-busan-saenggok",
+     "slew_s": 28.2
+    },
+    {
+     "event": "observed",
+     "t": 13143.916,
+     "target": "lf-busan-saenggok",
+     "stare_start": 13103.916,
+     "stare_end": 13143.916,
+     "stare_s": 40.0
+    }
+   ]
+  },
+  "B_cloud": {
+   "pass_id": "sat-B@13029",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.58,
+     "fog_on_s": 12309.416140245643,
+     "fog_ready_s": 12909.416140245643
+    }
+   ],
+   "fog_on_s": 12309.416140245643,
+   "fog_ready_s": 12909.416140245643,
+   "fog_off_s": 13248.904326444797,
+   "observed": [
+    {
+     "facility_id": "lf-yeonggwang",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      13049.22
+     ],
+     "stare_start_s": 13049.22,
+     "stare_end_s": 13050.22,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 26.9,
+     "detect_limit_kg_h": 118.7,
+     "value_kg_h": 131.5,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13060.12,
+      13075.12,
+      13090.12
+     ],
+     "stare_start_s": 13060.12,
+     "stare_end_s": 13100.12,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 20.4,
+     "detect_limit_kg_h": 110.2,
+     "value_kg_h": 1747.3,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 908.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      13110.92
+     ],
+     "stare_start_s": 13110.92,
+     "stare_end_s": 13111.92,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 21.9,
+     "detect_limit_kg_h": 111.9,
+     "value_kg_h": 139.5,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-changwon",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      13126.22
+     ],
+     "stare_start_s": 13126.22,
+     "stare_end_s": 13127.22,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 18.0,
+     "detect_limit_kg_h": 107.8,
+     "value_kg_h": 144.7,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      13143.02
+     ],
+     "stare_start_s": 13143.02,
+     "stare_end_s": 13144.02,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 22.4,
+     "detect_limit_kg_h": 112.5,
+     "value_kg_h": 138.6,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      13153.62
+     ],
+     "stare_start_s": 13153.62,
+     "stare_end_s": 13154.62,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 27.9,
+     "detect_limit_kg_h": 120.3,
+     "value_kg_h": 129.6,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "reason": "cloud",
+     "all_reasons": [
+      "cloud"
+     ]
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "reason": "cloud",
+     "all_reasons": [
+      "cloud"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 59.9,
+   "expected_kg_h_sum": 2431.2,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 1843.986,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.37,
+     "p_leak": 0.6374,
+     "a_gap": 3.0,
+     "cloud_fraction": 0.8,
+     "cloud_obs_s": 12609.416140245643,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1747.16,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6411,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 1064.585,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.57,
+     "p_leak": 0.6493,
+     "a_gap": 3.0,
+     "cloud_fraction": 0.7,
+     "cloud_obs_s": 12609.416140245643,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {
+     "lf-busan-saenggok": 0.8,
+     "lf-sudokwon": 0.7
+    },
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.38119636433589027,
+   "events": [
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-sudokwon",
+     "reason": "cloud",
+     "by": "planner",
+     "cloud_fraction": 0.7
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-busan-saenggok",
+     "reason": "cloud",
+     "by": "planner",
+     "cloud_fraction": 0.8
+    },
+    {
+     "event": "select",
+     "t": 12939.416,
+     "target": "lf-yeonggwang",
+     "slew_angle_deg": 50.668,
+     "estimated_slew_s": 103.644,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.157,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.578
+    },
+    {
+     "event": "settled",
+     "t": 13049.216,
+     "target": "lf-yeonggwang",
+     "slew_s": 109.8
+    },
+    {
+     "event": "observed",
+     "t": 13050.216,
+     "target": "lf-yeonggwang",
+     "stare_start": 13049.216,
+     "stare_end": 13050.216,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 13050.316,
+     "target": "lf-gwangju",
+     "slew_angle_deg": 3.866,
+     "estimated_slew_s": 10.578,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.274,
+     "min_trackers_available": 2,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.355
+    },
+    {
+     "event": "settled",
+     "t": 13060.116,
+     "target": "lf-gwangju",
+     "slew_s": 9.8
+    },
+    {
+     "event": "observed",
+     "t": 13100.116,
+     "target": "lf-gwangju",
+     "stare_start": 13060.116,
+     "stare_end": 13100.116,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 13100.216,
+     "target": "lf-suncheon",
+     "slew_angle_deg": 6.534,
+     "estimated_slew_s": 12.356,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.282,
+     "min_trackers_available": 2,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.35
+    },
+    {
+     "event": "settled",
+     "t": 13110.916,
+     "target": "lf-suncheon",
+     "slew_s": 10.7
+    },
+    {
+     "event": "observed",
+     "t": 13111.916,
+     "target": "lf-suncheon",
+     "stare_start": 13110.916,
+     "stare_end": 13111.916,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 13112.016,
+     "target": "lf-changwon",
+     "slew_angle_deg": 13.251,
+     "estimated_slew_s": 16.834,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.285,
+     "min_trackers_available": 2,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.344
+    },
+    {
+     "event": "settled",
+     "t": 13126.216,
+     "target": "lf-changwon",
+     "slew_s": 14.2
+    },
+    {
+     "event": "observed",
+     "t": 13127.216,
+     "target": "lf-changwon",
+     "stare_start": 13126.216,
+     "stare_end": 13127.216,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 13127.316,
+     "target": "lf-gyeongju-cheongun",
+     "slew_angle_deg": 16.161,
+     "estimated_slew_s": 18.774,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.286,
+     "min_trackers_available": 2,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.339
+    },
+    {
+     "event": "settled",
+     "t": 13143.016,
+     "target": "lf-gyeongju-cheongun",
+     "slew_s": 15.7
+    },
+    {
+     "event": "observed",
+     "t": 13144.016,
+     "target": "lf-gyeongju-cheongun",
+     "stare_start": 13143.016,
+     "stare_end": 13144.016,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 13144.116,
+     "target": "lf-pohang-hodong",
+     "slew_angle_deg": 3.721,
+     "estimated_slew_s": 10.481,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.283,
+     "min_trackers_available": 2,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.333
+    },
+    {
+     "event": "settled",
+     "t": 13153.616,
+     "target": "lf-pohang-hodong",
+     "slew_s": 9.5
+    },
+    {
+     "event": "observed",
+     "t": 13154.616,
+     "target": "lf-pohang-hodong",
+     "stare_start": 13153.616,
+     "stare_end": 13154.616,
+     "stare_s": 1.0
+    }
+   ]
+  },
+  "C_repair_notice": {
+   "pass_id": "sat-B@13029",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.58,
+     "fog_on_s": 12309.416140245643,
+     "fog_ready_s": 12909.416140245643
+    }
+   ],
+   "fog_on_s": 12309.416140245643,
+   "fog_ready_s": 12909.416140245643,
+   "fog_off_s": 13248.904326444797,
+   "observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13035.62,
+      13050.62,
+      13065.62
+     ],
+     "stare_start_s": 13035.62,
+     "stare_end_s": 13075.62,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 14.6,
+     "detect_limit_kg_h": 105.0,
+     "value_kg_h": 1639.7,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 547.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13103.92,
+      13118.92,
+      13133.92
+     ],
+     "stare_start_s": 13103.92,
+     "stare_end_s": 13143.92,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 15.6,
+     "detect_limit_kg_h": 105.8,
+     "value_kg_h": 1844.1,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 964.0,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 32.1,
+   "expected_kg_h_sum": 3483.8,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 1843.986,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.37,
+     "p_leak": 0.6374,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1747.16,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6411,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 1639.701,
+     "mode": "quantification",
+     "mode_reason": "repair_pending",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.57,
+     "p_leak": 1.0,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.39297214225562843,
+   "events": [
+    {
+     "event": "select",
+     "t": 12939.416,
+     "target": "lf-sudokwon",
+     "slew_angle_deg": 68.759,
+     "estimated_slew_s": 90.0,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.151,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.361
+    },
+    {
+     "event": "settled",
+     "t": 13035.616,
+     "target": "lf-sudokwon",
+     "slew_s": 96.2
+    },
+    {
+     "event": "observed",
+     "t": 13075.616,
+     "target": "lf-sudokwon",
+     "stare_start": 13035.616,
+     "stare_end": 13075.616,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 13075.716,
+     "target": "lf-busan-saenggok",
+     "slew_angle_deg": 41.371,
+     "estimated_slew_s": 35.581,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.303,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.139
+    },
+    {
+     "event": "settled",
+     "t": 13103.916,
+     "target": "lf-busan-saenggok",
+     "slew_s": 28.2
+    },
+    {
+     "event": "observed",
+     "t": 13143.916,
+     "target": "lf-busan-saenggok",
+     "stare_start": 13103.916,
+     "stare_end": 13143.916,
+     "stare_s": 40.0
+    }
+   ]
+  },
+  "D_low_battery": {
+   "pass_id": "sat-B@13029",
+   "go": false,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "skip whole pass",
+     "reason": "battery: available 18.4 Wh < needed 24.8 Wh (no generation assumed)"
+    }
+   ],
+   "fog_on_s": 12309.416140245643,
+   "fog_ready_s": 12909.416140245643,
+   "fog_off_s": 13248.904326444797,
+   "observed": [],
+   "not_observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "battery (pass skipped before start)",
+     "all_reasons": [
+      "battery (pass skipped before start)"
+     ]
+    }
+   ],
+   "compute_s": 0.0,
+   "expected_kg_h_sum": 0.0,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 1843.986,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.37,
+     "p_leak": 0.6374,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1747.16,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6411,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 1064.585,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.57,
+     "p_leak": 0.6493,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.47,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   }
+  },
+  "E_wheels_loaded": {
+   "pass_id": "sat-B@13029",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.58,
+     "fog_on_s": 12309.416140245643,
+     "fog_ready_s": 12909.416140245643
+    }
+   ],
+   "fog_on_s": 12309.416140245643,
+   "fog_ready_s": 12909.416140245643,
+   "fog_off_s": 13248.904326444797,
+   "observed": [],
+   "not_observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "reason": "wheel momentum",
+     "all_reasons": [
+      "wheel momentum"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 3.6,
+   "expected_kg_h_sum": 0.0,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 1843.986,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.37,
+     "p_leak": 0.6374,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1747.16,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6411,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 1064.585,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.57,
+     "p_leak": 0.6493,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": 0.55,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.901279628768639,
+   "events": [
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-busan-saenggok",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-gwangju",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-sudokwon",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-cheonan",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-cheongju-hakcheon",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-yeonggwang",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-daejeon-geumgo",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-jeonju",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-wonju",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-mokpo",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-andong",
+     "reason": "wheel momentum",
+     "by": "planner"
+    },
+    {
+     "event": "skip",
+     "t": 12939.416,
+     "target": "lf-daegu-bangcheon",
+     "reason": "wheel momentum",
+     "by": "planner"
+    }
+   ]
+  },
+  "F_fog_failed": {
+   "pass_id": "sat-B@13029",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "fog",
+     "decision": "off",
+     "reason": "FOG failed: MEMS only, images flagged degraded pointing"
+    },
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 36.4,
+     "fog_on_s": null,
+     "fog_ready_s": null
+    }
+   ],
+   "fog_on_s": null,
+   "fog_ready_s": null,
+   "fog_off_s": null,
+   "observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13035.62,
+      13050.62,
+      13065.62
+     ],
+     "stare_start_s": 13035.62,
+     "stare_end_s": 13075.62,
+     "cloud_fraction": null,
+     "fog_ready": false,
+     "degraded_pointing": true,
+     "off_nadir_deg": 14.6,
+     "detect_limit_kg_h": 105.0,
+     "value_kg_h": 1064.7,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 547.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13103.92,
+      13118.92,
+      13133.92
+     ],
+     "stare_start_s": 13103.92,
+     "stare_end_s": 13143.92,
+     "cloud_fraction": null,
+     "fog_ready": false,
+     "degraded_pointing": true,
+     "off_nadir_deg": 15.6,
+     "detect_limit_kg_h": 105.8,
+     "value_kg_h": 1844.1,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 964.0,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 29.4,
+   "expected_kg_h_sum": 2908.8,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 1843.986,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.37,
+     "p_leak": 0.6374,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1747.16,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6411,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 1064.585,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.57,
+     "p_leak": 0.6493,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": true
+   },
+   "peak_wheel_fraction": 0.39297214225562843,
+   "events": [
+    {
+     "event": "select",
+     "t": 12939.416,
+     "target": "lf-sudokwon",
+     "slew_angle_deg": 68.759,
+     "estimated_slew_s": 90.0,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.151,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": false,
+     "battery_margin_wh": 36.188
+    },
+    {
+     "event": "settled",
+     "t": 13035.616,
+     "target": "lf-sudokwon",
+     "slew_s": 96.2
+    },
+    {
+     "event": "observed",
+     "t": 13075.616,
+     "target": "lf-sudokwon",
+     "stare_start": 13035.616,
+     "stare_end": 13075.616,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 13075.716,
+     "target": "lf-busan-saenggok",
+     "slew_angle_deg": 41.371,
+     "estimated_slew_s": 35.581,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.303,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": false,
+     "battery_margin_wh": 35.966
+    },
+    {
+     "event": "settled",
+     "t": 13103.916,
+     "target": "lf-busan-saenggok",
+     "slew_s": 28.2
+    },
+    {
+     "event": "observed",
+     "t": 13143.916,
+     "target": "lf-busan-saenggok",
+     "stare_start": 13103.916,
+     "stare_end": 13143.916,
+     "stare_s": 40.0
+    }
+   ]
+  },
+  "G_cloud_data_stale": {
+   "pass_id": "sat-B@13029",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.58,
+     "fog_on_s": 12309.416140245643,
+     "fog_ready_s": 12909.416140245643
+    }
+   ],
+   "fog_on_s": 12309.416140245643,
+   "fog_ready_s": 12909.416140245643,
+   "fog_off_s": 13248.904326444797,
+   "observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13035.62,
+      13050.62,
+      13065.62
+     ],
+     "stare_start_s": 13035.62,
+     "stare_end_s": 13075.62,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 14.6,
+     "detect_limit_kg_h": 105.0,
+     "value_kg_h": 1064.7,
+     "true_cloud_fraction": 0.7,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": true
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13103.92,
+      13118.92,
+      13133.92
+     ],
+     "stare_start_s": 13103.92,
+     "stare_end_s": 13143.92,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 15.6,
+     "detect_limit_kg_h": 105.8,
+     "value_kg_h": 1844.1,
+     "true_cloud_fraction": 0.8,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": true
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 31.1,
+   "expected_kg_h_sum": 2908.8,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 1843.986,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.37,
+     "p_leak": 0.6374,
+     "a_gap": 3.0,
+     "cloud_fraction": 0.8,
+     "cloud_obs_s": 11829.416140245643,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1747.16,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6411,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 1064.585,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.57,
+     "p_leak": 0.6493,
+     "a_gap": 3.0,
+     "cloud_fraction": 0.7,
+     "cloud_obs_s": 11829.416140245643,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {
+     "lf-busan-saenggok": 0.8,
+     "lf-sudokwon": 0.7
+    },
+    "cloud_age_s": 1200.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.39297214225562843,
+   "events": [
+    {
+     "event": "select",
+     "t": 12939.416,
+     "target": "lf-sudokwon",
+     "slew_angle_deg": 68.759,
+     "estimated_slew_s": 90.0,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.151,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.361
+    },
+    {
+     "event": "settled",
+     "t": 13035.616,
+     "target": "lf-sudokwon",
+     "slew_s": 96.2
+    },
+    {
+     "event": "observed",
+     "t": 13075.616,
+     "target": "lf-sudokwon",
+     "stare_start": 13035.616,
+     "stare_end": 13075.616,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 13075.716,
+     "target": "lf-busan-saenggok",
+     "slew_angle_deg": 41.371,
+     "estimated_slew_s": 35.581,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.303,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.139
+    },
+    {
+     "event": "settled",
+     "t": 13103.916,
+     "target": "lf-busan-saenggok",
+     "slew_s": 28.2
+    },
+    {
+     "event": "observed",
+     "t": 13143.916,
+     "target": "lf-busan-saenggok",
+     "stare_start": 13103.916,
+     "stare_end": 13143.916,
+     "stare_s": 40.0
+    }
+   ]
+  }
+ },
+ "compare_same_pass": {
+  "optimal": {
+   "expected_kg_h_sum": 2908.8,
+   "observed": [
+    [
+     "수도권",
+     1064.7,
+     14.6
+    ],
+    [
+     "부산",
+     1844.1,
+     15.6
+    ]
+   ]
+  },
+  "greedy": {
+   "expected_kg_h_sum": 2117.8,
+   "observed": [
+    [
+     "부산",
+     1844.1,
+     16.5
+    ],
+    [
+     "대구",
+     138.1,
+     22.8
+    ],
+    [
+     "경주",
+     135.6,
+     24.4
+    ]
+   ]
+  }
+ },
+ "chain": [
+  {
+   "pass_id": "sat-B@13029",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.58,
+     "fog_on_s": 12309.416140245643,
+     "fog_ready_s": 12909.416140245643
+    }
+   ],
+   "fog_on_s": 12309.416140245643,
+   "fog_ready_s": 12909.416140245643,
+   "fog_off_s": 13248.904326444797,
+   "observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13035.62,
+      13050.62,
+      13065.62
+     ],
+     "stare_start_s": 13035.62,
+     "stare_end_s": 13075.62,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 14.6,
+     "detect_limit_kg_h": 105.0,
+     "value_kg_h": 1064.7,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 547.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      13103.92,
+      13118.92,
+      13133.92
+     ],
+     "stare_start_s": 13103.92,
+     "stare_end_s": 13143.92,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 15.6,
+     "detect_limit_kg_h": 105.8,
+     "value_kg_h": 1844.1,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 964.0,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 30.8,
+   "expected_kg_h_sum": 2908.8,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 1843.986,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.37,
+     "p_leak": 0.6374,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1747.16,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6411,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 1064.585,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.57,
+     "p_leak": 0.6493,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.39297214225562843,
+   "events": [
+    {
+     "event": "select",
+     "t": 12939.416,
+     "target": "lf-sudokwon",
+     "slew_angle_deg": 68.759,
+     "estimated_slew_s": 90.0,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.151,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.361
+    },
+    {
+     "event": "settled",
+     "t": 13035.616,
+     "target": "lf-sudokwon",
+     "slew_s": 96.2
+    },
+    {
+     "event": "observed",
+     "t": 13075.616,
+     "target": "lf-sudokwon",
+     "stare_start": 13035.616,
+     "stare_end": 13075.616,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 13075.716,
+     "target": "lf-busan-saenggok",
+     "slew_angle_deg": 41.371,
+     "estimated_slew_s": 35.581,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.303,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.139
+    },
+    {
+     "event": "settled",
+     "t": 13103.916,
+     "target": "lf-busan-saenggok",
+     "slew_s": 28.2
+    },
+    {
+     "event": "observed",
+     "t": 13143.916,
+     "target": "lf-busan-saenggok",
+     "stare_start": 13103.916,
+     "stare_end": 13143.916,
+     "stare_s": 40.0
+    }
+   ],
+   "ground_after": {
+    "부산": {
+     "q": 964.1,
+     "p": 0.737,
+     "a": 0.0
+    },
+    "광주": {
+     "q": 908.5,
+     "p": 0.641,
+     "a": 3.0
+    },
+    "수도권": {
+     "q": 546.8,
+     "p": 0.743,
+     "a": 0.0
+    },
+    "대구": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "대전": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "원주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "여수": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "영광": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "창원": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "전주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "포항": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "제주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "순천": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "목포": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "경주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "강릉": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "천안": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "안동": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "울산": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "청주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    }
+   }
+  },
+  {
+   "pass_id": "sat-B@97958",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.58,
+     "fog_on_s": 97237.73451895661,
+     "fog_ready_s": 97837.73451895661
+    }
+   ],
+   "fog_on_s": 97237.73451895661,
+   "fog_ready_s": 97837.73451895661,
+   "fog_off_s": 98177.26893879079,
+   "observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      97963.93,
+      97978.93,
+      97993.93
+     ],
+     "stare_start_s": 97963.93,
+     "stare_end_s": 98003.93,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 15.3,
+     "detect_limit_kg_h": 105.6,
+     "value_kg_h": 118.4,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 547.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      98032.33,
+      98047.33,
+      98062.33
+     ],
+     "stare_start_s": 98032.33,
+     "stare_end_s": 98072.33,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 14.2,
+     "detect_limit_kg_h": 104.8,
+     "value_kg_h": 207.1,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 964.0,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "cloud",
+     "all_reasons": [
+      "cloud"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "cloud",
+     "all_reasons": [
+      "cloud"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "cloud",
+     "all_reasons": [
+      "cloud"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 41.7,
+   "expected_kg_h_sum": 325.5,
+   "uplink": [
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1746.496,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6408,
+     "a_gap": 3.0,
+     "cloud_fraction": 0.9,
+     "cloud_obs_s": 97537.73451895661,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 207.076,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.14,
+     "p_leak": 0.7365,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 118.451,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.82,
+     "p_leak": 0.7428,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": 0.8,
+     "cloud_obs_s": 97537.73451895661,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": 0.8,
+     "cloud_obs_s": 97537.73451895661,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {
+     "lf-gwangju": 0.9,
+     "lf-mokpo": 0.8,
+     "lf-yeonggwang": 0.8
+    },
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.39271462280722397,
+   "events": [
+    {
+     "event": "skip",
+     "t": 97867.735,
+     "target": "lf-yeonggwang",
+     "reason": "cloud",
+     "by": "planner",
+     "cloud_fraction": 0.8
+    },
+    {
+     "event": "skip",
+     "t": 97867.735,
+     "target": "lf-gwangju",
+     "reason": "cloud",
+     "by": "planner",
+     "cloud_fraction": 0.9
+    },
+    {
+     "event": "skip",
+     "t": 97867.735,
+     "target": "lf-mokpo",
+     "reason": "cloud",
+     "by": "planner",
+     "cloud_fraction": 0.8
+    },
+    {
+     "event": "select",
+     "t": 97867.735,
+     "target": "lf-sudokwon",
+     "slew_angle_deg": 70.239,
+     "estimated_slew_s": 90.0,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.15,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.36
+    },
+    {
+     "event": "settled",
+     "t": 97963.935,
+     "target": "lf-sudokwon",
+     "slew_s": 96.2
+    },
+    {
+     "event": "observed",
+     "t": 98003.935,
+     "target": "lf-sudokwon",
+     "stare_start": 97963.935,
+     "stare_end": 98003.935,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 98004.035,
+     "target": "lf-busan-saenggok",
+     "slew_angle_deg": 41.507,
+     "estimated_slew_s": 35.671,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.302,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.138
+    },
+    {
+     "event": "settled",
+     "t": 98032.335,
+     "target": "lf-busan-saenggok",
+     "slew_s": 28.3
+    },
+    {
+     "event": "observed",
+     "t": 98072.335,
+     "target": "lf-busan-saenggok",
+     "stare_start": 98032.335,
+     "stare_end": 98072.335,
+     "stare_s": 40.0
+    }
+   ],
+   "ground_after": {
+    "부산": {
+     "q": 964.1,
+     "p": 0.793,
+     "a": 0.0
+    },
+    "광주": {
+     "q": 908.5,
+     "p": 0.641,
+     "a": 3.0
+    },
+    "수도권": {
+     "q": 546.9,
+     "p": 0.797,
+     "a": 0.0
+    },
+    "대구": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "대전": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "원주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "여수": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "영광": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "창원": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "전주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "포항": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "제주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "순천": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "목포": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "경주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "강릉": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "천안": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "안동": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "울산": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "청주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    }
+   }
+  },
+  {
+   "pass_id": "sat-B@182886",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.58,
+     "fog_on_s": 182166.18093147414,
+     "fog_ready_s": 182766.18093147414
+    }
+   ],
+   "fog_on_s": 182166.18093147414,
+   "fog_ready_s": 182766.18093147414,
+   "fog_off_s": 183105.41520417188,
+   "observed": [
+    {
+     "facility_id": "lf-yeonggwang",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      182902.08
+     ],
+     "stare_start_s": 182902.08,
+     "stare_end_s": 182903.08,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 26.6,
+     "detect_limit_kg_h": 118.2,
+     "value_kg_h": 131.9,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      182912.88,
+      182927.88,
+      182942.88
+     ],
+     "stare_start_s": 182912.88,
+     "stare_end_s": 182952.88,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 17.7,
+     "detect_limit_kg_h": 107.6,
+     "value_kg_h": 1745.9,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 908.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      182963.78
+     ],
+     "stare_start_s": 182963.78,
+     "stare_end_s": 182964.78,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 17.8,
+     "detect_limit_kg_h": 107.6,
+     "value_kg_h": 145.0,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      182974.18
+     ],
+     "stare_start_s": 182974.18,
+     "stare_end_s": 182975.18,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 21.7,
+     "detect_limit_kg_h": 111.6,
+     "value_kg_h": 139.8,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-changwon",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      182989.98
+     ],
+     "stare_start_s": 182989.98,
+     "stare_end_s": 182990.98,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 20.2,
+     "detect_limit_kg_h": 110.0,
+     "value_kg_h": 141.8,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      183007.28
+     ],
+     "stare_start_s": 183007.28,
+     "stare_end_s": 183008.28,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 27.6,
+     "detect_limit_kg_h": 119.8,
+     "value_kg_h": 130.2,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 38.5,
+   "expected_kg_h_sum": 2434.6,
+   "uplink": [
+    {
+     "facility_id": "lf-gwangju",
+     "score": 1745.833,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.48,
+     "p_leak": 0.6406,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 222.934,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.09,
+     "p_leak": 0.7929,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 127.084,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.88,
+     "p_leak": 0.7968,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.37593487326952424,
+   "events": [
+    {
+     "event": "select",
+     "t": 182796.181,
+     "target": "lf-yeonggwang",
+     "slew_angle_deg": 53.68,
+     "estimated_slew_s": 99.737,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.158,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.58
+    },
+    {
+     "event": "settled",
+     "t": 182902.081,
+     "target": "lf-yeonggwang",
+     "slew_s": 105.9
+    },
+    {
+     "event": "observed",
+     "t": 182903.081,
+     "target": "lf-yeonggwang",
+     "stare_start": 182902.081,
+     "stare_end": 182903.081,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 182903.181,
+     "target": "lf-gwangju",
+     "slew_angle_deg": 4.129,
+     "estimated_slew_s": 10.752,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.277,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.358
+    },
+    {
+     "event": "settled",
+     "t": 182912.881,
+     "target": "lf-gwangju",
+     "slew_s": 9.7
+    },
+    {
+     "event": "observed",
+     "t": 182952.881,
+     "target": "lf-gwangju",
+     "stare_start": 182912.881,
+     "stare_end": 182952.881,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 182952.981,
+     "target": "lf-suncheon",
+     "slew_angle_deg": 6.72,
+     "estimated_slew_s": 12.48,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.282,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.353
+    },
+    {
+     "event": "settled",
+     "t": 182963.781,
+     "target": "lf-suncheon",
+     "slew_s": 10.8
+    },
+    {
+     "event": "observed",
+     "t": 182964.781,
+     "target": "lf-suncheon",
+     "stare_start": 182963.781,
+     "stare_end": 182964.781,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 182964.881,
+     "target": "lf-yeosu-manheung",
+     "slew_angle_deg": 3.727,
+     "estimated_slew_s": 10.484,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.291,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.347
+    },
+    {
+     "event": "settled",
+     "t": 182974.181,
+     "target": "lf-yeosu-manheung",
+     "slew_s": 9.3
+    },
+    {
+     "event": "observed",
+     "t": 182975.181,
+     "target": "lf-yeosu-manheung",
+     "stare_start": 182974.181,
+     "stare_end": 182975.181,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 182975.281,
+     "target": "lf-changwon",
+     "slew_angle_deg": 14.183,
+     "estimated_slew_s": 17.455,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.28,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.341
+    },
+    {
+     "event": "settled",
+     "t": 182989.981,
+     "target": "lf-changwon",
+     "slew_s": 14.7
+    },
+    {
+     "event": "observed",
+     "t": 182990.981,
+     "target": "lf-changwon",
+     "stare_start": 182989.981,
+     "stare_end": 182990.981,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 182991.081,
+     "target": "lf-gyeongju-cheongun",
+     "slew_angle_deg": 17.086,
+     "estimated_slew_s": 19.391,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.277,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.336
+    },
+    {
+     "event": "settled",
+     "t": 183007.281,
+     "target": "lf-gyeongju-cheongun",
+     "slew_s": 16.2
+    },
+    {
+     "event": "observed",
+     "t": 183008.281,
+     "target": "lf-gyeongju-cheongun",
+     "stare_start": 183007.281,
+     "stare_end": 183008.281,
+     "stare_s": 1.0
+    }
+   ],
+   "ground_after": {
+    "부산": {
+     "q": 964.1,
+     "p": 0.793,
+     "a": 0.295
+    },
+    "광주": {
+     "q": 908.2,
+     "p": 0.738,
+     "a": 0.0
+    },
+    "수도권": {
+     "q": 546.9,
+     "p": 0.797,
+     "a": 0.295
+    },
+    "대구": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "대전": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "원주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "여수": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "영광": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "창원": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "전주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "포항": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "제주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "순천": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "목포": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "경주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "강릉": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "천안": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "안동": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "울산": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "청주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    }
+   }
+  },
+  {
+   "pass_id": "sat-B@267815",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.59,
+     "fog_on_s": 267094.77633258404,
+     "fog_ready_s": 267694.77633258404
+    }
+   ],
+   "fog_on_s": 267094.77633258404,
+   "fog_ready_s": 267694.77633258404,
+   "fog_off_s": 268033.33580545156,
+   "observed": [
+    {
+     "facility_id": "lf-sudokwon",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      267820.88,
+      267835.88,
+      267850.88
+     ],
+     "stare_start_s": 267820.88,
+     "stare_end_s": 267860.88,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 17.1,
+     "detect_limit_kg_h": 107.0,
+     "value_kg_h": 255.5,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 547.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      267876.88
+     ],
+     "stare_start_s": 267876.88,
+     "stare_end_s": 267877.88,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 8.7,
+     "detect_limit_kg_h": 101.7,
+     "value_kg_h": 153.3,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      267887.08
+     ],
+     "stare_start_s": 267887.08,
+     "stare_end_s": 267888.08,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 13.8,
+     "detect_limit_kg_h": 104.5,
+     "value_kg_h": 149.3,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      267902.68
+     ],
+     "stare_start_s": 267902.68,
+     "stare_end_s": 267903.68,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 12.1,
+     "detect_limit_kg_h": 103.4,
+     "value_kg_h": 150.8,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 300.0,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      267916.08
+     ],
+     "stare_start_s": 267916.08,
+     "stare_end_s": 267917.08,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 12.7,
+     "detect_limit_kg_h": 103.8,
+     "value_kg_h": 150.3,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      267929.38
+     ],
+     "stare_start_s": 267929.38,
+     "stare_end_s": 267930.38,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 23.6,
+     "detect_limit_kg_h": 114.0,
+     "value_kg_h": 136.8,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "cloud",
+     "all_reasons": [
+      "cloud"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "reason": "cloud",
+     "all_reasons": [
+      "cloud"
+     ]
+    }
+   ],
+   "compute_s": 44.3,
+   "expected_kg_h_sum": 996.0,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 448.182,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.09,
+     "p_leak": 0.7926,
+     "a_gap": 0.5865,
+     "cloud_fraction": 0.7,
+     "cloud_obs_s": 267394.77633258404,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 255.488,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.88,
+     "p_leak": 0.7965,
+     "a_gap": 0.5865,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 195.507,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.19,
+     "p_leak": 0.7382,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 10.119,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2916,
+     "cloud_fraction": 0.7,
+     "cloud_obs_s": 267394.77633258404,
+     "cloud_source": "GK2A"
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 10.119,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 10.119,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 10.119,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 10.119,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2916,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {
+     "lf-busan-saenggok": 0.7,
+     "lf-changwon": 0.7
+    },
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.387589003474603,
+   "events": [
+    {
+     "event": "skip",
+     "t": 267724.776,
+     "target": "lf-changwon",
+     "reason": "cloud",
+     "by": "planner",
+     "cloud_fraction": 0.7
+    },
+    {
+     "event": "skip",
+     "t": 267724.776,
+     "target": "lf-busan-saenggok",
+     "reason": "cloud",
+     "by": "planner",
+     "cloud_fraction": 0.7
+    },
+    {
+     "event": "select",
+     "t": 267724.776,
+     "target": "lf-sudokwon",
+     "slew_angle_deg": 73.383,
+     "estimated_slew_s": 90.0,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.147,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.371
+    },
+    {
+     "event": "settled",
+     "t": 267820.876,
+     "target": "lf-sudokwon",
+     "slew_s": 96.1
+    },
+    {
+     "event": "observed",
+     "t": 267860.876,
+     "target": "lf-sudokwon",
+     "stare_start": 267820.876,
+     "stare_end": 267860.876,
+     "stare_s": 40.0
+    },
+    {
+     "event": "select",
+     "t": 267860.976,
+     "target": "lf-cheongju-hakcheon",
+     "slew_angle_deg": 16.94,
+     "estimated_slew_s": 19.293,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.287,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.365
+    },
+    {
+     "event": "settled",
+     "t": 267876.876,
+     "target": "lf-cheongju-hakcheon",
+     "slew_s": 15.9
+    },
+    {
+     "event": "observed",
+     "t": 267877.876,
+     "target": "lf-cheongju-hakcheon",
+     "stare_start": 267876.876,
+     "stare_end": 267877.876,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 267877.976,
+     "target": "lf-daejeon-geumgo",
+     "slew_angle_deg": 3.207,
+     "estimated_slew_s": 10.138,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.286,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.36
+    },
+    {
+     "event": "settled",
+     "t": 267887.076,
+     "target": "lf-daejeon-geumgo",
+     "slew_s": 9.1
+    },
+    {
+     "event": "observed",
+     "t": 267888.076,
+     "target": "lf-daejeon-geumgo",
+     "stare_start": 267887.076,
+     "stare_end": 267888.076,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 267888.176,
+     "target": "lf-daegu-bangcheon",
+     "slew_angle_deg": 14.239,
+     "estimated_slew_s": 17.493,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.289,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.354
+    },
+    {
+     "event": "settled",
+     "t": 267902.676,
+     "target": "lf-daegu-bangcheon",
+     "slew_s": 14.5
+    },
+    {
+     "event": "observed",
+     "t": 267903.676,
+     "target": "lf-daegu-bangcheon",
+     "stare_start": 267902.676,
+     "stare_end": 267903.676,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 267903.776,
+     "target": "lf-ulsan-samsan",
+     "slew_angle_deg": 9.691,
+     "estimated_slew_s": 14.461,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.301,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.349
+    },
+    {
+     "event": "settled",
+     "t": 267916.076,
+     "target": "lf-ulsan-samsan",
+     "slew_s": 12.3
+    },
+    {
+     "event": "observed",
+     "t": 267917.076,
+     "target": "lf-ulsan-samsan",
+     "stare_start": 267916.076,
+     "stare_end": 267917.076,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 267917.176,
+     "target": "lf-pohang-hodong",
+     "slew_angle_deg": 9.112,
+     "estimated_slew_s": 14.074,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.276,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.343
+    },
+    {
+     "event": "settled",
+     "t": 267929.376,
+     "target": "lf-pohang-hodong",
+     "slew_s": 12.2
+    },
+    {
+     "event": "observed",
+     "t": 267930.376,
+     "target": "lf-pohang-hodong",
+     "stare_start": 267929.376,
+     "stare_end": 267930.376,
+     "stare_s": 1.0
+    }
+   ],
+   "ground_after": {
+    "부산": {
+     "q": 964.1,
+     "p": 0.793,
+     "a": 0.59
+    },
+    "광주": {
+     "q": 908.2,
+     "p": 0.738,
+     "a": 0.295
+    },
+    "수도권": {
+     "q": 546.9,
+     "p": 0.832,
+     "a": 0.0
+    },
+    "대구": {
+     "q": 300.0,
+     "p": 0.68,
+     "a": 0.0
+    },
+    "대전": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "원주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "여수": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "영광": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "창원": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "전주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "포항": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "제주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "순천": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "목포": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "경주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "강릉": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "천안": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "안동": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "울산": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "청주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    }
+   }
+  },
+  {
+   "pass_id": "sat-B@352749",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.66,
+     "fog_on_s": 352029.3143671116,
+     "fog_ready_s": 352629.3143671116
+    }
+   ],
+   "fog_on_s": 352029.3143671116,
+   "fog_ready_s": 352629.3143671116,
+   "fog_off_s": 352961.0216769784,
+   "observed": [
+    {
+     "facility_id": "lf-yeonggwang",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      352755.51
+     ],
+     "stare_start_s": 352755.51,
+     "stare_end_s": 352756.51,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 26.3,
+     "detect_limit_kg_h": 117.9,
+     "value_kg_h": 17.3,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      352767.91
+     ],
+     "stare_start_s": 352767.91,
+     "stare_end_s": 352768.91,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 24.3,
+     "detect_limit_kg_h": 114.9,
+     "value_kg_h": 135.7,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      352784.81
+     ],
+     "stare_start_s": 352784.81,
+     "stare_end_s": 352785.81,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 9.5,
+     "detect_limit_kg_h": 102.1,
+     "value_kg_h": 152.8,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      352800.01
+     ],
+     "stare_start_s": 352800.01,
+     "stare_end_s": 352801.01,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 12.7,
+     "detect_limit_kg_h": 103.8,
+     "value_kg_h": 19.6,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      352816.01,
+      352831.01,
+      352846.01
+     ],
+     "stare_start_s": 352816.01,
+     "stare_end_s": 352856.01,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 10.4,
+     "detect_limit_kg_h": 102.5,
+     "value_kg_h": 673.3,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 964.0,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-cheonan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-wonju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-andong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-jeju",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 15.9,
+   "expected_kg_h_sum": 998.7,
+   "uplink": [
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 673.266,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.09,
+     "p_leak": 0.7923,
+     "a_gap": 0.8814,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gwangju",
+     "score": 393.044,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.19,
+     "p_leak": 0.7378,
+     "a_gap": 0.5865,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 132.681,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.91,
+     "p_leak": 0.8318,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 59.472,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 300.0,
+     "p_leak": 0.6797,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 20.37,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5865,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 20.37,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5865,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 20.37,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5865,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 20.37,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5865,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 20.37,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5865,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 10.12,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 10.12,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 10.12,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 10.12,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.383826002913918,
+   "events": [
+    {
+     "event": "select",
+     "t": 352659.314,
+     "target": "lf-yeonggwang",
+     "slew_angle_deg": 57.549,
+     "estimated_slew_s": 90.0,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.158,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.66
+    },
+    {
+     "event": "settled",
+     "t": 352755.514,
+     "target": "lf-yeonggwang",
+     "slew_s": 96.2
+    },
+    {
+     "event": "observed",
+     "t": 352756.514,
+     "target": "lf-yeonggwang",
+     "stare_start": 352755.514,
+     "stare_end": 352756.514,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 352756.614,
+     "target": "lf-mokpo",
+     "slew_angle_deg": 7.668,
+     "estimated_slew_s": 13.112,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.275,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.654
+    },
+    {
+     "event": "settled",
+     "t": 352767.914,
+     "target": "lf-mokpo",
+     "slew_s": 11.3
+    },
+    {
+     "event": "observed",
+     "t": 352768.914,
+     "target": "lf-mokpo",
+     "stare_start": 352767.914,
+     "stare_end": 352768.914,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 352769.014,
+     "target": "lf-jeonju",
+     "slew_angle_deg": 16.078,
+     "estimated_slew_s": 18.719,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.274,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.649
+    },
+    {
+     "event": "settled",
+     "t": 352784.814,
+     "target": "lf-jeonju",
+     "slew_s": 15.8
+    },
+    {
+     "event": "observed",
+     "t": 352785.814,
+     "target": "lf-jeonju",
+     "stare_start": 352784.814,
+     "stare_end": 352785.814,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 352785.914,
+     "target": "lf-suncheon",
+     "slew_angle_deg": 13.321,
+     "estimated_slew_s": 16.881,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.29,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.643
+    },
+    {
+     "event": "settled",
+     "t": 352800.014,
+     "target": "lf-suncheon",
+     "slew_s": 14.1
+    },
+    {
+     "event": "observed",
+     "t": 352801.014,
+     "target": "lf-suncheon",
+     "stare_start": 352800.014,
+     "stare_end": 352801.014,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 352801.114,
+     "target": "lf-busan-saenggok",
+     "slew_angle_deg": 14.511,
+     "estimated_slew_s": 17.674,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.305,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.421
+    },
+    {
+     "event": "settled",
+     "t": 352816.014,
+     "target": "lf-busan-saenggok",
+     "slew_s": 14.9
+    },
+    {
+     "event": "observed",
+     "t": 352856.014,
+     "target": "lf-busan-saenggok",
+     "stare_start": 352816.014,
+     "stare_end": 352856.014,
+     "stare_s": 40.0
+    }
+   ],
+   "ground_after": {
+    "부산": {
+     "q": 964.1,
+     "p": 0.829,
+     "a": 0.0
+    },
+    "광주": {
+     "q": 908.2,
+     "p": 0.738,
+     "a": 0.59
+    },
+    "수도권": {
+     "q": 546.9,
+     "p": 0.832,
+     "a": 0.295
+    },
+    "대구": {
+     "q": 300.0,
+     "p": 0.68,
+     "a": 0.295
+    },
+    "대전": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "원주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "여수": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.59
+    },
+    "영광": {
+     "q": 100.0,
+     "p": 0.26,
+     "a": 0.0
+    },
+    "창원": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.59
+    },
+    "전주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "포항": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "제주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "순천": {
+     "q": 100.0,
+     "p": 0.26,
+     "a": 0.0
+    },
+    "목포": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "경주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.59
+    },
+    "강릉": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "천안": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "안동": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "울산": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "청주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    }
+   }
+  },
+  {
+   "pass_id": "sat-B@437694",
+   "go": true,
+   "pre_pass_decisions": [
+    {
+     "item": "pass",
+     "decision": "go",
+     "battery_margin_wh": 34.84,
+     "fog_on_s": 436973.5251823597,
+     "fog_ready_s": 437573.5251823597
+    }
+   ],
+   "fog_on_s": 436973.5251823597,
+   "fog_ready_s": 437573.5251823597,
+   "fog_off_s": 437888.4617082883,
+   "observed": [
+    {
+     "facility_id": "lf-jeju",
+     "mode": "inspection",
+     "stare_s": 1.0,
+     "frame_times_s": [
+      437717.73
+     ],
+     "stare_start_s": 437717.73,
+     "stare_end_s": 437718.73,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 28.6,
+     "detect_limit_kg_h": 121.5,
+     "value_kg_h": 128.4,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": null,
+     "wasted_cloudy": false
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "mode": "quantification",
+     "stare_s": 40.0,
+     "frame_times_s": [
+      437743.03,
+      437758.03,
+      437773.03
+     ],
+     "stare_start_s": 437743.03,
+     "stare_end_s": 437783.03,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "degraded_pointing": false,
+     "off_nadir_deg": 9.1,
+     "detect_limit_kg_h": 101.9,
+     "value_kg_h": 233.1,
+     "true_cloud_fraction": 0.0,
+     "methane_result_kg_h": 964.0,
+     "wasted_cloudy": false
+    }
+   ],
+   "not_observed": [
+    {
+     "facility_id": "lf-suncheon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-changwon",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "reason": "no time left in window",
+     "all_reasons": [
+      "no time left in window"
+     ]
+    }
+   ],
+   "compute_s": 6.1,
+   "expected_kg_h_sum": 361.5,
+   "uplink": [
+    {
+     "facility_id": "lf-gwangju",
+     "score": 590.432,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 908.19,
+     "p_leak": 0.7375,
+     "a_gap": 0.8815,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-sudokwon",
+     "score": 266.766,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 546.91,
+     "p_leak": 0.8315,
+     "a_gap": 0.5866,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-busan-saenggok",
+     "score": 233.12,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 964.06,
+     "p_leak": 0.8289,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daegu-bangcheon",
+     "score": 119.565,
+     "mode": "quantification",
+     "mode_reason": "active_leak",
+     "stare_s": 40.0,
+     "frame_interval_s": 15.0,
+     "frames": 3,
+     "q_kg_h": 300.0,
+     "p_leak": 0.6794,
+     "a_gap": 0.5866,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-andong",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheonan",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gangneung",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-wonju",
+     "score": 156.0,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.52,
+     "a_gap": 3.0,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-changwon",
+     "score": 30.64,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3476,
+     "a_gap": 0.8815,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-gyeongju-cheongun",
+     "score": 30.64,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3476,
+     "a_gap": 0.8815,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeosu-manheung",
+     "score": 30.64,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3476,
+     "a_gap": 0.8815,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-cheongju-hakcheon",
+     "score": 20.372,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5866,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-daejeon-geumgo",
+     "score": 20.372,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5866,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-pohang-hodong",
+     "score": 20.372,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5866,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-ulsan-samsan",
+     "score": 20.372,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.3473,
+     "a_gap": 0.5866,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-jeonju",
+     "score": 10.122,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-mokpo",
+     "score": 10.122,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.347,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-suncheon",
+     "score": 7.605,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.2607,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    },
+    {
+     "facility_id": "lf-yeonggwang",
+     "score": 7.605,
+     "mode": "inspection",
+     "mode_reason": "routine",
+     "stare_s": 1.0,
+     "frame_interval_s": null,
+     "frames": 1,
+     "q_kg_h": 100.0,
+     "p_leak": 0.2607,
+     "a_gap": 0.2917,
+     "cloud_fraction": null,
+     "cloud_obs_s": null,
+     "cloud_source": null
+    }
+   ],
+   "inputs": {
+    "soc": 0.85,
+    "clouds": {},
+    "cloud_age_s": 420.0,
+    "stored_H": null,
+    "fog_failed": false
+   },
+   "peak_wheel_fraction": 0.3778620488824339,
+   "events": [
+    {
+     "event": "select",
+     "t": 437603.525,
+     "target": "lf-jeju",
+     "slew_angle_deg": 45.031,
+     "estimated_slew_s": 108.634,
+     "stare_s": 1.0,
+     "predicted_wheel_fraction": 0.141,
+     "min_trackers_available": 2,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.837
+    },
+    {
+     "event": "settled",
+     "t": 437717.725,
+     "target": "lf-jeju",
+     "slew_s": 114.2
+    },
+    {
+     "event": "observed",
+     "t": 437718.725,
+     "target": "lf-jeju",
+     "stare_start": 437717.725,
+     "stare_end": 437718.725,
+     "stare_s": 1.0
+    },
+    {
+     "event": "select",
+     "t": 437718.825,
+     "target": "lf-busan-saenggok",
+     "slew_angle_deg": 32.903,
+     "estimated_slew_s": 29.935,
+     "stare_s": 40.0,
+     "predicted_wheel_fraction": 0.294,
+     "min_trackers_available": 1,
+     "cloud_fraction": null,
+     "fog_ready": true,
+     "battery_margin_wh": 34.615
+    },
+    {
+     "event": "settled",
+     "t": 437743.025,
+     "target": "lf-busan-saenggok",
+     "slew_s": 24.2
+    },
+    {
+     "event": "observed",
+     "t": 437783.025,
+     "target": "lf-busan-saenggok",
+     "stare_start": 437743.025,
+     "stare_end": 437783.025,
+     "stare_s": 40.0
+    }
+   ],
+   "ground_after": {
+    "부산": {
+     "q": 964.1,
+     "p": 0.855,
+     "a": 0.0
+    },
+    "광주": {
+     "q": 908.2,
+     "p": 0.738,
+     "a": 0.885
+    },
+    "수도권": {
+     "q": 546.9,
+     "p": 0.832,
+     "a": 0.59
+    },
+    "대구": {
+     "q": 300.0,
+     "p": 0.679,
+     "a": 0.59
+    },
+    "대전": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.59
+    },
+    "원주": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "여수": {
+     "q": 100.0,
+     "p": 0.348,
+     "a": 0.885
+    },
+    "영광": {
+     "q": 100.0,
+     "p": 0.261,
+     "a": 0.295
+    },
+    "창원": {
+     "q": 100.0,
+     "p": 0.348,
+     "a": 0.885
+    },
+    "전주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "포항": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.59
+    },
+    "제주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.0
+    },
+    "순천": {
+     "q": 100.0,
+     "p": 0.261,
+     "a": 0.295
+    },
+    "목포": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.295
+    },
+    "경주": {
+     "q": 100.0,
+     "p": 0.348,
+     "a": 0.885
+    },
+    "강릉": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "천안": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "안동": {
+     "q": 100.0,
+     "p": 0.52,
+     "a": 3.0
+    },
+    "울산": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.59
+    },
+    "청주": {
+     "q": 100.0,
+     "p": 0.347,
+     "a": 0.59
+    }
+   }
+  }
+ ],
+ "scores_by_pass": [
+  {
+   "pass": 1,
+   "day": 0.15,
+   "scores": {
+    "부산": 1844.0,
+    "광주": 1747.2,
+    "수도권": 1064.6,
+    "대구": 156.0,
+    "대전": 156.0,
+    "원주": 156.0,
+    "여수": 156.0,
+    "영광": 156.0,
+    "창원": 156.0,
+    "전주": 156.0,
+    "포항": 156.0,
+    "제주": 156.0,
+    "순천": 156.0,
+    "목포": 156.0,
+    "경주": 156.0,
+    "강릉": 156.0,
+    "천안": 156.0,
+    "안동": 156.0,
+    "울산": 156.0,
+    "청주": 156.0
+   }
+  },
+  {
+   "pass": 2,
+   "day": 1.13,
+   "scores": {
+    "부산": 208.9,
+    "광주": 1746.5,
+    "수도권": 119.5,
+    "대구": 156.0,
+    "대전": 156.0,
+    "원주": 156.0,
+    "여수": 156.0,
+    "영광": 156.0,
+    "창원": 156.0,
+    "전주": 156.0,
+    "포항": 156.0,
+    "제주": 156.0,
+    "순천": 156.0,
+    "목포": 156.0,
+    "경주": 156.0,
+    "강릉": 156.0,
+    "천안": 156.0,
+    "안동": 156.0,
+    "울산": 156.0,
+    "청주": 156.0
+   }
+  },
+  {
+   "pass": 3,
+   "day": 2.12,
+   "scores": {
+    "부산": 224.8,
+    "광주": 1745.8,
+    "수도권": 128.2,
+    "대구": 156.0,
+    "대전": 156.0,
+    "원주": 156.0,
+    "여수": 156.0,
+    "영광": 156.0,
+    "창원": 156.0,
+    "전주": 156.0,
+    "포항": 156.0,
+    "제주": 156.0,
+    "순천": 156.0,
+    "목포": 156.0,
+    "경주": 156.0,
+    "강릉": 156.0,
+    "천안": 156.0,
+    "안동": 156.0,
+    "울산": 156.0,
+    "청주": 156.0
+   }
+  },
+  {
+   "pass": 4,
+   "day": 3.1,
+   "scores": {
+    "부산": 450.1,
+    "광주": 197.2,
+    "수도권": 256.6,
+    "대구": 156.0,
+    "대전": 156.0,
+    "원주": 156.0,
+    "여수": 10.2,
+    "영광": 10.2,
+    "창원": 10.2,
+    "전주": 156.0,
+    "포항": 156.0,
+    "제주": 156.0,
+    "순천": 10.2,
+    "목포": 156.0,
+    "경주": 10.2,
+    "강릉": 156.0,
+    "천안": 156.0,
+    "안동": 156.0,
+    "울산": 156.0,
+    "청주": 156.0
+   }
+  },
+  {
+   "pass": 5,
+   "day": 4.08,
+   "scores": {
+    "부산": 675.2,
+    "광주": 394.7,
+    "수도권": 133.8,
+    "대구": 60.0,
+    "대전": 10.2,
+    "원주": 156.0,
+    "여수": 20.5,
+    "영광": 20.5,
+    "창원": 20.5,
+    "전주": 156.0,
+    "포항": 10.2,
+    "제주": 156.0,
+    "순천": 20.5,
+    "목포": 156.0,
+    "경주": 20.5,
+    "강릉": 156.0,
+    "천안": 156.0,
+    "안동": 156.0,
+    "울산": 10.2,
+    "청주": 10.2
+   }
+  },
+  {
+   "pass": 6,
+   "day": 5.07,
+   "scores": {
+    "부산": 235.1,
+    "광주": 592.1,
+    "수도권": 267.9,
+    "대구": 120.1,
+    "대전": 20.5,
+    "원주": 156.0,
+    "여수": 30.7,
+    "영광": 7.7,
+    "창원": 30.7,
+    "전주": 10.2,
+    "포항": 20.5,
+    "제주": 156.0,
+    "순천": 7.7,
+    "목포": 10.2,
+    "경주": 30.7,
+    "강릉": 156.0,
+    "천안": 156.0,
+    "안동": 156.0,
+    "울산": 20.5,
+    "청주": 20.5
+   }
+  }
+ ],
+ "times_observed_7d": {
+  "부산": 4,
+  "수도권": 3,
+  "영광": 2,
+  "순천": 2,
+  "광주": 1,
+  "여수": 1,
+  "창원": 1,
+  "경주": 1,
+  "청주": 1,
+  "대전": 1,
+  "대구": 1,
+  "울산": 1,
+  "포항": 1,
+  "목포": 1,
+  "전주": 1,
+  "제주": 1
+ },
+ "never_observed_7d": [
+  "원주",
+  "강릉",
+  "천안",
+  "안동"
+ ],
+ "elapsed_s": 428.1
+}
