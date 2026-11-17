@@ -27,7 +27,7 @@ RW_MOMENTUM_NOMINAL_NMS = 0.06
 RW_PEAK_POWER_W = 60.0
 
 
-def adcs_load_summary(budget_w=8.0, components=COMPONENTS):
+def adcs_load_summary(budget_w=9.5, components=COMPONENTS):   # budget 8 -> 9.5 W (team decision 2026-11-17)
     """Average ADCS load range and the spec rule: above budget -> move GNSS to the bus."""
     low = sum(q*a[0] for _, q, a, _, _ in components)
     high = sum(q*a[1] for _, q, a, _, _ in components)

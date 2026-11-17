@@ -21,7 +21,7 @@ def main(argv=None):
     ap.add_argument("--altitude-km", type=float, default=500.0)   # 제안서 표 4
     ap.add_argument("--inclination-deg", type=float, default=40.0)
     ap.add_argument("--raan-deg", type=float, nargs="+", default=[0.0, 120.0, 240.0])
-    ap.add_argument("--orbit-average-load-w", type=float, default=25.0)   # 제안서 표 11
+    ap.add_argument("--orbit-average-load-w", type=float, default=26.5)   # 제안서 표 11, 자세제어 9.5 W (2026-11-17 팀 결정, 원래 25 W)
     ap.add_argument("--margin", type=float, default=2.0)                  # 제안서 24쪽 "약 2배 여유"
     ap.add_argument("--parameters", type=Path, default=ROOT/"config/model_parameters.json")
     a = ap.parse_args(argv)

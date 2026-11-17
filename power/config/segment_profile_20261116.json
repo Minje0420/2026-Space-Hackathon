@@ -5,6 +5,7 @@
     "solar_constant_w_m2": 1361.0, "sun_distance_au": 1.0167, "panel_area_m2": 0.35, "cell_efficiency": 0.28,
     "transfer_efficiency": 0.92, "degradation_factor": 0.85,
     "full_generation_w": 85.8,
+    "full_generation_basis": "팀 결정(2026-11-17): 발전값 85.8 W로 통일 = 0.35 m² × 원일점 1317 W/m² × 0.28 × 0.92 × 0.85(열화) × 0.85(셀 배치 비율·온도 등, 가정). config/model_parameters.json도 같은 값",
     "tracking_offset_deg": 0.0,
     "yaw_steering_threshold_deg": 20.0,
     "stare_tilt_deg": 30.0, "stare_uses_cos_beta": true, "safe_mode_offset_deg": 10.0,
@@ -13,11 +14,12 @@
   "battery": {"capacity_wh": 120.0, "soc_min": 0.30, "soc_max": 0.95, "charge_efficiency": 0.9,
               "discharge_efficiency": 0.9, "bus_voltage_v": 28.0, "initial_soc": 0.95},
   "loads_w": {
-    "adcs": 8.0, "obc": 8.0, "heater_sunlit": 1.0, "heater_eclipse": 5.0, "s_band_idle": 1.0,
+    "adcs": 8.9, "obc": 8.0, "heater_sunlit": 1.0, "heater_eclipse": 5.0, "s_band_idle": 1.0,
     "s_band_tx_extra": 4.0, "payload": 20.0, "detector_precool": 12.0, "x_band_tx": 20.0,
     "magnetorquer_dump": 2.0, "wheel_tracking": 1.0,
     "fog": 7.0,
     "onboard_imaging_avg": 4.2,
+    "adcs_basis": "팀 결정(2026-11-17): 자세제어 예산 9.5 W 중 FOG 평균 0.6 W는 아래 fog(7 W, 통과 12분 전부터)로 따로 계산하므로 상시 8.9 W",
     "note": "onboard_imaging_avg = 넘김 자료 6개 통과(10 s 응시)의 (탑재체 0.17~0.28 Wh + 휠 0.05~0.08 Wh) ÷ 시뮬레이션 구간 약 310 s의 큰 쪽. events.onboard_pass_stares_s가 있으면 그 응시들로 다시 계산(src/segments.py event_loads)"
   },
   "events": {

@@ -112,7 +112,7 @@ def main(argv=None):
         raise SystemExit("Choose a new output folder")
     request, inputs = build_case()
     p = request["parameters"]
-    adcs = adcs_load_summary(8.0)
+    adcs = adcs_load_summary(9.5)   # 팀 결정 2026-11-17: 자세제어 예산 9.5 W
     cases = ((15.0, 0.028), (SLEW_S, 0.028), (20.0, 0.020),
              (SLEW_S*math.sqrt(0.028/0.020), 0.020))    # last: repo slew re-timed to the 20 mN*m wheel
     slew = {m: {f"{d:.1f}s@{t*1000:g}mNm": slew_energy_wh(d, t, peak_momentum_nms=SLEW_MOMENTUM, model=m)
@@ -129,7 +129,7 @@ def main(argv=None):
     frozen = variants[2]
     ideal = variants[0]
     frozen_factor = frozen["generated_wh"]/ideal["generated_wh"]
-    load_w = 16 - 8 + adcs["adcs_budget_w_used"] + adcs["extra_bus_load_w"] + 1.5 + 2 + 2.5 + 3   # Table 11
+    load_w = 8 + adcs["adcs_budget_w_used"] + adcs["extra_bus_load_w"] + 1.5 + 2 + 2.5 + 3   # Table 11
     peak_slews_per_day = len(inputs["maneuver_estimates"])
     slew_avg_w = {m: variants[k]["maneuver_wh"]/24.0 for k, m in ((2, "adcs_estimate"), (3, "datasheet_scaled"),
                                                                   (4, "datasheet_peak"))}

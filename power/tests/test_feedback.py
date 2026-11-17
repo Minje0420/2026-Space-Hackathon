@@ -60,11 +60,15 @@ class ProposalBudgetTests(unittest.TestCase):
 
     def test_table_11_mean_demand_and_generation_requirement_are_distinct(self):
         # SWIR, ADCS, computer, S-band, X-band, thermal/miscellaneous.
-        table = ((20, .15), (8, 1), (8, 1), (5, .30), (20, .10), (5, .50))
+        # 2026-11-17 team decision: ADCS 9.5 W (was 8 W). The FOG average 0.6 W inside it is a pass load in the model.
+        table = ((20, .15), (9.5, 1), (8, 1), (5, .30), (20, .10), (5, .50))
         mean_demand = sum(power * duty for power, duty in table)
-        self.assertEqual(25, mean_demand)
-        self.assertEqual(75, mean_demand / (2 / 3) * 2)
-        self.assertEqual(16, self.config["baseline_load_w"])
+        self.assertAlmostEqual(26.5, mean_demand)
+        self.assertAlmostEqual(79.5, mean_demand / (2 / 3) * 2)
+        self.assertAlmostEqual(16.9, self.config["baseline_load_w"])
+        budget = self.config["load_budget_reference"]
+        self.assertAlmostEqual(mean_demand, budget["reference_mean_consumption_w"])
+        self.assertAlmostEqual(79.5, budget["concept_sunlit_generation_requirement_w"])
         self.assertEqual(20, self.config["imaging_incremental_w"]["inspection"])
         configured = self.config["periodic_loads"]
         radio_mean = sum(p["power_w"] * p["duty_fraction"] for p in configured
@@ -73,7 +77,13 @@ class ProposalBudgetTests(unittest.TestCase):
                              if p["category"] == "auxiliary")
         self.assertAlmostEqual(3.5, radio_mean)
         self.assertAlmostEqual(2.5, auxiliary_mean)
-        self.assertAlmostEqual(mean_demand, 16 + 20 * .15 + radio_mean + auxiliary_mean)
+        self.assertAlmostEqual(mean_demand, 16.9 + 0.6 + 20 * .15 + radio_mean + auxiliary_mean)
+
+    def test_generation_unified_to_85_8_w(self):
+        c = self.config
+        flux_aphelion = c["solar_constant_w_m2"] / 1.0167 ** 2
+        full = flux_aphelion * c["panel_area_m2"] * c["panel_efficiency"] * c["panel_degradation_factor"] * c["power_conversion_efficiency"]
+        self.assertAlmostEqual(85.8, full, delta=0.05)
 
     def test_proposal_requests_use_the_same_explicit_configuration(self):
         for operation, (request, _, calculated) in self.cases.items():
@@ -92,18 +102,18 @@ class ProposalBudgetTests(unittest.TestCase):
             with self.subTest(satellite=sat):
                 extra = pass_load_wh(self.config, inputs["observation_schedule"], sat, request["mission"]["duration_s"])
                 self.assertGreater(extra, 0)
-                self.assertAlmostEqual(8 * 24 + 8 * 24, diagnostic["baseline_wh"], places=7)
+                self.assertAlmostEqual(8.9 * 24 + 8 * 24, diagnostic["baseline_wh"], places=7)
                 self.assertAlmostEqual(20 * .15 * 24, diagnostic["imaging_wh"], places=7)
                 self.assertAlmostEqual((5 * .30 + 20 * .10) * 24, diagnostic["communication_wh"], places=7)
                 self.assertAlmostEqual(5 * .50 * 24 + extra, diagnostic["auxiliary_wh"], places=7)
                 self.assertAlmostEqual(0, diagnostic["maneuver_wh"], places=10)
-                self.assertAlmostEqual(25 * 24 + extra, diagnostic["load_wh"], places=7)
+                self.assertAlmostEqual(25.9 * 24 + extra, diagnostic["load_wh"], places=7)
                 self.assertAlmostEqual(0, diagnostic["energy_balance_residual_wh"], places=7)
 
     def test_budget_includes_radio_and_heater_but_defers_actual_imaging(self):
         for sat, diagnostic in self.cases["budget"][2]["diagnostics"].items():
             with self.subTest(satellite=sat):
-                self.assertAlmostEqual((16 + 3.5 + 2.5) * 24, diagnostic["load_wh"], places=7)
+                self.assertAlmostEqual((16.9 + 3.5 + 2.5) * 24, diagnostic["load_wh"], places=7)
                 self.assertAlmostEqual(0, diagnostic["imaging_wh"])
                 self.assertAlmostEqual(60, diagnostic["auxiliary_wh"], places=7)
                 self.assertAlmostEqual(84, diagnostic["communication_wh"], places=7)

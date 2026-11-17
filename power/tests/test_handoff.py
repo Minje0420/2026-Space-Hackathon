@@ -94,10 +94,10 @@ class HandoffDataTests(unittest.TestCase):
 class DailyBalanceTests(unittest.TestCase):
     def test_new_profile(self):
         s0, _ = worst_day(PROFILE, 0.0)
-        self.assertAlmostEqual(0.799, s0["min_soc"], delta=0.002)
+        self.assertAlmostEqual(0.794, s0["min_soc"], delta=0.002)     # ADCS 8.9 W continuous (2026-11-17; was 0.799 with 8 W)
         self.assertEqual(0.0, s0["shortfall_wh"])
         s63, _ = worst_day(PROFILE, 63.4)
-        self.assertAlmostEqual(0.861, s63["min_soc"], delta=0.002)
+        self.assertAlmostEqual(0.859, s63["min_soc"], delta=0.002)
         three = copy.deepcopy(PROFILE)
         three["worst_day"]["day_passes"] = [{"orbit": k, "mode": "onboard"} for k in (1, 2, 3)]
         s3, _ = worst_day(three, 0.0)
