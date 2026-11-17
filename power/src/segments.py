@@ -90,22 +90,54 @@ def event_loads(cfg):
     }
 
 
-def onboard_imaging_w(cfg):
+def route_stares(cfg, route=None):
+    """Stare lengths [s] of one pass route (2026-11-17: power follows the routes the on-board planner flies).
+
+    events.onboard_pass_routes = [{"name", "stares_s"}, ...] (from run_landfill_ops / route_basilisk results).
+    route = a route name -> that route; None -> the most energy-hungry route (worst case for power).
+    Without routes, the single assumed list events.onboard_pass_stares_s (40 + 1 + 1 + 1 s); without that, None.
+    """
+    e = cfg["events"]
+    routes = e.get("onboard_pass_routes")
+    if routes:
+        if route is not None:
+            found = [r for r in routes if r["name"] == route]
+            if not found:
+                raise ValueError(f"unknown pass route {route!r}")
+            return list(found[0]["stares_s"])
+        return list(max(routes, key=lambda r: route_energy_wh(cfg, r["stares_s"]))["stares_s"])
+    if route is not None:
+        raise ValueError("pass route given but events.onboard_pass_routes is missing")
+    return e.get("onboard_pass_stares_s")
+
+
+def route_energy_wh(cfg, stares):
+    """Payload and wheel energy of one pass route [Wh] = payload x sum of stares + slew Wh x number of targets."""
+    _check_stares(cfg, stares)
+    return cfg["loads_w"]["payload"]*sum(stares)/3600.0 + cfg["events"]["slew_energy_wh"]*len(stares)
+
+
+def _check_stares(cfg, stares):
+    if not stares or any(not isinstance(x, (int, float)) or x <= 0 for x in stares):
+        raise ValueError("pass stares must be positive numbers")
+    if sum(stares) > cfg["events"]["pass_sim_s"]:
+        raise ValueError("pass stares do not fit in pass_sim_s")
+
+
+def onboard_imaging_w(cfg, stares=None):
     """Average extra load over the on-board imaging window [W].
 
-    With events.onboard_pass_stares_s (team decision 2026-11-16 afternoon: 40 s quantification
-    with 3 photos, 1 s one-photo inspection per target) = (payload x sum of stares + slew Wh x number of stares) / pass_sim_s.
-    Without it, the handoff average loads_w.onboard_imaging_avg (10 s passes).
+    stares: the pass route's stare lengths [s]; default route_stares(cfg) (the worst listed route, team decision
+    2026-11-16: 40 s quantification with 3 photos, 1 s one-photo inspection per target)
+    = (payload x sum of stares + slew Wh x number of stares) / pass_sim_s.
+    Without any route, the handoff average loads_w.onboard_imaging_avg (10 s passes).
     """
     l, e = cfg["loads_w"], cfg["events"]
-    stares = e.get("onboard_pass_stares_s")
+    if stares is None:
+        stares = route_stares(cfg)
     if not stares:
         return l.get("onboard_imaging_avg", 0.0)
-    if any(not isinstance(x, (int, float)) or x <= 0 for x in stares):
-        raise ValueError("onboard_pass_stares_s must be positive numbers")
-    if sum(stares) > e["pass_sim_s"]:
-        raise ValueError("onboard_pass_stares_s do not fit in pass_sim_s")
-    return (l["payload"]*sum(stares) + e["slew_energy_wh"]*len(stares)*3600.0)/e["pass_sim_s"]
+    return route_energy_wh(cfg, stares)*3600.0/e["pass_sim_s"]
 
 
 def segment_table(cfg, beta_deg=0.0):
@@ -196,7 +228,8 @@ def _day_events(cfg, period, sunlit_s):
             end = sim0 + e["pass_sim_s"]
             out.append((t, end, x["fog"], False, "fog"))
             out.append((first - e["cooling_lead_s"], end, x["cooling"], False, "cooling"))
-            out.append((sim0, end, x["onboard_imaging"], float(e["pass_generation_factor"]), "onboard_imaging"))
+            imaging = onboard_imaging_w(cfg, route_stares(cfg, p.get("route"))) if p.get("route") else x["onboard_imaging"]
+            out.append((sim0, end, imaging, float(e["pass_generation_factor"]), "onboard_imaging"))
             if e.get("downlink_day_s", 0) > 0:
                 out.append((end, end + e["downlink_day_s"], x["downlink"], False, "downlink"))
                 end += e["downlink_day_s"]
@@ -215,6 +248,32 @@ def _day_events(cfg, period, sunlit_s):
     t = w["dump_orbit"]*period + 600.0
     out.append((t, t + e["dump_s"], x["dump"], False, "dump"))
     return out
+
+
+def routes_from_landfill_ops(summary):
+    """Pass routes flown in adcs/scripts/run_landfill_ops.py output (summary.json "chain"):
+    [{"name": "pass01", "stares_s": [...], "targets": [...], "modes": [...]}, ...]; passes with nothing observed are skipped."""
+    out = []
+    for k, rep in enumerate(summary.get("chain", [])):
+        obs = sorted(rep.get("observed", []), key=lambda o: o["stare_start_s"])
+        if obs:
+            out.append({"name": f"pass{k+1:02d}", "stares_s": [float(o["stare_s"]) for o in obs],
+                        "targets": [o["facility_id"] for o in obs], "modes": [o.get("mode") for o in obs]})
+    if not out:
+        raise ValueError("no observed pass in the run_landfill_ops summary")
+    return out
+
+
+def route_table(cfg):
+    """Energy of every listed pass route (payload + wheel, and the imaging-window average load)."""
+    rows = []
+    for r in cfg["events"].get("onboard_pass_routes", []):
+        s = r["stares_s"]
+        rows.append({"name": r["name"], "stares_s": s, "quantification": sum(1 for x in s if x >= 40.0),
+                     "inspection": sum(1 for x in s if x < 40.0), "stare_total_s": sum(s),
+                     "energy_wh": route_energy_wh(cfg, s), "imaging_avg_w": onboard_imaging_w(cfg, s),
+                     "route": r.get("route", "")})
+    return rows
 
 
 def worst_day(cfg, beta_deg=0.0, timeline_every_s=None):

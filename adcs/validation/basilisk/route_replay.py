@@ -100,7 +100,8 @@ class _ModelPlant:
 
 
 def replay_route(config, route, standby, start_s, end_s, *, plant='basilisk', wheel_manager=None,
-                 max_slew_rate_deg_s=2.0, attitude_tol=1e-3, rate_tol=5e-4, hold_s=2.0, plant_step_s=0.01):
+                 max_slew_rate_deg_s=2.5, attitude_tol=1e-3, rate_tol=5e-4, hold_s=2.0, plant_step_s=0.01,
+                 rate_limit_total=True):
     """route: 순서대로 [{id, window=(a,b), reference, stare_s, mode, frame_interval_s, frames}].
     반환: (trace, events). 표적 선택은 하지 않고 넘겨받은 순서를 그대로 따른다."""
     dt = float(config.dt)
@@ -109,6 +110,7 @@ def replay_route(config, route, standby, start_s, end_s, *, plant='basilisk', wh
     P = _BasiliskPlant(config, s0, start_s, plant_step_s) if plant == 'basilisk' else _ModelPlant(config, s0)
     ratio = float(np.min(config.kd/np.maximum(config.kp, 1e-12)))
     theta_max = 2*math.asin(min(1.0, math.radians(max_slew_rate_deg_s)*ratio/2))
+    lim = math.radians(max_slew_rate_deg_s)
     queue = list(route)
     mode, cur, ref = 'standby', None, standby
     good_since = stare_start = slew_start = None
@@ -118,9 +120,13 @@ def replay_route(config, route, standby, start_s, end_s, *, plant='basilisk', wh
     def command(t, q):
         qr, wr, ar = ref(t)
         e = quat_log(quat_multiply(quat_conjugate(q), qr)); ang = float(np.linalg.norm(e))
-        if ang <= theta_max:
+        th = theta_max
+        if rate_limit_total:   # src/sequence.run_pass와 같은 규칙 (2026-11-17): 추적 + 회전 합계를 제한
+            allow = max(lim-float(np.linalg.norm(wr)), 0.25*lim)
+            th = 2*math.asin(min(1.0, allow*ratio/2))
+        if ang <= th:
             return qr, wr, ar
-        qc = quat_multiply(q, quat_from_rotvec(e/ang*theta_max))
+        qc = quat_multiply(q, quat_from_rotvec(e/ang*th))
         return quat_normalize(qc), quat_rotate(quat_multiply(quat_conjugate(qc), qr), wr), np.zeros(3)
 
     n = int(round((end_s-start_s)/dt))

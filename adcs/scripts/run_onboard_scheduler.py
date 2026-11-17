@@ -115,7 +115,7 @@ def main(argv=None):
     ap.add_argument('--adcs-request', default='../outputs/design_500km_proposal/requests/adcs.json')
     ap.add_argument('--satellite', default='sat-A')
     ap.add_argument('--lead-s', type=float, default=90.0)
-    ap.add_argument('--max-slew-rate', type=float, default=2.0)
+    ap.add_argument('--max-slew-rate', type=float, default=2.5)   # 2026-11-17 팀 결정: 전체 각속도 2.5°/s
     ap.add_argument('--wheel-margin', type=float, default=0.9)
     ap.add_argument('--nullspace', action='store_true', default=True)
     ap.add_argument('--no-nullspace', dest='nullspace', action='store_false')

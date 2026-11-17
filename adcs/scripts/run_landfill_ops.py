@@ -93,7 +93,7 @@ def run_one(ctx, table, *, clouds=None, cloud_age_s=420.0, soc=0.85, decision_le
                 sun_exclusion_rad=S.tracker_sun_exclusion_rad, earth_exclusion_rad=S.tracker_earth_exclusion_rad, min_trackers=1)
     t0c = time.time()
     tr, ev, _ = run_onboard_pass(cfg, plan, ctx['standby'], power=power, cloud=cloud, cloud_fn=cloud_book_from_uplink(up).cloud_fn,
-                                 base_checks=base, max_slew_rate_deg_s=2.0, wheel_manager=NullspaceManager(cfg), optimize=optimize,
+                                 base_checks=base, wheel_manager=NullspaceManager(cfg), optimize=optimize,
                                  wheel_friction=wheel_friction, record_top=RECORD_TOP)
     rep = pass_report(plan, ev, pass_id=f"{ctx['sat']}@{first:.0f}")
     if RECORD_TOP and tr is not None:

@@ -2,6 +2,8 @@
 
   python scripts/segment_analysis.py --output outputs/segments_500km
   python scripts/segment_analysis.py --output outputs/segments_test --config config/segment_profile.json
+  python scripts/segment_analysis.py --output outputs/segments_routes --config config/segment_profile_20261116.json \
+      --routes ../adcs/outputs/landfill_ops_modes/summary.json      # 실제 루트(run_landfill_ops 결과)로 다시 계산
 
 Writes:
   segment_table.csv          one row per segment (1~11) for every beta case
@@ -18,7 +20,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.segments import safe_mode, safe_mode_break_even_deg, segment_table, separation, worst_day
+from src.segments import (route_stares, route_table, routes_from_landfill_ops, safe_mode, safe_mode_break_even_deg,
+                          segment_table, separation, worst_day)
 
 DEFAULT_CONFIG = ROOT/"config/segment_profile.json"
 DATASHEET_SLEW_WH = 0.34      # docs/COMPONENT_SPEC_20261115.md, RW-0.06 datasheet scaled
@@ -47,6 +50,18 @@ def analyse(cfg):
         "inspection_rows": [next(r for r in segment_table(alt, b)["rows"] if r["segment"] == "4")
                             for b in cfg["orbit"]["beta_cases_deg"]],
         "worst_day": [worst_day(alt, b)[0] for b in cfg["orbit"]["beta_cases_deg"]]}
+    # 2026-11-17: power by the routes the on-board planner actually flies (events.onboard_pass_routes)
+    if cfg["events"].get("onboard_pass_routes"):
+        rows = route_table(cfg)
+        beta0 = min(cfg["orbit"]["beta_cases_deg"], key=abs)
+        for r in rows:
+            one = copy.deepcopy(cfg)
+            for p in one["worst_day"]["day_passes"]:
+                if p["mode"] == "onboard":
+                    p["route"] = r["name"]
+            s = worst_day(one, beta0)[0]
+            r.update(beta_deg=beta0, min_soc=s["min_soc"], consumed_wh=s["consumed_wh"])
+        result["routes"] = {"rows": rows, "worst_route_stares_s": route_stares(cfg)}
     return result
 
 
@@ -85,6 +100,15 @@ def summary_markdown(res):
     for r, s in zip(res["sensitivity_datasheet_slew"]["inspection_rows"], res["sensitivity_datasheet_slew"]["worst_day"]):
         lines.append(f"- 베타각 {s['beta_deg']:g}°: 신속 관측 구간 부하 {r['load_w']:.1f} W, 배터리 {_pct(r['soc_change'])}, "
                      f"하루 최저 잔량 {s['min_soc']*100:.1f}%")
+    if res.get("routes"):
+        rows = res["routes"]["rows"]
+        lines += ["", f"## 실제 루트별 촬영 전력 (베타각 {rows[0]['beta_deg']:g}°, 하루 촬영 통과 1번)", "",
+                  "| 루트 | 정밀 | 신속 | 응시 합(s) | 탑재체+휠(Wh) | 촬영 구간 평균(W) | 하루 소비(Wh) | 하루 최저 잔량 |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for r in rows:
+            lines.append(f"| {r['name']} {r['route']} | {r['quantification']} | {r['inspection']} | {r['stare_total_s']:g} | "
+                         f"{r['energy_wh']:.3f} | {r['imaging_avg_w']:.2f} | {r['consumed_wh']:.1f} | {r['min_soc']*100:.1f}% |")
+        lines += ["", f"- 위 '최악의 하루' 표는 에너지가 가장 큰 루트(응시 {res['routes']['worst_route_stares_s']})로 계산"]
     return "\n".join(lines) + "\n"
 
 
@@ -112,11 +136,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    ap.add_argument("--routes", type=Path, default=None,
+                    help="adcs run_landfill_ops 결과 summary.json: 그 실행에서 실제로 찍은 루트로 events.onboard_pass_routes를 바꿈")
     a = ap.parse_args(argv)
     out = a.output if a.output.is_absolute() else ROOT/a.output
     if out.exists():
         raise SystemExit(f"{out} already exists. Choose a new output folder.")
-    res = analyse(load_config(a.config))
+    cfg = load_config(a.config)
+    if a.routes:
+        cfg["events"]["onboard_pass_routes"] = routes_from_landfill_ops(json.loads(a.routes.read_text(encoding="utf-8")))
+        cfg["events"]["onboard_pass_routes_basis"] = f"{a.routes} (run_landfill_ops)"
+    res = analyse(cfg)
     write_outputs(res, out)
     print(summary_markdown(res))
     print(f"saved: {out}")

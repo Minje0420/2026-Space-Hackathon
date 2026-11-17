@@ -33,6 +33,10 @@ from .sequence import SelectionChecks, run_pass
 INSPECTION = 'inspection'
 STARE_S = 40.0          # 응시 시간 [s] (2026-11-16 변경 10 → 40: 풍속 추정에 사진 간격 15 s 필요, 민제형 시뮬레이션)
 FRAME_INTERVAL_S = 15.0  # 사진 간격 [s] → 응시 40 s 동안 0, 15, 30 s에 3장 (남은 10 s는 여유)
+# 최대 회전 속도 (팀 결정 2026-11-17, docs/SLEW_TIMING.md): 표적 따라가기 + 회전을 합친 몸체 전체 각속도를 2.5°/s로 제한
+# (예전 2°/s는 회전분만 제한해서 실제 최대 2.27~2.45°/s였음. 별추적기 추적 한계 3°/s까지 0.5°/s 여유)
+MAX_SLEW_RATE_DEG_S = 2.5
+RATE_LIMIT_TOTAL = True
 # 업링크에 'mode'/'stare_s'/'frame_interval_s'가 있으면 표적마다 그 값을 쓴다 (priority.make_landfill_uplink).
 # 없으면(예전 업링크) 모든 표적이 위 STARE_S·FRAME_INTERVAL_S 정밀 모드 → 예전과 같은 동작.
 
@@ -266,8 +270,8 @@ class OnboardChecks(SelectionChecks):
 
 
 def run_onboard_pass(config, plan: PassPlan, standby, *, power, cloud, cloud_fn, base_checks: dict,
-                     max_slew_rate_deg_s=2.0, wheel_manager=None, optimize=True, wheel_friction=None,
-                     camera_fn=None, cloud_book=None, record_top=0):
+                     max_slew_rate_deg_s=MAX_SLEW_RATE_DEG_S, wheel_manager=None, optimize=True, wheel_friction=None,
+                     camera_fn=None, cloud_book=None, record_top=0, rate_limit_total=RATE_LIMIT_TOTAL):
     """통과 하나 실행. base_checks: SelectionChecks 인자(휠 여유, 별추적기 등).
     optimize=True: PassOptimizer로 경로 전체를 계획(기본). False: 예전 방식(점수 높은 것부터 하나씩).
     record_top: 발표·검증용 후보 루트 기록 개수 (기본 0 = 끔, 실제 운영에서는 쓰지 않음) → trace['route_records']"""
@@ -278,6 +282,7 @@ def run_onboard_pass(config, plan: PassPlan, standby, *, power, cloud, cloud_fn,
                             record_top=record_top) if optimize else None
     trace, events, final = run_pass(config, plan.targets, standby, plan.t_start, plan.t_end,
                                     stare_s=STARE_S, frame_interval_s=FRAME_INTERVAL_S, max_slew_rate_deg_s=max_slew_rate_deg_s,
+                                    rate_limit_total=rate_limit_total,
                                     selection='priority_deadline', checks=chk, wheel_manager=wheel_manager,
                                     planner=planner, wheel_friction=wheel_friction)
     if planner is not None and trace is not None:

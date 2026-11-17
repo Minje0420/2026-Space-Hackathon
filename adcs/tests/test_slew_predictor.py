@@ -11,8 +11,9 @@ from pathlib import Path
 
 import numpy as np
 
-from src.dynamics import Config, quat_from_rotvec
-from src.onboard import CloudPolicy, OnboardChecks, PassOptimizer, PowerPolicy
+from src.dynamics import Config, quat_from_rotvec, quat_multiply
+from src.onboard import (CloudPolicy, MAX_SLEW_RATE_DEG_S, OnboardChecks, PassOptimizer, PowerPolicy, RATE_LIMIT_TOTAL,
+                         run_onboard_pass)
 from src.sequence import SelectionChecks, run_pass
 
 CASE = Path(__file__).resolve().parents[1]/'validation'/'basilisk'/'cases'/'proposal_500km'/'adcs_request.json'
@@ -26,6 +27,16 @@ class fixed:
         return self.q, np.zeros(3), np.zeros(3)
 
 
+class moving:
+    """표적 따라가기 흉내: 0.8°/s로 계속 도는 기준 자세 (실제 통과 중 추적 각속도 약 0.8°/s)"""
+    def __init__(self, deg_x):
+        self.q0 = quat_from_rotvec(np.array([math.radians(deg_x), 0.0, 0.0]))
+        self.w = math.radians(0.8)
+
+    def __call__(self, t):
+        return quat_multiply(self.q0, quat_from_rotvec(np.array([0.0, self.w*t, 0.0]))), np.array([0.0, self.w, 0.0]), np.zeros(3)
+
+
 class DefaultsTests(unittest.TestCase):
     def test_planner_and_executor_use_same_predictor(self):
         rp = inspect.signature(run_pass).parameters
@@ -33,7 +44,14 @@ class DefaultsTests(unittest.TestCase):
         for name, value in (('slew_rate_est_rad_s', math.radians(1.85)), ('slew_overhead_s', 8.7), ('entry_settle_s', 7.0)):
             self.assertAlmostEqual(value, rp[name].default)
             self.assertAlmostEqual(value, po[name].default)
-        self.assertFalse(rp['rate_limit_total'].default)        # 전체 회전속도 제한은 기본 꺼짐 (팀 결정 후 켬)
+        self.assertFalse(rp['rate_limit_total'].default)        # run_pass 자체는 예전과 같게 기본 꺼짐
+
+    def test_onboard_uses_team_rate_limit(self):
+        # 팀 결정 2026-11-17: 위성 탑재 통과 실행은 추적 + 회전 합계 2.5°/s
+        self.assertEqual((2.5, True), (MAX_SLEW_RATE_DEG_S, RATE_LIMIT_TOTAL))
+        po = inspect.signature(run_onboard_pass).parameters
+        self.assertEqual(2.5, po['max_slew_rate_deg_s'].default)
+        self.assertTrue(po['rate_limit_total'].default)
 
 
 class PredictedStartTests(unittest.TestCase):
@@ -52,6 +70,17 @@ class PredictedStartTests(unittest.TestCase):
 
     def test_window_opens_later_waits_entry_settle(self):
         self.assertAlmostEqual(100.0+7.0, self.start((100.0, 200.0)), places=6)
+
+    def test_total_rate_limit(self):
+        # 회전분만 2°/s로 막으면 추적이 더해져 2°/s를 넘고, 전체 제한 2.5°/s면 2.5°/s를 넘지 않는다
+        def peak(lim, total):
+            tg = [{'id': 'x', 'priority': 1.0, 'window': (0.0, 200.0), 'reference': moving(40)}]
+            tr, ev, _ = run_pass(self.config, tg, fixed(), 0.0, 80.0, stare_s=10.0, max_slew_rate_deg_s=lim,
+                                 rate_limit_total=total, selection='priority_deadline', checks=SelectionChecks())
+            self.assertTrue(any(e['event'] == 'observed' for e in ev))
+            return math.degrees(float(np.max(tr['rate'])))
+        self.assertGreater(peak(2.0, False), 2.05)
+        self.assertLessEqual(peak(2.5, True), 2.5+0.01)
 
     def test_planner_leg_uses_same_rule(self):
         opt = PassOptimizer(None, OnboardChecks(None, PowerPolicy(), CloudPolicy(), None))

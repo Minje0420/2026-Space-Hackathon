@@ -59,3 +59,9 @@
 
 - 매립지 20곳 7일 운용 시뮬레이션을 두 모드로 다시 돌리기 (궤도 계산 라이브러리와 궤도 결과 폴더가 있는 팀 PC, `adcs` 폴더에서 `python -m scripts.run_landfill_ops --output outputs/landfill_ops_modes`). 통과당 신속 관측 개수(전력 가정 3곳)도 이 결과로 확인
 - 전력 넘김 시간표(`power/examples/handoff_20261116`)는 10 s 응시 기준. 새 시간표는 `adcs`에서 `python -m scripts.export_schedule_power`로 다시 뽑아 `power/scripts/handoff_analysis.py --input <새 폴더>`로 확인
+
+## 2026-11-17 추가: 회전 속도 2.5°/s, 전력은 실제 루트로
+
+- **최대 회전 속도(팀 결정, 김경은):** 표적 따라가기 + 회전을 합친 몸체 전체 각속도를 2.5°/s로 제한(`adcs/src/onboard.py` `MAX_SLEW_RATE_DEG_S = 2.5`, `RATE_LIMIT_TOTAL = True`, Basilisk 루트 재생 `route_replay.py`도 같은 규칙). 예전 2°/s는 회전분만 막아 실제 최대가 2.27~2.45°/s였다. 근거: `adcs/docs/SLEW_TIMING.md`(하루치 한국 통과: 최대 2.43°/s, 촬영 수 18/8/4로 그대로, 예측보다 늦게 도착하는 경우 없음).
+- **전력 = 실제 루트:** `power/config/segment_profile_20261116.json`의 `events.onboard_pass_routes`에 위성 탑재 계획기가 실제로 고른 6개 루트(정밀 2곳, 정밀 1 + 신속 5곳 등, `adcs/docs/ROUTE_BASILISK.md`)를 넣었다. 하루 최악 계산은 에너지가 가장 큰 루트(정밀 2곳 = 80 s, 0.48 Wh)를 쓴다. 예전 가정(정밀 1 + 신속 3 = 0.32 Wh)보다 하루 0.17 Wh 많고, 최저 SOC(β 0° 79.9%)는 그대로(밤 그림자가 정함).
+- 새 운용 결과로 바꾸기: `power` 폴더에서 `python scripts/segment_analysis.py --output outputs/segments_routes --config config/segment_profile_20261116.json --routes ../adcs/outputs/landfill_ops_modes/summary.json` → `summary.md` 끝에 루트별 표.

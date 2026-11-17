@@ -26,6 +26,15 @@
     "quantification_s": 40.0, "precool_s": 300.0,
     "onboard_pass_stares_s": [40.0, 1.0, 1.0, 1.0],
     "onboard_pass_stares_basis": "팀 결정(2026-11-16 오후): 정밀 40 s(지금 새는 곳·수리 확인 대기, 사진 3장) + 신속 관측 1 s(그 외, 사진 1장으로 메탄 농도만). 통과 하나에 정밀 1곳 + 신속 관측 3곳으로 잡음(가정: 전환 1회 약 20 s라 1 s 신속 관측은 전환 시간이 개수를 정함, 예전 10 s 신속 관측 4곳 결과 기준). 팀 PC에서 run_landfill_ops로 다시 확인",
+    "onboard_pass_routes": [
+      {"name": "pass01", "stares_s": [40.0, 40.0], "route": "수도권(정밀) → 부산(정밀)"},
+      {"name": "pass02", "stares_s": [40.0, 40.0], "route": "수도권(정밀) → 부산(정밀)"},
+      {"name": "pass03", "stares_s": [1.0, 40.0, 1.0, 1.0, 1.0, 1.0], "route": "영광 → 광주(정밀) → 순천 → 여수 → 창원 → 경주"},
+      {"name": "pass04", "stares_s": [40.0, 1.0, 1.0, 1.0, 1.0, 1.0], "route": "수도권(정밀) → 청주 → 대전 → 대구 → 울산 → 포항"},
+      {"name": "pass05", "stares_s": [1.0, 1.0, 1.0, 1.0, 40.0], "route": "영광 → 목포 → 전주 → 순천 → 부산(정밀)"},
+      {"name": "pass06", "stares_s": [1.0, 40.0], "route": "제주 → 부산(정밀)"}
+    ],
+    "onboard_pass_routes_basis": "2026-11-17: 전력 계산을 실제 루트에 맞춤. 위성 탑재 경로 계획기가 실제로 고른 루트(run_landfill_ops 7일 연속 운용, 매립지 20곳, 정밀 40 s / 신속 1 s, Basilisk로 6번 모두 확인: adcs/docs/ROUTE_BASILISK.md). 하루 최악 계산(worst_day)은 이 중 에너지가 가장 큰 루트를 쓰고, day_passes 항목에 \"route\": \"pass03\"처럼 이름을 주면 그 루트를 쓴다. 새 결과로 바꾸려면 scripts/segment_analysis.py --routes <run_landfill_ops 결과 폴더>/summary.json. onboard_pass_stares_s(정밀 1 + 신속 3 가정)는 루트 목록이 없을 때만 쓴다",
     "fog_lead_s": 720.0, "cooling_lead_s": 300.0, "sim_lead_s": 90.0, "pass_sim_s": 310.0,
     "pass_generation_factor": 0.47,
     "pass_generation_basis": "넘김 자료 6개 통과의 시뮬레이션 구간 평균 패널 입사각 0.47~0.62 중 최악 (power/scripts/handoff_analysis.py)",
