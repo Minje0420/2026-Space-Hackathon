@@ -1,0 +1,14 @@
+{
+  "schema": "plume_wind_predeclared_velocity_selection_v1",
+  "choice_set": "cal2",
+  "choice_uses_emission": false,
+  "ordering": "lexicographic ascending; counts negated",
+  "priority": [
+    "mass_weighted_vector_epe_mps_mean",
+    "-global_speed_within_20_pct",
+    "-global_speed_within_10_pct",
+    "mass_weighted_speed_error_mps_mean",
+    "direction_error_deg_mean"
+  ],
+  "rationale": "Vector EPE is primary because both magnitude and direction enter transect flux. Requested speed10/20, pixel speed error and direction remain explicit tie breakers. No emission, validation or test result enters choice."
+}

@@ -51,7 +51,7 @@
     "off_nadir_max_deg": 30,
     "min_sun_elevation_deg": 30,
     "stare_duration_target_s": 80,
-    "stare_peak_rate_target_deg_s": 0.8,
+    "stare_peak_rate_target_deg_s": 1.1,
     "transition_time_target_s": [
       15,
       20

@@ -1,0 +1,12 @@
+TestSat.ElapsedSecs       TestSat.EarthMJ2000Eq.X   TestSat.EarthMJ2000Eq.Y   TestSat.EarthMJ2000Eq.Z   TestSat.EarthMJ2000Eq.VX   TestSat.EarthMJ2000Eq.VY   TestSat.EarthMJ2000Eq.VZ   
+0                         6878.137                  0                         0                         0                          7.612608173223869          0                          
+TestSat.ElapsedSecs       TestSat.EarthMJ2000Eq.X   TestSat.EarthMJ2000Eq.Y   TestSat.EarthMJ2000Eq.Z   TestSat.EarthMJ2000Eq.VX   TestSat.EarthMJ2000Eq.VY   TestSat.EarthMJ2000Eq.VZ   
+0                         6878.137                  0                         0                         0                          7.612608173223869          0                          
+10.00000013737008         6877.715728865235         76.12452753949796         0                         -0.0842533668773689        7.612141917305492          0                          
+19.99999996041879         6876.451967064847         152.2397301510103         0                         -0.1684964130787895        7.610743206664713          0                          
+30.00000009778887         6874.345869404233         228.3362840488152         0                         -0.2527188191925521        7.608412212637583          0                          
+39.99999992083758         6871.397693871321         304.4048677315781         0                         -0.3369102683352694        7.605149220760869          0                          
+50.00000005820766         6867.607801604965         380.4361631241958         0                         -0.4210604474156499        7.60095463073708           0                          
+59.99999988125637         6862.976656850705         456.4208567192209         0                         -0.5051590483978078        7.595828956385499          0                          
+TestSat.ElapsedSecs       TestSat.EarthMJ2000Eq.X   TestSat.EarthMJ2000Eq.Y   TestSat.EarthMJ2000Eq.Z   TestSat.EarthMJ2000Eq.VX   TestSat.EarthMJ2000Eq.VY   TestSat.EarthMJ2000Eq.VZ   
+59.99999988125637         6862.976656850705         456.4208567192209         0                         -0.5051590483978078        7.595828956385499          0                          

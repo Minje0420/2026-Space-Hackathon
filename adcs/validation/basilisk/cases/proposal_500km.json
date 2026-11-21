@@ -1,0 +1,39 @@
+{
+ "validation_schema_version": "1.0",
+ "module": "adcs",
+ "run_id": "external-basilisk-proposal_500km-v3",
+ "case_id": "proposal_500km",
+ "adcs_request": "proposal_500km/adcs_request.json",
+ "criteria": "../criteria.json",
+ "settings": {
+  "plant_step_s": 0.01,
+  "control_step_s": 0.1
+ },
+ "scenarios": [
+  {
+   "type": "tracking",
+   "case_id": "proposal_500km_observation_001",
+   "observation_id": "observation-qualified:sat-A:handoff-syn-1:000001:1",
+   "window_id": "qualified:sat-A:handoff-syn-1:000001:1",
+   "satellite_id": "sat-A",
+   "facility_id": "handoff-syn-1",
+   "start_s": 6721.453670824467,
+   "end_s": 6796.8536708244665,
+   "initial_state": "acquired_reference_with_configured_wheel_state",
+   "expected_mission_qualified": true
+  },
+  {
+   "type": "tracking",
+   "case_id": "proposal_500km_observation_002",
+   "observation_id": "observation-qualified:sat-A:handoff-syn-1:000002:1",
+   "window_id": "qualified:sat-A:handoff-syn-1:000002:1",
+   "satellite_id": "sat-A",
+   "facility_id": "handoff-syn-1",
+   "start_s": 18684.23683005706,
+   "end_s": 18761.73683005706,
+   "initial_state": "acquired_reference_with_configured_wheel_state",
+   "expected_mission_qualified": true
+  }
+ ],
+ "note": "500 km, RAAN 0/120/240, parallel_transport roll, 80 s or window length floored to 0.1 s, stare_peak_rate_target_deg_s=1.1 (team decision 2026-11-15) with 1.15 margin, criterion mission_target. Gains wn=1.0 rad/s, zeta=0.7 (GAIN_REDESIGN.md). Source: outputs/design_500km_proposal"
+}

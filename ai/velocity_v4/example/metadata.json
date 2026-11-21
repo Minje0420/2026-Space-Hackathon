@@ -1,0 +1,199 @@
+{
+  "set": "tval2_n200",
+  "index": 26,
+  "selection_rule": "first25m case in frozen tval2_n200 by index; independent of predictions and success",
+  "metadata": {
+    "background": {
+      "artifact_score_top1pct_mean_ppm_m": 777.7470092773438,
+      "asset_sha256s": {
+        "labelbinary": "8aee24bdde1fa3a58fecb0752ebeb40079f0c51c6bed8cfc1d54c456a2d250d6",
+        "mag1c": "d0517697a6e6188caa560913bbfbbb8d13884e56b60fd84e7c3c0ef66c08bbb0"
+      },
+      "col": 64,
+      "flightline": "ang20191018t174629",
+      "id": "ang20191018t174629_r18432_c0_w512_h512_r320_c64_128",
+      "index": 1538,
+      "native_geometry": {
+        "crs": "EPSG:32613",
+        "nodata": 0.0,
+        "source_pixel_scale_m": 7.5,
+        "transform": [
+          7.481730376948682,
+          0.5231735530809398,
+          796326.3255213879,
+          0.5231735530809398,
+          -7.481730376948682,
+          3462884.745282082,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "robust_sigma_ppm_m": 105.51134435077705,
+      "role": "val",
+      "row": 320,
+      "sha256": "f4de769881cb8f9c4bf5584bdd2772e1f15d4145d7ff62cddd84cb0bcf0e9997",
+      "shape": [
+        128,
+        128
+      ],
+      "source_tile_labelled_pixels": 0,
+      "tile": "ang20191018t174629_r18432_c0_w512_h512"
+    },
+    "background_bank_index": 272,
+    "base_scene_index": 26,
+    "choice_eligible": false,
+    "displacement_cap_applied": false,
+    "dt1_s": 14.0,
+    "dt2_s": 16.0,
+    "emission_kgph": 107.55335273835644,
+    "emission_mean_kgph": 107.55335273835644,
+    "evaluation_role": "val",
+    "flow_run_id": "les_val_wide_neutral_w2p68657_s260111608",
+    "frame_times_s": [
+      0.0,
+      14.0,
+      30.0
+    ],
+    "frozen_evaluation": true,
+    "gsd_m": 25.0,
+    "index": 26,
+    "les_output_index": [
+      415,
+      422,
+      430
+    ],
+    "les_role": "val",
+    "les_run_id": "les_val_wide_neutral_w2p68657_s260111608_s1",
+    "middle_massweighted_velocity_east_north_mps": [
+      0.09885942935943604,
+      -1.7057393789291382
+    ],
+    "noise_draw_batch_size": 8,
+    "noise_draw_index_in_batch": 2,
+    "noise_mode": "real_background_scaled",
+    "noise_seed": 824779344,
+    "noise_sigma_ppm_m": 200.0,
+    "plume_velocity_east_north_mps": [
+      [
+        0.10108798742294312,
+        -1.705993890762329
+      ],
+      [
+        0.09561892598867416,
+        -1.7051438093185425
+      ]
+    ],
+    "psf_sigma_px": 0.7,
+    "resampling": "bilinear_pixel_area_midpoint_8x8_gpu_v1",
+    "role": "val",
+    "run_id": "les_val_wide_neutral_w2p68657_s260111608_s1",
+    "scene_draw_policy": "single declared geometry draw; no plume-size or SNR eligibility filter",
+    "simulation_only": true,
+    "size": 128,
+    "snr": 1.834131317138672,
+    "source_col": 62.770782638588884,
+    "source_origin": "v4",
+    "source_row": 25.619679200423484,
+    "split": "tval2_n200",
+    "stability": "neutral",
+    "target_draw": true,
+    "tracer_id": "s1",
+    "training_eligible": false,
+    "truth_definition": "middle-frame ratio of pixel-area integrated flux to column; mass weighted",
+    "truth_validity_fraction_of_peak": 0.0001,
+    "weak_thin_plumes_retained": true,
+    "wind_toward_deg": 178.1655989451501
+  },
+  "models": [
+    {
+      "seed": 7,
+      "source_checkpoint": "model/final/seed7/best.pt",
+      "sha256": "f205c7ad06d005646a4b88e2b82168306669d36f217eea103d4644813088eb11",
+      "optimizer_steps": 23000
+    },
+    {
+      "seed": 17,
+      "source_checkpoint": "model/final/seed17/best.pt",
+      "sha256": "015ed9b64fc0bcc33addab861dea3f531e888c4223d7a852819a8960c6355036",
+      "optimizer_steps": 21000
+    },
+    {
+      "seed": 27,
+      "source_checkpoint": "model/final/seed27/best.pt",
+      "sha256": "114d911e1f53681803016a71e4db898a0efc9ad5dbf482033d50c884103c9c92",
+      "optimizer_steps": 21000
+    }
+  ],
+  "units": {
+    "noisy": "ppm*m",
+    "clean": "ppm*m",
+    "column": "kg/m2",
+    "velocity": "east/north m/s at middle frame",
+    "gsd_m": "m/pixel",
+    "dt_s": "seconds"
+  },
+  "mass_replay": {
+    "capture_source": "example_preparation/tval2_n200_first25m.npz",
+    "prepared_from": "original prepare_observed_mass with original comparison outputs",
+    "batch_begin": 24,
+    "batch_stop": 32,
+    "scalar_factors": {
+      "blend_cal": 0.7856113166809677,
+      "ime_p95_cal": 0.8290084705838434
+    },
+    "production_functions": [
+      "model/evaluate_stage4.py:new_emission_predictions",
+      "interval/scripts/gpu_mass.py:emissions",
+      "model/emission_paths.py:observed_bulk_velocity,direct_flux"
+    ],
+    "neural_inference_during_export": false,
+    "old_helper_weights_required_for_replay": false,
+    "true_arrays_used_for_mass": false,
+    "one_npz_only": true
+  },
+  "pre_registration": {
+    "path": "stage7/COMPOSITE_PRE_REGISTRATION_SEAL.json",
+    "sha256": "fc76fa79148ecc8997f993822550d6595530ed304143acddd7c6720996077b71",
+    "bytes": 4039,
+    "methods": [
+      "seed7_blend_cal",
+      "seed7_ime_p95_cal",
+      "seed7_direct_flux",
+      "seed7_mass_v1",
+      "seed7_mass_v1_recalibrated",
+      "seed7_mass_hybrid",
+      "seed17_blend_cal",
+      "seed17_ime_p95_cal",
+      "seed17_direct_flux",
+      "seed17_mass_v1",
+      "seed17_mass_v1_recalibrated",
+      "seed17_mass_hybrid",
+      "seed27_blend_cal",
+      "seed27_ime_p95_cal",
+      "seed27_direct_flux",
+      "seed27_mass_v1",
+      "seed27_mass_v1_recalibrated",
+      "seed27_mass_hybrid",
+      "sealed_target",
+      "sealed_general",
+      "stageD",
+      "truth_velocity",
+      "stageD_mass_v1_recalibrated",
+      "stageD_mass_hybrid",
+      "sealed_target_mass_v1_recalibrated",
+      "sealed_target_mass_hybrid",
+      "sealed_general_mass_v1_recalibrated",
+      "sealed_general_mass_hybrid",
+      "true_field_blend_cal",
+      "true_field_ime_p95_cal",
+      "true_field_direct_flux"
+    ],
+    "method_count": 31
+  },
+  "source_role": "val",
+  "simulation_only": true,
+  "parallax_modelled": false,
+  "registration_error_modelled": false,
+  "satellite_performance": false
+}

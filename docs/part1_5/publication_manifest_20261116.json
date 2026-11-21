@@ -1,0 +1,2598 @@
+{
+  "repository": "Minje0420/2026-Space-Hackathon",
+  "target_branch": "part1,5",
+  "base_commit": "5c1164b65f2145799b6510507edbb268d035202a",
+  "data_and_weights_in_new_commit": false,
+  "manifest_self_excluded": true,
+  "required_report": {
+    "path": "메탄_배출량추정_결과보고서_20261116.md",
+    "bytes": 33387,
+    "sha256": "858483da333673b8c688f6ab72e922d7304a42c0a530150a91ca4e9bd6544585",
+    "git_sha": "72a1baf1ecdbac7e8fcfa878c48a7c0a26515a8b",
+    "source": "메탄_배출량추정_결과보고서_20261116.md",
+    "original_sha256": "858483da333673b8c688f6ab72e922d7304a42c0a530150a91ca4e9bd6544585"
+  },
+  "verification": "source/static and publication-integrity checks only; scientific evaluations not rerun",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 14916,
+      "sha256": "8475553cecac14da7aad80f57a18b32b318c34a4d62c1dc2f50876a9bb80d46d",
+      "git_sha": "5a7ae74685e9d7ec7ed15209fcbcc95ca71eae72"
+    },
+    {
+      "path": "AI/README.md",
+      "bytes": 230,
+      "sha256": "8ad3fe3349ebc0dad35881e4cccd61bc4b97cde1758c05256771a12057ad7d8e",
+      "git_sha": "ba4bc4515cb2d4dfea8585a1c69c7701469dd3bb"
+    },
+    {
+      "path": "AI/plume_wind/.gitignore",
+      "bytes": 135,
+      "sha256": "1a07043e831a97eab26fed74b29604525ea276ee00048890f9faeaefc2eb9155",
+      "git_sha": "3f102c820be7226ce4c03fce1ef3c728421f4e81"
+    },
+    {
+      "path": "AI/plume_wind/README.md",
+      "bytes": 6659,
+      "sha256": "7989fca86709428cb4de1c58d43ab157338c7e32e991117f53ef95bb52ddd96c",
+      "git_sha": "d00e663d151cb1b845a8ec4b82aedbf7080ac53e"
+    },
+    {
+      "path": "AI/plume_wind/V3_RUN.md",
+      "bytes": 2214,
+      "sha256": "8466f0b931a9bc4056c0d66ab08e834d69bca155f465728d87ed2b078f4f2818",
+      "git_sha": "25475d1518dbdcc4354b584b139e7b4e874416db"
+    },
+    {
+      "path": "AI/plume_wind/configs/default.json",
+      "bytes": 1993,
+      "sha256": "e801a2024249b9c770cd2689a9d35d3ee92c68f5a55f028b58ae1d7474da543d",
+      "git_sha": "eb934d618db2e77a8960c8ed3fa21ee3a98e6b00"
+    },
+    {
+      "path": "AI/plume_wind/configs/les_pipeline/e05_bypass.json",
+      "bytes": 332,
+      "sha256": "78d2ef1242d86089f9024ea83335ab79938b6c314b5eb88519f2f5afbe64e25d",
+      "git_sha": "06631c50b50d84d6d448dba22dc24d4617f6b45b"
+    },
+    {
+      "path": "AI/plume_wind/configs/les_pipeline/fixed_v3_bypass.json",
+      "bytes": 458,
+      "sha256": "227250e7bc3804d7f6fe92daedb13ab2bf2d26219db49df75f40a11593d0475d",
+      "git_sha": "750877c7b429dab9c2c2cb4bc662532e9c7babc6"
+    },
+    {
+      "path": "AI/plume_wind/configs/les_pipeline/lk_bypass.json",
+      "bytes": 218,
+      "sha256": "a500ba90094102c4bd94ee409a193f63c822715cd37318daff3aa22c6380e4fc",
+      "git_sha": "d5c8a49de31373e29c81b9e62f27a816327385a2"
+    },
+    {
+      "path": "AI/plume_wind/configs/les_pipeline/m2_oracle_dn_alpha_pending_v1.json",
+      "bytes": 378,
+      "sha256": "40112f6c53e21fca36da48e304a2ba36cc5eb22650ffda725d2f87eb6946741f",
+      "git_sha": "7ab89a98761a42cdb9354e748febf750ae2dd3a7"
+    },
+    {
+      "path": "AI/plume_wind/configs/v2.json",
+      "bytes": 2275,
+      "sha256": "862da6e67a1c10d00f2bdbe87f797cb8d0345f7df2d15cb19a1765310111dce2",
+      "git_sha": "847e0f5afb76a6f5e270073101a5a1e73f416888"
+    },
+    {
+      "path": "AI/plume_wind/docs/FILTERED_SEGMENTATION_MASKS.md",
+      "bytes": 3763,
+      "sha256": "595c44df5e1e9c391bafcd0c2df5a5bb5b8f90dc15d8e0e10c04cde676691929",
+      "git_sha": "f4e274df8fc7b586c29bd627dad55cd5f466f3a9"
+    },
+    {
+      "path": "AI/plume_wind/docs/GSD_SCALAR_CALIBRATION.md",
+      "bytes": 5181,
+      "sha256": "9ded2a2382668a93c494744f444b7b3c56606b882e95a9d2d1376191b3d6144c",
+      "git_sha": "30a0e3f8a2e41f2e4d39c32caa64162b087256c3"
+    },
+    {
+      "path": "AI/plume_wind/docs/LES_RUN_FORMAT.md",
+      "bytes": 6785,
+      "sha256": "b94a40fa6bcb5e9ba7fe79d4358111261d01b57951383cac35d124855a6fc2ac",
+      "git_sha": "9bee85acf053ff4415139c7ec85a696ca219b275"
+    },
+    {
+      "path": "AI/plume_wind/docs/METHOD.md",
+      "bytes": 8462,
+      "sha256": "048c44da80ea92b82bbfb0a86348561fcf9f9ca2e1e56ec772f3352600c17833",
+      "git_sha": "45c44500d7bd083aa163bf6db8c0814a1cd1fbfe"
+    },
+    {
+      "path": "AI/plume_wind/docs/REAL_DATA.md",
+      "bytes": 2148,
+      "sha256": "07414d4b454dd8ee888647f8f0c58d044601e22c5848b590e5af57f913d7be67",
+      "git_sha": "1b88768039f88067c78e7625bb7f018a8e058747"
+    },
+    {
+      "path": "AI/plume_wind/docs/SERVER.md",
+      "bytes": 3144,
+      "sha256": "af10ad517c0f77c9f7f8c7779e6c4279971eff5f7260d77f8802c6247648d077",
+      "git_sha": "466d4561160c6ff1c0eb9d106a6cbdc068604d8a"
+    },
+    {
+      "path": "AI/plume_wind/docs/YANG2026_PAPER_SEGMENTATION.md",
+      "bytes": 9435,
+      "sha256": "8905f692637c6c8bbf446c4b516651810ab035f5621e7d4805765bb45e172273",
+      "git_sha": "3b2955e03a28bbfd06eb43afeca406f550a004d2"
+    },
+    {
+      "path": "AI/plume_wind/evaluate.py",
+      "bytes": 3404,
+      "sha256": "c0e57eb19b01c0aaf1f15d3354ea7458af262d15402043a60d54ff70f15be141",
+      "git_sha": "6e962429a427365b2a858513ed31bbea9f4ef330"
+    },
+    {
+      "path": "AI/plume_wind/evaluate_v2.py",
+      "bytes": 4582,
+      "sha256": "d0d9e0b8dfd79fc4eb28eca3dda44185330f4592f3cc45226e3d87ec5f197e56",
+      "git_sha": "ac45040bb1f858cd8f291b802173238c88465bc4"
+    },
+    {
+      "path": "AI/plume_wind/predict.py",
+      "bytes": 4001,
+      "sha256": "dc06b450e739a46cece8f5b7ac65f9c9feab4b48b1f31cd2904fb8ae26a71a8f",
+      "git_sha": "76bbd5a35e746ac00a321317fb0857dd127b386a"
+    },
+    {
+      "path": "AI/plume_wind/pytest.ini",
+      "bytes": 67,
+      "sha256": "38bbd85e194fa9dff4bffac7ae949d138d8da2c505427507e41ce8b53495cd97",
+      "git_sha": "0fff6112d4b4e28a87a522d74ff06cb801e1900c"
+    },
+    {
+      "path": "AI/plume_wind/references/references.json",
+      "bytes": 4085,
+      "sha256": "4fcc0a043fb4b1304d5877938a75ec485d4c065eb6f489b0e9a1ba752de630a5",
+      "git_sha": "f3c24937660640ba9630d9d94c95cbdf80136bc6"
+    },
+    {
+      "path": "AI/plume_wind/requirements-preflight.txt",
+      "bytes": 58,
+      "sha256": "fb7faceb1bd5b05bcc5b56e812d32c4f3c06a13db09c7fea7d0ad460055d10dd",
+      "git_sha": "baffeba0103b692944f23240a1af40d79220af73"
+    },
+    {
+      "path": "AI/plume_wind/requirements-server.txt",
+      "bytes": 277,
+      "sha256": "b2c2256d4955bac0876a0c277a7cfc872742527bfe10d2db97933ae5b628452e",
+      "git_sha": "68184d6db8729871a3cb5877f5f4aec43f85d1c4"
+    },
+    {
+      "path": "AI/plume_wind/requirements-yang2026.txt",
+      "bytes": 327,
+      "sha256": "0217df21128ff9fb55fde8d2d803824bd6d378148d2e6c92d70a187816f681f0",
+      "git_sha": "9b356943ae6855c07f68b9977488797df120a542"
+    },
+    {
+      "path": "AI/plume_wind/scripts/benchmark_les_batch.py",
+      "bytes": 10415,
+      "sha256": "4736eda2bc16b51980e20a0e216c9fbbad1d5624b5db7df7c70da0a42c8e0438",
+      "git_sha": "604fbaf1664931d0a924c257c40202e87ceb355f"
+    },
+    {
+      "path": "AI/plume_wind/scripts/export_figures.py",
+      "bytes": 7986,
+      "sha256": "c7622fa81dc47b2af2e80ffcb3f95dfd126592be047b5ea1e8d68078a5d008a8",
+      "git_sha": "55d3eaa533c20bf3c457f1d018cd1a31f2751cd9"
+    },
+    {
+      "path": "AI/plume_wind/scripts/fetch_aviris3.py",
+      "bytes": 2852,
+      "sha256": "d1181f4d4770e419ca74e3416eb41dc359d33d5dd5f619c2de6440ee8e30c1d3",
+      "git_sha": "552a1a40e7001a2a8a1ee7e97bc50452bd679639"
+    },
+    {
+      "path": "AI/plume_wind/scripts/fit_les_gated_confidence.py",
+      "bytes": 5877,
+      "sha256": "5887c87f97312c79557990b985a21ceb2d70ca0644aefc562b8b98f465c2f1fb",
+      "git_sha": "a8a6ed2414f18b7d84e5f7254521d87995df4904"
+    },
+    {
+      "path": "AI/plume_wind/scripts/gpu_queue.py",
+      "bytes": 39809,
+      "sha256": "e966548b9e3b7054f339358cedfaae2720f83e6cc6a65ef1c8f097bde3349e3b",
+      "git_sha": "03017219b937cdc03284c91af6a480b26d0eb9aa"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_D_preloaded_verifier_entry_v1.py",
+      "bytes": 1902,
+      "sha256": "8c1d1aec6f8c623e5d135f27743d0a2383902fcd9ed5fb4be515fa1aba526ec8",
+      "git_sha": "5272eafe7fe436a3e08dca2cef62f35420a444e0"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_b1_graph_ops_v1.py",
+      "bytes": 3870,
+      "sha256": "a8323790e15b114d17143aa9a012dec56eaf81e4bdda477e7ecc2c657c6fac53",
+      "git_sha": "11c342aa09a102aeeb4906344d4ea7e0e3acb425"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_b1_graph_ops_v2.py",
+      "bytes": 3975,
+      "sha256": "c687949635106326bcedde552c79aa034cd40a4642509290fc7ee30815b4deee",
+      "git_sha": "d73ff89b58ee87090f517db0222f4bdc84375974"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_b1_graph_runner_v1.py",
+      "bytes": 4472,
+      "sha256": "638f2f587a19d42c3819b900ff54371e58b73e17b815402e6916698e10550900",
+      "git_sha": "e9dc7c68201182569d4b944a780431c6c15489fa"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_b1_graph_runner_v2.py",
+      "bytes": 4511,
+      "sha256": "ca557f21b1b39930aa1a489b578964192cf47936abe8f3863be936d59cf75f41",
+      "git_sha": "051669b050ab67ea15b78b31ff38c0d9d337a0aa"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_byte_guard_cal65_replay_v1.py",
+      "bytes": 19185,
+      "sha256": "e986042472ebaf5e490e402e4225a526004a7fdefccc3e87ddab6e78e6f11f7d",
+      "git_sha": "88ab152f6112a2bcc56c0933ab2758b037af0cca"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_byte_guard_cal65_replay_v2.py",
+      "bytes": 19831,
+      "sha256": "b3678c224f050315abb948a46a5598b8d2e053d6e1977f9a1201549b8b9f78e5",
+      "git_sha": "9c1032849910da2c6e14373eeebffa12d15a868a"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_byte_guard_cal66_replay_v1.py",
+      "bytes": 21283,
+      "sha256": "1331d774e2868c6e822f06df5aa6ce322b4281a5044ad8579e6b64ff37b0afcf",
+      "git_sha": "5af04cb319641944fa6a53cc1bfd08247bf66f67"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_byte_guard_cal_parity_v1.py",
+      "bytes": 17078,
+      "sha256": "f64da7e0c0af9300dff96f87495d17dc725657b00296703fe47f620a12ccf0b3",
+      "git_sha": "4427d7c9f08d0ae7253227e312bc5fc45185f959"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_check.py",
+      "bytes": 5508,
+      "sha256": "f1a7c72417e7389877e2f5881bf8377a669fe3e7f8b5308916943432b20c6e0b",
+      "git_sha": "7106e4312426604f0d372c3115e0a0ff34e8711a"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_configured_replication_user_v1.py",
+      "bytes": 20399,
+      "sha256": "e257d5f92101839d52a8280c7b836d5f609a2784a85e26de56208fdcaca1391b",
+      "git_sha": "1c7e50bcf1dfd7c33f86fb2a64ca5750606f78f5"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_detector_cache_batch_probe.py",
+      "bytes": 6032,
+      "sha256": "d8a0f6ee8e68b6e4b361ac3416cfdc5bcfd50c6ba38a1f4da5b86efb1cc2ecfb",
+      "git_sha": "fb8cebb998386c24bcfc46dc5ef1d8a84f0244b9"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_detector_eval.py",
+      "bytes": 35106,
+      "sha256": "fe7a6b6a6e8abcfc1cfcb29a5954fa262733e964d6bde480fd70aeb8a3310a4d",
+      "git_sha": "f7d81e4a154a90d855e47a4aa43863f28565317f"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_empty_timing_adapter_v1.py",
+      "bytes": 2846,
+      "sha256": "ed98b3ca2f019781697f4ad0293e27c30278122c9d3ad2289e6c10b04dbda376",
+      "git_sha": "20011b2fa9db8a0a219461cf025bf147079a56a7"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_external.py",
+      "bytes": 12272,
+      "sha256": "1305eafcc6faa1006a7e8707206612a1fdb5e7ca0fcf0b9a436bb1d5c25c1625",
+      "git_sha": "4f471401710a11191dd3d57426fc810dfece9de9"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_file_record_memo_v1.py",
+      "bytes": 9142,
+      "sha256": "dec256d06adf49f02ca91ccbe7092ac54058b63955eefa7c88d370d3acdab7be",
+      "git_sha": "62d4710f5c9a6209b69235d4a6d64755b31d6a17"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final.py",
+      "bytes": 61488,
+      "sha256": "7de5be2e7f8932eecf02cf7f308efef958142847b41b296b452cfe630731ca0c",
+      "git_sha": "6ea78e5ae78b56ab06bc2f4f765741a5eb964797"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_guarded_user_v1.py",
+      "bytes": 14956,
+      "sha256": "931b75449148bf88f908ca860d770d78b3de98ca8ab7547ea70cdede3a570189",
+      "git_sha": "5cd3d0363df43a8c0a5920c03b84ca6ee85c5ec1"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_guarded_user_v2.py",
+      "bytes": 20636,
+      "sha256": "79abb4767cb5901a5b8dd8994d1b8950440539562b9adbb9a890e7d5334553b8",
+      "git_sha": "97906c0af850b4ee5d84f7febb41f1fbee6efc11"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_guarded_user_v3.py",
+      "bytes": 16764,
+      "sha256": "31cd466f54dfc13d3cdbe2c5a0c2bc4ca7afb93162ef78ea5ddbfa7a1d3e9ef2",
+      "git_sha": "a3e8c78043d475b06163d35b1aa65c8db3217577"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_guarded_v1.py",
+      "bytes": 10933,
+      "sha256": "e0a0c51e938036ee18b944806e2e6cd8f427f2de4a03bcee73ca5c2f037980b7",
+      "git_sha": "705ca09f0b11a343a22bc08904781afb893d0163"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_runtime_assembly_qualification_v1.py",
+      "bytes": 5657,
+      "sha256": "b939cd165927de721492fec3752928a5dab93dbe3bb8753149f4a12842f1da9e",
+      "git_sha": "b55fb819d6516454ec2053de6cc4021b4662defe"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_runtime_v3.py",
+      "bytes": 22687,
+      "sha256": "f47d641f7a6644819a5f6fc0300e46c87acb634a896cd9cfc5eda0954a7b421b",
+      "git_sha": "2066c92369f950195688c89dbb130aa462321436"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_user_v1.py",
+      "bytes": 65089,
+      "sha256": "e3bd860492c49a370c3bb2f94b195a440711b0bb529824ba5d4956400c01128a",
+      "git_sha": "b04839df107a93cf9301b7fec71a523625efbf45"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_user_v2.py",
+      "bytes": 65089,
+      "sha256": "b0210de520452f565735791941de4330aa80ebabbe9b3af9c055ca54f6deec07",
+      "git_sha": "cf07fe74acfb15c07d17983bf0902644e0fd4a85"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_final_user_v3.py",
+      "bytes": 1526,
+      "sha256": "87738c19115f161713a47b96d33d9a8b43f7f2f0375359411baa407bc6415437",
+      "git_sha": "cfc474cf87233e2218a863d8506e33ba18173cd4"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_fixed_baseline_empty_recovery_v1.py",
+      "bytes": 4324,
+      "sha256": "db6c9d59d907f1b6fea71d053caf3dcbe86318bb5be3409a193f50559f999535",
+      "git_sha": "a0b9f02e5b7f95b4c089afdd7aeb04f6c6c0dad7"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_fixed_baseline_pipeline_bridge_v1.py",
+      "bytes": 9606,
+      "sha256": "349a521171f3ea0c5b6dac981be73d845ecdaf78f056e88a2f81c5fbbe959bd4",
+      "git_sha": "a07797082ee26e1334662f12a3d2679ddb171514"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_fixed_e06_cpu_bridge_v2.py",
+      "bytes": 7387,
+      "sha256": "86a4a39f8c6259fb285294d4c2f032b29ce697257c1be48512932a72daef1f7a",
+      "git_sha": "990e4d799220104eb9fca95c23f68b3233e6db96"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_fixed_e06_cpu_bridge_v3.py",
+      "bytes": 7387,
+      "sha256": "50ca7d226870e3de1d334841f5b8c31498f6270837771fe58fe55534253bb509",
+      "git_sha": "b88decd88fd970b4f182a0c99d84afa7a1c188fc"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_frozen_detector_cal_batch_parity_v1.py",
+      "bytes": 7102,
+      "sha256": "a8aa54af730c22947eac4a7758518ad0e89a609d24346d2aa92018389fc7485a",
+      "git_sha": "c17d332c68073fb0f478ab459f72402808c6c834"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_grid.py",
+      "bytes": 33022,
+      "sha256": "45cdb9439d552134f0abd2856b727ecda33ff5b83c2bac91231e8b9d8eb50a7a",
+      "git_sha": "a0483bb493be64e926ec448f6b1ceeed7e01acc0"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_immutable_verifier_entry_v1.py",
+      "bytes": 1896,
+      "sha256": "4971df1fc06b709115e6e8537413e7ca2c78684bf20aa6db88f1509568860d98",
+      "git_sha": "5afff5c7bfb4b7fd45f9e2597a87470fe8effefa"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_legacy_baseline_rg_cpu_factory_v1.py",
+      "bytes": 1496,
+      "sha256": "3f8eb64caf251099a1e3257976fc87d36a8198d475a64b4a7c2ff4f1a40cfe73",
+      "git_sha": "adc9ccebc04f902dac346f92fdd8fbfdcfa49537"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_legacy_baseline_rg_cpu_v1.py",
+      "bytes": 2852,
+      "sha256": "36b4db08e57eed0511079245737609b26ef67df5186e84dca1206c68c329252b",
+      "git_sha": "5a53d2ea7b050d90f2668514977d97e7e3f517d2"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_legacy_baseline_rg_cpu_v2.py",
+      "bytes": 2868,
+      "sha256": "9bb0b8f3feeed9df98fc2820bfd88a48df27b182e797bdee5de1e42739220f86",
+      "git_sha": "ac9a600d76bb42b27fae8598de9e236c0aa847e5"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_local.py",
+      "bytes": 25897,
+      "sha256": "a6b6f4cac5544a1089fd5e492dd2d8eb936d0f4b6e2627540bbb3eaa3f7c0463",
+      "git_sha": "aee86438e11b328bc34ef9327d4891aafea8b71f"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_microbatch_ops_v2.py",
+      "bytes": 7942,
+      "sha256": "f8400cfddbbe78afc126662e264eeaf7179a54d1153719925fba1d547f787235",
+      "git_sha": "a3f886556358c5bdd792bf87b524811f78694c1d"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_microbatch_runner_v2.py",
+      "bytes": 4869,
+      "sha256": "35f5cced2ecbcb28ac7eca418c9ca29dbb5046b160203575e420c1d4a189de76",
+      "git_sha": "17ca91e75d9f80d238f0227704cec0e0a09514a5"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_own8_cal_parity_s27_v1.py",
+      "bytes": 9489,
+      "sha256": "07e14fd6b471ebf5419bc152628d97eb1b51dbfa9b00f6324b19435bb5ea2e65",
+      "git_sha": "3679eb393b3d473e892a7c3cd2e841c2f5581d81"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_own8_cal_parity_v1.py",
+      "bytes": 9502,
+      "sha256": "5df0019f843c9c05113ddd32b109784aa95fa0435062a9736382f51421dc7242",
+      "git_sha": "45053b88a2b714a5a548e34fab792f8c4d04ed57"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_own_alpha_cpu_v1.py",
+      "bytes": 4858,
+      "sha256": "28058493757d64b16c97e74ee5aaeddd80bbe9ac3b88318b9c473c37173fea86",
+      "git_sha": "ed36afc5872eeb51e81f6e6503dd98d441d7f83d"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_ownseed_cal_only_v1.py",
+      "bytes": 4104,
+      "sha256": "45e22116dc990884d1b1fd340d0cfb19a9d2d697f8388f2c40b00533ecdd9366",
+      "git_sha": "fbb5ad7921c59ffdc1fa5fbee7b353999b1d45a4"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_pipeline.py",
+      "bytes": 42775,
+      "sha256": "e531d2676ccb7ee1b22c8cff44252505fbcde8b38a3995cd71b387220bd38ea8",
+      "git_sha": "58681b7f443e340903a3b69f40283ea80f3fefef"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_pipeline_batch.py",
+      "bytes": 5900,
+      "sha256": "14e92f34cddb622f07a0e006d83b9df4c7890c271c487dd347ff15774a6c60b3",
+      "git_sha": "57972e1800759ab41c495e892622925d1395be5e"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_pipeline_guarded_batch_v1.py",
+      "bytes": 2355,
+      "sha256": "334ec62ac6425707976e7719defcbb164a7526a7a2c00243e233acacae85ab01",
+      "git_sha": "d5cce583b03c9afb1e47289c7ee7e128e018c100"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_pipeline_nonfit_validation_continuation_v1.py",
+      "bytes": 6587,
+      "sha256": "5fc4fdb72b4ad12ac0d2bdde520cb74710b8416e99b7cc7f4a8455f22820755e",
+      "git_sha": "09c180fc2cb8c06a75ab7eacad9409498738e38a"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_pipeline_nonfit_validation_continuation_v2.py",
+      "bytes": 6709,
+      "sha256": "cc68233bebb309d8802a1e7d0d7aa784a161bba9a7b67661af33ae9504957d49",
+      "git_sha": "817a7a77e8a157251fab83fec7552b47cc351d68"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_pipeline_validation.py",
+      "bytes": 9031,
+      "sha256": "7e58f40fcbebed486d5ea45c483d8cfd9ffce98501cc446406edbca1c55c596d",
+      "git_sha": "659e568f1efcf3175840c7f8b54933e1dd1cd8ac"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_real.py",
+      "bytes": 46305,
+      "sha256": "f73cffc149d405bd96ff86418ea40784b96837aaf23dcbefe02c7dcd707ebb87",
+      "git_sha": "f9ed7987c338399444ef98ec0649ff12095d55cd"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_real_baselines.py",
+      "bytes": 21323,
+      "sha256": "e1f00d14061463c5943941cacfd1c60bd8d933899944878c81e280c09852188a",
+      "git_sha": "c226cc16ed19b6f0322549967aa474733658a29f"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_replica_chain.py",
+      "bytes": 32772,
+      "sha256": "f0a72cfa990b364cafd8cf0e4c89c89d54bd69a9c70e27cd90248b83f12d8361",
+      "git_sha": "154207895ea17f004867246ae8000de2c2bff9b6"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_replica_chain_user_v1.py",
+      "bytes": 44908,
+      "sha256": "2e8350cd5ad588e42c00d54f88ce4fe3a55b54570d2b992f57d0d55b1437889a",
+      "git_sha": "2ed5ecf8b14867c5fd636d0540a14e7f54bcff4c"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_report.py",
+      "bytes": 49297,
+      "sha256": "e1e93ae95c86946892434adc0af0a0ecf6df2b5ae24468428bceb5c2155482ac",
+      "git_sha": "5e9ea24f0e1cac67c1ebfe3e689a3ada994868bd"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_runtime.py",
+      "bytes": 18971,
+      "sha256": "be389aa353802930fe259c27d2afc5966050ab57578d8c3f51960f98e74230ed",
+      "git_sha": "0e42c1f5a7632c12ffdd30d51fb563a347594fcc"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_selected_b1_graph_runtime_v1.py",
+      "bytes": 15647,
+      "sha256": "f3979554dcdef1265b8216a6c4ad6f685c08c0becc6d536cdc2ad7aa61f8a8a3",
+      "git_sha": "c1a15976eea8b2a1205235d14d474e4b7a7b3b8a"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_selected_graph_own17_cal_qualification_v1.py",
+      "bytes": 6376,
+      "sha256": "2154f1d41d20c941545bb1aac1bfd3dbbd29906965f801f647eb9bfce376a8e5",
+      "git_sha": "eaee26a951680eaefbfb160bbd2ad5b115325b58"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_selected_runtime_bridge_v1.py",
+      "bytes": 8608,
+      "sha256": "4445056f952ae7544725726e2c8933cab95c7dcadea1cec47d0726528b7fe541",
+      "git_sha": "88b48f2eb67b042cc7e6ef3ed70d0f10be4c47ec"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_user_preauthorized_jobs_v1.py",
+      "bytes": 15597,
+      "sha256": "5fa714813f06f88f34373004b32cdbe2ee1ad39571845ab6bfccd963a6612af5",
+      "git_sha": "20d1675fce8e766fccfebb84fb0ee6f08031f40d"
+    },
+    {
+      "path": "AI/plume_wind/scripts/les_velocity.py",
+      "bytes": 34137,
+      "sha256": "c4c531391119be0db0b3f7c9e49d72ea77c9f44c3437c88fb4e31a8e01533d07",
+      "git_sha": "c0ccac65e3533f5ce32901f1b8c2e1b17b1f96f8"
+    },
+    {
+      "path": "AI/plume_wind/scripts/package_les_overlay.py",
+      "bytes": 1651,
+      "sha256": "161ff9e4aded3b9379ccb6520d0a5dd06d1a1b999bf218e6350c9e2d63f80eee",
+      "git_sha": "11630c8523919044da0181bfef11c00851e2487d"
+    },
+    {
+      "path": "AI/plume_wind/scripts/package_server.py",
+      "bytes": 2374,
+      "sha256": "3aea2086ed77bda11eb51c611065efd936ae3ae8277782a2b7decff47c955708",
+      "git_sha": "710b9e4013b3190b35881cefc20c2a190e4483c9"
+    },
+    {
+      "path": "AI/plume_wind/scripts/package_v3_overlay.py",
+      "bytes": 1875,
+      "sha256": "f7e63fb209ff58727c339b11a8c30fc03c82e05732f569f4914fcce97f48e3df",
+      "git_sha": "05050272be92499e2abd9cb1e4bbdd0ac1838d2a"
+    },
+    {
+      "path": "AI/plume_wind/scripts/plot_v3_summary.py",
+      "bytes": 5904,
+      "sha256": "ff7fa593877abe271c5edcaaed07d669dfa4eeaa99783a6f5c21e87df20626ff",
+      "git_sha": "bf06952c3af20ae1f3490744656b02892f90ebed"
+    },
+    {
+      "path": "AI/plume_wind/scripts/preflight.py",
+      "bytes": 4678,
+      "sha256": "69807ca5d2383dd7120c00489e9dd911289293946603d9ab2485bc26c2ffcb8a",
+      "git_sha": "6aeff7c98d313569415617f50682d8e601ae94f0"
+    },
+    {
+      "path": "AI/plume_wind/scripts/prepare_data.py",
+      "bytes": 2887,
+      "sha256": "0ff752756c2fea77f56ca480e13a13dd19478d596828221c079c16062eefb125",
+      "git_sha": "0f612bf92b5df96a2f68013f10c3f6877654a57d"
+    },
+    {
+      "path": "AI/plume_wind/scripts/prepare_les.py",
+      "bytes": 9920,
+      "sha256": "01fdd612659111ed64c0df9500770c03593a823cf2a6e10d8c625801c2c91708",
+      "git_sha": "41ae7820610abb0cf2fa2fe2384799688132d042"
+    },
+    {
+      "path": "AI/plume_wind/scripts/prepare_les_pipeline_cache.py",
+      "bytes": 11485,
+      "sha256": "444b6d13ec1876b61cae970e6c1bc5de9fc5f3af2ac8c90a3809276c37f9bf3a",
+      "git_sha": "24f61636d34d55c969dd78f89e3ffdfe24b17add"
+    },
+    {
+      "path": "AI/plume_wind/scripts/prepare_les_pipeline_cache_batched.py",
+      "bytes": 12274,
+      "sha256": "47de231949f4fb1fd763b573e15f3b0537a8317f0038781962d9e12286a16a6a",
+      "git_sha": "a88b93c97de95c3702cc930c367f4505bedaa844"
+    },
+    {
+      "path": "AI/plume_wind/scripts/prepare_les_rb.py",
+      "bytes": 12401,
+      "sha256": "8f45dddf36d19f03a55ffd40677d4ab153384fedb8891c0974390c167852fc8b",
+      "git_sha": "a605aaa49f8b9ce13e457fa6b89bb4c2256d1f87"
+    },
+    {
+      "path": "AI/plume_wind/scripts/prepare_v2.py",
+      "bytes": 5805,
+      "sha256": "e4fd2e895a6268af4e4164294cf2ed431d4db523fac57bce689db01cb8164c03",
+      "git_sha": "b9fa74757bd318f5901bab8cd59172dbdcf331a7"
+    },
+    {
+      "path": "AI/plume_wind/scripts/prepare_v3.py",
+      "bytes": 7197,
+      "sha256": "0e9178c4b209d6eed7aec9b15b8e5d6496c583569720a58a060551a4832dd417",
+      "git_sha": "f7178fa99e223df8cc019eaa7b2070a85e2a42e2"
+    },
+    {
+      "path": "AI/plume_wind/scripts/real_probe.py",
+      "bytes": 5996,
+      "sha256": "80cecd5d2556410022616d40ad608451e4f01d3b7c3ca6ef22a66445e048294d",
+      "git_sha": "b99f939d20764881c07d16487ffc989c8546ffa7"
+    },
+    {
+      "path": "AI/plume_wind/scripts/setup_server.sh",
+      "bytes": 850,
+      "sha256": "12de1b362f397cf9afab7c724ac5ffe18cb9d41222a2830c61620a005c0b6fdc",
+      "git_sha": "06a1cb935279faa6b13a7ffe41f84eec6cd25ed3"
+    },
+    {
+      "path": "AI/plume_wind/scripts/train_les_aux.py",
+      "bytes": 32098,
+      "sha256": "7b598d84fb11acd4317043189da0c112e9ff2d409b50062e12ffbd7c97ad64c4",
+      "git_sha": "b0bb5624d3f5561ef4ccaf8fbb7f792faa7cadbe"
+    },
+    {
+      "path": "AI/plume_wind/scripts/train_les_detector.py",
+      "bytes": 25807,
+      "sha256": "8cb6fd52d79f6a1a4d5bdc53ed60666f512dbaafcb6827428907823c83f91515",
+      "git_sha": "89bf96d07a9f9995aae4b337fcefef4fac672a44"
+    },
+    {
+      "path": "AI/plume_wind/scripts/train_les_pipeline_aux.py",
+      "bytes": 26647,
+      "sha256": "863dbe824f3a1e6e15ba55759d5d4050b504f059b36b7fdb64b11f789d1af698",
+      "git_sha": "4f7c670b8a545555fc030697277a542c55e81a16"
+    },
+    {
+      "path": "AI/plume_wind/scripts/train_les_raft.py",
+      "bytes": 16198,
+      "sha256": "81c92b512e84b8123502f7f581d437ef2f99327ce9de6c2f0d66386583e6b769",
+      "git_sha": "b15ca33b127d79f276b8c8c56b0498eaa9524a68"
+    },
+    {
+      "path": "AI/plume_wind/scripts/train_les_raft_gated_stageD_v1.py",
+      "bytes": 21773,
+      "sha256": "42367eaa9e59a7c2d2e14c6d4fdcf0bcd99b2104b095701ee362c475390aec58",
+      "git_sha": "3c2bbaa11976661dedd24a655e50524f66a1deb8"
+    },
+    {
+      "path": "AI/plume_wind/scripts/train_les_raft_ungated_stageD_v1.py",
+      "bytes": 21678,
+      "sha256": "c82218dbe0f7e928035b177b153649178a1625ca504369d503ac4628c02d1af3",
+      "git_sha": "0f7c2845253650450317a40f75d58c08ba068f90"
+    },
+    {
+      "path": "AI/plume_wind/scripts/v3_grid.py",
+      "bytes": 41028,
+      "sha256": "5d3a242b0970b5bcee32866785302286f0109856dedfb8f12c830788753e8815",
+      "git_sha": "2a044802906725fd9c61c89c4a2206f52c21e1f7"
+    },
+    {
+      "path": "AI/plume_wind/scripts/v3_local.py",
+      "bytes": 9863,
+      "sha256": "975e257d77bc87353891e2e11a1a882a5e6065ee8e85d946541b0b474ac93dcc",
+      "git_sha": "8574f16294d12dee4df838da805d080d510dbced"
+    },
+    {
+      "path": "AI/plume_wind/scripts/v3_merge.py",
+      "bytes": 5387,
+      "sha256": "953e03ee76cf70667c32a7239ab72944e52658c12f13919b3bee7c5fef40510d",
+      "git_sha": "9d5574be790abc2250327535ceab62411adcdcec"
+    },
+    {
+      "path": "AI/plume_wind/scripts/v3_report.py",
+      "bytes": 10164,
+      "sha256": "ad1020f4e75d81ed6491b91cf5cfdea22c1e671a29bab6d69f215b70aa8c79cf",
+      "git_sha": "0fe75ee38fe0fa287324ad7ca129f03e403c3501"
+    },
+    {
+      "path": "AI/plume_wind/scripts/v3_velocity.py",
+      "bytes": 28895,
+      "sha256": "e341f5124e1d837bb8c8715c4bada82d786cb44b06bbb6513c761627d4a0ef86",
+      "git_sha": "dd766b1142fbafb212cf71714ef46c4288848e6b"
+    },
+    {
+      "path": "AI/plume_wind/scripts/verify_les_inputs.py",
+      "bytes": 29140,
+      "sha256": "05f0334488c516f15e040fa45ceb57760dc29cf0a11f8e7238e974f001701d50",
+      "git_sha": "9e1af5f8ac9d00c7bcfe81a831895b9aed81dcf7"
+    },
+    {
+      "path": "AI/plume_wind/scripts/verify_package.py",
+      "bytes": 746,
+      "sha256": "55b64d29d8d56e8ae27e883d840041447e2722ad516aaa5565472b8ec7d86f5c",
+      "git_sha": "d2014b8d512af3bb422dd99035f8563df5e86ad2"
+    },
+    {
+      "path": "AI/plume_wind/scripts/verify_v3_inputs.py",
+      "bytes": 12011,
+      "sha256": "5891e7333b53fe0d7e2a5e45ff7a6e7c8b1621a48a04d5d1e33d5e2491cf6a40",
+      "git_sha": "bf0863c2945cf1a51b01732be7298f8c6b843889"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/__init__.py",
+      "bytes": 99,
+      "sha256": "5dc3d22c8c3e287df638e3085cafc3143a69a1aa28a730844fd2fbd643efbf44",
+      "git_sha": "4aed402aa324ff524903d520c90871aa792337a3"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/backgrounds.py",
+      "bytes": 12842,
+      "sha256": "1539c552ef66f072eb1a6343eece0dfccf1c95b4ec3126ebc383b86e2d5aa732",
+      "git_sha": "88c8d82efa78edb2f891cfea4f9269b5fb2f7f3c"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/confidence.py",
+      "bytes": 1423,
+      "sha256": "eaa6bc2f04892213b1dcac0abf2738c7f14e4d356f51be963c0dc31328067ce8",
+      "git_sha": "b2415b2b6814236a5a8dcd5aa5a0cf2333a6b833"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/data.py",
+      "bytes": 7693,
+      "sha256": "bdc1637bbabb21cb637af8dbea34a83b761b2f1b8f5278ae32530dcba8be7d36",
+      "git_sha": "ed229e8356fb42da5096918c0bdb2fa73d6d8e8e"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/detector.py",
+      "bytes": 18242,
+      "sha256": "a9b0fecf462ce0bf682f98be3e866af27fd754b0ea92f798411538b6429e0fd8",
+      "git_sha": "bd6692a9e49e046ca233462ff39ce155c656a56f"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/emission.py",
+      "bytes": 3194,
+      "sha256": "50811f8213675bd98204b7e857fa4af12e33d795e3a5136a9de35b1b00023378",
+      "git_sha": "03dc8be19b718ede56ec8418f87ec7bd038bde05"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/final_byte_guard.py",
+      "bytes": 18508,
+      "sha256": "114b1decc1bb9764602c7019c57e6c9ea4f5014b931244f712444092c689d35b",
+      "git_sha": "e024142a86b37fd5edfda2f96aae2311de351289"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/final_byte_guard_user_v1.py",
+      "bytes": 18539,
+      "sha256": "7d276e7b53b75e364445ae598b9e3fd675237d51bf49c7f410c38458e6e252e5",
+      "git_sha": "215229068b50e1114e962eef4338178d55d89c92"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/final_byte_guard_user_v2.py",
+      "bytes": 19967,
+      "sha256": "49859a23f1089fe388bfff753783caa39d615dc41910638b63b4c63434fe17df",
+      "git_sha": "dda8274725b86f5f5b435c60121b4a400aa3c787"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/flow_classic.py",
+      "bytes": 6768,
+      "sha256": "a49060bb806fdaba7670cbe970b643636eda5901d900584c1987856ed580562f",
+      "git_sha": "799b952f8f1470bd13a14b62cd7bd4c6b1758a6d"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/gated_confidence.py",
+      "bytes": 14375,
+      "sha256": "f077dc211850e5fd8f1ea2b90d2c060c9233970b224eacb651257d3a1acfd34f",
+      "git_sha": "2cb6d094438c701748bc0ce32da8e998a64b57b6"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/gating.py",
+      "bytes": 6447,
+      "sha256": "e9ec097f79bdc7b19720c4063ee9835f1545508dff6f9ab5dddd40c5adab2ccb",
+      "git_sha": "c97c4fca020b51c5847186e2ede34829b9e9099c"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/geometry.py",
+      "bytes": 2501,
+      "sha256": "49247f41276dce3b2ee5a5ca56d80da016251c4d5af255ab706fa0e14800da21",
+      "git_sha": "9db39eb266ad8f223c47c7e6b6ed946dcdc82c50"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/input_pipeline.py",
+      "bytes": 13918,
+      "sha256": "2cbd0cc539f7a45c9d958098d837c30482859b6ba10685a052f8b51b3ad69f98",
+      "git_sha": "6cc23f38762a0fa7e3f34058a70d6120d3a39c69"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/les.py",
+      "bytes": 27729,
+      "sha256": "e4908e5345f4be8d787be6145db52a9d4b8fd85847ce308c4a628709e596a5e5",
+      "git_sha": "7af4c1ecb13e91fefd938c763f36bddeb2abc3d4"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/les_nets.py",
+      "bytes": 17076,
+      "sha256": "d65e38bca9aa8db87913a2c6e19aa55472f623ca85d688a950ab7d2ba100f564",
+      "git_sha": "69ab94fc4d7828aff51d2125e3e6966e35e67e81"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/les_raft.py",
+      "bytes": 16293,
+      "sha256": "f1b536ca30845c61d91ee96a627bdab9af91993cf6c4b6ae8aebd30be8f3f7af",
+      "git_sha": "f926d455074e1c5dd64e8c53c0172e3a86bdf884"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/localflux.py",
+      "bytes": 9403,
+      "sha256": "460c92408f207db601cc96bd0f71a539f400f99430f15935c676899e54e7db34",
+      "git_sha": "e28ad0c6733599ae27af13abf931a8c55f1f6705"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/nets.py",
+      "bytes": 26603,
+      "sha256": "822362bc16bda2f25f00f4910063aef5b5dcdac32e85847baeb67cbd2c182bd1",
+      "git_sha": "9e4da37eda02fbf13cd240f89c4299889acfdc0d"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/pipeline.py",
+      "bytes": 4863,
+      "sha256": "d7090cc62cb0c53eed18e15c3a61df28489eeb5647447b5f4667c7ee9d923237",
+      "git_sha": "d9bdf71537da120d7fa631e304b448381366e756"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/pipeline_estimation.py",
+      "bytes": 6944,
+      "sha256": "54e77407c0dae9f669b0726254ba045677d5bba37f1d904fb73c8c18a3768d0c",
+      "git_sha": "d1433b1b090f11339305ef70ad5f5651606dc021"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/pipeline_nets.py",
+      "bytes": 18657,
+      "sha256": "890ae984583663547961cb3e2592dea13dce2ce3d1c1d3a9b407585df69256de",
+      "git_sha": "637f557190f11234d1db6fd733bad955964ee924"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/plotting.py",
+      "bytes": 2224,
+      "sha256": "525b6d6a729df75f1f8cac219f863fa3dfce796676d99114068828b34c6f04cc",
+      "git_sha": "d645e7ff5d2076734363496aafc9dbf7a3a2c41d"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/raft_model.py",
+      "bytes": 5321,
+      "sha256": "36c8c54959dba6b8ee83dfca7b9e1968671373c88d268b68b0fb4bc4a9dbbb01",
+      "git_sha": "605bbfabf2149cc94ccb402c02f714669ed46631"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/scoring.py",
+      "bytes": 6763,
+      "sha256": "c513cb8115475723c5b4db31cf18f596188a0a87d32fdfba9075779e903005d6",
+      "git_sha": "0eb2077acdc2eab0a4f21d1aba4ef84ac144feb6"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/synth.py",
+      "bytes": 8667,
+      "sha256": "2ba3dedf9c69912c17e1cf5321f8e2cd89dc3c2bd78df7782a35e943552c8d64",
+      "git_sha": "0b063344a2ac6b9716135f437de3fa9856a4fc98"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/v2.py",
+      "bytes": 19756,
+      "sha256": "e8c3194babd6d30520f8b38eda3c2fe0b9d64120b651c276bd95debbe6e50ef9",
+      "git_sha": "ca2f14b2c79803d9c67a274ecb7890e6b07c7cce"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/v3.py",
+      "bytes": 14578,
+      "sha256": "e0531642ad62547b222aef4bea621ebddc139d3913e0de4061363553b1d44382",
+      "git_sha": "c10f889f845ebe586b8f11172f61ed5c8369a048"
+    },
+    {
+      "path": "AI/plume_wind/src/plume_wind/velocity_quantiles.py",
+      "bytes": 4661,
+      "sha256": "d9c91fd8ddba959839eb0af75fb0fb911a16368ecc86bfcb624f9bc05868dd8d",
+      "git_sha": "359e074e5dc0ea2b84a29fd8cdf4bfc01ea3d777"
+    },
+    {
+      "path": "AI/plume_wind/tests/conftest.py",
+      "bytes": 1013,
+      "sha256": "d120fd0c5a832ce462139642423c32f907e8a5647ce9a83b13828f3e7297eabf",
+      "git_sha": "433121d3336a25231f00cc9d5cde257be619d24f"
+    },
+    {
+      "path": "AI/plume_wind/tests/real_baseline_fixture.py",
+      "bytes": 4343,
+      "sha256": "a17ff4236d8a7e30a3beaa0d9fd9dee0bf0d3d97508b03fdf1462b68994fde72",
+      "git_sha": "91caec8e5adf86006d9c0abc2362b2424bce4bcb"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_backgrounds.py",
+      "bytes": 4924,
+      "sha256": "a46514f6f7d129c851bdb3fae8c2bcdbbf00c73559e57de08b65b2404af3a78c",
+      "git_sha": "1221a0709b38140867e0bd1a99d248a35516bab7"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_benchmark_les_batch.py",
+      "bytes": 5250,
+      "sha256": "7606d2f9bbcdb0ac874712127506cb5e271b462d5465665c71dcebe580f82f91",
+      "git_sha": "fcf14f5e65a289019952ddcf7a12534196263720"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_core.py",
+      "bytes": 12668,
+      "sha256": "455dab758aee3f7eff92c8774f34ca9e0d2c98e216426366792ea9ebe5e8e305",
+      "git_sha": "6c79f599c681927064446f67bb0ba73d7f25f438"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_data_and_raft.py",
+      "bytes": 4827,
+      "sha256": "2d0afbbd6b75e2147a58eb9bf526d66f4764a3aa0cd2968450d59f73ce60d756",
+      "git_sha": "2d5fc341d0c823e7f78020729b9718e7837b2e03"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_detector.py",
+      "bytes": 5131,
+      "sha256": "80570ec2982b9130aba8ccf8af17ef3a1bffc97440da3810219717bb93726df4",
+      "git_sha": "2ab846d2440c1c89363b077b27f52ac4ac6bfda6"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_detector_training.py",
+      "bytes": 8524,
+      "sha256": "f1cef5b9c9be891fc4d542038cfad195be2288b90233657a6a61c1e822a2ca1c",
+      "git_sha": "a427d18c669009fb3e0a0dcd3952f33e0da6d8e1"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_gated_confidence.py",
+      "bytes": 8708,
+      "sha256": "096a35c289d6b268fce884c2960a8649ab442853e36c1e04c17ea7d75360b0af",
+      "git_sha": "5554c4adfa4e1e552fbbd33ccdd77ec58dd6ee84"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_gated_confidence_integration.py",
+      "bytes": 12854,
+      "sha256": "60dded1ef7ae768d6c5b3a5b4911fe50311c79d8b021dfbf41a3eecc6ee04ee9",
+      "git_sha": "ca75497cad7948d6869d3d0f0c2ec28daba76c55"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_input_pipeline.py",
+      "bytes": 6055,
+      "sha256": "560cd63369366e69eac1f9b77c4eff373c1a44cf24fb7b12f1db6124750c57b1",
+      "git_sha": "55f09984bf3ee50d5cf46a9b5ae653859651c7b3"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les.py",
+      "bytes": 6872,
+      "sha256": "ef735c143b6130a0bac7732d99e57a620228d9cfd1f1213896734b899362e747",
+      "git_sha": "203779c54b71472b89b43315dcc137f67cd1ec0c"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_detector_eval.py",
+      "bytes": 9501,
+      "sha256": "4ec7b23e32102a27a0a831697bfee91b52ae44de32491642737de5b5b18b8316",
+      "git_sha": "e0e706a17aff6099f3441187125394ea7b0c65c4"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_external.py",
+      "bytes": 5721,
+      "sha256": "f91803bca28c7fbe9e7ca2abbf8a76f237e50741763bf5e6157b27d522f404fe",
+      "git_sha": "8896990296ae80aebb3ab406710547a201e062f8"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_final.py",
+      "bytes": 11414,
+      "sha256": "b1f2b67e8f60299ff94d869300e1e7980d134493a2f16ff9511894c1b799a895",
+      "git_sha": "a901701b9f175efcc174fe255859bc5bd66f3f10"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_foundation.py",
+      "bytes": 12542,
+      "sha256": "56100eb0a6a5143e28b36213f43938a6eea5e31112b6cd3b8bba1c70761dcf12",
+      "git_sha": "b91a984c29dd394282c0de9f9759c11bc7ce88c0"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_gating.py",
+      "bytes": 2983,
+      "sha256": "a978a2606bf835206903090672732885a847308318b3a6148453dd653510ed2a",
+      "git_sha": "081f15d8053fdf9933199daffe777b6110a413f5"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_grid.py",
+      "bytes": 7892,
+      "sha256": "29bb63637abce83d4cfa0cbcf821088fc49b0daa6bbaa57d3a348ea27352fc17",
+      "git_sha": "3890654ba761fe6aad298fc3ceb05e5748a49d9b"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_local.py",
+      "bytes": 10406,
+      "sha256": "bd52459c24483af58333f8442f063258eeb388f42cd0abf6a3f17168bf6612e1",
+      "git_sha": "2010e54970d44a0edbde304cd7a63618598e3c91"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_mask_protocol.py",
+      "bytes": 9710,
+      "sha256": "17da1f390d743c4386b1b62c5a794c31d84328a4555e6f1570a6ee572f53c42b",
+      "git_sha": "b1be89e8be700eed38aa7a65f474e7f65fac5755"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_mask_selection.py",
+      "bytes": 6287,
+      "sha256": "4d0bb826cbfa75f36ae1e011002eb63c1cee0c597aae3602c93bdc7a0b518c90",
+      "git_sha": "ff054ad9bb2bea1003f55a88ed7cbf1664e3303c"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_nets.py",
+      "bytes": 2928,
+      "sha256": "5be07d08dc1da3bd3b941069aac6a442e5e4d0c1d06a0e265d6f3ca6972725fa",
+      "git_sha": "f4648a3ebac23106025b3622c7b404fd7542c66f"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_pipeline.py",
+      "bytes": 5973,
+      "sha256": "c55889a539faa2709e92109b9c089e44e32e0b3a06bcdd449382cf50806e0062",
+      "git_sha": "8fcf5fff0b5ae875e3189cd3808d48d7811bdd0d"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_pipeline_batch.py",
+      "bytes": 17276,
+      "sha256": "27c607e0d07acbf3330fb687e901f8c6dd4117360bfb37d3dec76a071dd90104",
+      "git_sha": "4afa4a17ccd98fd68371b80b6c502bb0f1a27f78"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_pipeline_end_to_end.py",
+      "bytes": 6913,
+      "sha256": "e790eec722dffc0ced59e6947a742e4dbd3c6642c2b737cf728d5a22134daa32",
+      "git_sha": "c21d66b400f6e3700da822cd85a1db246e115e07"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_pipeline_final_models.py",
+      "bytes": 6498,
+      "sha256": "26557f365f83eefe15502b3a3c290bc3477a0cd1ace0cf6be1cc4f4a65ad8745",
+      "git_sha": "69cf1ca714f518a077276c8cb38af60d7c1978ff"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_pipeline_report.py",
+      "bytes": 5704,
+      "sha256": "906d60a54643ae7835951b06420d2fb645467673106cc4fdc0fa2072193927a0",
+      "git_sha": "76410db805ef3d8c8dc2cd73660a252cba5a233f"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_pipeline_validation.py",
+      "bytes": 11763,
+      "sha256": "deaef870339c20159a062797708dd7725f95bde2d8b54bd5097b2d96a5b914f0",
+      "git_sha": "e48ad60a8d1656aaabd9de3a22482dc400d8da31"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_primary_architecture.py",
+      "bytes": 11065,
+      "sha256": "76c329ecf8a2ae5d8880805707558a6ba6193dee01ff35c8300051ebf628293b",
+      "git_sha": "8c42f69d383823b2954a1bf6bd6b8a92fcde735d"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_raft.py",
+      "bytes": 4777,
+      "sha256": "dfc45a46eb2c074a0d26ec28b17b7da7e54ff2907cad00c4c725ef1a1e5f8d44",
+      "git_sha": "aca1b16ec715bfc04707bd751d911dacc125d4e0"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_raft_training.py",
+      "bytes": 3905,
+      "sha256": "a7c50cd0f68d59d7c5412fc71ef62484dfc0ce0290109b100a8c2f3213fecf1f",
+      "git_sha": "8cdcf926baa343555afb08715a46349955e6e2a9"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_real.py",
+      "bytes": 15507,
+      "sha256": "3a5b6f3d07d77f33d218fdf35d44fcb21ec40b5b4e60aedfde75af0e64b03ce9",
+      "git_sha": "4f6bf20250febc4e26efd2d84f76abdf2a02ae62"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_real_cached_baselines.py",
+      "bytes": 14047,
+      "sha256": "a809956a96129f05e50a9d6303f3b7c79fdef924f3f9972602e00a2bb9921b29",
+      "git_sha": "fbe940630cb1c156fd2895d53dab8d2c84acaeb4"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_real_inferred_source.py",
+      "bytes": 15775,
+      "sha256": "82135e1fa6ad0df2a95c9212ffc1e8a9eb3b698f9745805b90f8536c9c357116",
+      "git_sha": "774bbbf984113f831104b98a104f2bb604869403"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_replica_chain.py",
+      "bytes": 29593,
+      "sha256": "07010d4b937fca96d813f18d65fcbb14749a01c3463c05a04bdf3a4b237d0572",
+      "git_sha": "72f2c4d4962a6438efbacd1980ce909040614478"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_report.py",
+      "bytes": 9109,
+      "sha256": "05c0084e7a07ec8279a31b95ee16faa8c69fe67f53c44973802c1e406cad5785",
+      "git_sha": "a7b9d82f6b67f4150a37af86f08f4d378bbca037"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_runtime.py",
+      "bytes": 4945,
+      "sha256": "6cf53e35db3649d351877c83db690fc31feeba734c81424c3001fe7a178b85aa",
+      "git_sha": "0609304ffcfd9c813703b0506b47887162985542"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_training.py",
+      "bytes": 8034,
+      "sha256": "18b2e0eca3b49e2ebf36a2fdbad66f786547a5cfd906d9a7a3ff39a7cdcfa098",
+      "git_sha": "53e62fe53983c9a7d5781e9ac6166f6e8ba77fd2"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_les_velocity.py",
+      "bytes": 11589,
+      "sha256": "4508862eb17ad93be8ae1f1125ee9f298867bf503d949a9d582688c64e09116e",
+      "git_sha": "784e8a1271980594ce72a4799cd9a5879d2e2c7f"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_localflux.py",
+      "bytes": 3882,
+      "sha256": "dd414f08593480b2b555740c01cf8ac4fcacefc6a7504bd2b2232be82253a591",
+      "git_sha": "82acce7350c54cf44abecf0cc3a49f81a57ac9aa"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_pipeline_cache.py",
+      "bytes": 4282,
+      "sha256": "4f64cc40659ac19ecdfa59c10c54a30579dce62c733ae9049221c7be819381b1",
+      "git_sha": "11594a24d61ce535dec6dc44ac0a937b4f2fcc35"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_pipeline_estimation.py",
+      "bytes": 3134,
+      "sha256": "a7dadc85b29ba9b2580bef82412e94c3a68b8e1ae36c663be7ea79cd6e4befed",
+      "git_sha": "398e9b0dd7356decfe69d60d11b725d276dfed2f"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_pipeline_training.py",
+      "bytes": 7286,
+      "sha256": "e5702e776b9d372afdc1521c2949330ebd6ca74cc368cfb35544a1d7de9c637f",
+      "git_sha": "e5ea3d23f6e07e2517b9325d7051028db3eef646"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v2.py",
+      "bytes": 7012,
+      "sha256": "2e8872e997b9096a204c38a8244b2d25255a7f966a22858845d7e9c8c16188cd",
+      "git_sha": "73d5970edd17889e9fc7e544c011aa12246e917c"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3.py",
+      "bytes": 6954,
+      "sha256": "d139705bfc77d7e0e3a994950b2c4d0ed75d14fcdf0be896d63b4a99f95d87b2",
+      "git_sha": "1fc77f60c8ded8b579bde55a9a4fe9b1bb324c27"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_adaptive_raft_input.py",
+      "bytes": 6515,
+      "sha256": "8ffc68eee797b362c378e27684998c3c9fc372d41e63fdea55c77b53b5059e22",
+      "git_sha": "26c450ab6b676ec3f118bbaeae25b06b89b6fcce"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_gsd_calibration.py",
+      "bytes": 11033,
+      "sha256": "986ad5c791fe730dc6120fe70e9c32bad72daf5898c92a6699f21b70a76e1904",
+      "git_sha": "a83e09c0b0dbd310f28d4584e2c793ccdd74edfe"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_paper_seg.py",
+      "bytes": 8696,
+      "sha256": "4809e263d8a6090446ac77f4ba7ab4144c5ef19151b631b5d2be1ea2b4acd0b8",
+      "git_sha": "28178a0a35c7671f0fec9539764198e41438490b"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_protocol.py",
+      "bytes": 12861,
+      "sha256": "e1b66d116a88826e91387aa61c81ab3af205e7c51a87363eef5e153cc3eeb24a",
+      "git_sha": "fbe42f7daef83a4edc00d2a273b96a8c9e180de2"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_queue.py",
+      "bytes": 23974,
+      "sha256": "9e29b51223557246e7aab5b28e3f2dec23ffaf027437e26edd33eff0c1f2cec0",
+      "git_sha": "ce7209d500a9f404d407df16ecb872eae16b5ce9"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_raft_training.py",
+      "bytes": 13766,
+      "sha256": "18a2876f1e80eccf621ed5e1afc905ea3ecb063f5037f9a4fe11298ea04e0b9e",
+      "git_sha": "fda178238da77125f1a745e3166ed2312f4a67da"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_scoring_guards.py",
+      "bytes": 10618,
+      "sha256": "46e5affe26f73832896d965b56b280b26687f88879c4fb8a5f0f697b3fcaff41",
+      "git_sha": "d5441bfb230a0ab63380ffdec13aa4564b824a4d"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_seg_filtered.py",
+      "bytes": 8433,
+      "sha256": "46f2466e3b40a9dcebee344eec68486cc26aa3e0a49372baaf4e49f64419f4a3",
+      "git_sha": "87935a60e6548974f4043b8d6fb14cef9b81a733"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_velocity_learning.py",
+      "bytes": 7751,
+      "sha256": "2302db82282c7e0d1714c5ac045e5228c4c6f335a26a7647e9e9e435661fdde2",
+      "git_sha": "c8eb11b22b0141c842078d3ce262fe7b6ea88b8d"
+    },
+    {
+      "path": "AI/plume_wind/tests/test_v3_velocity_quantiles.py",
+      "bytes": 9298,
+      "sha256": "e2abc00b5602e16c5b79ab093bb51bea800b86f313ad7866826aeb8cc4d98ed5",
+      "git_sha": "aaf10b107a5b773105c031c97451e58d499142db"
+    },
+    {
+      "path": "AI/plume_wind/train.py",
+      "bytes": 6116,
+      "sha256": "310bbcbbd3047dfe3a7df061db4cf92ed0093bdc5abfe55765164277e06b573e",
+      "git_sha": "0da83890ec8a7fcda25532d380a665d8972675f0"
+    },
+    {
+      "path": "AI/plume_wind/train_aux.py",
+      "bytes": 23850,
+      "sha256": "059d41cd4023263211fbd9bd18f048f19a1888a59aadd540b44844c000a2ab5b",
+      "git_sha": "818dcbe2a6ada54889b37be956919bb0f732e05d"
+    },
+    {
+      "path": "AI/plume_wind/train_v2.py",
+      "bytes": 29270,
+      "sha256": "af2314a02feae3be83a35c51cfc392c4d8ee79580dd77a56c3d1ef228bf97657",
+      "git_sha": "735808b93d9215c5b0c6cb2c81e94e5fbd33c4f5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5095,
+      "sha256": "bd9513d9067e14f97852bb27d9dacf32226be6764f4be6b7949bbf4853c64ffc",
+      "git_sha": "c94931af962c386faeac1e75e07f357910bc21a1"
+    },
+    {
+      "path": "docs/UPDATE_PART1_5_20261116.md",
+      "bytes": 3992,
+      "sha256": "736fdea7ad3a91f0b3702685911fcfc1571410d69059ea784b4f5b54c41c317a",
+      "git_sha": "7ceeedf0b336f87ac8d4d4ce975bc37da3edd378"
+    },
+    {
+      "path": "docs/part1_5/methane_ai_implementation_20261116.md",
+      "bytes": 11209,
+      "sha256": "faf1767ca31107904e33548483f417525d95ab3290b800ba8063ff21655a75cf",
+      "git_sha": "ba9dc1b57021ea84b00dcd40ac55ce081f47adde"
+    },
+    {
+      "path": "docs/part1_5/methane_baseline_evidence_20261116.json",
+      "bytes": 29461,
+      "sha256": "6bdb88335f840348045fd6b72d79a90dde617659e342f2f8b6432b7953089d59",
+      "git_sha": "e5eeff6be824b5f727299c0034205a44ccde67d4"
+    },
+    {
+      "path": "docs/part1_5/orbit_baseline_evidence_20261116.json",
+      "bytes": 6474,
+      "sha256": "381b0c9c6c00e9c6080e5c901a590ee0835acec23f9e71e8cd485f62d2c55436",
+      "git_sha": "5fbd790bd8e17d6456555ca40e4b54fd19ab1d85"
+    },
+    {
+      "path": "docs/part1_5/orbit_implementation_20261116.md",
+      "bytes": 7382,
+      "sha256": "c5f3216625bef46b8d625b1949204f927daf829bff03ade85d11682cb32b6fcc",
+      "git_sha": "0a1e831a21bd0bd6e47860d768bc642a9ff457e0"
+    },
+    {
+      "path": "orbit/.gitignore",
+      "bytes": 59,
+      "sha256": "38114229112747d6e020081182d4a23c9f1112d1c1f42ac6eb5651c18aa7635f",
+      "git_sha": "5faa5f1e890ebbfd65e8385e22ad838cbb221674"
+    },
+    {
+      "path": "orbit/README.md",
+      "bytes": 5560,
+      "sha256": "aa0835fe0a1bd579756af108b0be6df35e8a313b6fd6e18dc3e85c1fb0f86361",
+      "git_sha": "b22599a77f86ca9aa1c8350e8ae8421a880cfb7f"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_ANALYSIS_API.md",
+      "bytes": 6147,
+      "sha256": "45132ba11af6dbf77800a807b1fd23e6340d2808ed650656e4af4f6897500831",
+      "git_sha": "c434fa321c83bb41461181530cfd17ecfa8abfb7"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_ANNUAL_CANDIDATE_ACCESS.md",
+      "bytes": 3736,
+      "sha256": "21c1cb5c4df93ee47bf555770915b833c66b0d5cd78cb0881908bc597743a5c0",
+      "git_sha": "dcf947423a81af48a303b2a5325d547e5f0959fe"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_ARCHIVE_EVIDENCE.md",
+      "bytes": 4874,
+      "sha256": "bcf6d728605fa863c34f78d3f823fe80bd3a3a8a06c4bb82dc46accdb6abd47c",
+      "git_sha": "1f9f6d11931a1e1028fa522e675a5e58cd37d0c4"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_BOUNDS.md",
+      "bytes": 6165,
+      "sha256": "607ac1fcffa7ca9112d30dbce287ceaddba78097513392036a67caf69f536ab5",
+      "git_sha": "a15a31d0ec8d1ed761d924c047af5a7216abcfb4"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_CACHE_POLICY.md",
+      "bytes": 3719,
+      "sha256": "bf117b3532ac6fb5856bf54ec5cf05726123f155bf06c97680e1a00ea41705f7",
+      "git_sha": "6e6146380a8439bb1d14b403bee5784033496db0"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_CLOUDS.md",
+      "bytes": 6245,
+      "sha256": "0445b5a37eac0adaa7d8ec6471d50b876ac0297ee834e08519ae8f52616c7d9c",
+      "git_sha": "c4eef72375a60d9a742e955fbd5d662eafdf9046"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_COMPACT_PUBLICATION.md",
+      "bytes": 4127,
+      "sha256": "c9ffa81cbc0582f51a97618638651ba963f6d74b7db27ee33a73cfc0ab38320c",
+      "git_sha": "5c9ea35ae3d1daf782304114fa4c992adb714e3f"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_COMPLETION_ADAPTERS.md",
+      "bytes": 2468,
+      "sha256": "d9673582ff8e77588c9da7e9e167a86caeac086d02d31e62805d3d6d8a67234f",
+      "git_sha": "2d55f7e416c4f1fc514d8ef673aed03d125ed54e"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_COMPLETION_AUDIT.md",
+      "bytes": 5827,
+      "sha256": "215c54cf9109c0aba0e0670e74d3a3c7105b73aaf9e56fdfda6510ec373e7a2a",
+      "git_sha": "431644b19881c62fe4e9761bb756406c81a0cb10"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_CONFIRMATION.md",
+      "bytes": 7727,
+      "sha256": "ab990ff4e8aebb938b72654ff7147f891e0f137128e0092ece69eea4520d8d80",
+      "git_sha": "d142a06145b3ebd7531d3b22539d577de2bc5122"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_GMAT_RESULTS.md",
+      "bytes": 7980,
+      "sha256": "a7afb1415095560fc4e4d9c2f2257c3edf9bfc577d8429bb63c101addbde228c",
+      "git_sha": "1cbc5b73571f140bd25ac0869c215979a4a95eb8"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_GMAT_UPKEEP.md",
+      "bytes": 8914,
+      "sha256": "e541e5e539ef46a473fec7ffca2a1fec6d11796ef91ba3ac3220fc5b2165671d",
+      "git_sha": "94eceeefa77907801f5232b373410a376c5c2647"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_INDEPENDENT_ACCESS.md",
+      "bytes": 3017,
+      "sha256": "b86087ba4e2c8355f6a387cd565395dfab27583e361629a4d63a4e8a8f4f4468",
+      "git_sha": "844b9990d1d5c8d4aa2c25e2d66804e44cc0b561"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_INTEGRATION_HANDOFF.md",
+      "bytes": 4735,
+      "sha256": "07cbe0b2b67639ee4036a04e6329373a46c21fe3f0c2477c70e199ab66a7f959",
+      "git_sha": "d167a7bd754fc0bec97c71f36de401f41d2b3ccd"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_INTERPOLANT_HEIGHT.md",
+      "bytes": 2802,
+      "sha256": "a9a7836e485097454f183fe750eaffc30564c44701bd6ebf89142f6046c3b3cf",
+      "git_sha": "7dc36c45291757316a16432a3f5cda7f5a2f6aec"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_NATIVE_FINALISTS.md",
+      "bytes": 3395,
+      "sha256": "3e6b7e916ac033dac8b4dc46c59e83d489ef99f83211b3859aacdc399822afce",
+      "git_sha": "3bafede149ecbf5b67f1a7fed470eb2498b62a1e"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_NUMERICAL_LIMITS.md",
+      "bytes": 4784,
+      "sha256": "f656f6bfd88932c60a601c8bdd0faea13ec2dc23cb2073b93561354f412dd1ef",
+      "git_sha": "5558d40b33190fd5dd28de618446350f6d477060"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_RAW_RETURNS.md",
+      "bytes": 1802,
+      "sha256": "2dde616fc9f5c45ac1d4954c4cba4563b5081927fa1e97cb06d05c0066bf6514",
+      "git_sha": "a51ef62aa1739971c7dc994de388edf40b76bdb3"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_REPORT.md",
+      "bytes": 7070,
+      "sha256": "5f33ab591e170a06260328a0e81324419226f7acfc639e3cc331727a8f29ca10",
+      "git_sha": "7c2be0e670adcb56e75ddce1fb4a3cf0551dfb81"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_REPORT_PLAN.md",
+      "bytes": 5843,
+      "sha256": "ef7d11dc4c08b9f360b0def575c19517865a7fab53075620d6ce97f261173314",
+      "git_sha": "3d1c5c25574ad4cf39cdf7072ee7a098c73aedfd"
+    },
+    {
+      "path": "orbit/docs/CONSTELLATION_SEARCH.md",
+      "bytes": 8111,
+      "sha256": "886c1b0706a8f96a708e68c1811cea3ae0d431540458c6539147c422217be320",
+      "git_sha": "2d150e80f28f173522f92c9c40464ad4b4f0b850"
+    },
+    {
+      "path": "orbit/docs/DELIVERY_MANIFEST.json",
+      "bytes": 27093,
+      "sha256": "f4eb906b544e6bb7474bcf41d690b1c12af8c0c8e612dd446cf61a855a9a9bd1",
+      "git_sha": "2d0b65645b74e632b8cb973ad115bceb2848f4be"
+    },
+    {
+      "path": "orbit/docs/ENVIRONMENT.json",
+      "bytes": 567,
+      "sha256": "a671eebd03b39937f066cb8629d27738c307aee90ffb199d2a5d88c96d94df54",
+      "git_sha": "77d961b32572c09afe7584ec3104e6b6fba14ba7"
+    },
+    {
+      "path": "orbit/docs/EXTERNAL_CHANGE_MANIFEST.json",
+      "bytes": 6084,
+      "sha256": "1880658b7c4241d155a6b01615168b70d0c89076bc897960d39763d581eefec0",
+      "git_sha": "f925955f2e8b8614b4102ec67f6fd39b7616bda4"
+    },
+    {
+      "path": "orbit/docs/EXTERNAL_REFERENCES.md",
+      "bytes": 8431,
+      "sha256": "1115171be108d7032a7f2f5f78da9eb3f0e2ea864c699d7f39a3475aa47d41d4",
+      "git_sha": "e0dfb2f00f9cbda30d83e5b5fd7bde397fd93108"
+    },
+    {
+      "path": "orbit/docs/EXTERNAL_VALIDATION.md",
+      "bytes": 15572,
+      "sha256": "5b9479cb475346f66adf6ac0e3855c76dac53bbda520ec78a0f645320bed508c",
+      "git_sha": "5df49c8e5e8b8056293e272d4374cf3bbb8753fb"
+    },
+    {
+      "path": "orbit/docs/FEEDBACK_REVISION.md",
+      "bytes": 8035,
+      "sha256": "eb2eea7662021eddc60e701e600c777abbfc7b2307ece377029498b25064a808",
+      "git_sha": "e8660c9f9238b9c094e4c1544f824c82d3c21dff"
+    },
+    {
+      "path": "orbit/docs/IMPLEMENTATION.md",
+      "bytes": 8202,
+      "sha256": "00d341d0c912e65629c225f88714f810b3272ebe00775bf4c2bc83c5b3440e8d",
+      "git_sha": "5bd0f38572b6af30cae639dfc1345f0fa3f32565"
+    },
+    {
+      "path": "orbit/docs/INTEGRATION_HANDOFF.md",
+      "bytes": 6084,
+      "sha256": "8f6abb663375730da6457e3230c5b6774023d0bdfdf63480875bc231e5973f2d",
+      "git_sha": "a7afa217f90a22a5616debb664814b3856c209f9"
+    },
+    {
+      "path": "orbit/docs/INTEGRATION_REQUESTS.md",
+      "bytes": 2479,
+      "sha256": "bb1a50f3367d62a9c4ba05b039a7bf44773afce6f1c5302c1c454d2d41518477",
+      "git_sha": "2897ef0243e9674385aed2c0b55d76bb51978816"
+    },
+    {
+      "path": "orbit/docs/INTERFACE.md",
+      "bytes": 10095,
+      "sha256": "13e04f7a550f3c95a39b6e4bf08ceabdcafca07d1000f1195cef5d01987bfdd7",
+      "git_sha": "e2920bb10ffb6c50f56d4fbdc16512ccfaf93713"
+    },
+    {
+      "path": "orbit/docs/LINEAGE_FEEDBACK.md",
+      "bytes": 2600,
+      "sha256": "5ba9e73a62cb690092393d00443bab2052f9f483004158660aad3eae5c41406d",
+      "git_sha": "1d9d0617b63dba1f7307238a5fe6823f95c6f03f"
+    },
+    {
+      "path": "orbit/docs/PROPOSAL_GMAT_FORCES.md",
+      "bytes": 6327,
+      "sha256": "cfa798f7a7808c55fb6a9d6982b75fea051afadf04744d1a940d5baf3e26cca1",
+      "git_sha": "a3f40e3987d85262271b56fd66fa40832f13e559"
+    },
+    {
+      "path": "orbit/docs/REFERENCES.md",
+      "bytes": 11764,
+      "sha256": "c913f01eb81c376883d1f140fc26fb1344eada8724ffa8102e0dac9a9d2346b1",
+      "git_sha": "0b1499edf58566c6e4b959f6a8e544a35695a634"
+    },
+    {
+      "path": "orbit/docs/VALIDATION.md",
+      "bytes": 16876,
+      "sha256": "54316311b2d703af96c6f75c75976493119b835b7ec11ebdb1eb03f331c128c4",
+      "git_sha": "902461bd5330b01376550c5f58345ac5752527ee"
+    },
+    {
+      "path": "orbit/docs/history/DELIVERY_MANIFEST_initial.json",
+      "bytes": 26148,
+      "sha256": "2291cef00ed0a12f217982a3257c062187cf65b59884580c6a205eb02797b1f2",
+      "git_sha": "3b2db9d91e92b0ff243d585537e6c13e06fe5584"
+    },
+    {
+      "path": "orbit/docs/history/VALIDATION_initial.md",
+      "bytes": 15926,
+      "sha256": "9410c9d39b8422d6ee360bfd0f982d19908ad563f302ac8ba9d3ffba2823c2d5",
+      "git_sha": "052844110383fc18d746d809584a842620a9ca72"
+    },
+    {
+      "path": "orbit/docs/history/source_snapshot_manifest.json",
+      "bytes": 1033,
+      "sha256": "e75f5c6514c2b1973bfcb623e14a12bf92d70251c11073b6b6f4bf2a7666091a",
+      "git_sha": "1c98c2a2cd0cf6fc802d65e2919cd3fe929f74f7"
+    },
+    {
+      "path": "orbit/requirements.proposal_numba.txt",
+      "bytes": 110,
+      "sha256": "646f5c59d37a420d93dbc3105828576846dee447d305a5a2d168c9b7db13eb00",
+      "git_sha": "27b696bdbdb734388def44de6f9027c2f9a5a4bd"
+    },
+    {
+      "path": "orbit/requirements.txt",
+      "bytes": 143,
+      "sha256": "2cdecfd9fba8950bd6596e563165fa37da20528c372279dafb17d57f95325c4d",
+      "git_sha": "0a82a9cde9817dc801072a991cbea0bd42da2c79"
+    },
+    {
+      "path": "orbit/research/constellation_search_20261115/CURRENT_STATE.md",
+      "bytes": 254,
+      "sha256": "529d19dc02a5e4f83af293d30dd58a0751b7717b02b4a8e33a17c9f3bf1010ed",
+      "git_sha": "13e96fe6f5916ff961bede5b43833423aa01ab65"
+    },
+    {
+      "path": "orbit/research/constellation_search_20261115/REPORT_DRAFT_KO.md",
+      "bytes": 6529,
+      "sha256": "6e565feeeb30f7bec59103d434d1bc94fa4fd66eb31f96baa1ea467549c8d117",
+      "git_sha": "e0f4cd435890881a6b04d20466387ee6efc13922"
+    },
+    {
+      "path": "orbit/research/constellation_search_20261115/REPORT_PREPARATION_KO_v2.md",
+      "bytes": 362599,
+      "sha256": "2d79f5e88169cbe52c2acf134ec57b3ee8cc4e038f48a4290352728edde79f3b",
+      "git_sha": "a538ed81f083b675c978403dbf86a655fed1cd54"
+    },
+    {
+      "path": "orbit/research/constellation_search_20261115/TRUE_GAP_KO.md",
+      "bytes": 2558,
+      "sha256": "2961a2563fe725a10569ce560c3c811e194201e8a05df5b4613ca217f00ab204",
+      "git_sha": "429e516bb19dd71cc88e3066ce6d6e3a4d8a2b55"
+    },
+    {
+      "path": "orbit/research/proposal_check_20261114/REPORT_DETAILS_KO.md",
+      "bytes": 137300,
+      "sha256": "dcd7429fe6a24725ce0884a64a9f885e5483c357b59fcc99fd82a1392bfe371e",
+      "git_sha": "734b5c0e6d67c067c15eb1c33ea19d4669ba359a"
+    },
+    {
+      "path": "orbit/research/proposal_check_20261114/REPORT_KO.md",
+      "bytes": 13141,
+      "sha256": "41923b160359d0bcfbaaae0484f346d3e30fcd91cf717205591b27f7a39f3255",
+      "git_sha": "801075bc8bb237b7d1f9b86e1a8bd0a70b1aa26d"
+    },
+    {
+      "path": "orbit/research/proposal_check_20261114/START_HERE_KO.md",
+      "bytes": 2077,
+      "sha256": "245d9d1240ac08c88fd1d0ecf7ab9b91fe9c86caabe55d1158318071967092bf",
+      "git_sha": "71254531ddb805f832f3eaa49e0e7ac3dbc30578"
+    },
+    {
+      "path": "orbit/research/proposal_check_20261114/proposed_mission_constraints.md",
+      "bytes": 3913,
+      "sha256": "83e6aa3750d0fed34aec3a44b3d4f34fe085bb72473918fb6707fb05a8da9c10",
+      "git_sha": "c4f754a8448aad669306e017e6f2005b22453132"
+    },
+    {
+      "path": "orbit/run.py",
+      "bytes": 273,
+      "sha256": "c985c975af5b900e69bef8fd54d320aedbbb9edbc35ef5e71c66d5d1004c941a",
+      "git_sha": "60c603d11f003b2c2ba1a5c0d9f894d9b86e9603"
+    },
+    {
+      "path": "orbit/src/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "orbit/src/dynamics.py",
+      "bytes": 5907,
+      "sha256": "a5b7425d2e683182ee700b1d770e6355cf6282e893860c39b29d1c8a5a44987f",
+      "git_sha": "c91dee32471c62cc4faaf40ce7fe624c3579067b"
+    },
+    {
+      "path": "orbit/src/frames.py",
+      "bytes": 4711,
+      "sha256": "8b70fd88798c9487f3a95a7f960157824fa34e78bd7a02d1acd5568b34aa22f6",
+      "git_sha": "2c6385925c27ced4fb9be8353d24a7d22c1f4e2e"
+    },
+    {
+      "path": "orbit/src/metrics.py",
+      "bytes": 2518,
+      "sha256": "9f5cca30f84341c2cb9e886977b127b37b14cd22e56cfcc3a28c719025de70e5",
+      "git_sha": "fd8326d4b5b014b2b3e41c0061ba23ab5a002469"
+    },
+    {
+      "path": "orbit/src/model.py",
+      "bytes": 8255,
+      "sha256": "4e617ecafda286e8043b7a0f355d20aeaa19d55a6591160b623028fe01d88e20",
+      "git_sha": "59c9e656033f123b363697eb1a3c0d4ce4a0d438"
+    },
+    {
+      "path": "orbit/tests/test_access.py",
+      "bytes": 15993,
+      "sha256": "5fc1b234c1a6d640709ddd3d1ef1a352f89205567beb24462d82758ef63d0ee3",
+      "git_sha": "d8cd77eb18019d9e65ef7dd3841074c3c398fe36"
+    },
+    {
+      "path": "orbit/tests/test_constellation_annual_candidate_access.py",
+      "bytes": 12492,
+      "sha256": "103e514d84badd4420a32e56255d8d9e4bebf5ee936712868189a219349a428d",
+      "git_sha": "80fec2da53544308dd0b467bd8b26f9b101feb3a"
+    },
+    {
+      "path": "orbit/tests/test_constellation_annual_candidate_diagnostics.py",
+      "bytes": 3846,
+      "sha256": "91f170b601880afaac79ae459c03a1a621136a8a34753c544635918bacd40abe",
+      "git_sha": "34b3eecc8a149aedbb6474c465b321f583ed2204"
+    },
+    {
+      "path": "orbit/tests/test_constellation_annual_candidate_refined.py",
+      "bytes": 2948,
+      "sha256": "ca4f6a047e43cb42cd30a6bb5eb25783504fc9425d47b1c295b08d174bfc476d",
+      "git_sha": "2130a5521dc372dc104a0063ffed113bf7910dd4"
+    },
+    {
+      "path": "orbit/tests/test_constellation_annual_native.py",
+      "bytes": 3055,
+      "sha256": "86d02e04682175f237fb211f0b8a336551770fa1a4e44f81bc419a0a4b5dec4e",
+      "git_sha": "51f26f252b15b3b0b606dca787e13a4ffe5642bf"
+    },
+    {
+      "path": "orbit/tests/test_constellation_annual_native_refined.py",
+      "bytes": 1145,
+      "sha256": "4fff8573151e5c8a30624402f8d7bec0784c22cb0d1c44a46725554e04f5a8c0",
+      "git_sha": "1c8192d59e46efdc4d20a06ed656af775fc10dce"
+    },
+    {
+      "path": "orbit/tests/test_constellation_archive_evidence.py",
+      "bytes": 7990,
+      "sha256": "144082b5b3aa1d2a83f8ffa8aafe0b2a12cc796220b19733e701cb7674809d42",
+      "git_sha": "53d345af299aeea298abf534a2b165150230cd76"
+    },
+    {
+      "path": "orbit/tests/test_constellation_bounds.py",
+      "bytes": 5507,
+      "sha256": "ae18946db2a0ee9fbf63b22174efcf362992f841df5d6ddff3bdb304ee258c80",
+      "git_sha": "630db3cc867481ec75afba2fb2b5ba161546960e"
+    },
+    {
+      "path": "orbit/tests/test_constellation_bounds_publication.py",
+      "bytes": 1605,
+      "sha256": "7d8afdbc5e61ca39cd8a76a480c97fb2b4c6162d3e212f61f47c133148a69aea",
+      "git_sha": "46c576a29b8ce74257caf93b2f320edce94eb036"
+    },
+    {
+      "path": "orbit/tests/test_constellation_cache_import.py",
+      "bytes": 5122,
+      "sha256": "5fa6a9ec9ed5889835ac944c6792df53fe81999275e7275934804a7d698be42e",
+      "git_sha": "4e75a2e9e1cd0bdcd0cb74a86a23ae1131b8de7e"
+    },
+    {
+      "path": "orbit/tests/test_constellation_cache_policy.py",
+      "bytes": 9890,
+      "sha256": "ce15df9cf07991636671a5ec4a7516d60e352a0dcbde5a39243000b61f317bb2",
+      "git_sha": "95ee991902da91db190ed7f2e7422724dfc1149d"
+    },
+    {
+      "path": "orbit/tests/test_constellation_clouds.py",
+      "bytes": 14031,
+      "sha256": "5e5a5c983561228587b257ca487b34036449a0e6a7891883e1e89dd27e6ad8a6",
+      "git_sha": "2501b408599e4f067ea264e4f8a1133775141400"
+    },
+    {
+      "path": "orbit/tests/test_constellation_coast_extend.py",
+      "bytes": 4675,
+      "sha256": "a82a021ea761fbc2af0ad5f509e85739bcf4897ce185942c856488253a764be1",
+      "git_sha": "904865c70b7d3cd4e806d98c13c657247784d32c"
+    },
+    {
+      "path": "orbit/tests/test_constellation_completion_adapters.py",
+      "bytes": 5188,
+      "sha256": "dcd944f3ddd4cd4a0e87a963825cc9651e7db39f530574fd445847b2104c0e59",
+      "git_sha": "81230e634a5ca00340889b1f7d9b6bd1c96c9cbc"
+    },
+    {
+      "path": "orbit/tests/test_constellation_completion_audit.py",
+      "bytes": 7558,
+      "sha256": "a51ea77d8e17dd37a82b4f347d4610e3fa7b226c4acb1dbb7193323355412bec",
+      "git_sha": "6989ebc6780de213d8c59a23679c13c6afbbbdd6"
+    },
+    {
+      "path": "orbit/tests/test_constellation_confirm.py",
+      "bytes": 10809,
+      "sha256": "2156dcefdead54117b91a1b4b7fed62ea3fe26f53c13ca9b4a5519785a642dc2",
+      "git_sha": "545d23736a5c97653a78e998080fb040dc7eed60"
+    },
+    {
+      "path": "orbit/tests/test_constellation_confirmation_adapter.py",
+      "bytes": 4016,
+      "sha256": "5c98e670f1da3a49302cf3d1a669e4cdca56385cf74fe0b9d1281ec87ae25edb",
+      "git_sha": "64899983c6a72a7e5f7c9d4731f809a667ce2b1f"
+    },
+    {
+      "path": "orbit/tests/test_constellation_convergence_assess.py",
+      "bytes": 2106,
+      "sha256": "c043021cca8a6778e3eb6d714f7912e19368e5fa7f539479c7b88ae5eaee088a",
+      "git_sha": "dd8f7567c79ac23f0520ae8bbd2c0fe42ce94eb6"
+    },
+    {
+      "path": "orbit/tests/test_constellation_finalists.py",
+      "bytes": 6679,
+      "sha256": "dafff4ff03f225bda348a1d40611fcafd22be33bd9e1591f9666c735d5561af3",
+      "git_sha": "9f22375c971e2f0d4772fb1a5d5d1f4d4f37b881"
+    },
+    {
+      "path": "orbit/tests/test_constellation_gmat.py",
+      "bytes": 4905,
+      "sha256": "2e7fac93b24e238bddb5d2ed1fb6c344a5499a9f4bef54588afa886f9da11c14",
+      "git_sha": "09a632bdb33cac72a5b0c410cf5f850437bb52e8"
+    },
+    {
+      "path": "orbit/tests/test_constellation_independent_access.py",
+      "bytes": 6918,
+      "sha256": "ba000d61996fefa93392e17549707a6703a920dace35c2ffac021920e993d54c",
+      "git_sha": "be0e58bf89bb9f3ed50589526f40e6378e095870"
+    },
+    {
+      "path": "orbit/tests/test_constellation_interpolant_height.py",
+      "bytes": 4316,
+      "sha256": "407b890bbcebc5a6661b792e408c5610a0fe247eecb92d9b592bd1c971c15acb",
+      "git_sha": "b5feedfc98aaf7d873788dc477a29aa2e42ae51d"
+    },
+    {
+      "path": "orbit/tests/test_constellation_metrics.py",
+      "bytes": 5691,
+      "sha256": "e37bef447ac9f0b1a6e1647788c9e88dffaa68c60a766f2ee359c3f07b0bf8b2",
+      "git_sha": "cc3a479be149cdfc0ebcd81574127f97e32b7e4c"
+    },
+    {
+      "path": "orbit/tests/test_constellation_native_analysis.py",
+      "bytes": 8314,
+      "sha256": "350dbed39cfed42f2667cd5237dc7ac03a7c8ab46fcf39096e4bfe93d3baa114",
+      "git_sha": "5c0da3e7aabe2c77d5abe3abbd21c22f2ed8fb46"
+    },
+    {
+      "path": "orbit/tests/test_constellation_native_boundary.py",
+      "bytes": 5025,
+      "sha256": "11f379e7844abef8d690e4b0ef2283f1af133da250907e44a252f85617a578a7",
+      "git_sha": "03015a488ed14692079d785daba1664e7e4ccf23"
+    },
+    {
+      "path": "orbit/tests/test_constellation_native_finalists.py",
+      "bytes": 8951,
+      "sha256": "32c8812745b1bc5ffdff5f3ae4842768103a4daf46288e606eca9b3f094429f3",
+      "git_sha": "ba5b55f7e08cb5aca205ffde08303d4af3b4b5da"
+    },
+    {
+      "path": "orbit/tests/test_constellation_native_interpolation.py",
+      "bytes": 3423,
+      "sha256": "32f66abadc019500e87d2c400721cbea6bceb050ab47e4a69c1bc7e4a77b1d28",
+      "git_sha": "5da82fd85fbeab78f85f607ce7bd882ae85b1d28"
+    },
+    {
+      "path": "orbit/tests/test_constellation_no_control.py",
+      "bytes": 1258,
+      "sha256": "590a88a946585a71be4ff825db387cfd12526f14c7ab2da2f126041a7ac9af00",
+      "git_sha": "1fc6df9f9725fb782a42a914e0b333668f06b48b"
+    },
+    {
+      "path": "orbit/tests/test_constellation_phase_pairing.py",
+      "bytes": 3030,
+      "sha256": "27fe42b446711954ae3f9a7b56148083f1b5f71610a0381e6e5cda5641470fae",
+      "git_sha": "e834727d39867fcab8dd5b526ef670cd2705b58c"
+    },
+    {
+      "path": "orbit/tests/test_constellation_predecessor_inputs.py",
+      "bytes": 3094,
+      "sha256": "e26a27a11cb8602d09cf61c79a651378456554cdefb06a90ee4e01aedf19e086",
+      "git_sha": "13be5fe1611979b789de92b4b93a6cc4a4f416ca"
+    },
+    {
+      "path": "orbit/tests/test_constellation_proposals.py",
+      "bytes": 8292,
+      "sha256": "7b13b87cda2e133bd84554e0469f8b341e7672a5bfebf47775bbdceb9e34ad5e",
+      "git_sha": "d970e0497f31f3e48f73e273c5f37e80120e36e6"
+    },
+    {
+      "path": "orbit/tests/test_constellation_quality.py",
+      "bytes": 4965,
+      "sha256": "c875ed28b6cf4dd09da234912d027b76f38b061a34344c18c2c9f2cc12ff18c6",
+      "git_sha": "706becb60d7fa69a770445b9fd9804b66ba67a8c"
+    },
+    {
+      "path": "orbit/tests/test_constellation_raw_archive.py",
+      "bytes": 6075,
+      "sha256": "deddc384223abad13f671e2e6a4f64aa045114f60645d701d348b3a22442abab",
+      "git_sha": "d41eb007931402aa3902823952c9c29bc2368e6c"
+    },
+    {
+      "path": "orbit/tests/test_constellation_raw_archive_codec.py",
+      "bytes": 5163,
+      "sha256": "ae8ae4211881dc8204310ac86ccc0ade3946fe54f3261589456706e5535436c8",
+      "git_sha": "3769e62494c089ede0c7a6ae0222a31e3426c002"
+    },
+    {
+      "path": "orbit/tests/test_constellation_report.py",
+      "bytes": 9354,
+      "sha256": "5231bc2c23c5ce020b2f352169e75fc28f490aba55b60b334c741e3c9c9b0818",
+      "git_sha": "e907c910eb131527caebaf834010fce6d72cd323"
+    },
+    {
+      "path": "orbit/tests/test_constellation_report_plan.py",
+      "bytes": 3767,
+      "sha256": "a8811a70eecdc751df56da48603e56c4e10fcbb17bdbf57b96851de4aa707119",
+      "git_sha": "64e8cd67f1213687abf084424f831940de77a46d"
+    },
+    {
+      "path": "orbit/tests/test_constellation_report_publish.py",
+      "bytes": 11534,
+      "sha256": "d36c516d40c7907c8da9f6f6e9ff7b0e586eebc168729e6b0a9cfb47ec80e3d6",
+      "git_sha": "60534cdb485f9a4745221ab6f43c9c7c91b8541d"
+    },
+    {
+      "path": "orbit/tests/test_constellation_search.py",
+      "bytes": 15794,
+      "sha256": "4c9d209aea703895ad0a93e6f31756a4abea035763f3b2a841c9a1364868ca34",
+      "git_sha": "e38fe37e7c6c25cc7cc1d47408a629d2e7b60c61"
+    },
+    {
+      "path": "orbit/tests/test_constellation_search_guards.py",
+      "bytes": 5881,
+      "sha256": "2cd194a1b9d967b4495a2fbc8eb231d4a5de7c3eb7f5b5aa57ba4d05182af2d5",
+      "git_sha": "579a13f6f4fc6ceafde7c399a557f4948e22b440"
+    },
+    {
+      "path": "orbit/tests/test_constellation_spacing_review.py",
+      "bytes": 1425,
+      "sha256": "aae91b1a43c3d201ce8bda011d17f704b71a1f562d1f1641f0ec31dccb65edb7",
+      "git_sha": "023a8da5ab3002791ee60c5f45e2ae45606ee293"
+    },
+    {
+      "path": "orbit/tests/test_constellation_spacing_run.py",
+      "bytes": 2187,
+      "sha256": "a52ec2a14d4afe21f9753c01d34ce9c611c706ff27cbb11684ee7eba329a5870",
+      "git_sha": "31bb1c43f52028f62fecc819f4603f1f61dac384"
+    },
+    {
+      "path": "orbit/tests/test_constellation_spacing_supplement.py",
+      "bytes": 2310,
+      "sha256": "da6832633d8693652c0122cfdc25267a49f9e5a9817988e6fc55c72668f406d8",
+      "git_sha": "0b63fe261f0cc716a06954f73ba575831e9ea4cc"
+    },
+    {
+      "path": "orbit/tests/test_constellation_validation_evidence.py",
+      "bytes": 3311,
+      "sha256": "757eb5af8d659a37b223f744c9bdbf6b618bfedf83ef5628b022ae19c1a83a86",
+      "git_sha": "353f1865191f494e8342b9b674dc08b5b5133710"
+    },
+    {
+      "path": "orbit/tests/test_dynamics.py",
+      "bytes": 2285,
+      "sha256": "939c7bd99bcb936c133b1c27a6ae7272fb3dd7256fcb51f4cf8dc57b0bcf6281",
+      "git_sha": "94d6255e8cdffe94fcb5b1c802d9d70a12fbb21e"
+    },
+    {
+      "path": "orbit/tests/test_external_validation.py",
+      "bytes": 17248,
+      "sha256": "7da72b710d626d54e19cc7836b3e9b5730d5aa413d21f7c5a3b94eb0687fcb14",
+      "git_sha": "ad4f64402f6d7af8a47eb566c66f610dd2879fb5"
+    },
+    {
+      "path": "orbit/tests/test_interface.py",
+      "bytes": 1838,
+      "sha256": "897773199636e35185a25dbf1d9c88f56e3899967b7dc8a98f3fc05b21d1c579",
+      "git_sha": "c7ddc2204e884cbeed5f999351af3e83e71df139"
+    },
+    {
+      "path": "orbit/tests/test_proposal_cloud_continuous.py",
+      "bytes": 1002,
+      "sha256": "caf3195411f058d52a6acb50ea9d026c1862c65a040786b977fd6fe9ef5e8819",
+      "git_sha": "4fca9a1fafe27c2ad372859240faa2cc47c1ca0b"
+    },
+    {
+      "path": "orbit/tests/test_proposal_engine.py",
+      "bytes": 1665,
+      "sha256": "5c62e8e022d0ccbf384198d2af3e878b6079fca0dd113197da91bbc6ad3e7c26",
+      "git_sha": "dd7dc9d49ac38f13dd7338a622ec69ca6b971673"
+    },
+    {
+      "path": "orbit/tests/test_proposal_independent_access.py",
+      "bytes": 4027,
+      "sha256": "c1f001df8ec75571ee639fdd8b6a1fc9d959efb411d1e6b088b2be9a8ab2252d",
+      "git_sha": "4980b9436fc6515b96c0b27491f0b2972d604d76"
+    },
+    {
+      "path": "orbit/tests/test_proposal_metrics.py",
+      "bytes": 4948,
+      "sha256": "034b3bd561c159b9faa7448ff5e2d7af8a89cdcb3ef2e6535d1ee19cf79df66e",
+      "git_sha": "9186426407767472d5b4b8e2d0c3924acd7a8f43"
+    },
+    {
+      "path": "orbit/tests/test_proposal_quality.py",
+      "bytes": 3927,
+      "sha256": "ac4108b08a31faff46cf3c9cfa7e9166313de06d6910df84570026c04359988d",
+      "git_sha": "e07dff2dd66fd1ba0b473abc822d2f7282103f70"
+    },
+    {
+      "path": "orbit/tests/test_proposal_report.py",
+      "bytes": 7502,
+      "sha256": "5b05d9b7b48653d46f5c07c7a0ebc8e30b033722fc453746b9f8e924a89479ed",
+      "git_sha": "743a63521ffb92bab9cbee608d91e4d47ef26363"
+    },
+    {
+      "path": "orbit/tests/test_proposal_return_artifacts.py",
+      "bytes": 1712,
+      "sha256": "de6b8f92a11308f36927d69af3b64bfcc842d95a6a19e55c69c979c0771d93d7",
+      "git_sha": "df3cd7a6020ea6a0e2742de7be70314eccc4b5f2"
+    },
+    {
+      "path": "orbit/tools/assemble_studies.py",
+      "bytes": 3756,
+      "sha256": "2d17a129678f3eeee114324aece50c57217548e1a63729d1bc11498068b44b00",
+      "git_sha": "de3381462defc5a3e304f63ca09986ad40402e40"
+    },
+    {
+      "path": "orbit/tools/audit_external_outputs.py",
+      "bytes": 24047,
+      "sha256": "64f18ad1f28365af5d20c7e3ac32145eed49b50962f79d482ff923b9bbb2e01c",
+      "git_sha": "9ebcece79d8e10d84416ac79907d6ae9b6610c22"
+    },
+    {
+      "path": "orbit/tools/audit_outputs.py",
+      "bytes": 15705,
+      "sha256": "0cbf1db98b8156eb97722e4b63e3259dfb18a02512fe6741aedf6114290026c7",
+      "git_sha": "eac222ae51e9180894adb1ea87f2e8b26b3b0bbd"
+    },
+    {
+      "path": "orbit/tools/constellation_adcs_report.py",
+      "bytes": 6871,
+      "sha256": "5ef7ce8ab6c21b8d17cf16679c0b74418652b1c95663c190650c8aa3972a7b01",
+      "git_sha": "4986c226c17378751cb97e91086ca63978271a1e"
+    },
+    {
+      "path": "orbit/tools/constellation_annual_candidate_access.py",
+      "bytes": 29354,
+      "sha256": "e5fc569f40c8e5abb197ffd5d27982986e0479431f609ff15ec799e55b37d457",
+      "git_sha": "bcbc7617cf71ff4b38650c44a6631d5d13b6ef20"
+    },
+    {
+      "path": "orbit/tools/constellation_annual_candidate_diagnostics.py",
+      "bytes": 17769,
+      "sha256": "a98082d2586ac616ca255183ff95d67e8aad111c3816ad4db6f51aa3a4d63f87",
+      "git_sha": "76d350e7933086651932a035479bbccf89dcb216"
+    },
+    {
+      "path": "orbit/tools/constellation_annual_candidate_refined.py",
+      "bytes": 11066,
+      "sha256": "b424f914be2b6006a3998c8fdc12539f6b116dcfe3e97f321e96bead5547caac",
+      "git_sha": "9630873c53953dc869083c0c926dbff5695820cf"
+    },
+    {
+      "path": "orbit/tools/constellation_annual_native.py",
+      "bytes": 29907,
+      "sha256": "3d3d2363018088cab66f73170013219ec43b7472671b99dd929a00e288e9db7b",
+      "git_sha": "7c465305e73728c2c4ab907a276bce9664d1aa4f"
+    },
+    {
+      "path": "orbit/tools/constellation_annual_native_refined.py",
+      "bytes": 31829,
+      "sha256": "0d101f5f5d0cd1c2539878afca6924b61b292d93f41d21aa8cf9eb5c7672e466",
+      "git_sha": "b433fc6e421ff228e8ac0a21c30506e6fd4e4a36"
+    },
+    {
+      "path": "orbit/tools/constellation_annual_refinement.py",
+      "bytes": 11317,
+      "sha256": "645f3c5fa83850571b86c4877f62cc7e570afb6dadb38679dbc5534fd5e5fa79",
+      "git_sha": "308a46bd24194aa3968cfb357811592a278afb22"
+    },
+    {
+      "path": "orbit/tools/constellation_archive_evidence.py",
+      "bytes": 17311,
+      "sha256": "5cc68502722e12be12d2a5a105ce04b191f41d06d4ec861e32f5479696a4bef6",
+      "git_sha": "00b875cd4afda1e4b83bdc699f0a0c4394ca3615"
+    },
+    {
+      "path": "orbit/tools/constellation_axis_diagnostic.py",
+      "bytes": 3345,
+      "sha256": "7f46149c839358f2522a0a580a87eb495f83c5e9eac8f4c4a62ae05bad0b96a4",
+      "git_sha": "64755e8a1dbd9da874abe6c1114bb9b3c6e94896"
+    },
+    {
+      "path": "orbit/tools/constellation_bounds.py",
+      "bytes": 28560,
+      "sha256": "46a160f0f66221f09c1680e649c056dbdaf55494e93edd3ccf2204e7af29e39a",
+      "git_sha": "74e59f8d964c8527562741b59d4b1f3ee1ad0dc8"
+    },
+    {
+      "path": "orbit/tools/constellation_bounds_publication.py",
+      "bytes": 13595,
+      "sha256": "2938dee15a15486d0dd0e083b0279c1e0fbcfda1364a72bac323827ccce2fd9c",
+      "git_sha": "578a6fc7d349a46c5850102469e6e6dfe3dd785c"
+    },
+    {
+      "path": "orbit/tools/constellation_cache_import.py",
+      "bytes": 6536,
+      "sha256": "7557ea697d05c6f2d36bf029fdd12a69df3b4c3b80301a3076142e05ff808076",
+      "git_sha": "81171d28f92a756bd49747c678420f2d3260dd7c"
+    },
+    {
+      "path": "orbit/tools/constellation_cache_policy.py",
+      "bytes": 18603,
+      "sha256": "4321e3fd2ab26e9488a39a59fbb91d41927060d8c90db9c291e4f841a00f1b4a",
+      "git_sha": "e42f5a9d957288701d74f80a11f92c9d846e95be"
+    },
+    {
+      "path": "orbit/tools/constellation_case_engine.py",
+      "bytes": 15543,
+      "sha256": "6f4ab5496e269e7b5ad778181bad71793e3adcfc34ff8a8136aa61e75a222c45",
+      "git_sha": "e078d662f284952563374a45e45d2018fd7b4dae"
+    },
+    {
+      "path": "orbit/tools/constellation_clouds.py",
+      "bytes": 26837,
+      "sha256": "4b5e85f5f558edadc99c738aa5f23ec73055da9eff2e05ff04c516e4239c0270",
+      "git_sha": "35a6788ef76593a3735103dc917fc50c3364b402"
+    },
+    {
+      "path": "orbit/tools/constellation_coast.py",
+      "bytes": 12691,
+      "sha256": "2e75dc22d5f119ccfa351ec56157e334ef6991fe67a1d4a79b4b08d68ac3c7c0",
+      "git_sha": "8033c94ad442df2495c0581153ca53de281cc0fd"
+    },
+    {
+      "path": "orbit/tools/constellation_coast_extend.py",
+      "bytes": 13110,
+      "sha256": "def3ec15d501555d55b39031a8dd0ff385bca49cd87c3e9956da117b5148af38",
+      "git_sha": "48a02601bf926f336fb733c79d8aefa2659c08d4"
+    },
+    {
+      "path": "orbit/tools/constellation_coast_finalize.py",
+      "bytes": 7151,
+      "sha256": "ce93ed91b4f12d18ff5776bc2ddc94f9343ddc363db90a0dc76851c2647c53de",
+      "git_sha": "9aefc3e2b378fa25694345daee327c3237be2ce9"
+    },
+    {
+      "path": "orbit/tools/constellation_completion_adapters.py",
+      "bytes": 7348,
+      "sha256": "a7c90a487970a5e9b3feb1553bc4590699f96e15dd78e53f1155fc6ed32b1627",
+      "git_sha": "cad3972907c2250bcbd45f1b5021b031c80911fb"
+    },
+    {
+      "path": "orbit/tools/constellation_completion_audit.py",
+      "bytes": 61402,
+      "sha256": "72a49586e701e3efa16b3c8f8c0cc6f54133209e65f5b4e3b17869b3d08a549f",
+      "git_sha": "ce1b872203bb0497de1970dfd9acf5247fdbaa9e"
+    },
+    {
+      "path": "orbit/tools/constellation_confirm.py",
+      "bytes": 36607,
+      "sha256": "90412195e83091a6f95b6af1fad3808e33976b0941a6d91d8669108f627aa276",
+      "git_sha": "bf396afdacea8b38c41882b7d96cf445d48c9d3e"
+    },
+    {
+      "path": "orbit/tools/constellation_confirmation_adapter.py",
+      "bytes": 9933,
+      "sha256": "806a413df0bb7c28b7327b0091f997b42f71398019e8a74c18f31505f9173959",
+      "git_sha": "9de782a27c9acdb06f036758f7abe00268ef868c"
+    },
+    {
+      "path": "orbit/tools/constellation_continuous_convergence.py",
+      "bytes": 7361,
+      "sha256": "9fe57b690b10d83265e75db8fdc55053f1097a6039c847cdc05feb8cffb97e96",
+      "git_sha": "b3721a28e24486fb602590074f0637738e18306f"
+    },
+    {
+      "path": "orbit/tools/constellation_convergence_assess.py",
+      "bytes": 7642,
+      "sha256": "08764076c47e0402f0629cdbda613ed80965335b2af88fafb5582bb8eca06732",
+      "git_sha": "e4849e10cbc63b87fe6841b8492daeab29a5f7de"
+    },
+    {
+      "path": "orbit/tools/constellation_figures.py",
+      "bytes": 12310,
+      "sha256": "1e7d95cc514ec3f62b9a792039809afffb6ae526f1c0b0efbeb5fc3a6ca17cea",
+      "git_sha": "71a41518e54f07d13a195ada8daffe78aacba4bd"
+    },
+    {
+      "path": "orbit/tools/constellation_finalist_physics.py",
+      "bytes": 11451,
+      "sha256": "d887c97aeed334dd810bb2f2fbad8badeb23c26723b2e2d00c6ec93f3ceddba9",
+      "git_sha": "c85ae42ad783b97b56b79ffa4cf455cdbe2a1cd6"
+    },
+    {
+      "path": "orbit/tools/constellation_finalist_stage4.py",
+      "bytes": 11106,
+      "sha256": "17d1a3bc973c9b21b06d0d4905a0839bacd7f98692163aefa6a6d7aa6ece3ea9",
+      "git_sha": "28b41d69f566127c4d590cb1789ac54d6c8ffb4f"
+    },
+    {
+      "path": "orbit/tools/constellation_finalists.py",
+      "bytes": 15525,
+      "sha256": "70b8771e60358fd6eae5dbac15cb98a4574586ca872fcb000a8e4a5ac03d681b",
+      "git_sha": "16029a6e942f15cbe68abc087ff1615fe40c90c0"
+    },
+    {
+      "path": "orbit/tools/constellation_gmat.py",
+      "bytes": 32257,
+      "sha256": "7c3c4eab313e7279bbe2acfd5057db9497d8ce885709c36980f4be954989fc9f",
+      "git_sha": "42d302cf02606e2912161e99a5e86751bd210663"
+    },
+    {
+      "path": "orbit/tools/constellation_guard_compute.py",
+      "bytes": 10592,
+      "sha256": "c89e97fcb1c25973c78daf60948394648ce74bf978e8039026c2945303b8a273",
+      "git_sha": "f5e717cc08d5754ad16e90b4a842467df4e7f72f"
+    },
+    {
+      "path": "orbit/tools/constellation_independent_access.py",
+      "bytes": 25771,
+      "sha256": "7c1288691e82d954d87cb139fb68ee3e12286d1f8f82debea64a6020a013c890",
+      "git_sha": "0afa042d54146903080ebad851a2608def166d38"
+    },
+    {
+      "path": "orbit/tools/constellation_interpolant_height.py",
+      "bytes": 10735,
+      "sha256": "4e6b76fbae447fc12356954ed934a912d790a2b23bf56f0f1c54fc68824fa9d0",
+      "git_sha": "dbc8bca14275522e179f50e8ea6d28f8fb6c6584"
+    },
+    {
+      "path": "orbit/tools/constellation_maintenance.py",
+      "bytes": 19264,
+      "sha256": "c02213343afd25e56df34d5c6743751fa2ee2e317d92aa2bb6fda19f1d422671",
+      "git_sha": "280482136ac81eedc2529685cdebaa4cb77215a1"
+    },
+    {
+      "path": "orbit/tools/constellation_metrics.py",
+      "bytes": 17788,
+      "sha256": "a70d243680e150587547200c1e38c63d653a34dbfdaa431bb6f6b9b678a39943",
+      "git_sha": "c762b3a0945d62c05357f557bf120495a68064f8"
+    },
+    {
+      "path": "orbit/tools/constellation_native_analysis.py",
+      "bytes": 33413,
+      "sha256": "5d76b9f6042fa8279b23be459e5e68321b5ac5d6528cd105a0149e3d9b30ebe1",
+      "git_sha": "5055a971df83ea3826b7059120e0911c9d9afec1"
+    },
+    {
+      "path": "orbit/tools/constellation_native_boundary.py",
+      "bytes": 22176,
+      "sha256": "081d6f2dfe45e0fba29019bd791bee243c383f4025177a87fec70002aa3378b9",
+      "git_sha": "56d90aa3fa6ab8cb09a174675e2dd569021aaad3"
+    },
+    {
+      "path": "orbit/tools/constellation_native_finalists.py",
+      "bytes": 17982,
+      "sha256": "4fe198af2df9e59a91ab3ffe3b52bc50e271cf14e95bb5c57acababce76b4d53",
+      "git_sha": "10cc26479919d994c3ba1d1dad66772ece8753ed"
+    },
+    {
+      "path": "orbit/tools/constellation_native_interpolation.py",
+      "bytes": 9465,
+      "sha256": "b4771bc293d041352091b9bfcbc595edaf95016e1f1303dbe69d6931158bced9",
+      "git_sha": "150b7e584dc9ca515d9b8ff3e3fce8147077f3b0"
+    },
+    {
+      "path": "orbit/tools/constellation_no_control.py",
+      "bytes": 10910,
+      "sha256": "85d0352b626875b5867acf6cf5602c45c8961a9055326bd78f58fbe2f4918afa",
+      "git_sha": "91e545413d56bc8c14fd80659ffa308a92a11add"
+    },
+    {
+      "path": "orbit/tools/constellation_nominal_native15.py",
+      "bytes": 14907,
+      "sha256": "f25bb92da64d64a95b6ab15271fbd29eb2430fea1b383e9339a678cc1a1c344a",
+      "git_sha": "95971cb00f821fbbca215007a0b881885edaff21"
+    },
+    {
+      "path": "orbit/tools/constellation_phase_pairing.py",
+      "bytes": 4443,
+      "sha256": "8a3268489f802e7b8787ce8ff856726be6dfde656448bf80726aae1b8c1a7162",
+      "git_sha": "4dafbdfedbf89aa993eb4f12cc9f98d34eb06ea1"
+    },
+    {
+      "path": "orbit/tools/constellation_phase_reference.py",
+      "bytes": 2584,
+      "sha256": "2f6087d86ed45095e3184387edefd70ad5d1d5908ee4d0317c10aa528f14839f",
+      "git_sha": "957b35da03fb2a46b7b159059968586b608d428c"
+    },
+    {
+      "path": "orbit/tools/constellation_physical_collect.py",
+      "bytes": 5373,
+      "sha256": "bb8e7fbd59d0fd77d77361dfce5d2c8f4d5ab819a3457a450349dbf92f1967d3",
+      "git_sha": "ed8d0dd68fdea4a9174e0ff0742fe8fba17cc300"
+    },
+    {
+      "path": "orbit/tools/constellation_predecessor_inputs.py",
+      "bytes": 17203,
+      "sha256": "c6967e8fef783b8da8c8e208ce0d768cad47bf1203805fa8f87bbd101ed93332",
+      "git_sha": "0ff1e5477bd505bed748a7ed4bc17373cae706f5"
+    },
+    {
+      "path": "orbit/tools/constellation_prepare.py",
+      "bytes": 2990,
+      "sha256": "da16bdee9985729313e38d114423f0392da6fa1abaee9dd5664be91f07e10d1e",
+      "git_sha": "ea62e2e02067e738ac25e9d89f646312681346cf"
+    },
+    {
+      "path": "orbit/tools/constellation_proposals.py",
+      "bytes": 21589,
+      "sha256": "81f02fe053626043b8ff4dcc3525f1e7e37a5c5d75dae1ac587367297431a5a1",
+      "git_sha": "540f2be91ea92c2bbf1c07a9d7f9f4b64239d058"
+    },
+    {
+      "path": "orbit/tools/constellation_quality.py",
+      "bytes": 12183,
+      "sha256": "606192ce092ef34f132690f0547300532f1f0dea8e728340e5ea8f97d88992bc",
+      "git_sha": "55b1bd66160e688fe9b84e9ab1acfbb66d7a0115"
+    },
+    {
+      "path": "orbit/tools/constellation_quality_validate.py",
+      "bytes": 9045,
+      "sha256": "8f165367cbe24df891d2ac0ccdc32aea2fcb3ee3fa286699758bcc79eca9c569",
+      "git_sha": "d345502e01df3593446030ef302e6fd7525f0605"
+    },
+    {
+      "path": "orbit/tools/constellation_raw_archive.py",
+      "bytes": 12249,
+      "sha256": "f4d498548ab1cf165de206c42798fa4fc8b86b3f31164fda1c32d7de04e12a00",
+      "git_sha": "87e0223d529b5a4790bf76bc262ef282cad90bab"
+    },
+    {
+      "path": "orbit/tools/constellation_raw_archive_codec.py",
+      "bytes": 13029,
+      "sha256": "600e480448f231cf7a99e227f716ab25ce73dccae233c9b15a01d027469aa28b",
+      "git_sha": "d0e7388da797427f63290e77ed0f7005f5786c48"
+    },
+    {
+      "path": "orbit/tools/constellation_report.py",
+      "bytes": 24189,
+      "sha256": "356dd1daeb2572cd264cba016bd907f7ecd48c88f09442aa690a211800e81011",
+      "git_sha": "41fb9a292f6ad27a73c6dfbaf2c6870d282d1498"
+    },
+    {
+      "path": "orbit/tools/constellation_report_plan.py",
+      "bytes": 32406,
+      "sha256": "23a9c2ac0293904d322c76618b5a3ecf1f5a100d9766a35e064cc80f20a62f19",
+      "git_sha": "78331986134ab6706c84f6b4fd1facdf87b55125"
+    },
+    {
+      "path": "orbit/tools/constellation_report_publish.py",
+      "bytes": 17421,
+      "sha256": "311199da23c732513cb1217f5d25f7a134cbc460d93e580b43da287d827c941f",
+      "git_sha": "bddcaa94aa8dd19144410770d2342042b9af01b7"
+    },
+    {
+      "path": "orbit/tools/constellation_requirements_run.py",
+      "bytes": 12318,
+      "sha256": "00cc77340eb8cfdf64629020162344326ed4363d07d8dd21d6cfd9ebf014a5b4",
+      "git_sha": "511988f7a00d7b3cac8a3bd41c7b5459cf6438df"
+    },
+    {
+      "path": "orbit/tools/constellation_score.py",
+      "bytes": 7189,
+      "sha256": "c2daecec81d99cd857e97d76f376bf20fb0713d4339180f8d3c5eba48e74d6db",
+      "git_sha": "409e5b5c797e7f7d3f9947a32c8f2f009954580c"
+    },
+    {
+      "path": "orbit/tools/constellation_search.py",
+      "bytes": 40642,
+      "sha256": "e9563d7e9bfd7c88f0758304f3926757a19c7a3f3f7783fe026474d29ed302fa",
+      "git_sha": "cd91165575384b8855621238cfc65cfc53238669"
+    },
+    {
+      "path": "orbit/tools/constellation_search_diary.py",
+      "bytes": 4645,
+      "sha256": "aed1d2272fb9ba288125c795d7010b419c5504da9fbc7395ab9df3967d2c3c31",
+      "git_sha": "7cb319c03b4d8172a99c1ec09bef3e58bcda7899"
+    },
+    {
+      "path": "orbit/tools/constellation_spacing_review.py",
+      "bytes": 6248,
+      "sha256": "cc463e72af86de59160252b2afcac561ad56fe9d79f7c2031ead688eb7b2b662",
+      "git_sha": "f24b2158b5f9e613580efa8754e25d486e20612c"
+    },
+    {
+      "path": "orbit/tools/constellation_spacing_run.py",
+      "bytes": 14586,
+      "sha256": "1675987e92270146154f682353ca692532a26aa550a4d7ced997ab690f165660",
+      "git_sha": "273aaa4d6b238adc435559918c09fa7e35d02792"
+    },
+    {
+      "path": "orbit/tools/constellation_spacing_supplement.py",
+      "bytes": 2971,
+      "sha256": "a14a1f074727daf4db06a9e151c27414ae5e3d260d17f1e7a3d2466eb7e7ed8e",
+      "git_sha": "5148bc58177ef3105cdd637dd754e4ded74753ad"
+    },
+    {
+      "path": "orbit/tools/constellation_stage0.py",
+      "bytes": 13246,
+      "sha256": "9185e37c5d38bfa98c5285804d6a08016ca15334bca699c53055800c9883c445",
+      "git_sha": "5f4bdf7a5163435199db06d09235b6cbd44f1168"
+    },
+    {
+      "path": "orbit/tools/constellation_stage3_audit.py",
+      "bytes": 5200,
+      "sha256": "b5fe1d5574bb8d3dfeab1d32c1dd866277afe486b6c3b4a0dca90253152b2efc",
+      "git_sha": "a37898a4e85121dbc35eeabc24002ba21143bd29"
+    },
+    {
+      "path": "orbit/tools/constellation_stage3_summary.py",
+      "bytes": 5933,
+      "sha256": "9ef6961a1f92ecb74a25eb222446801bc62f89499d67f49c11b24e7406971adb",
+      "git_sha": "c9d40c0c1a35d625de7f86f5d3fa33a1f1070314"
+    },
+    {
+      "path": "orbit/tools/constellation_stage4.py",
+      "bytes": 11199,
+      "sha256": "d3aab00ecceb9462e10d4cc53e981204af98fe2d629351c262eadc55aba8bd95",
+      "git_sha": "c119179dfa3740b2b7592813f093728eb712e8f3"
+    },
+    {
+      "path": "orbit/tools/constellation_sun_reference.py",
+      "bytes": 7813,
+      "sha256": "48587e6c67d1e12d547ba50243a399b2b8d9d995725ca85b278c043993b94d92",
+      "git_sha": "ecd19d2cbc5729db9bda96ef10b12bfb906ef0d0"
+    },
+    {
+      "path": "orbit/tools/constellation_upkeep_preflight.py",
+      "bytes": 4979,
+      "sha256": "c43fc3541b21adab5e695ef7993c3cd60addd1cebafe513f5ee68bbd72c7c982",
+      "git_sha": "7b613fefcf3e41310b179ef3f8b5bdac7ff45ca8"
+    },
+    {
+      "path": "orbit/tools/constellation_validation_evidence.py",
+      "bytes": 13555,
+      "sha256": "e031ed9ca8751a79b5bd17159c42f40824936aa7c99edb4cc89ddeaf17495de0",
+      "git_sha": "8bda7b69bc9776920480ede0aee3d726c26b002b"
+    },
+    {
+      "path": "orbit/tools/generate_cases.py",
+      "bytes": 9580,
+      "sha256": "bfcbd771d72f7ca398b9dae15f3b8711cf62eeb41a5bd70813e5cede3bad4fb2",
+      "git_sha": "7de13628b009272529fe019c3782bbffd1185df6"
+    },
+    {
+      "path": "orbit/tools/generate_external_cases.py",
+      "bytes": 9827,
+      "sha256": "61e0a192472d3a75bafe22a0c5f5c9f069985b436aa957b313e1b92222d4dfd8",
+      "git_sha": "a094b48a95884937ab40ea0204e91b18dde6ba09"
+    },
+    {
+      "path": "orbit/tools/package_delivery.py",
+      "bytes": 4171,
+      "sha256": "95b335dab1de915359914910c6a2c52d1713b276a328404df7d6ac79ac16128a",
+      "git_sha": "03f2a67c32ebe63b2db2fdd3ab0cbca1ea928378"
+    },
+    {
+      "path": "orbit/tools/plot_constellation_finalist_upkeep.py",
+      "bytes": 12001,
+      "sha256": "0aa5113161117540179e1dcb7fead2f3624f47d076ec5e93390080e95cd84445",
+      "git_sha": "805f8e848c9833df4613a5710564d588be39dc07"
+    },
+    {
+      "path": "orbit/tools/plot_constellation_finalist_upkeep_reported_v2.py",
+      "bytes": 12728,
+      "sha256": "6e97eb3ff9db128c9dbf2effbc3d6233ee56c7969529ab42cf06c9c1b1520a11",
+      "git_sha": "b3c94b60d77eab7145791b3febf7f313141a6735"
+    },
+    {
+      "path": "orbit/tools/plot_constellation_finalist_upkeep_reported_v3.py",
+      "bytes": 12904,
+      "sha256": "25215a7c9709a90fd3c8ce0c0bd11c72080b0cdd91d5ab40ee2f90b52106ee46",
+      "git_sha": "90a4b8c27a59614a9838cf193fc052ad3cc7efe0"
+    },
+    {
+      "path": "orbit/tools/plot_constellation_upkeep.py",
+      "bytes": 7901,
+      "sha256": "3b4336c4e406732ccbbb1b50232b411a92a52fa6d07c01bfaed03b839579ef4d",
+      "git_sha": "80450d91602777189f248e3be67d8ba9e74292a2"
+    },
+    {
+      "path": "orbit/tools/proposal_check.py",
+      "bytes": 19995,
+      "sha256": "748311edaf585981da579f7d93b63b10b71a98a228eedbcfba80226da5748814",
+      "git_sha": "e51abdd4b53a7e94688c13081dbb8fb235b98557"
+    },
+    {
+      "path": "orbit/tools/proposal_cloud_continuous.py",
+      "bytes": 9161,
+      "sha256": "f488821ddd76aa655392803687a88c1eaadc0349a1dbb1de85dd170eef687724",
+      "git_sha": "05e8685905b508b84c2f086d611029d13eb3a292"
+    },
+    {
+      "path": "orbit/tools/proposal_engine.py",
+      "bytes": 14443,
+      "sha256": "41845d0af9957a7646e1c1739f318e21815965e6308de47c18260363815fe8af",
+      "git_sha": "30bb50050e9f33834c95544eadf8488b041d118c"
+    },
+    {
+      "path": "orbit/tools/proposal_gmat_forces.py",
+      "bytes": 21282,
+      "sha256": "6e1750dffedfcc1f0c2150704dba0fa92024a3acce29b80cb8834f3b09e52472",
+      "git_sha": "4270652cf7c2e97771fe6907ad029c46c4439e6d"
+    },
+    {
+      "path": "orbit/tools/proposal_independent_access.py",
+      "bytes": 18405,
+      "sha256": "febe1ac9f5be5535f71ec72b5d043b8f5087167c034d145c951545a3414745fb",
+      "git_sha": "d6f083cb32560a47e393dfaad791085427c7ff66"
+    },
+    {
+      "path": "orbit/tools/proposal_metrics.py",
+      "bytes": 19089,
+      "sha256": "23207fe9f663afe054abfdaf964147e9d2b98b6691e707125e49e02d9659b18f",
+      "git_sha": "e9d30e75e30952fbaa5d4032f9b42cfc02e0b4cb"
+    },
+    {
+      "path": "orbit/tools/proposal_quality.py",
+      "bytes": 12946,
+      "sha256": "45d80a6367232f695a406f1cf8f767980ad7bc75cb9e70eb37dff25ee8035d76",
+      "git_sha": "3c0f33ca979cc6a580110dbd7322616a236f658a"
+    },
+    {
+      "path": "orbit/tools/proposal_report.py",
+      "bytes": 103579,
+      "sha256": "47a2cf68b00a2380f9a933e113938c7f88cc00e0815e9478b5f9f1f8a0aec4ef",
+      "git_sha": "75273c45316778cd1967b9b9f89f96f538a55d0c"
+    },
+    {
+      "path": "orbit/tools/proposal_return_artifacts.py",
+      "bytes": 6319,
+      "sha256": "9f49250459d3f5edb6f0b84dddf1690c6d2a47a0c0c6c8e8ff1398c8a6f6552f",
+      "git_sha": "bca2e94842c80292418cd795b0706a60f49185f8"
+    },
+    {
+      "path": "orbit/tools/proposal_stage_e.py",
+      "bytes": 25199,
+      "sha256": "d983c2fbb924ad4ca5ee76b23ffbf1c5428afa242ad180a705e38a03701ad6b5",
+      "git_sha": "90d06ee06897cffc9b6aa8f061d1924f2d461ab9"
+    },
+    {
+      "path": "orbit/tools/proposal_stages_cfg.py",
+      "bytes": 13624,
+      "sha256": "49e3f791c1002abf2dbe2e398b6dfc20ee5bb89388fece0a6ede89dcb17f54fa",
+      "git_sha": "28cb3e136f64adb897ce5a078d2820c638ff5933"
+    },
+    {
+      "path": "orbit/tools/run_external_standalone_smoke.py",
+      "bytes": 3102,
+      "sha256": "0cd28dd7a211c1fd1d1a390e9ddd6737ebee46d6892c2a1ef24cfe92b9a65c0c",
+      "git_sha": "8a4dbd5d731d6f1ac19301726da287de66483db3"
+    },
+    {
+      "path": "orbit/tools/run_external_suite.py",
+      "bytes": 3036,
+      "sha256": "bdb4985cb4001cf407c1f4f5dceace4199be05c185f88c587890dfd5511e41c8",
+      "git_sha": "daf8f98fad2a991b86b149301a09501d090c59cd"
+    },
+    {
+      "path": "orbit/tools/run_gmat_regression.py",
+      "bytes": 4141,
+      "sha256": "08beaa80d8bcd89b2dcc54694928289156eb62d3438ae69ed1c9470d901a22c6",
+      "git_sha": "1122abd5c9b621f3d14daa05b58e0c4bf7729d69"
+    },
+    {
+      "path": "orbit/tools/run_studies.py",
+      "bytes": 17210,
+      "sha256": "9970b9fa61204cacce3a2980e8020601c670064785897e93c6b112b3a9c1ad68",
+      "git_sha": "29869c897b1ccf8dfc7fa95bb7a03a42c9b439c3"
+    },
+    {
+      "path": "orbit/tools/validate_access.py",
+      "bytes": 5725,
+      "sha256": "ca727b8f706d30a79dea61237b3c71304ebf33fd037a1cb868695ec8dc42ad29",
+      "git_sha": "44bcd1c4d23d967843b0725da28b992bfd9fe38e"
+    },
+    {
+      "path": "orbit/tools/validate_dynamics.py",
+      "bytes": 11410,
+      "sha256": "500e92044ad1130aaf0ae104aa95cc628b00473e4b5f12fab6a373fdf10323d1",
+      "git_sha": "5572747adb3b0198c0f4aa60730e5f7524a5abe8"
+    },
+    {
+      "path": "orbit/tools/write_validation_report.py",
+      "bytes": 19160,
+      "sha256": "908d67429283ae6c4c072ca9eb252edd74326c7c8a170bd2e2319ee3be348b95",
+      "git_sha": "645174c7966483b87622693f82417a658eb9f121"
+    },
+    {
+      "path": "orbit/validate_external.py",
+      "bytes": 12462,
+      "sha256": "ec1d921bd5cd0cbb9aab750c3cc9fc1bb2e518b76ba7e5dcf85ef367689987bb",
+      "git_sha": "3d75e2d3cc9a4944a92f9478a93d432d9bc0433a"
+    },
+    {
+      "path": "orbit/validation/__init__.py",
+      "bytes": 82,
+      "sha256": "87225e32bfa1795db64195180ecde8088bdec3e9109257b8e45d55697b9d1dd6",
+      "git_sha": "0d98a49c53a3ba42651278a9762738c782f51bfd"
+    },
+    {
+      "path": "orbit/validation/gmat/INSTALLATION.md",
+      "bytes": 5869,
+      "sha256": "31745d03e09b2b677e9398728942d1547139ec6fe991736451b26c1e8c028206",
+      "git_sha": "630a7a87986158712d7c1cc35c8be3a25d858419"
+    },
+    {
+      "path": "orbit/validation/gmat/__init__.py",
+      "bytes": 69,
+      "sha256": "d46ddbfce7e7e6ddd7b5484de6dabd5169cef1fa6458b35c0860d399fa17e2fc",
+      "git_sha": "e62e8bd81d8f4e0f435753c4a964d689e827c2d4"
+    },
+    {
+      "path": "orbit/validation/gmat/comparison.py",
+      "bytes": 4680,
+      "sha256": "cd8c206e18cf658243aca92491124b448225396dce01ad434978f7d26ab7d745",
+      "git_sha": "adbcb92662accfdb52dadd57c5bf4655833798f0"
+    },
+    {
+      "path": "orbit/validation/gmat/criteria.json",
+      "bytes": 2046,
+      "sha256": "2d4529ebb8f41fa7f1e1c35b727315e3948492310df5a42810c8a32dbaaeb363",
+      "git_sha": "bfb40c8872dc9a362f304c9dd2dfea5d7faa6daa"
+    },
+    {
+      "path": "orbit/validation/gmat/generator.py",
+      "bytes": 9538,
+      "sha256": "95532c1b29419f8ade9a49c8cbe8abf1a8fccbb8eda1eb6f68d5a0f744aa2771",
+      "git_sha": "beec4d1b0f2ca9540ea12a6d1ee139cb912dc7fc"
+    },
+    {
+      "path": "orbit/validation/gmat/io.py",
+      "bytes": 2389,
+      "sha256": "4e385b43b8e8977834eeebe4992c9edeafc511f2be88017845d960d4cdbad7eb",
+      "git_sha": "8636ccae55f96cad2ab64d00d084c618c860e169"
+    },
+    {
+      "path": "orbit/validation/gmat/parser.py",
+      "bytes": 3862,
+      "sha256": "363d1ad28a745ca8f188c2a2d1884d1cd176740e423585c0776623336968fafc",
+      "git_sha": "e5ef4ebbb8a5dae752cf7b36aefcc3b0f6737129"
+    },
+    {
+      "path": "orbit/validation/gmat/physics.py",
+      "bytes": 7005,
+      "sha256": "9204e86bc07d8154eee4fd8eab1741ec3985dc1044b4b287b9fa1282ba112042",
+      "git_sha": "41240a95da69f7def8baf3ced77c413ce76fb99d"
+    },
+    {
+      "path": "orbit/validation/gmat/plots.py",
+      "bytes": 6281,
+      "sha256": "043325e219b24c09d962f229b61d9bf72161d680050af60bbb224b1702917e95",
+      "git_sha": "87e25ab0d874242274fe62619f86d0b15a5efcf9"
+    },
+    {
+      "path": "orbit/validation/gmat/reference.schema.json",
+      "bytes": 788,
+      "sha256": "17e6ddda99d0ec945997f455a34d4f6fd3a47dcdbf2e1bad9b9483c34a944131",
+      "git_sha": "14c28bc1e1643b259a4af585c655ca88b7744a06"
+    },
+    {
+      "path": "orbit/validation/gmat/runner.py",
+      "bytes": 3985,
+      "sha256": "5d2e3e5b47c9cdc1afaf53ab60af416d05835536d312a7b83a5acec3c32fed49",
+      "git_sha": "2e55bbb72cdc3717c5f8b9a6f37ee342b024dfbf"
+    },
+    {
+      "path": "메탄_배출량추정_결과보고서_20261116.md",
+      "bytes": 33387,
+      "sha256": "858483da333673b8c688f6ab72e922d7304a42c0a530150a91ca4e9bd6544585",
+      "git_sha": "72a1baf1ecdbac7e8fcfa878c48a7c0a26515a8b"
+    }
+  ]
+}

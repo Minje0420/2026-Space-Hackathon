@@ -1,0 +1,46 @@
+
+********************************************
+***  GMAT Console Application
+********************************************
+
+General Mission Analysis Tool
+Console Based Version
+Build Date: Mar 26 2026  15:02:55
+
+
+Moderator is updating data files...
+Moderator is creating core engine...
+*** Library "..\plugins\libPythonInterface_py312" did not open.
+*** Library "..\plugins\libMatlabInterface" did not open.
+*** Library "..\plugins\libFminconOptimizer" did not open.
+Successfully set Planetary Source to use: DE405
+Successfully set Planetary Source to use: DE405
+Successfully set Planetary Source to use: DE405
+Setting nutation file to C:\SPACE\methane_project\orbit\validation\gmat\vendor\bin\..\data\planetary_coeff\NUTATION.DAT
+Setting leap seconds file to C:\SPACE\methane_project\orbit\validation\gmat\vendor\bin\..\data\time\tai-utc.dat
+2026-11-13 14:47:02 GMAT Moderator successfully created core engine
+Usage: One of the following
+   GmatConsole
+   GmatConsole ScriptFileName
+   GmatConsole <option> <string>
+
+The first selection runs an interactive session.
+The second runs the input script once and then exits.
+The third selection executes specific testing scenarios.
+
+Valid options are:
+   --help, -h                    Shows available options
+   --version, -v                 Show version and build information
+   --batch, -b <filename>        Runs multiple scripts listed in specified file
+   --run, -r <filename>          Runs the input script once, then exits
+   --logfile, -l <filename>      Specify the log file (ignored in Console interactive mode)
+   --startup_file, -s <filename> Specify the startup file (ignored in Console interactive mode)
+   --minimize, -m                Opens with GUI minimized (ignored for Console)
+   --start-server                Starts GMAT Server on start-up (ignored for Console)
+   --save                        Saves current script (interactive mode only)
+   --summary                     Writes command summary (interactive mode only)
+   --verbose <on/off>            Dump info messages to screen during run (default is on)
+   --exit, -x                    Exit after run (default)
+
+
+Moderator is deleting core engine...

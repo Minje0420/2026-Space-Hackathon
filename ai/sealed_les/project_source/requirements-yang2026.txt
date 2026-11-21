@@ -1,0 +1,5 @@
+# Optional addition only for --arch paper_segformer. CNN-ASPP/Inception/Tversky
+# use the already pinned torch environment. Do not install the full author
+# requirements.txt or replace this project's torch/torchvision/numpy/scipy.
+# Source pin: Yang author commit fdb487b8f1ed5b31f628a56f01d0e8cfb7b5312a.
+transformers==4.55.0

@@ -1,0 +1,348 @@
+{
+  "schema": "space_one_plan_v1",
+  "run_id": "space-one-explicit-rate-wiring",
+  "mission": {
+    "mission_id": "continuous-ops-500km-6targets",
+    "epoch_utc": "2025-06-21T00:00:00Z",
+    "duration_s": 7500,
+    "position_frame": "GCRS",
+    "ground_frame": "ITRS",
+    "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+    "satellites": [
+      {
+        "satellite_id": "sat-A",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 0.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-B",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 120.0,
+        "argument_of_latitude_deg": 0
+      },
+      {
+        "satellite_id": "sat-C",
+        "mass_kg": 50,
+        "altitude_m": 500000.0,
+        "inclination_deg": 40,
+        "raan_deg": 240.0,
+        "argument_of_latitude_deg": 0
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "syn-incheon-landfill",
+        "name": "Synthetic point near Incheon (metropolitan landfill area); approximate, not a surveyed facility",
+        "latitude_deg": 37.58,
+        "longitude_deg": 126.63,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "syn-pyeongtaek-lng",
+        "name": "Synthetic point near Pyeongtaek LNG terminal area; approximate",
+        "latitude_deg": 36.97,
+        "longitude_deg": 126.83,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "syn-samcheok-lng",
+        "name": "Synthetic point near Samcheok LNG terminal area; approximate",
+        "latitude_deg": 37.35,
+        "longitude_deg": 129.25,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "syn-tongyeong-lng",
+        "name": "Synthetic point near Tongyeong LNG terminal area; approximate",
+        "latitude_deg": 34.82,
+        "longitude_deg": 128.45,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "syn-jeju-lng",
+        "name": "Synthetic point near Jeju LNG terminal area; approximate",
+        "latitude_deg": 33.52,
+        "longitude_deg": 126.66,
+        "altitude_m": 0
+      },
+      {
+        "facility_id": "syn-daegu-landfill",
+        "name": "Synthetic point near Daegu (landfill area); approximate",
+        "latitude_deg": 35.87,
+        "longitude_deg": 128.6,
+        "altitude_m": 0
+      }
+    ],
+    "constraints": {
+      "off_nadir_max_deg": 30,
+      "min_sun_elevation_deg": 30,
+      "stare_duration_target_s": 80,
+      "stare_peak_rate_target_deg_s": 1.1,
+      "transition_time_target_s": [
+        15,
+        20
+      ],
+      "pixel_size_target_m": 25
+    },
+    "assumptions": {
+      "targets": "Six synthetic point targets placed near regions named in the proposal (landfill / LNG terminal areas); approximate coordinates, not surveyed facility locations.",
+      "orbit": "3 circular osculating500km states, GCRS inclination40deg, RAAN0/120/240deg, u0/0/0deg; Cartesian J2 about frozen epoch CIP.",
+      "weather": "cloud_fraction=0 is a clear-sky assumption, not measured meteorology.",
+      "scope": "Actual orbit/ADCS/budget/plan/verify numerical operations; synthetic facilities,clear sky,illustrative hardware,pre-acquired tracking entries; not image or methane success.",
+      "hardware": "ADCS and power scenario parameters are copied from their declared illustrative model cases, not selected flight hardware.",
+      "design_change": "Explicit altitude 500km and RAAN degrees [0.0, 120.0, 240.0];3sat count,40deg,u0 retained. Any changed altitude/node spacing is a redesign, not original500km/120deg target fulfillment.",
+      "tasking": "All geometric parent windows nominated with equal task priority",
+      "payload_roll": "Roll is free for point-target tracking; images need geometric rotation correction; fixed-north sensor compatibility not established.",
+      "resolution": "If optics unchanged,25m at500km scales to 25m at this altitude;25m remains an unverified optical design target.",
+      "integration_test_scope": "Software connection test over the first synthetic pass; not operational mission approval."
+    }
+  },
+  "parameters": {
+    "orbit": {
+      "configuration_status": "Synthetic physical handoff validation; no qualified hardware or actual facilities",
+      "force_model": "j2",
+      "rtol": 1e-10,
+      "atol": 1e-05,
+      "max_step_s": 120.0,
+      "event_step_s": 60.0,
+      "event_tolerance_s": 1e-05,
+      "frame_interpolation_step_s": 10.0,
+      "cloud_fraction": 0.0,
+      "ephemeris_step_s": 5.0
+    },
+    "adcs": {
+      "configuration_status": "illustrative assumptions only; no verified 50kg hardware",
+      "earth_rotation_model": "iau2006_2000a",
+      "frame_interpolation_step_s": 60.0,
+      "inertia_diagonal_kg_m2": [
+        2.0,
+        2.5,
+        3.0
+      ],
+      "wheel_axes_body": [
+        [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        [
+          0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          0.5773502691896258
+        ]
+      ],
+      "wheel_inertia_kg_m2": 0.0001,
+      "wheel_torque_limit_nm": 0.05,
+      "wheel_momentum_limit_nms": 0.4,
+      "wheel_speed_limit_rad_s": 6000,
+      "initial_quaternion_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "initial_body_rate_rad_s": [
+        0,
+        0,
+        0
+      ],
+      "initial_wheel_momentum_nms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "kp_nm_rad": [
+        2.0,
+        2.5,
+        3.0
+      ],
+      "kd_nms_rad": [
+        2.8,
+        3.5,
+        4.199999999999999
+      ],
+      "controller_mode": "full_ff",
+      "integration_step_s": 0.1,
+      "motor_efficiency": 0.8,
+      "torque_loss_w_per_nm2": 50.0,
+      "speed_loss_w_per_rad_s2": 1e-07,
+      "pointing_tolerance_rad": 0.001,
+      "rate_tolerance_rad_s": 0.0005,
+      "settling_hold_s": 2.0,
+      "transition_max_s": 60.0,
+      "transition_sample_step_s": 20.0,
+      "cost_safety_factor": 1.15,
+      "acquisition_assumption": "tracking initialized exactly on reference; acquisition from initial state is analyzed locally only",
+      "reference_step_s": 0.5,
+      "max_ephemeris_step_s": 5.0,
+      "roll_reference": "parallel_transport",
+      "qualification_step_s": 0.1,
+      "gain_design": "wn=1 rad/s, zeta=0.7 (2026-11-15 gain study, adcs/docs/GAIN_REDESIGN.md)",
+      "tracking_rate_criterion": "mission_target",
+      "star_tracker_max_rate_deg_s": 3.0
+    },
+    "power": {
+      "configuration_status": "Proposal Table 11 concept load budget with assumed panel/battery hardware; not selected or qualified flight hardware",
+      "panel_area_m2": 0.35,
+      "panel_efficiency": 0.28,
+      "panel_degradation_factor": 0.7225,
+      "panel_generation_basis": "팀 결정(2026-11-17): 발전값을 넘김 자료 85.8 W로 통일. 날개 ±Y 0.35 m² × 효율 0.28 × 전달 0.92 × 0.85(수명 말 열화) × 0.85(셀 배치 비율·온도 등 추가 손실, 가정) = 1 AU에서 88.7 W, 원일점(1317 W/m²)에서 85.8 W. 예전 0.24 m²(71.5 W)는 쓰지 않음",
+      "power_conversion_efficiency": 0.92,
+      "solar_constant_w_m2": 1361,
+      "battery_capacity_wh": 120,
+      "initial_soc_fraction": 0.8,
+      "charge_efficiency": 0.9,
+      "discharge_efficiency": 0.9,
+      "minimum_soc_fraction": 0.3,
+      "maximum_soc_fraction": 0.95,
+      "baseline_load_w": 16.9,
+      "baseline_load_basis": "팀 결정(2026-11-17): 자세제어 예산 9.5 W(부품 합계 상한, src/adcs_load.py) 중 FOG 평균 0.6 W는 pass_auxiliary_loads(FOG 7 W, 통과 전후)로 따로 넣으므로 상시 8.9 W + 탑재 컴퓨터 8 W = 16.9 W",
+      "imaging_incremental_w": {
+        "inspection": 20,
+        "quantification": 20
+      },
+      "communication_incremental_w": 0,
+      "communication_events": [],
+      "periodic_loads": [
+        {
+          "name": "S-band",
+          "category": "communication",
+          "power_w": 5,
+          "period_s": 5676.9780285258585,
+          "duty_fraction": 0.3,
+          "phase_fraction": 0.5
+        },
+        {
+          "name": "X-band",
+          "category": "communication",
+          "power_w": 20,
+          "period_s": 5676.9780285258585,
+          "duty_fraction": 0.1,
+          "phase_fraction": 0.8
+        },
+        {
+          "name": "thermal-and-other",
+          "category": "auxiliary",
+          "power_w": 5,
+          "period_s": 5676.9780285258585,
+          "duty_fraction": 0.5,
+          "phase_fraction": 0
+        }
+      ],
+      "initial_acquisition_energy_wh": 0,
+      "initial_acquisition_duration_s": 0,
+      "integration_step_s": 20,
+      "eclipse_search_step_s": 10,
+      "ephemeris_max_gap_s": 120,
+      "solar_pointing_model": "ideal_sun_tracking",
+      "attitude_power_coupling": "not_modelled",
+      "maneuver_energy_basis": "incremental_bus_wh_above_baseline",
+      "usable_energy_basis": "deliverable_bus_wh_above_soc_floor",
+      "pointing_power_loss_model": "single_axis_yaw_frozen_stare",
+      "pointing_power_loss_basis": "부품 요구 스펙(2026-11-15): 태양전지판 1축 구동 + 요 조향으로 평소에는 태양을 정면으로 추적하고, 응시 촬영 중에는 구동을 멈춘다. 촬영 중 패널은 촬영 시작 순간 자세로 고정된 채 몸체와 함께 돈다(표적 방향 최소 회전, 자유 roll).",
+      "load_budget_reference": {
+        "source": "초소형위성 아이디어 제안서(메탄감시)_궤도이탈.pdf, Table 11, PDF pages 23-24",
+        "status": "Concept budget transcription and synthetic duty-cycle timing; not measured flight loads or a visibility-feasible mission schedule",
+        "components": [
+          {
+            "name": "SWIR payload including detector cooling",
+            "operating_power_w": 20,
+            "duty_fraction": 0.15,
+            "mean_power_w": 3,
+            "model_mapping": "imaging_incremental_w; both observation modes use the same Table 11 concept value; scheduled time determines actual mean"
+          },
+          {
+            "name": "ADCS including wheels, sensors and magnetorquers",
+            "operating_power_w": 9.5,
+            "duty_fraction": 1,
+            "mean_power_w": 9.5,
+            "model_mapping": "팀 결정(2026-11-17): 자세제어 예산 8 W → 9.5 W(부품 합계 7.3~9.5 W의 상한, src/adcs_load.py adcs_load_summary). baseline_load_w에는 FOG 평균 0.6 W를 뺀 8.9 W만 넣고 FOG는 pass_auxiliary_loads로 계산. 기동 중 휠 증가분은 maneuver_energy_model로 따로 계산",
+            "component_breakdown_w": {
+              "star_tracker_x2": 1.0,
+              "reaction_wheel_x4": "2.0-3.6",
+              "gyro_imu": 1.5,
+              "magnetorquer": 0.5,
+              "sun_sensor_magnetometer": 0.3,
+              "gnss": 1.0,
+              "total": "6.3-7.9"
+            }
+          },
+          {
+            "name": "On-board computer including autonomous operations",
+            "operating_power_w": 8,
+            "duty_fraction": 1,
+            "mean_power_w": 8,
+            "model_mapping": "baseline_load_w contribution"
+          },
+          {
+            "name": "S-band",
+            "operating_power_w": 5,
+            "duty_fraction": 0.3,
+            "mean_power_w": 1.5,
+            "model_mapping": "periodic_loads communication profile S-band"
+          },
+          {
+            "name": "X-band image downlink",
+            "operating_power_w": 20,
+            "duty_fraction": 0.1,
+            "mean_power_w": 2,
+            "model_mapping": "periodic_loads communication profile X-band"
+          },
+          {
+            "name": "Thermal control heater and other loads",
+            "operating_power_w": 5,
+            "duty_fraction": 0.5,
+            "mean_power_w": 2.5,
+            "model_mapping": "periodic_loads auxiliary profile thermal-and-other; no temperature feedback"
+          }
+        ],
+        "reference_mean_consumption_w": 26.5,
+        "baseline_mean_consumption_w": 17.5,
+        "without_imaging_mean_consumption_w": 23.5,
+        "assumed_sunlit_fraction": 0.6666666666666666,
+        "concept_sizing_margin_factor": 2,
+        "concept_sunlit_generation_requirement_w": 79.5,
+        "generation_comparison_scope": "26.5 W is consumption (Table 11 with ADCS 9.5 W, 2026-11-17). The 79.5 W value is 26.5/(2/3)*2 concept sizing; compare BOL/EOL, panel and delivered-bus definitions before assessing hardware margin.",
+        "timing_assumption": "Profiles apply independently to each mission satellite. Each nominal 500 km orbit block uses the specified phase and duty fractions. The last partial block is time-scaled so the declared duty fractions hold over the evaluated horizon. This is synthetic electrical timing, not a real contact/thermal plan.",
+        "hardware_source_status": "0.35 m2, 120 Wh, conversion efficiencies and SOC limits are inherited engineering assumptions, not derived from selected component datasheets"
+      },
+      "maneuver_energy_model": "adcs_estimate",
+      "maneuver_energy_basis_note": "팀 결정(2026-11-16): 휠 전력은 자세제어 모듈이 손실식(회전자 관성 6.4e-4 kg·m², 효율 0.8, 회생 0, 마찰 0.5 mN·m)으로 직접 계산해 기동 비용표에 넣는다(통과당 휠 0.05~0.08 Wh). RW-0.06 데이터시트 비례식(datasheet_scaled)은 0.4 N·m·s급 휠 선정 이후 비교용으로만 남김",
+      "pass_auxiliary_loads": [
+        {
+          "name": "FOG",
+          "power_w": 7.0,
+          "lead_s": 720.0
+        },
+        {
+          "name": "detector_cooling",
+          "power_w": 12.0,
+          "lead_s": 300.0
+        }
+      ],
+      "pass_auxiliary_loads_basis": "넘김 자료(2026-11-16): FOG 7 W를 첫 관측창 12분 전부터, 검출기 냉각 12 W를 5분 전부터 통과 끝까지 켬. 가정값",
+      "pass_gap_s": 1200.0
+    },
+    "scheduling": {
+      "configuration_status": "example assumptions only; not verified hardware",
+      "tracking_rate_limit_deg_s": 1.1,
+      "rate_safety_factor": 1.15
+    }
+  }
+}

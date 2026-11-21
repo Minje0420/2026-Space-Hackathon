@@ -147,7 +147,7 @@ def plot_comparison(path,external,local,title,labels=('Basilisk','local matched 
         axes[1].plot(t,np.linalg.norm(trace['w'],axis=1),style,label=label)
         axes[2].plot(t,trace.get('applied_u',trace['u']),style,alpha=.7)
         axes[3].plot(t,trace['h'],style,alpha=.7)
-    axes[1].axhline(np.deg2rad(.8),color='red',linestyle=':',label='tracking target (not slew cap)')
+    axes[1].axhline(np.deg2rad(.8),color='red',linestyle=':',label='0.8 deg/s mission tracking rate (not slew cap)')
     for ax,label in zip(axes,['Attitude error [rad]','Body rate [rad/s]','Wheel torque [Nm]','Wheel h [Nms]']):
         ax.set_ylabel(label); ax.grid(alpha=.25)
     axes[0].legend();axes[1].legend();axes[-1].set_xlabel('Elapsed [s]')

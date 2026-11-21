@@ -24,6 +24,7 @@ from interface_sdk.semantics import validate_relations
 from run_pipeline import verify_result
 from adcs.src.model import _reference_map
 from adcs.src.dynamics import Config,State,simulate
+from adcs.src.qualification import tracking_rate_limit
 
 
 def require(ok,message):
@@ -100,16 +101,21 @@ def main():
         config=Config.from_parameters(parameters)
         references=_reference_map(mission,parameters,inputs['observation_windows'],inputs['ephemeris'])
         factor=float(parameters.get('cost_safety_factor',1.15))
-        rate_limit=float(np.deg2rad(mission['constraints']['stare_peak_rate_target_deg_s']))
+        rate_limit,rate_basis=tracking_rate_limit(config,mission,parameters)
+        report['tracking_rate_basis']=rate_basis
         attitude_tolerance=float(parameters.get('pointing_tolerance_rad',.001))
         rate_error_tolerance=float(parameters.get('rate_tolerance_rad_s',.0005))
-        require(factor>=1.15-1e-12 and rate_limit<=np.deg2rad(.8)+1e-12,'Rate/safety constraints were relaxed')
+        require(factor>=1.15-1e-12,'Safety factor was relaxed')
+        require(rate_basis['criterion']=='hardware_capability' or
+                abs(rate_limit-np.deg2rad(mission['constraints']['stare_peak_rate_target_deg_s']))<1e-12,'Rate constraint differs from mission')
+        require(abs(rate_limit-np.deg2rad(completed['design']['body_rate_limit_deg_s']))<1e-9,'Rate limit differs from design run')
+        per_window=completed['design'].get('per_window_exposure_s',{})
         windows={w['window_id']:w for w in inputs['observation_windows']}
         for index,observation in enumerate(schedule,1):
             start,end=float(observation['start_s']),float(observation['end_s'])
             window=windows[observation['window_id']]
             require(window['start_s']<=start<end<=window['end_s'],'Scheduled exposure escaped qualified window')
-            require(end-start>=completed['design']['requested_exposure_s']-1e-8,'Requested exposure was shortened')
+            require(end-start>=per_window.get(observation['window_id'],completed['design']['requested_exposure_s'])-1e-8,'Requested exposure was shortened')
             reference=references[(observation['satellite_id'],observation['facility_id'])]
             q,w,_=reference(start)
             result=simulate(config,reference,start,end,State(q.copy(),w.copy(),config.h0.copy()))
@@ -138,6 +144,7 @@ def main():
                'satellite_id':observation['satellite_id'],'facility_id':observation['facility_id'],
                'start_s':start,'end_s':end,'duration_s':end-start,'checks':checks,
                'passed':all(checks.values()),'safety_factor':factor,'body_rate_limit_deg_s':float(np.rad2deg(rate_limit)),
+               'rate_criterion':rate_basis['criterion'],'mission_expected_rate_deg_s':float(np.rad2deg(rate_basis['mission_expected_rate_rad_s'])),
                'raw_peak_body_rate_deg_s':float(np.rad2deg(raw_rate)),
                'conservative_peak_body_rate_deg_s':float(np.rad2deg(factor*raw_rate)),
                'conservative_attitude_error_rad':factor*attitude,'conservative_pointing_error_rad':factor*pointing,

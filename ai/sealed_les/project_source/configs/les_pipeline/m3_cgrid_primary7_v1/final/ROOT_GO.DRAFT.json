@@ -1,0 +1,10 @@
+{
+  "action": "sixteen_original_CAL_first_full_validation_batches_only",
+  "approved": false,
+  "protected_inference_or_training_allowed": false,
+  "specifications": {
+    "bytes": 26944,
+    "path": "configs/les_pipeline/m3_cgrid_primary7_v1/final/FINAL_SPECIFICATIONS.json",
+    "sha256": "3d6752642b5b3cd279baf0fdd57a692e843013b130341ca657099a05c253f704"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "detector_seal": "outputs/les/detector/replicas/seed17/selection_seal.json",
+  "flow": {
+    "bin": "none",
+    "checkpoint": "outputs/v2/e06_large_data8000_plume09_30k/best.pt",
+    "confidence": {
+      "alpha_receipt": "outputs/les/confidence/m3_user_full_own_v1_s17_gated_mixed_alpha_v1.json",
+      "policy": "gated_background_v2"
+    },
+    "denoiser": "outputs/les/pipeline_aux/m3_user_full_own_v1_s17_gated_mixed_denoise/best.pt",
+    "method": "raft",
+    "raft_resize": "checkpoint",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {
+    "DN_finetune": "outputs/les/pipeline_aux/m3_user_full_own_v1_s17_gated_finetune_denoise/best.pt",
+    "DN_mixed": "outputs/les/pipeline_aux/m3_user_full_own_v1_s17_gated_mixed_denoise/best.pt",
+    "DN_scratch": "outputs/les/pipeline_aux/m3_user_full_own_v1_s17_gated_scratch_denoise/best.pt"
+  },
+  "mode": "gated",
+  "regressors": {
+    "RG_finetune": "outputs/les/pipeline_aux/m3_user_full_own_v1_s17_gated_finetune_regress/best.pt",
+    "RG_mixed": "outputs/les/pipeline_aux/m3_user_full_own_v1_s17_gated_mixed_regress/best.pt",
+    "RG_scratch": "outputs/les/pipeline_aux/m3_user_full_own_v1_s17_gated_scratch_regress/best.pt"
+  },
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": true,
+  "tag": "m3_s17_gated_reference_DN_mixed"
+}

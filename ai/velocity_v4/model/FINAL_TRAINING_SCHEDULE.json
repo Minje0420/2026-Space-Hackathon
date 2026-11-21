@@ -1,0 +1,88 @@
+{
+  "schema": "plume_wind_preoutcome_final_training_schedule_v1",
+  "created_unix": 1794805678.269816,
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "previous_intended_steps_per_seed": 20000,
+  "intended_steps_per_seed": 24000,
+  "minimum_final_optimizer_steps_per_seed": 20000,
+  "cal2_eligible_checkpoint_steps": [
+    20000,
+    21000,
+    22000,
+    23000,
+    24000
+  ],
+  "training_completion_optimizer_steps_per_seed": 24000,
+  "selected_checkpoint_minimum_optimizer_steps": 20000,
+  "step_semantics": "COMPLETE.optimizer_steps records whole completed training (24000); COMPLETE.selected_checkpoint_step and selected checkpoint optimizer_steps record the cal2-chosen eligible step (20000..24000). Existing seal/report/loader semantics remain unchanged.",
+  "selection_set": "cal2",
+  "selection_domain": "velocity only",
+  "emission_or_validation_or_test_choice": false,
+  "rationale": "Declare a 24000-step final schedule before any cal2 freeze, pilot or model outcome so cal2 can choose among five checkpoints that each satisfy the unchanged 20000-step minimum.",
+  "preoutcome_evidence": {
+    "cal2_frozen": false,
+    "pilots_started": false,
+    "model_outcomes_present": false,
+    "accepted_new_physical_runs": {
+      "train": 2,
+      "cal": 5,
+      "val": 3,
+      "test": 0
+    },
+    "prior_owned_jobs": {}
+  },
+  "resource_estimate": {
+    "three_seed_training_card_hours_before": 4.95,
+    "three_seed_training_card_hours_after": 5.94,
+    "estimate_excludes_cal2_evaluation": true,
+    "training_and_evaluation_planning_card_hours": 30,
+    "whole_project_card_hour_ceiling": 80,
+    "LES_card_hour_ceiling_unchanged": 50
+  },
+  "unchanged_settings": [
+    "seed7/17/27",
+    "model/design choice",
+    "all3 valid-only loss terms",
+    "batch16",
+    "field8GiB",
+    "reserve24GiB",
+    "max3training jobs/card",
+    "source and background pools",
+    "pilot2000",
+    "checkpoint2000",
+    "cal2-only velocity selection rule",
+    "minimum20000",
+    "FP32 final inference source"
+  ],
+  "authorization": "Root explicitly authorized before any observed training/calibration result",
+  "no_LES_processes_signalled": true,
+  "signalled_processes": [
+    {
+      "pid": 891112,
+      "command": [
+        "/home/kimminje/SPACE_AI/runs/20261114_plume_wind_les/.venv/bin/python",
+        "-B",
+        "/home/kimminje/SPACE_AI/runs/20261116_plume_wind_velocity_v4/model/orchestrate_stages2_3.py",
+        "--root",
+        "/home/kimminje/SPACE_AI/runs/20261116_plume_wind_velocity_v4",
+        "--batch-size",
+        "16",
+        "--training-field-gib",
+        "8",
+        "--train-reserve-gib",
+        "24",
+        "--max-train-jobs-per-card",
+        "3"
+      ],
+      "sid": 891112,
+      "stdin": "/dev/null",
+      "children": [],
+      "all_owned_jobs": {}
+    }
+  ],
+  "historical_guard_receipt_preserved": "model/orchestration/STAGE3_GUARDS_DEPLOYED.json"
+}

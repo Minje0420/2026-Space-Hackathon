@@ -1,0 +1,16 @@
+{
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "tag": "e06_dn_prior1_fine",
+  "mode": "bypass",
+  "flow": {
+    "method": "raft",
+    "checkpoint": "outputs/v2/e06_large_data8000_plume09_30k/best.pt",
+    "denoiser": "outputs/v3/aux/dn_w32_s7/best.pt",
+    "speed_policy": "v3_prior1_fine",
+    "bin": "none",
+    "raft_resize": "checkpoint"
+  },
+  "mass_denoisers": {},
+  "regressors": {"rg": "outputs/v3/aux/rg_w32_s7/best.pt"},
+  "sectional": false
+}

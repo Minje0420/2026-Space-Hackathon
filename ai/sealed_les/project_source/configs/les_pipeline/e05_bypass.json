@@ -1,0 +1,15 @@
+{
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "tag": "e05",
+  "mode": "bypass",
+  "flow": {
+    "method": "raft",
+    "checkpoint": "outputs/v2/e05_large_plume09_30k/best.pt",
+    "speed_policy": "none",
+    "bin": "none",
+    "raft_resize": "checkpoint"
+  },
+  "mass_denoisers": {},
+  "regressors": {},
+  "sectional": false
+}

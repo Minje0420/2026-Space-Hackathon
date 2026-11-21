@@ -1,0 +1,217 @@
+{
+ "schema_version": "1.1.0",
+ "run_id": "landfill20-orbit-20261116-7d",
+ "module": "orbit",
+ "operation": "analyze",
+ "mission": {
+  "mission_id": "landfill20-500km-20261116-7d",
+  "epoch_utc": "2026-11-16T00:00:00Z",
+  "duration_s": 604800.0,
+  "position_frame": "GCRS",
+  "ground_frame": "ITRS",
+  "quaternion_convention": "Hamilton wxyz active body-to-GCRS right-handed",
+  "satellites": [
+   {
+    "satellite_id": "sat-A",
+    "mass_kg": 50,
+    "altitude_m": 500000.0,
+    "inclination_deg": 40,
+    "raan_deg": 0.0,
+    "argument_of_latitude_deg": 0
+   },
+   {
+    "satellite_id": "sat-B",
+    "mass_kg": 50,
+    "altitude_m": 500000.0,
+    "inclination_deg": 40,
+    "raan_deg": 120.0,
+    "argument_of_latitude_deg": 0
+   },
+   {
+    "satellite_id": "sat-C",
+    "mass_kg": 50,
+    "altitude_m": 500000.0,
+    "inclination_deg": 40,
+    "raan_deg": 240.0,
+    "argument_of_latitude_deg": 0
+   }
+  ],
+  "facilities": [
+   {
+    "facility_id": "lf-busan-saenggok",
+    "name": "부산 생곡쓰레기매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.132,
+    "longitude_deg": 128.878,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-gwangju",
+    "name": "광주 광역위생매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.089,
+    "longitude_deg": 126.886,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-sudokwon",
+    "name": "수도권매립지 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 37.573,
+    "longitude_deg": 126.622,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-daegu-bangcheon",
+    "name": "대구 방천리 위생매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.875,
+    "longitude_deg": 128.513,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-daejeon-geumgo",
+    "name": "대전 금고동 위생매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 36.465,
+    "longitude_deg": 127.396,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-wonju",
+    "name": "원주 광역쓰레기매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 37.323,
+    "longitude_deg": 127.873,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-yeosu-manheung",
+    "name": "여수 만흥위생매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 34.77,
+    "longitude_deg": 127.734,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-yeonggwang",
+    "name": "영광군 환경관리센터 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.425,
+    "longitude_deg": 126.432,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-changwon",
+    "name": "창원시 생활폐기물매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.172,
+    "longitude_deg": 128.697,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-jeonju",
+    "name": "전주권 광역쓰레기매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.802,
+    "longitude_deg": 127.063,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-pohang-hodong",
+    "name": "포항 호동쓰레기매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.978,
+    "longitude_deg": 129.392,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-jeju",
+    "name": "제주 환경자원순환센터 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 33.539,
+    "longitude_deg": 126.707,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-suncheon",
+    "name": "순천 생활폐기물매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 34.968,
+    "longitude_deg": 127.542,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-mokpo",
+    "name": "목포시 위생매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 34.834,
+    "longitude_deg": 126.412,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-gyeongju-cheongun",
+    "name": "경주 천군매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.855,
+    "longitude_deg": 129.223,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-gangneung",
+    "name": "강릉시 쓰레기매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 37.694,
+    "longitude_deg": 128.985,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-cheonan",
+    "name": "천안 폐기물매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 36.836,
+    "longitude_deg": 127.105,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-andong",
+    "name": "안동시 광역매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 36.55,
+    "longitude_deg": 128.672,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-ulsan-samsan",
+    "name": "울산 삼산매립장 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 35.537,
+    "longitude_deg": 129.356,
+    "altitude_m": 0
+   },
+   {
+    "facility_id": "lf-cheongju-hakcheon",
+    "name": "청주 학천 매립장 일대 (김경은 목록, Google 지도 좌표 약 1 km 오차)",
+    "latitude_deg": 36.634,
+    "longitude_deg": 127.385,
+    "altitude_m": 0
+   }
+  ],
+  "constraints": {
+   "off_nadir_max_deg": 30,
+   "min_sun_elevation_deg": 30,
+   "stare_duration_target_s": 80,
+   "stare_peak_rate_target_deg_s": 1.1,
+   "transition_time_target_s": [
+    15,
+    20
+   ],
+   "pixel_size_target_m": 25
+  },
+  "assumptions": {
+   "targets": "Six synthetic point targets placed near regions named in the proposal (landfill / LNG terminal areas); approximate coordinates, not surveyed facility locations.",
+   "orbit": "3 circular osculating500km states, GCRS inclination40deg, RAAN0/120/240deg, u0/0/0deg; Cartesian J2 about frozen epoch CIP.",
+   "weather": "cloud_fraction=0 is a clear-sky assumption, not measured meteorology.",
+   "scope": "Actual orbit/ADCS/budget/plan/verify numerical operations; synthetic facilities,clear sky,illustrative hardware,pre-acquired tracking entries; not image or methane success.",
+   "hardware": "ADCS and power scenario parameters are copied from their declared illustrative model cases, not selected flight hardware.",
+   "design_change": "Explicit altitude 500km and RAAN degrees [0.0, 120.0, 240.0];3sat count,40deg,u0 retained. Any changed altitude/node spacing is a redesign, not original500km/120deg target fulfillment.",
+   "tasking": "All geometric parent windows nominated with equal task priority",
+   "payload_roll": "Roll is free for point-target tracking; images need geometric rotation correction; fixed-north sensor compatibility not established.",
+   "resolution": "If optics unchanged,25m at500km scales to 25m at this altitude;25m remains an unverified optical design target."
+  }
+ },
+ "parameters": {
+  "configuration_status": "Synthetic physical handoff validation; no qualified hardware or actual facilities",
+  "force_model": "j2",
+  "rtol": 1e-10,
+  "atol": 1e-05,
+  "max_step_s": 120.0,
+  "event_step_s": 60.0,
+  "event_tolerance_s": 1e-05,
+  "frame_interpolation_step_s": 10.0,
+  "cloud_fraction": 0.0,
+  "ephemeris_step_s": 5.0
+ },
+ "inputs": {}
+}

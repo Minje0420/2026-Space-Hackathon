@@ -1,0 +1,23 @@
+{
+  "flow": {
+    "bin": "none",
+    "checkpoint": "outputs/v2/e06_large_data8000_plume09_30k/best.pt",
+    "confidence": {
+      "alpha_receipt": "outputs/les/confidence/m2_oracle_dn_cal_rb_alpha_state_v2.json",
+      "policy": "gated_background_v2"
+    },
+    "denoiser": "outputs/les/pipeline_aux/m2_dn_ft_s7/best.pt",
+    "method": "raft",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {
+    "dn": "outputs/les/pipeline_aux/m2_dn_ft_s7/best.pt"
+  },
+  "mode": "oracle",
+  "regressors": {
+    "rg": "outputs/les/pipeline_aux/m2_rg_ft_s7/best.pt"
+  },
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": true,
+  "tag": "m2_oracle_e06_dn_bg_v2_state_v2"
+}

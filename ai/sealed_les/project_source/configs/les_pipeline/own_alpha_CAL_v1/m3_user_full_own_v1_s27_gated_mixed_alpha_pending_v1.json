@@ -1,0 +1,18 @@
+{
+  "detector_seal": "outputs/les/detector/replicas/seed27/selection_seal.json",
+  "flow": {
+    "bin": "none",
+    "confidence": {
+      "policy": "gated_background_v2"
+    },
+    "denoiser": "outputs/les/pipeline_aux/m3_user_full_own_v1_s27_gated_mixed_denoise/best.pt",
+    "method": "lk",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {},
+  "mode": "gated",
+  "regressors": {},
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": false,
+  "tag": "m3_user_full_own_v1_s27_gated_mixed_alpha_pending_v1"
+}

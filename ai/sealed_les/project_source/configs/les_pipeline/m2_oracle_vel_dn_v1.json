@@ -1,0 +1,19 @@
+{
+  "flow": {
+    "bin": "none",
+    "checkpoint": "outputs/les/pipeline_aux/m2_vel_ft_s7/best.pt",
+    "denoiser": "outputs/les/pipeline_aux/m2_dn_ft_s7/best.pt",
+    "method": "velnet",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {
+    "dn": "outputs/les/pipeline_aux/m2_dn_ft_s7/best.pt"
+  },
+  "mode": "oracle",
+  "regressors": {
+    "rg": "outputs/les/pipeline_aux/m2_rg_ft_s7/best.pt"
+  },
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": true,
+  "tag": "m2_oracle_vel_dn_v1"
+}

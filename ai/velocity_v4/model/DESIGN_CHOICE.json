@@ -1,0 +1,97 @@
+{
+  "chosen_design": "forward_pairs",
+  "flow_updates": 12,
+  "batch_size": 16,
+  "initialiser": "interval/capsules/selected_cc501528b6bb9755/weights/flow/best.pt",
+  "choice_set": "cal2",
+  "choice_uses_emission": false,
+  "selection_rule": {
+    "schema": "plume_wind_predeclared_velocity_selection_v1",
+    "choice_set": "cal2",
+    "choice_uses_emission": false,
+    "ordering": "lexicographic ascending; counts negated",
+    "priority": [
+      "mass_weighted_vector_epe_mps_mean",
+      "-global_speed_within_20_pct",
+      "-global_speed_within_10_pct",
+      "mass_weighted_speed_error_mps_mean",
+      "direction_error_deg_mean"
+    ],
+    "rationale": "Vector EPE is primary because both magnitude and direction enter transect flux. Requested speed10/20, pixel speed error and direction remain explicit tie breakers. No emission, validation or test result enters choice."
+  },
+  "pilot_source_pool": "model/PILOT_SOURCE_POOL.json",
+  "pilot_flow_run_ids": [
+    "les_train_fine_convective_w2p68767_s260111621",
+    "les_train_fine_neutral_w3p019_s260111619",
+    "les_train_wide_neutral_w2p16286_s260111620"
+  ],
+  "pilot_source_run_ids": [
+    "les_train_fine_convective_w2p68767_s260111621_s1",
+    "les_train_fine_convective_w2p68767_s260111621_s2",
+    "les_train_fine_convective_w2p68767_s260111621_s3",
+    "les_train_fine_neutral_w3p019_s260111619_s1",
+    "les_train_fine_neutral_w3p019_s260111619_s2",
+    "les_train_fine_neutral_w3p019_s260111619_s3",
+    "les_train_wide_neutral_w2p16286_s260111620_s1",
+    "les_train_wide_neutral_w2p16286_s260111620_s2",
+    "les_train_wide_neutral_w2p16286_s260111620_s3"
+  ],
+  "chosen_cal2_velocity": {
+    "n": 300,
+    "mass_weighted_vector_epe_mps_mean": 2.8997423902153967,
+    "mass_weighted_speed_error_mps_mean": 2.6609798419475554,
+    "direction_error_deg_mean": 12.964195263584456,
+    "mass_weighted_vector_epe_mps_median": 1.3416181802749634,
+    "mass_weighted_speed_error_mps_median": 1.11561918258667,
+    "direction_error_deg_median": 1.7443245649337769,
+    "global_speed_within_10_pct": 98,
+    "global_speed_within_20_pct": 144,
+    "global_speed_within_30_pct": 160
+  },
+  "comparisons": [
+    {
+      "design": "middle_anchor",
+      "key": [
+        3.292460881670316,
+        -133,
+        -100,
+        2.977816896388928,
+        21.382238670233637
+      ],
+      "cal2": {
+        "n": 300,
+        "mass_weighted_vector_epe_mps_mean": 3.292460881670316,
+        "mass_weighted_speed_error_mps_mean": 2.977816896388928,
+        "direction_error_deg_mean": 21.382238670233637,
+        "mass_weighted_vector_epe_mps_median": 1.5081419348716736,
+        "mass_weighted_speed_error_mps_median": 1.224111258983612,
+        "direction_error_deg_median": 2.354109287261963,
+        "global_speed_within_10_pct": 100,
+        "global_speed_within_20_pct": 133,
+        "global_speed_within_30_pct": 144
+      }
+    },
+    {
+      "design": "forward_pairs",
+      "key": [
+        2.8997423902153967,
+        -144,
+        -98,
+        2.6609798419475554,
+        12.964195263584456
+      ],
+      "cal2": {
+        "n": 300,
+        "mass_weighted_vector_epe_mps_mean": 2.8997423902153967,
+        "mass_weighted_speed_error_mps_mean": 2.6609798419475554,
+        "direction_error_deg_mean": 12.964195263584456,
+        "mass_weighted_vector_epe_mps_median": 1.3416181802749634,
+        "mass_weighted_speed_error_mps_median": 1.11561918258667,
+        "direction_error_deg_median": 1.7443245649337769,
+        "global_speed_within_10_pct": 98,
+        "global_speed_within_20_pct": 144,
+        "global_speed_within_30_pct": 160
+      }
+    }
+  ]
+}

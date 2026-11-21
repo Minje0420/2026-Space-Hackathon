@@ -1,0 +1,30 @@
+{
+  "configuration_status": "팀 결정(2026-11-16 오후) 기준: 정밀 관측 40 s(사진 0·16·32 s + 여유 8 s, 풍속 추정; 2026-11-17 팀 결정, 예전 0·15·30 s + 10 s) = 지금 새는 곳·수리 확인 대기, 신속 관측 1 s(사진 1장, 메탄 농도만; 노출은 흔들림 기준상 약 0.07~0.4 s 이하 + 읽기 여유, 가정값) = 그 외 매립지. 정밀 대상을 먼저 최대한 많이 찍고 남는 시간에 신속 관측(priority_tiers: 정밀 개수 → 정밀+신속 전체 점수 합, 2026-11-17). 점수 = 기대 탐지 배출량 Q x D x P x A [kg/h], 휠 0.4 N·m·s급(90% = 0.36, 토크 0.05 N·m), 예비 에너지 16.3 Wh, 추적 상한 1.1 deg/s. 전력·휠 값은 가정값",
+  "algorithm": "transition_aware",
+  "decision_horizon_s": 120,
+  "priority_model": "expected_detectable_emission",
+  "priority_settings": {
+    "decay_days": 365,
+    "prior_p": 0.52,
+    "prior_weight": 2,
+    "prior_q_kg_h": 100,
+    "detect_limit_nadir_kg_h": 100,
+    "gsd_nadir_m": 25,
+    "inspections_per_day": 6,
+    "a_max": 3,
+    "active_leak_days": 730
+  },
+  "mode_policy": "status",
+  "mode_durations_s": {
+    "inspection": 1,
+    "quantification": 40
+  },
+  "observation_extra_power_w": 20,
+  "max_cloud_fraction": 0.5,
+  "tracking_rate_limit_deg_s": 1.1,
+  "rate_safety_factor": 1.15,
+  "wheel_momentum_limit_nms": 0.36,
+  "wheel_torque_limit_nm": 0.05,
+  "energy_reserve_wh": 16.3,
+  "priority_tiers": true
+}

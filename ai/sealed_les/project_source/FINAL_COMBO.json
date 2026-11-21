@@ -1,0 +1,21 @@
+{
+  "additional_seed_reproduction": "skipped_by_user_les_step0",
+  "aux_checkpoints_sha256": {
+    "dn": "4cdd7aebfb1f9c8896ef3b8fa5810e87f3aadcbbbb0284e1798300accc0b632a",
+    "rg": "b9b7c6d133542db12a70ca418a2c3661b561548b4a56ab0cbff31f8971e3325a"
+  },
+  "closed_early_by_user": true,
+  "combinations_total": 249953,
+  "final_gpu_hours": 0.02201183048270953,
+  "gpu_hours_total": 6.1675574180146215,
+  "key": "e06_dn_prior1_fine|wmedian|strict|none|-|fb0|learned:rg",
+  "mode": "user_les_transition_v1",
+  "real_q_accuracy_claim": false,
+  "search_gpu_hours": 6.145545587531912,
+  "test_n": 250,
+  "test_success_within_20pct": 0.704,
+  "v3_goal_achieved": false,
+  "val600_n": 600,
+  "val600_success_within_20pct": 0.7216666666666667,
+  "velocity_checkpoint_sha256": "9e1cf33913e606e7482b22fd6912ebe35a684a111c9a816388dbba8d7f99ab44"
+}

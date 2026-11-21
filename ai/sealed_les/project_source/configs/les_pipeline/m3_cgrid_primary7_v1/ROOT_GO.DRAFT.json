@@ -1,0 +1,10 @@
+{
+  "action": "six_original_full_CAL_RB_alpha_fits_only",
+  "approved": false,
+  "no_VAL_TEST_target_real_or_model_training": true,
+  "prepare": {
+    "bytes": 362861,
+    "path": "configs/les_pipeline/m3_cgrid_primary7_v1/PREPARE.json",
+    "sha256": "3a32f34251ea648dbbfec5d3931c6af568833afc3e09be045cb5c61ba574856b"
+  }
+}

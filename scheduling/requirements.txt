@@ -1,3 +1,6 @@
 # Python >=3.11. Scheduler, independent audit, tests, synthetic generation,
 # comparison SVG and ZIP packaging use only the Python standard library.
 # No third-party runtime or development dependencies are required.
+# Optional (2026-11-16): judging visible-camera frames with OmniCloudMask (src/cloud_ai.py,
+# scripts/apply_camera_clouds.py) needs: pip install numpy omnicloudmask
+# Everything else, including the cloud rule in scripts/landfill_targets.py, stays standard-library only.

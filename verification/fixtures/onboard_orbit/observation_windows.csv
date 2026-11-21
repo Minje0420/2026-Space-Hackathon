@@ -1,0 +1,5 @@
+window_id,satellite_id,facility_id,start_s,end_s,off_nadir_max_deg,sun_elevation_min_deg,cloud_fraction
+sat-A:syn-pyeongtaek-lng:000002,sat-A,syn-pyeongtaek-lng,6718.222990624553,6805.025746770677,30.00000016426947,64.1805633740861,0.0
+sat-A:syn-incheon-landfill:000001,sat-A,syn-incheon-landfill,6718.357837717933,6805.660852245323,30.000000168288967,63.78049049854366,0.0
+sat-A:syn-daegu-landfill:000004,sat-A,syn-daegu-landfill,6747.711949936475,6810.959131387769,29.999999994945238,66.0230632851029,0.0
+sat-A:syn-samcheok-lng:000003,sat-A,syn-samcheok-lng,6751.300203822678,6837.118408352893,30.00000000077597,65.83612462852815,0.0

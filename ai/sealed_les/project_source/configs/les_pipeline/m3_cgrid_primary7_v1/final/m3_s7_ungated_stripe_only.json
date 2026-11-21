@@ -1,0 +1,18 @@
+{
+  "detector_seal": "outputs/les/detector/selection_seal.json",
+  "flow": {
+    "bin": "none",
+    "method": "none",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {
+    "DN_finetune": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_ungated_finetune_denoise/best.pt",
+    "DN_mixed": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_ungated_mixed_denoise/best.pt",
+    "DN_scratch": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_ungated_scratch_denoise/best.pt"
+  },
+  "mode": "ungated",
+  "regressors": {},
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": true,
+  "tag": "m3_s7_ungated_stripe_only"
+}

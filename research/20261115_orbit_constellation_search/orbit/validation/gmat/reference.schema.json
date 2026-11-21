@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GMAT external validation file reference",
+  "description": "Local external-validator reference; not part of common contract 1.1.0. reference() always checks path and SHA256. If source_run_id is present it must exactly match run_id in the referenced JSON, not the enclosing validation request. A criteria JSON without run_id cannot carry source_run_id. Cross-file equality is checked by reference(), not JSON Schema.",
+  "type": "object",
+  "required": ["path", "sha256"],
+  "properties": {
+    "path": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_run_id": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "space_one_handoff_power_v1",
+  "handoff": "../outputs/onboard_smoke/handoff.json",
+  "sunlit_assumption": "all_sunlit",
+  "parameters": {
+    "soc0": 0.85,
+    "full_w": 85.8,
+    "beta_deg": 0,
+    "policy": "frozen_during_stare"
+  },
+  "note": "입력값을 명시한 통과 진단 예시. 임무 전체 power.verify 또는 실제 식 검증이 아님."
+}

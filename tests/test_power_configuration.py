@@ -14,7 +14,7 @@ class PowerConfigurationTests(unittest.TestCase):
     def test_model_selects_complete_settings_instead_of_fixture(self):
         parameters = load_power_parameters("model")
         self.assertGreater(parameters["panel_area_m2"], 0)
-        self.assertEqual(16, parameters["baseline_load_w"])
+        self.assertEqual(16.9, parameters["baseline_load_w"])
         self.assertEqual(3, len(parameters["periodic_loads"]))
         self.assertEqual("ideal_sun_tracking", parameters["solar_pointing_model"])
         self.assertNotEqual(canonical_hash(parameters), canonical_hash(load_power_parameters("fixture")))

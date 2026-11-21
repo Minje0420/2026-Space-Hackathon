@@ -1,0 +1,21 @@
+{
+  "schema": "space_one_precision_v1",
+  "description": "소프트웨어 입력 예시: 인공적으로 만든 빈 농도 지도. 성능 검증 자료 또는 실제 관측이 아님.",
+  "maps_path": "synthetic_empty_triplet.npz",
+  "sha256": "ba64961a915c43b63ebf173c483afcaf9990cae1416dd9f4d1a568a9b4cdf416",
+  "units": "ppm*m",
+  "registered": true,
+  "source_kind": "synthetic",
+  "frame_times_s": [
+    0,
+    16,
+    32
+  ],
+  "gsd_m": 25,
+  "source_rc": [
+    64,
+    64
+  ],
+  "purpose": "general",
+  "observation_id": "software-only-empty-example"
+}

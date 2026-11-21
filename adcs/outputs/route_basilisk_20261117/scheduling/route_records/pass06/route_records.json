@@ -1,0 +1,4790 @@
+[
+ {
+  "t": 437603.53,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-busan-saenggok",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-jeju",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.842,
+  "chosen": [
+   "lf-jeju",
+   "lf-changwon",
+   "lf-busan-saenggok"
+  ],
+  "n_feasible_routes": 814,
+  "n_rejected_routes": 4121,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 4121,
+    "examples": [
+     [
+      "lf-busan-saenggok",
+      "lf-jeju"
+     ],
+     [
+      "lf-busan-saenggok",
+      "lf-yeosu-manheung",
+      "lf-jeju"
+     ],
+     [
+      "lf-busan-saenggok",
+      "lf-yeosu-manheung",
+      "lf-changwon",
+      "lf-jeju"
+     ]
+    ]
+   }
+  },
+  "top_routes": [
+   {
+    "rank": 1,
+    "route": [
+     "lf-jeju",
+     "lf-changwon",
+     "lf-busan-saenggok"
+    ],
+    "chosen": true,
+    "n_quantification": 1,
+    "total_value": 389.478,
+    "min_slack_s": 2.89,
+    "total_slew_deg": 78.05,
+    "lost_at_tier": null,
+    "lost_at": null,
+    "legs": [
+     {
+      "target": "lf-jeju",
+      "mode": "inspection",
+      "stare_start_s": 437712.16,
+      "stare_end_s": 437713.16,
+      "stare_s": 1.0,
+      "slew_deg": 45.03,
+      "slack_s": 40.27,
+      "value": 125.97,
+      "off_nadir_deg": 29.87
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437741.88,
+      "stare_end_s": 437742.88,
+      "stare_s": 1.0,
+      "slew_deg": 31.08,
+      "slack_s": 49.62,
+      "value": 30.409,
+      "off_nadir_deg": 5.77
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437752.17,
+      "stare_end_s": 437792.17,
+      "stare_s": 40.0,
+      "slew_deg": 1.93,
+      "slack_s": 2.89,
+      "value": 233.1,
+      "off_nadir_deg": 15.61
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "route": [
+     "lf-jeju",
+     "lf-yeosu-manheung",
+     "lf-busan-saenggok"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 388.828,
+    "min_slack_s": 1.28,
+    "total_slew_deg": 80.46,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-jeju",
+      "mode": "inspection",
+      "stare_start_s": 437712.16,
+      "stare_end_s": 437713.16,
+      "stare_s": 1.0,
+      "slew_deg": 45.03,
+      "slack_s": 40.27,
+      "value": 125.97,
+      "off_nadir_deg": 29.87
+     },
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437735.11,
+      "stare_end_s": 437736.11,
+      "stare_s": 1.0,
+      "slew_deg": 20.92,
+      "slack_s": 44.17,
+      "value": 29.758,
+      "off_nadir_deg": 11.28
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437753.78,
+      "stare_end_s": 437793.78,
+      "stare_s": 40.0,
+      "slew_deg": 14.5,
+      "slack_s": 1.28,
+      "value": 233.1,
+      "off_nadir_deg": 16.72
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-jeju",
+     "lf-busan-saenggok"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 387.811,
+    "min_slack_s": 0.6,
+    "total_slew_deg": 115.01,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437697.83,
+      "stare_end_s": 437698.83,
+      "stare_s": 1.0,
+      "slew_deg": 57.07,
+      "slack_s": 81.45,
+      "value": 24.791,
+      "off_nadir_deg": 29.74
+     },
+     {
+      "target": "lf-jeju",
+      "mode": "inspection",
+      "stare_start_s": 437722.77,
+      "stare_end_s": 437723.77,
+      "stare_s": 1.0,
+      "slew_deg": 23.91,
+      "slack_s": 29.67,
+      "value": 129.92,
+      "off_nadir_deg": 27.73
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437754.46,
+      "stare_end_s": 437794.46,
+      "stare_s": 40.0,
+      "slew_deg": 34.03,
+      "slack_s": 0.6,
+      "value": 233.1,
+      "off_nadir_deg": 17.19
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "route": [
+     "lf-jeju",
+     "lf-busan-saenggok",
+     "lf-changwon"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 383.91,
+    "min_slack_s": 0.21,
+    "total_slew_deg": 78.24,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-jeju",
+      "mode": "inspection",
+      "stare_start_s": 437712.16,
+      "stare_end_s": 437713.16,
+      "stare_s": 1.0,
+      "slew_deg": 45.03,
+      "slack_s": 40.27,
+      "value": 125.97,
+      "off_nadir_deg": 29.87
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437742.21,
+      "stare_end_s": 437782.21,
+      "stare_s": 40.0,
+      "slew_deg": 31.58,
+      "slack_s": 12.84,
+      "value": 233.1,
+      "off_nadir_deg": 8.53
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437791.3,
+      "stare_end_s": 437792.3,
+      "stare_s": 1.0,
+      "slew_deg": 1.62,
+      "slack_s": 0.21,
+      "value": 24.84,
+      "off_nadir_deg": 29.61
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "route": [
+     "lf-suncheon",
+     "lf-jeju",
+     "lf-busan-saenggok"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 368.321,
+    "min_slack_s": 4.03,
+    "total_slew_deg": 117.75,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-suncheon",
+      "mode": "inspection",
+      "stare_start_s": 437693.53,
+      "stare_end_s": 437694.53,
+      "stare_s": 1.0,
+      "slew_deg": 58.5,
+      "slack_s": 82.86,
+      "value": 6.153,
+      "off_nadir_deg": 29.73
+     },
+     {
+      "target": "lf-jeju",
+      "mode": "inspection",
+      "stare_start_s": 437719.79,
+      "stare_end_s": 437720.79,
+      "stare_s": 1.0,
+      "slew_deg": 25.89,
+      "slack_s": 32.65,
+      "value": 129.068,
+      "off_nadir_deg": 28.2
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437751.02,
+      "stare_end_s": 437791.02,
+      "stare_s": 40.0,
+      "slew_deg": 33.35,
+      "slack_s": 4.03,
+      "value": 233.1,
+      "off_nadir_deg": 14.81
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-busan-saenggok",
+     "lf-changwon",
+     "lf-ulsan-samsan",
+     "lf-gyeongju-cheongun"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 331.801,
+    "min_slack_s": 1.67,
+    "total_slew_deg": 85.05,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437697.83,
+      "stare_end_s": 437698.83,
+      "stare_s": 1.0,
+      "slew_deg": 57.07,
+      "slack_s": 81.45,
+      "value": 24.791,
+      "off_nadir_deg": 29.74
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437712.48,
+      "stare_end_s": 437752.48,
+      "stare_s": 40.0,
+      "slew_deg": 8.48,
+      "slack_s": 42.57,
+      "value": 233.1,
+      "off_nadir_deg": 14.49
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437761.78,
+      "stare_end_s": 437762.78,
+      "stare_s": 1.0,
+      "slew_deg": 1.95,
+      "slack_s": 29.72,
+      "value": 29.883,
+      "off_nadir_deg": 10.44
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437778.4,
+      "stare_end_s": 437779.4,
+      "stare_s": 1.0,
+      "slew_deg": 11.42,
+      "slack_s": 19.07,
+      "value": 18.896,
+      "off_nadir_deg": 18.0
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437791.48,
+      "stare_end_s": 437792.48,
+      "stare_s": 1.0,
+      "slew_deg": 6.13,
+      "slack_s": 1.67,
+      "value": 25.131,
+      "off_nadir_deg": 28.81
+     }
+    ]
+   },
+   {
+    "rank": 7,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-busan-saenggok",
+     "lf-changwon",
+     "lf-gyeongju-cheongun",
+     "lf-ulsan-samsan"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 331.734,
+    "min_slack_s": 2.93,
+    "total_slew_deg": 89.62,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437697.83,
+      "stare_end_s": 437698.83,
+      "stare_s": 1.0,
+      "slew_deg": 57.07,
+      "slack_s": 81.45,
+      "value": 24.791,
+      "off_nadir_deg": 29.74
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437712.48,
+      "stare_end_s": 437752.48,
+      "stare_s": 40.0,
+      "slew_deg": 8.48,
+      "slack_s": 42.57,
+      "value": 233.1,
+      "off_nadir_deg": 14.49
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437761.78,
+      "stare_end_s": 437762.78,
+      "stare_s": 1.0,
+      "slew_deg": 1.95,
+      "slack_s": 29.72,
+      "value": 29.883,
+      "off_nadir_deg": 10.44
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437781.42,
+      "stare_end_s": 437782.42,
+      "stare_s": 1.0,
+      "slew_deg": 15.95,
+      "slack_s": 11.73,
+      "value": 27.075,
+      "off_nadir_deg": 22.95
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437794.53,
+      "stare_end_s": 437795.53,
+      "stare_s": 1.0,
+      "slew_deg": 6.17,
+      "slack_s": 2.93,
+      "value": 16.885,
+      "off_nadir_deg": 28.07
+     }
+    ]
+   },
+   {
+    "rank": 8,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-busan-saenggok",
+     "lf-changwon",
+     "lf-gyeongju-cheongun",
+     "lf-pohang-hodong"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 331.465,
+    "min_slack_s": 1.0,
+    "total_slew_deg": 87.07,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437697.83,
+      "stare_end_s": 437698.83,
+      "stare_s": 1.0,
+      "slew_deg": 57.07,
+      "slack_s": 81.45,
+      "value": 24.791,
+      "off_nadir_deg": 29.74
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437712.48,
+      "stare_end_s": 437752.48,
+      "stare_s": 40.0,
+      "slew_deg": 8.48,
+      "slack_s": 42.57,
+      "value": 233.1,
+      "off_nadir_deg": 14.49
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437761.78,
+      "stare_end_s": 437762.78,
+      "stare_s": 1.0,
+      "slew_deg": 1.95,
+      "slack_s": 29.72,
+      "value": 29.883,
+      "off_nadir_deg": 10.44
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437781.42,
+      "stare_end_s": 437782.42,
+      "stare_s": 1.0,
+      "slew_deg": 15.95,
+      "slack_s": 11.73,
+      "value": 27.075,
+      "off_nadir_deg": 22.95
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "mode": "inspection",
+      "stare_start_s": 437792.82,
+      "stare_end_s": 437793.82,
+      "stare_s": 1.0,
+      "slew_deg": 3.61,
+      "slack_s": 1.0,
+      "value": 16.616,
+      "off_nadir_deg": 29.2
+     }
+    ]
+   },
+   {
+    "rank": 9,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-changwon",
+     "lf-busan-saenggok",
+     "lf-ulsan-samsan",
+     "lf-gyeongju-cheongun"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 328.423,
+    "min_slack_s": 2.63,
+    "total_slew_deg": 83.6,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437697.83,
+      "stare_end_s": 437698.83,
+      "stare_s": 1.0,
+      "slew_deg": 57.07,
+      "slack_s": 81.45,
+      "value": 24.791,
+      "off_nadir_deg": 29.74
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437712.41,
+      "stare_end_s": 437713.41,
+      "stare_s": 1.0,
+      "slew_deg": 8.37,
+      "slack_s": 79.09,
+      "value": 26.211,
+      "off_nadir_deg": 25.69
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437722.43,
+      "stare_end_s": 437762.43,
+      "stare_s": 40.0,
+      "slew_deg": 1.54,
+      "slack_s": 32.62,
+      "value": 233.1,
+      "off_nadir_deg": 7.39
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437777.44,
+      "stare_end_s": 437778.44,
+      "stare_s": 1.0,
+      "slew_deg": 10.51,
+      "slack_s": 20.02,
+      "value": 18.997,
+      "off_nadir_deg": 17.36
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437790.52,
+      "stare_end_s": 437791.52,
+      "stare_s": 1.0,
+      "slew_deg": 6.11,
+      "slack_s": 2.63,
+      "value": 25.323,
+      "off_nadir_deg": 28.28
+     }
+    ]
+   },
+   {
+    "rank": 10,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-changwon",
+     "lf-busan-saenggok",
+     "lf-gyeongju-cheongun",
+     "lf-ulsan-samsan"
+    ],
+    "chosen": false,
+    "n_quantification": 1,
+    "total_value": 328.272,
+    "min_slack_s": 3.6,
+    "total_slew_deg": 88.63,
+    "lost_at_tier": 2,
+    "lost_at": "점수 합",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437697.83,
+      "stare_end_s": 437698.83,
+      "stare_s": 1.0,
+      "slew_deg": 57.07,
+      "slack_s": 81.45,
+      "value": 24.791,
+      "off_nadir_deg": 29.74
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437712.41,
+      "stare_end_s": 437713.41,
+      "stare_s": 1.0,
+      "slew_deg": 8.37,
+      "slack_s": 79.09,
+      "value": 26.211,
+      "off_nadir_deg": 25.69
+     },
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437722.43,
+      "stare_end_s": 437762.43,
+      "stare_s": 40.0,
+      "slew_deg": 1.54,
+      "slack_s": 32.62,
+      "value": 233.1,
+      "off_nadir_deg": 7.39
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437780.76,
+      "stare_end_s": 437781.76,
+      "stare_s": 1.0,
+      "slew_deg": 15.48,
+      "slack_s": 12.39,
+      "value": 27.195,
+      "off_nadir_deg": 22.55
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437793.86,
+      "stare_end_s": 437794.86,
+      "stare_s": 1.0,
+      "slew_deg": 6.16,
+      "slack_s": 3.6,
+      "value": 16.975,
+      "off_nadir_deg": 27.69
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "t": 437718.83,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-busan-saenggok",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.837,
+  "chosen": [
+   "lf-busan-saenggok"
+  ],
+  "n_feasible_routes": 65,
+  "n_rejected_routes": 363,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 363,
+    "examples": [
+     [
+      "lf-busan-saenggok",
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-busan-saenggok",
+      "lf-changwon"
+     ],
+     [
+      "lf-busan-saenggok",
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": [
+   {
+    "rank": 1,
+    "route": [
+     "lf-busan-saenggok"
+    ],
+    "chosen": true,
+    "n_quantification": 1,
+    "total_value": 233.1,
+    "min_slack_s": 6.29,
+    "total_slew_deg": 32.9,
+    "lost_at_tier": null,
+    "lost_at": null,
+    "legs": [
+     {
+      "target": "lf-busan-saenggok",
+      "mode": "quantification",
+      "stare_start_s": 437748.76,
+      "stare_end_s": 437788.76,
+      "stare_s": 40.0,
+      "slew_deg": 32.9,
+      "slack_s": 6.29,
+      "value": 233.1,
+      "off_nadir_deg": 13.21
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-changwon",
+     "lf-ulsan-samsan",
+     "lf-gyeongju-cheongun"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 104.619,
+    "min_slack_s": 4.05,
+    "total_slew_deg": 52.91,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437741.34,
+      "stare_end_s": 437742.34,
+      "stare_s": 1.0,
+      "slew_deg": 21.78,
+      "slack_s": 37.94,
+      "value": 29.775,
+      "off_nadir_deg": 11.17
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437759.51,
+      "stare_end_s": 437760.51,
+      "stare_s": 1.0,
+      "slew_deg": 13.74,
+      "slack_s": 32.0,
+      "value": 30.099,
+      "off_nadir_deg": 8.82
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437776.04,
+      "stare_end_s": 437777.04,
+      "stare_s": 1.0,
+      "slew_deg": 11.3,
+      "slack_s": 21.42,
+      "value": 19.141,
+      "off_nadir_deg": 16.41
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437789.1,
+      "stare_end_s": 437790.1,
+      "stare_s": 1.0,
+      "slew_deg": 6.09,
+      "slack_s": 4.05,
+      "value": 25.605,
+      "off_nadir_deg": 27.48
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-changwon",
+     "lf-gyeongju-cheongun",
+     "lf-ulsan-samsan"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 104.594,
+    "min_slack_s": 5.37,
+    "total_slew_deg": 57.4,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437741.34,
+      "stare_end_s": 437742.34,
+      "stare_s": 1.0,
+      "slew_deg": 21.78,
+      "slack_s": 37.94,
+      "value": 29.775,
+      "off_nadir_deg": 11.17
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437759.51,
+      "stare_end_s": 437760.51,
+      "stare_s": 1.0,
+      "slew_deg": 13.74,
+      "slack_s": 32.0,
+      "value": 30.099,
+      "off_nadir_deg": 8.82
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437779.0,
+      "stare_end_s": 437780.0,
+      "stare_s": 1.0,
+      "slew_deg": 15.74,
+      "slack_s": 14.15,
+      "value": 27.508,
+      "off_nadir_deg": 21.47
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437792.09,
+      "stare_end_s": 437793.09,
+      "stare_s": 1.0,
+      "slew_deg": 6.14,
+      "slack_s": 5.37,
+      "value": 17.213,
+      "off_nadir_deg": 26.66
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-changwon",
+     "lf-gyeongju-cheongun",
+     "lf-pohang-hodong"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 104.316,
+    "min_slack_s": 3.44,
+    "total_slew_deg": 54.84,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437741.34,
+      "stare_end_s": 437742.34,
+      "stare_s": 1.0,
+      "slew_deg": 21.78,
+      "slack_s": 37.94,
+      "value": 29.775,
+      "off_nadir_deg": 11.17
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437759.51,
+      "stare_end_s": 437760.51,
+      "stare_s": 1.0,
+      "slew_deg": 13.74,
+      "slack_s": 32.0,
+      "value": 30.099,
+      "off_nadir_deg": 8.82
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437779.0,
+      "stare_end_s": 437780.0,
+      "stare_s": 1.0,
+      "slew_deg": 15.74,
+      "slack_s": 14.15,
+      "value": 27.508,
+      "off_nadir_deg": 21.47
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "mode": "inspection",
+      "stare_start_s": 437790.38,
+      "stare_end_s": 437791.38,
+      "stare_s": 1.0,
+      "slew_deg": 3.58,
+      "slack_s": 3.44,
+      "value": 16.934,
+      "off_nadir_deg": 27.86
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-changwon",
+     "lf-pohang-hodong",
+     "lf-gyeongju-cheongun"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 102.88,
+    "min_slack_s": 0.64,
+    "total_slew_deg": 58.03,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437741.34,
+      "stare_end_s": 437742.34,
+      "stare_s": 1.0,
+      "slew_deg": 21.78,
+      "slack_s": 37.94,
+      "value": 29.775,
+      "off_nadir_deg": 11.17
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437759.51,
+      "stare_end_s": 437760.51,
+      "stare_s": 1.0,
+      "slew_deg": 13.74,
+      "slack_s": 32.0,
+      "value": 30.099,
+      "off_nadir_deg": 8.82
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "mode": "inspection",
+      "stare_start_s": 437781.11,
+      "stare_end_s": 437782.11,
+      "stare_s": 1.0,
+      "slew_deg": 18.9,
+      "slack_s": 12.72,
+      "value": 18.083,
+      "off_nadir_deg": 22.54
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437792.51,
+      "stare_end_s": 437793.51,
+      "stare_s": 1.0,
+      "slew_deg": 3.61,
+      "slack_s": 0.64,
+      "value": 24.924,
+      "off_nadir_deg": 29.38
+     }
+    ]
+   },
+   {
+    "rank": 6,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-changwon",
+     "lf-ulsan-samsan",
+     "lf-pohang-hodong"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 95.859,
+    "min_slack_s": 2.75,
+    "total_slew_deg": 55.88,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437741.34,
+      "stare_end_s": 437742.34,
+      "stare_s": 1.0,
+      "slew_deg": 21.78,
+      "slack_s": 37.94,
+      "value": 29.775,
+      "off_nadir_deg": 11.17
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437759.51,
+      "stare_end_s": 437760.51,
+      "stare_s": 1.0,
+      "slew_deg": 13.74,
+      "slack_s": 32.0,
+      "value": 30.099,
+      "off_nadir_deg": 8.82
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437776.04,
+      "stare_end_s": 437777.04,
+      "stare_s": 1.0,
+      "slew_deg": 11.3,
+      "slack_s": 21.42,
+      "value": 19.141,
+      "off_nadir_deg": 16.41
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "mode": "inspection",
+      "stare_start_s": 437791.08,
+      "stare_end_s": 437792.08,
+      "stare_s": 1.0,
+      "slew_deg": 9.06,
+      "slack_s": 2.75,
+      "value": 16.844,
+      "off_nadir_deg": 28.25
+     }
+    ]
+   },
+   {
+    "rank": 7,
+    "route": [
+     "lf-changwon",
+     "lf-ulsan-samsan",
+     "lf-gyeongju-cheongun",
+     "lf-pohang-hodong"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 95.541,
+    "min_slack_s": 5.03,
+    "total_slew_deg": 52.46,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437748.42,
+      "stare_end_s": 437749.42,
+      "stare_s": 1.0,
+      "slew_deg": 32.39,
+      "slack_s": 43.09,
+      "value": 30.587,
+      "off_nadir_deg": 2.78
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437764.5,
+      "stare_end_s": 437765.5,
+      "stare_s": 1.0,
+      "slew_deg": 10.63,
+      "slack_s": 32.96,
+      "value": 20.037,
+      "off_nadir_deg": 8.51
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437777.43,
+      "stare_end_s": 437778.43,
+      "stare_s": 1.0,
+      "slew_deg": 5.89,
+      "slack_s": 15.72,
+      "value": 27.779,
+      "off_nadir_deg": 20.49
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "mode": "inspection",
+      "stare_start_s": 437788.8,
+      "stare_end_s": 437789.8,
+      "stare_s": 1.0,
+      "slew_deg": 3.56,
+      "slack_s": 5.03,
+      "value": 17.138,
+      "off_nadir_deg": 26.98
+     }
+    ]
+   },
+   {
+    "rank": 8,
+    "route": [
+     "lf-changwon",
+     "lf-gyeongju-cheongun",
+     "lf-pohang-hodong",
+     "lf-ulsan-samsan"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 95.27,
+    "min_slack_s": 3.93,
+    "total_slew_deg": 59.56,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437748.42,
+      "stare_end_s": 437749.42,
+      "stare_s": 1.0,
+      "slew_deg": 32.39,
+      "slack_s": 43.09,
+      "value": 30.587,
+      "off_nadir_deg": 2.78
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437767.16,
+      "stare_end_s": 437768.16,
+      "stare_s": 1.0,
+      "slew_deg": 14.62,
+      "slack_s": 25.99,
+      "value": 29.278,
+      "off_nadir_deg": 14.04
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "mode": "inspection",
+      "stare_start_s": 437778.43,
+      "stare_end_s": 437779.43,
+      "stare_s": 1.0,
+      "slew_deg": 3.4,
+      "slack_s": 15.39,
+      "value": 18.385,
+      "off_nadir_deg": 20.96
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437793.53,
+      "stare_end_s": 437794.53,
+      "stare_s": 1.0,
+      "slew_deg": 9.15,
+      "slack_s": 3.93,
+      "value": 17.02,
+      "off_nadir_deg": 27.5
+     }
+    ]
+   },
+   {
+    "rank": 9,
+    "route": [
+     "lf-yeosu-manheung",
+     "lf-changwon",
+     "lf-pohang-hodong",
+     "lf-ulsan-samsan"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 94.605,
+    "min_slack_s": 1.19,
+    "total_slew_deg": 63.67,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-yeosu-manheung",
+      "mode": "inspection",
+      "stare_start_s": 437741.34,
+      "stare_end_s": 437742.34,
+      "stare_s": 1.0,
+      "slew_deg": 21.78,
+      "slack_s": 37.94,
+      "value": 29.775,
+      "off_nadir_deg": 11.17
+     },
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437759.51,
+      "stare_end_s": 437760.51,
+      "stare_s": 1.0,
+      "slew_deg": 13.74,
+      "slack_s": 32.0,
+      "value": 30.099,
+      "off_nadir_deg": 8.82
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "mode": "inspection",
+      "stare_start_s": 437781.11,
+      "stare_end_s": 437782.11,
+      "stare_s": 1.0,
+      "slew_deg": 18.9,
+      "slack_s": 12.72,
+      "value": 18.083,
+      "off_nadir_deg": 22.54
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437796.27,
+      "stare_end_s": 437797.27,
+      "stare_s": 1.0,
+      "slew_deg": 9.25,
+      "slack_s": 1.19,
+      "value": 16.649,
+      "off_nadir_deg": 29.06
+     }
+    ]
+   },
+   {
+    "rank": 10,
+    "route": [
+     "lf-changwon",
+     "lf-ulsan-samsan",
+     "lf-pohang-hodong",
+     "lf-gyeongju-cheongun"
+    ],
+    "chosen": false,
+    "n_quantification": 0,
+    "total_value": 94.232,
+    "min_slack_s": 2.56,
+    "total_slew_deg": 55.15,
+    "lost_at_tier": 1,
+    "lost_at": "정밀 개수",
+    "legs": [
+     {
+      "target": "lf-changwon",
+      "mode": "inspection",
+      "stare_start_s": 437748.42,
+      "stare_end_s": 437749.42,
+      "stare_s": 1.0,
+      "slew_deg": 32.39,
+      "slack_s": 43.09,
+      "value": 30.587,
+      "off_nadir_deg": 2.78
+     },
+     {
+      "target": "lf-ulsan-samsan",
+      "mode": "inspection",
+      "stare_start_s": 437764.5,
+      "stare_end_s": 437765.5,
+      "stare_s": 1.0,
+      "slew_deg": 10.63,
+      "slack_s": 32.96,
+      "value": 20.037,
+      "off_nadir_deg": 8.51
+     },
+     {
+      "target": "lf-pohang-hodong",
+      "mode": "inspection",
+      "stare_start_s": 437779.2,
+      "stare_end_s": 437780.2,
+      "stare_s": 1.0,
+      "slew_deg": 8.55,
+      "slack_s": 14.62,
+      "value": 18.3,
+      "off_nadir_deg": 21.42
+     },
+     {
+      "target": "lf-gyeongju-cheongun",
+      "mode": "inspection",
+      "stare_start_s": 437790.59,
+      "stare_end_s": 437791.59,
+      "stare_s": 1.0,
+      "slew_deg": 3.58,
+      "slack_s": 2.56,
+      "value": 25.309,
+      "off_nadir_deg": 28.32
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "t": 437783.13,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437784.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437785.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437786.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437787.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437788.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437789.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437790.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437791.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437792.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437793.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437794.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437795.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437796.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437797.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437798.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437799.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437800.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437801.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437802.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437803.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437804.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437805.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437806.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437807.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437808.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437809.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437810.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437811.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437812.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437813.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437814.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437815.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437816.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437817.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437818.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437819.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437820.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437821.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437822.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437823.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437824.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437825.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437826.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437827.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437828.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437829.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437830.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437831.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437832.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437833.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437834.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437835.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437836.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437837.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437838.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437839.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437840.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437841.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437842.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437843.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437844.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437845.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437846.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437847.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437848.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437849.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437850.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437851.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437852.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437853.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437854.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437855.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437856.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437857.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437858.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437859.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437860.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437861.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437862.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437863.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437864.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437865.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437866.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437867.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437868.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437869.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437870.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437871.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437872.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437873.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437874.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437875.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437876.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437877.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437878.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437879.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437880.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437881.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437882.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437883.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437884.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437885.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437886.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437887.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ },
+ {
+  "t": 437888.03,
+  "candidates": [
+   "lf-suncheon",
+   "lf-yeosu-manheung",
+   "lf-changwon",
+   "lf-gyeongju-cheongun",
+   "lf-ulsan-samsan",
+   "lf-pohang-hodong"
+  ],
+  "excluded_targets": [],
+  "payload_budget_wh": 34.615,
+  "chosen": [],
+  "n_feasible_routes": 0,
+  "n_rejected_routes": 6,
+  "rejected_by_reason": {
+   "no time left in window": {
+    "count": 6,
+    "examples": [
+     [
+      "lf-yeosu-manheung"
+     ],
+     [
+      "lf-changwon"
+     ],
+     [
+      "lf-gyeongju-cheongun"
+     ]
+    ]
+   }
+  },
+  "top_routes": []
+ }
+]

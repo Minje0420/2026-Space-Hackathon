@@ -1,0 +1,43 @@
+{
+  "schema": "space_one_onboard_v1",
+  "orbit_dir": "기존 model 궤도 결과 폴더",
+  "orbit_request": "그 결과의 실제 궤도 요청 JSON",
+  "adcs_request": "실행할 자세제어 요청 JSON",
+  "satellite_id": "sat-A",
+  "pass_start_s": 18667,
+  "lead_s": 90,
+  "decision_s": 17947,
+  "soc_now": 0.85,
+  "note": "수치·정책은 기존 예시다. 실제 운용 값을 명시해야 하며 다른 분야 값으로 자동 교체하지 않는다.",
+  "power_policy": {
+    "battery_wh": 120,
+    "soc_min": 0.3,
+    "discharge_eff": 0.9,
+    "standby_w": 18,
+    "wheel_w": 1,
+    "fog_w": 7,
+    "cooling_w": 12,
+    "cooling_lead_s": 300,
+    "payload_w": 20,
+    "reserve_bus_wh": 16.3
+  },
+  "fog_policy": {
+    "lead_s": 720,
+    "warmup_s": 600,
+    "failed": false
+  },
+  "cloud_policy": {
+    "max_cloud_fraction": 0.5
+  },
+  "uplink": [
+    {
+      "facility_id": "실제 시설 ID",
+      "score": 1.0,
+      "mode": "quantification",
+      "stare_s": 40,
+      "frame_interval_s": 16,
+      "frames": 3
+    }
+  ],
+  "record_top": 0
+}

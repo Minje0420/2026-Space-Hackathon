@@ -6,7 +6,7 @@ Costs are padded sampled engineering envelopes, NOT certified continuum bounds.
 import numpy as np
 from .dynamics import Config, State, simulate, initial_state
 from .geometry import Ephemeris, Reference
-from .qualification import qualified_tracking_intervals
+from .qualification import qualified_tracking_intervals, tracking_rate_limit
 
 
 def positive(p,key,default):
@@ -140,13 +140,14 @@ def analyze(request,inputs,detailed=False):
         # Contract 1.1.0 has no separate mission-target flag.  Qualify shared
         # duration here so the existing duration-only consumer cannot schedule
         # a window that exceeds the tracking target.  This never clips slews.
-        rate_pass=met['peak_rate_rad_s']*margin<=np.deg2rad(mission['constraints']['stare_peak_rate_target_deg_s'])
+        rate_limit,rate_basis=tracking_rate_limit(c,mission,p)
+        rate_pass=met['peak_rate_rad_s']*margin<=rate_limit
         passed=physical_pass and rate_pass
         out['tracking_capability'].append({'window_id':win['window_id'],'max_tracking_s':float(b-a) if passed else 0.,
              **{k:met[k]*margin for k in ('pointing_error_rad','peak_rate_rad_s','peak_torque_nm','peak_momentum_nms')}})
         diag['tracking'].append({'window_id':win['window_id'],'full_window_pass':bool(passed),'physical_tracking_pass':bool(physical_pass),'geometry_pass':visible,
-            'metrics':met,'entry_samples':entries,'tracking_rate_target_pass':bool(rate_pass),
-            'reason':None if passed else ('tracking rate target exceeded' if physical_pass else 'geometry, attitude tolerance or wheel headroom failure')})
+            'metrics':met,'entry_samples':entries,'tracking_rate_target_pass':bool(rate_pass),'tracking_rate_basis':rate_basis,
+            'reason':None if passed else ('tracking rate limit exceeded ('+rate_basis['criterion']+')' if physical_pass else 'geometry, attitude tolerance or wheel headroom failure')})
         if detailed: traces['tracking_'+win['window_id']]=sim['trace']
     for src in wins:
         for dst in wins:

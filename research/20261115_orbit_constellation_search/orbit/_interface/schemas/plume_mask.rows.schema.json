@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/plume_mask.rows.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "row": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "column": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "is_plume": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "row",
+      "column",
+      "is_plume"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

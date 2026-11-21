@@ -1,0 +1,24 @@
+{
+  "validation_schema_version": "1.0",
+  "criteria_id": "gmat-1day-design-v1",
+  "frozen_before_comparison_utc": "2026-11-13T05:48:12Z",
+  "scope": "500/650 km circular design cases, at most 86400 SI seconds, explicit matched GM and J2geo; GCRS/ICRF geocentric axes. Native GMAT evolving pole is a model difference if used; agreement does not establish axis identity.",
+  "position_max_m": 1.0,
+  "velocity_max_m_s": 0.001,
+  "initial_position_max_m": 0.001,
+  "initial_velocity_max_m_s": 0.000001,
+  "window_boundary_max_s": 0.01,
+  "window_duration_max_s": 0.02,
+  "window_count_must_match": true,
+  "convergence_position_max_m": 0.1,
+  "convergence_velocity_max_m_s": 0.0001,
+  "timestamp_max_s": 0.00001,
+  "maximum_report_step_s": 5.0,
+  "rationale": {
+    "position_velocity": "Implementation comparison budget already used by independent orbit verification: 1 m and 0.001 m/s, not an absolute orbit-accuracy claim. At 7.5 km/s, 1 m corresponds to 0.00014 s along-track, well below the 0.01 s event budget. No tolerance is inferred from GMAT outcomes.",
+    "initial_state": "Cartesian text round-trip at 16 significant digits should be much smaller than 1 mm / 1 micrometre per second; detects frame/scale/epoch conversion errors before propagated agreement.",
+    "events": "Same geometry reused, event root tolerance <=0.001 s plus 5 s cubic-Hermite trajectory interpolation. Check midpoint interpolation against half-cadence data. Budget 0.01 s per edge, 0.02 s duration. Grazing/count discrepancies are failures, not silently discarded.",
+    "convergence": "Numerical resolution changes must consume at most one tenth of the state agreement budget. Compare actual GMAT max step 5 vs 2.5 s (report cadence 5 s); own max step 120 vs 60 s. No claim that both tools model omitted perturbations.",
+    "time": "Elapsed SI seconds reported at precision 16, monotonic and covering exactly the requested horizon; 10 microsecond timestamp budget is smaller than the event tolerance. No decimal UTC day subtraction across leap seconds."
+  }
+}

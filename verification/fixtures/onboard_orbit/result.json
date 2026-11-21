@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "space-one-explicit-rate-wiring",
+  "module": "orbit",
+  "operation": "analyze",
+  "mode": "model",
+  "status": "completed",
+  "implementation_status": "implemented",
+  "validation": {
+    "interface": "passed",
+    "science": "not_assessed"
+  },
+  "created_at_utc": "2026-11-17T15:36:38Z",
+  "mission_sha256": "cae4fb9d7f0aa59ab5bd068160af16a5f904af673340691a9695fab42101eee5",
+  "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+  "inputs": [],
+  "artifacts": {
+    "ephemeris": {
+      "path": "ephemeris.csv",
+      "artifact_type": "ephemeris",
+      "sha256": "e39d3947b4e12e035e79fc73481c242ddc0072b3cf1a7cbba8e3a7c86e9a30f8",
+      "source_kind": "derived"
+    },
+    "observation_windows": {
+      "path": "observation_windows.csv",
+      "artifact_type": "observation_windows",
+      "sha256": "8bdf7a8b340a2c4dc1522ff2a36728d7451e698debf860caa043fb2a974bd82d",
+      "source_kind": "derived"
+    }
+  },
+  "parameters": {
+    "configuration_status": "Synthetic physical handoff validation; no qualified hardware or actual facilities",
+    "force_model": "j2",
+    "rtol": 1e-10,
+    "atol": 1e-05,
+    "max_step_s": 120.0,
+    "event_step_s": 60.0,
+    "event_tolerance_s": 1e-05,
+    "frame_interpolation_step_s": 10.0,
+    "cloud_fraction": 0.0,
+    "ephemeris_step_s": 5.0
+  },
+  "parameters_sha256": "56320baf4936a5473d34075c60eb28d158d44960d0fbfe99fcd91dc347e8b3e4",
+  "summary": "Model executed; scientific validity requires separate evidence."
+}

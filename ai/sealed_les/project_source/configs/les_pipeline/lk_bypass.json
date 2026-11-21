@@ -1,0 +1,9 @@
+{
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "tag": "lk",
+  "mode": "bypass",
+  "flow": {"method": "lk", "speed_policy": "none", "bin": "none"},
+  "mass_denoisers": {},
+  "regressors": {},
+  "sectional": false
+}

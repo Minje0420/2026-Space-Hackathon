@@ -1,0 +1,8 @@
+# torch/torchvision are installed by scripts/setup_server.sh from the matching PyTorch index
+# (cu128 on the 7970X Blackwell GPU, the pair already used there by the other AI modules).
+torch==2.7.1
+torchvision==0.22.1
+numpy==2.3.5
+scipy==1.16.3
+matplotlib==3.10.6
+pytest==8.4.2

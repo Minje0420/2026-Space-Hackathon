@@ -1,0 +1,10 @@
+{
+  "schema": "space_one_decisions_v1",
+  "precision_duration_s": 40,
+  "precision_frame_offsets_s": [0, 16, 32],
+  "inspection_duration_s": 1,
+  "precision_backend": "sealed_les_optional",
+  "presentation_backend": "robust_plane_mad",
+  "presentation_scene_source": "synthetic",
+  "status": "발표용 합성 흐름. 봉인 LES 정량 추론에는 별도 capsule과 실행 환경이 필요합니다."
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.methane.local/1.1.0/power_parameters.schema.json",
+  "type": "object",
+  "properties": {
+    "solar_pointing_model": {
+      "type": "string",
+      "const": "ideal_sun_tracking"
+    },
+    "attitude_power_coupling": {
+      "type": "string",
+      "const": "not_modelled"
+    },
+    "maneuver_energy_basis": {
+      "type": "string",
+      "const": "incremental_bus_wh_above_baseline"
+    },
+    "usable_energy_basis": {
+      "type": "string",
+      "const": "deliverable_bus_wh_above_soc_floor"
+    }
+  },
+  "required": [
+    "solar_pointing_model",
+    "attitude_power_coupling",
+    "maneuver_energy_basis",
+    "usable_energy_basis"
+  ],
+  "additionalProperties": true
+}

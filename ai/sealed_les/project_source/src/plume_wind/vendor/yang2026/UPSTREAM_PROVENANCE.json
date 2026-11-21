@@ -1,0 +1,83 @@
+{
+  "commit": "fdb487b8f1ed5b31f628a56f01d0e8cfb7b5312a",
+  "files": {
+    "README.md": {
+      "byte_identical_to_upstream": true,
+      "bytes": 444,
+      "git_blob_sha": "2d312cb9f636cc0f8a325b59b63efdacecc37060",
+      "sha256": "07168230ad46247d2d218d3c4313a883f095f2d702ab2d8241d542b6f5acd562"
+    },
+    "configs/enh/cnn_aspp.yaml": {
+      "byte_identical_to_upstream": true,
+      "bytes": 726,
+      "git_blob_sha": "14efb80785df063f549d1980e3be58db68b5d974",
+      "sha256": "be2dc1813bd7a5a7574e171ec8d42186b81fcaccfc9e9f03b3d124836930f374"
+    },
+    "configs/enh/inception_unet.yaml": {
+      "byte_identical_to_upstream": true,
+      "bytes": 648,
+      "git_blob_sha": "a35b5258814d84c90921b81e3c7909a912af5adf",
+      "sha256": "1c458e88605241b5d2a4c4f0d5b463970304b7543f673dbbd4ce2e471198f403"
+    },
+    "configs/enh/segformer.yaml": {
+      "byte_identical_to_upstream": true,
+      "bytes": 636,
+      "git_blob_sha": "242573c4d904581ff4d4514ecaf9178c10785853",
+      "sha256": "d2b6865f170302b29f01c8d89b21fae3a352319d2333dd5a610665a309c97280"
+    },
+    "datasets/methane_dataset.py": {
+      "byte_identical_to_upstream": true,
+      "bytes": 2113,
+      "git_blob_sha": "9d0ad31fb51209e4bff64fd40b303c3daf4748ca",
+      "sha256": "5156bcd75e038af83a79d507872da7b616fca26f93547052c0ad1f4000ac72b9"
+    },
+    "losses/tversky.py": {
+      "byte_identical_to_upstream": true,
+      "bytes": 651,
+      "git_blob_sha": "adbdfab6328cc349d5723ceb672744bdbf5558c2",
+      "sha256": "7705097e2757e303dafcdaf7204964bba2a8d87c938c58cb5394be5e9e11bded"
+    },
+    "models/builder.py": {
+      "byte_identical_to_upstream": true,
+      "bytes": 1401,
+      "git_blob_sha": "23df06cabe5e794d150514f9664736a7f20816e6",
+      "sha256": "749c0403e97acbbfbc6453933e916b63d42c7eb80d21a2aba0eab389235fedd5"
+    },
+    "models/cnn_aspp.py": {
+      "byte_identical_to_upstream": true,
+      "bytes": 4099,
+      "git_blob_sha": "72cc194300b12205a258eb31ca8b8306602dba35",
+      "sha256": "fb63e2d4fd81ae355a38d9e7b0a3a840a485cea4b5e1a4f8f060854e6b659e85"
+    },
+    "models/inception_unet.py": {
+      "byte_identical_to_upstream": true,
+      "bytes": 2411,
+      "git_blob_sha": "40ead99fda2bb6bad0a2362a793f6dc226b42857",
+      "sha256": "e4987edb2c86c32cdf04fb8b8e68f26fd35c68921df892273227f6759dbf73c2"
+    },
+    "models/segformer.py": {
+      "byte_identical_to_upstream": true,
+      "bytes": 642,
+      "git_blob_sha": "6bf1ae2ad4e55f5b6003e8c0c368b738a5627f57",
+      "sha256": "fa00999e176268f54c4c38e6b04707332dee47d96c2730c02c5e190800612473"
+    },
+    "requirements.txt": {
+      "byte_identical_to_upstream": true,
+      "bytes": 435,
+      "git_blob_sha": "066fd1c6e4d07a5e198c7be8f2ddec2446d4524a",
+      "sha256": "c14ce75361df47d34a04c74ad4fe33901d1d058c4d895ee3d189b555224e185f"
+    },
+    "train.py": {
+      "byte_identical_to_upstream": true,
+      "bytes": 9564,
+      "git_blob_sha": "4ae887820f424440e5d9a115a8a626d0caf059a4",
+      "sha256": "c6c89ff29315dc842851cba1b17711cc542ae50dacce3e44f2b97fc8fdcac7c6"
+    }
+  },
+  "paper_doi": "10.1038/s41612-026-01387-8",
+  "repository": "https://github.com/yangsy1509/Hyperspectral-DualPath-CH4-Plume",
+  "runtime_module_note": "Only selected model/loss modules are imported. Original train/dataset/builder/configs are preserved for attribution; their absolute imports are not used.",
+  "schema": "plume_wind_yang2026_vendor_v1",
+  "source": "existing verified local upstream snapshot; no remote ref refresh",
+  "upstream_files_modified": false
+}

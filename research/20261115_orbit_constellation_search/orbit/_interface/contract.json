@@ -1,0 +1,545 @@
+{
+  "schema_version": "1.1.0",
+  "stage": "interface_scaffold",
+  "modules": {
+    "orbit": {
+      "label": "군집 궤도와 관측 빈도",
+      "operations": {
+        "analyze": {
+          "inputs": {},
+          "outputs": [
+            "ephemeris",
+            "observation_windows"
+          ]
+        }
+      }
+    },
+    "adcs": {
+      "label": "자세제어와 표적 전환",
+      "operations": {
+        "analyze": {
+          "inputs": {
+            "ephemeris": "ephemeris",
+            "observation_windows": "observation_windows"
+          },
+          "outputs": [
+            "maneuver_estimates",
+            "tracking_capability"
+          ]
+        }
+      }
+    },
+    "power": {
+      "label": "전력계",
+      "operations": {
+        "budget": {
+          "inputs": {
+            "ephemeris": "ephemeris"
+          },
+          "outputs": [
+            "energy_budget"
+          ]
+        },
+        "verify": {
+          "inputs": {
+            "ephemeris": "ephemeris",
+            "observation_windows": "observation_windows",
+            "maneuver_estimates": "maneuver_estimates",
+            "observation_schedule": "observation_schedule"
+          },
+          "outputs": [
+            "power_timeline",
+            "power_assessment"
+          ]
+        }
+      }
+    },
+    "scheduling": {
+      "label": "자율 표적 선정과 관측 스케줄링",
+      "operations": {
+        "plan": {
+          "inputs": {
+            "observation_windows": "observation_windows",
+            "maneuver_estimates": "maneuver_estimates",
+            "tracking_capability": "tracking_capability",
+            "energy_budget": "energy_budget"
+          },
+          "optional_inputs": {
+            "power_feedback": "power_assessment"
+          },
+          "outputs": [
+            "observation_schedule",
+            "scheduling_decisions"
+          ]
+        }
+      }
+    },
+    "methane": {
+      "label": "메탄 플룸 탐지",
+      "operations": {
+        "detect": {
+          "inputs": {
+            "enhancement_grid": "enhancement_grid",
+            "grid_metadata": "grid_metadata"
+          },
+          "optional_inputs": {
+            "reference_mask": "reference_mask",
+            "observation_schedule": "observation_schedule"
+          },
+          "outputs": [
+            "plume_candidates",
+            "plume_mask",
+            "detection_summary"
+          ]
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "ephemeris": {
+      "format": "csv",
+      "filename": "ephemeris.csv",
+      "columns": {
+        "satellite_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frame": {
+          "const": "GCRS",
+          "type": "string"
+        },
+        "x_m": {
+          "type": "number"
+        },
+        "y_m": {
+          "type": "number"
+        },
+        "z_m": {
+          "type": "number"
+        },
+        "vx_m_s": {
+          "type": "number"
+        },
+        "vy_m_s": {
+          "type": "number"
+        },
+        "vz_m_s": {
+          "type": "number"
+        }
+      },
+      "unique_by": [
+        "satellite_id",
+        "time_s"
+      ],
+      "min_rows": 1,
+      "schema_file": "ephemeris.rows.schema.json"
+    },
+    "observation_windows": {
+      "format": "csv",
+      "filename": "observation_windows.csv",
+      "columns": {
+        "window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "satellite_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facility_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "off_nadir_max_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 90
+        },
+        "sun_elevation_min_deg": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "cloud_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "unique_by": [
+        "window_id"
+      ],
+      "min_rows": 0,
+      "schema_file": "observation_windows.rows.schema.json"
+    },
+    "maneuver_estimates": {
+      "format": "csv",
+      "filename": "maneuver_estimates.csv",
+      "columns": {
+        "transition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "satellite_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from_window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to_window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "energy_wh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_torque_nm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_momentum_nms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "unique_by": [
+        "transition_id"
+      ],
+      "min_rows": 0,
+      "schema_file": "maneuver_estimates.rows.schema.json",
+      "unique_constraints": [
+        [
+          "satellite_id",
+          "from_window_id",
+          "to_window_id"
+        ]
+      ],
+      "cost_policy": "one_conservative_cost_per_directed_window_pair; reference_time_s is descriptive, never a lookup/interpolation coordinate"
+    },
+    "tracking_capability": {
+      "format": "csv",
+      "filename": "tracking_capability.csv",
+      "columns": {
+        "window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_tracking_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pointing_error_rad": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_rate_rad_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_torque_nm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_momentum_nms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "unique_by": [
+        "window_id"
+      ],
+      "min_rows": 0,
+      "schema_file": "tracking_capability.rows.schema.json"
+    },
+    "energy_budget": {
+      "format": "csv",
+      "filename": "energy_budget.csv",
+      "columns": {
+        "satellite_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "generation_w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "baseline_load_w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "soc_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "usable_energy_wh": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "unique_by": [
+        "satellite_id",
+        "time_s"
+      ],
+      "min_rows": 1,
+      "schema_file": "energy_budget.rows.schema.json"
+    },
+    "observation_schedule": {
+      "format": "csv",
+      "filename": "observation_schedule.csv",
+      "columns": {
+        "observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "satellite_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facility_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "inspection",
+            "quantification"
+          ]
+        },
+        "priority_score": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "unique_by": [
+        "observation_id"
+      ],
+      "min_rows": 0,
+      "schema_file": "observation_schedule.rows.schema.json"
+    },
+    "scheduling_decisions": {
+      "format": "json",
+      "filename": "scheduling_decisions.json",
+      "schema_file": "scheduling_decisions.schema.json"
+    },
+    "power_timeline": {
+      "format": "csv",
+      "filename": "power_timeline.csv",
+      "columns": {
+        "satellite_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "generation_w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "load_w": {
+          "type": "number",
+          "minimum": 0
+        },
+        "soc_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unserved_energy_wh": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "unique_by": [
+        "satellite_id",
+        "time_s"
+      ],
+      "min_rows": 1,
+      "schema_file": "power_timeline.rows.schema.json"
+    },
+    "power_assessment": {
+      "format": "json",
+      "filename": "power_assessment.json",
+      "schema_file": "power_assessment.schema.json"
+    },
+    "enhancement_grid": {
+      "format": "csv",
+      "filename": "enhancement_grid.csv",
+      "columns": {
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enhancement_ppm_m": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "unique_by": [
+        "row",
+        "column"
+      ],
+      "min_rows": 1,
+      "schema_file": "enhancement_grid.rows.schema.json"
+    },
+    "grid_metadata": {
+      "format": "json",
+      "filename": "grid_metadata.json",
+      "schema_file": "grid_metadata.schema.json"
+    },
+    "reference_mask": {
+      "format": "csv",
+      "filename": "reference_mask.csv",
+      "columns": {
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "is_plume": {
+          "type": "boolean"
+        }
+      },
+      "unique_by": [
+        "row",
+        "column"
+      ],
+      "min_rows": 1,
+      "schema_file": "reference_mask.rows.schema.json"
+    },
+    "plume_mask": {
+      "format": "csv",
+      "filename": "plume_mask.csv",
+      "columns": {
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "is_plume": {
+          "type": "boolean"
+        }
+      },
+      "unique_by": [
+        "row",
+        "column"
+      ],
+      "min_rows": 1,
+      "schema_file": "plume_mask.rows.schema.json"
+    },
+    "plume_candidates": {
+      "format": "csv",
+      "filename": "plume_candidates.csv",
+      "columns": {
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plume_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "centroid_row": {
+          "type": "number",
+          "minimum": 0
+        },
+        "centroid_column": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pixel_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "area_m2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_enhancement_ppm_m": {
+          "type": "number"
+        },
+        "mean_enhancement_ppm_m": {
+          "type": "number"
+        }
+      },
+      "unique_by": [
+        "scene_id",
+        "plume_id"
+      ],
+      "min_rows": 0,
+      "schema_file": "plume_candidates.rows.schema.json"
+    },
+    "detection_summary": {
+      "format": "json",
+      "filename": "detection_summary.json",
+      "schema_file": "detection_summary.schema.json"
+    }
+  },
+  "conventions": {
+    "time": "seconds since mission.epoch_utc; half-open intervals [start_s,end_s)",
+    "positions": "GCRS in m; velocities m/s; ground ITRS; latitude/longitude deg WGS84",
+    "attitude": "Hamilton scalar-first wxyz; active body-to-GCRS; right-handed",
+    "angular_rates": "rad/s in result tables; fields explicitly ending in deg are degrees",
+    "power": "W instantaneous; Wh energy; SOC fraction [0,1]",
+    "methane": "column enhancement ppm*m, not surface concentration or emission rate",
+    "encoding": "UTF-8 JSON and CSV; BOM accepted on input; CSV header order is normative",
+    "maneuver_energy": "Incremental bus-side electrical Wh above baseline; one conservative bound per directed satellite/window pair. Initial acquisition cost needs a separate explicit assumption.",
+    "usable_energy": "Snapshot of deliverable bus Wh above minimum SOC; do not sum snapshots.",
+    "power_generation": "Ideal sun tracking during illumination; incidence factor 1; eclipse/distance still modeled. Actual attitude-panel coupling is not modeled.",
+    "methane_grid": "WGS84 UTM projected metres, north-up square pixels. Origin is upper-left outer corner; columns east, rows south. x=origin_x+(col+0.5)*size; y=origin_y-(row+0.5)*size. Area is projected planar N*size^2."
+  }
+}

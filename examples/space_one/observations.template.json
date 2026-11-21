@@ -1,0 +1,29 @@
+{
+  "schema": "space_one_observations_v1",
+  "mission_sha256": "실제 SPACE_ONE_PLAN_RESULT.json의 값",
+  "epoch_utc": "실제 임무의 UTC epoch",
+  "units": "ppm*m",
+  "observations": [
+    {
+      "observation_id": "실제 일정의 ID",
+      "satellite_id": "sat-A",
+      "facility_id": "실제 시설 ID",
+      "window_id": "실제 관측창 ID",
+      "mode": "quantification",
+      "maps_path": "지상 정합한 관측 지도.npz",
+      "sha256": "관측 파일 SHA256",
+      "registered": true,
+      "source_kind": "measured",
+      "frame_times_s": [
+        100,
+        116,
+        132
+      ],
+      "gsd_m": 25,
+      "source_rc": [
+        64,
+        64
+      ]
+    }
+  ]
+}

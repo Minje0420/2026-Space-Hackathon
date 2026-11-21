@@ -1,0 +1,15 @@
+{
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "tag": "m2_oracle_dn_alpha_pending_v1",
+  "mode": "oracle",
+  "flow": {
+    "method": "lk",
+    "denoiser": "outputs/les/pipeline_aux/m2_dn_ft_s7/best.pt",
+    "speed_policy": "none",
+    "bin": "none",
+    "confidence": {"policy": "gated_background_v2"}
+  },
+  "mass_denoisers": {},
+  "regressors": {},
+  "sectional": false
+}

@@ -1,5 +1,6 @@
 """Local comparator. This integrator is NEVER the Basilisk external plant."""
 import numpy as np
+from src.qualification import tracking_rate_limit
 from src.dynamics import (State, control, step, quat_normalize, quat_log,
                           quat_multiply, quat_conjugate, quat_rotate)
 from src.model import settling_time
@@ -70,7 +71,7 @@ def qualify(trace, config, mission, parameters, reference, window):
     rate=float(np.max(np.linalg.norm(trace['w'],axis=1)))*factor
     checks={'geometry':bool(geometry),
         'attitude':bool(np.max(trace['attitude_error_rad'])*factor<=parameters.get('pointing_tolerance_rad',.001)),
-        'tracking_rate':bool(rate<=np.deg2rad(mission['constraints']['stare_peak_rate_target_deg_s'])),
+        'tracking_rate':bool(rate<=tracking_rate_limit(config,mission,parameters)[0]),
         'wheel_momentum':bool(np.all(np.max(np.abs(trace['h']),axis=0)*factor<config.h_limit*(1-1e-7))),
         'wheel_torque':bool(np.all(np.max(np.abs(trace.get('applied_u',trace['u'])),axis=0)<=config.u_limit+1e-10)),
         'relative_wheel_speed':bool(np.all(np.max(np.abs(trace.get('wheel_speed_rad_s',trace['h']/config.Js-trace['w']@config.A)),axis=0)<=config.speed_limit+1e-10))}

@@ -42,9 +42,9 @@ def main():
     scenario_mission = mission(DURATION_S, "proposal-table11-v1")
     scenario_mission["mission_id"] = "power-proposal-table11-v1"
     scenario_mission["assumptions"].update({
-        "load_budget": "Table 11 concept loads: ADCS 8 W + OBC 8 W continuous; payload 20 W at 15%; S-band 5 W at 30%; X-band 20 W at 10%; thermal/other 5 W at 50%. All are proposal assumptions, not measurements.",
+        "load_budget": "Table 11 concept loads: ADCS 9.5 W (team decision 2026-11-17; 8.9 W continuous here, FOG 7 W as a pass load) + OBC 8 W continuous; payload 20 W at 15%; S-band 5 W at 30%; X-band 20 W at 10%; thermal/other 5 W at 50%. All are proposal assumptions, not measurements.",
         "schedules": "Synthetic electrical duty-cycle schedule only. A single wide protocol window does not certify visibility, Sun elevation, tracking or science. Both imaging modes use the Table 11 20 W concept value.",
-        "maneuver_accounting": "Table 11 already budgets continuous ADCS 8 W. This reference has zero separate initial acquisition and no inter-window maneuvers; no claim is made that actual maneuver consumption is covered by 8 W.",
+        "maneuver_accounting": "Table 11 budgets continuous ADCS 8.9 W (9.5 W minus the FOG average, which is a pass load). This reference has zero separate initial acquisition and no inter-window maneuvers; no claim is made that actual maneuver consumption is covered by 8.9 W.",
         "partial_period": "Each final partial nominal-orbit block is time-scaled to preserve exactly the Table 11 duty fractions over the requested duration; this is a load-budget arithmetic reference, not a predicted operational schedule.",
     })
     schedule = build_schedule(DURATION_S)
@@ -83,10 +83,11 @@ def main():
     metadata = dict(generator="scripts/generate_proposal_cases.py", requests=names,
         duration_s=DURATION_S, nominal_period_s=PERIOD_S,
         ephemeris_rows=len(datasets["ephemeris"]), observations=len(schedule),
-        imaging_seconds=imaging_seconds, expected_baseline_wh=384,
+        imaging_seconds=imaging_seconds, expected_baseline_wh=405.6,
         expected_communication_wh=84, expected_auxiliary_wh=60,
-        expected_imaging_wh=72, expected_budget_load_wh=528,
-        expected_verify_load_wh=600, expected_verify_mean_load_w=25,
+        expected_imaging_wh=72, expected_budget_load_wh=549.6,
+        expected_verify_load_wh=621.6, expected_verify_mean_load_w=25.9,
+        note="verify loads exclude the FOG/cooling pass loads; Table 11 mean with ADCS 9.5 W = 26.5 W (25.9 W + FOG average 0.6 W)",
         parameters_sha256=configured_hash, mission_sha256=mission_hash,
         contract_sha256=contract_digest,
         source="Proposal Table 11, PDF pages 23-24; concept assumptions, not measured hardware")

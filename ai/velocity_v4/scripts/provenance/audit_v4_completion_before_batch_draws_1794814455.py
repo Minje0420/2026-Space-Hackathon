@@ -1,0 +1,564 @@
+"""Metadata/CSV-only v4 completion audit; never opens arrays or checkpoints.
+
+Missing future artifacts remain pending. Scientific completion and verified PC
+delivery are separate. This program never updates an agent goal's status.
+"""
+from __future__ import annotations
+import argparse,csv,hashlib,json,math,statistics,struct,time
+from collections import Counter,defaultdict
+from datetime import datetime,timezone
+from pathlib import Path
+
+ROLES=('train','cal','val','test');FAMILIES={('fine','neutral'),('fine','convective'),('wide','neutral'),('wide','convective')}
+TOL=(10,15,20,25,30,40,50);SUBSETS={'all','gsd_ge10','snr_ge4','gsd_ge10_snr_ge4'}
+FORBIDDEN={'.npy','.npz','.pt','.pth','.nc','.h5','.hdf5','.tif','.tiff','.png','.jpg','.bin'}
+FAMILY_NAMES={tier+'_'+stability for tier,stability in FAMILIES}
+BUDGET_STOP_REASON='budget_forecast48exceeds50_after_four_families'
+EXAMPLE_ARRAY_SHAPES={
+ 'noisy':[3,128,128],'noise_unit':[3,128,128],'clean':[3,128,128],'velocity':[2,128,128],
+ 'column':[128,128],'valid':[128,128],'global_velocity':[2],'transect_flux':[184],
+ 'transect_index':[128,128],'transect_axis':[2],'gsd_m':[],'dt_s':[2],'emission_kgph':[],
+ 'prepared_gate':[128,128],'prepared_detected':[],'prepared_area':[3,128,128],
+ 'prepared_gated':[3,128,128],'prepared_mass_general':[3,128,128],'prepared_source':[2],'prepared_gsd':[],
+ 'mass_emission_config_json':[],'mass_scalar_factors_json':[],
+ **{f'predicted_velocity_seed{s}':[2,128,128]for s in(7,17,27)}}
+
+def example_manifest_errors(complete,replay):
+ errors=[]
+ for key in('complete','as_run_capture','no_test_data','one_small_example_only','new_mass_replay_without_old_helper_weights'):
+  if complete.get(key)is not True:errors.append('example completion flag absent: '+key)
+ if complete.get('neural_inference_during_export')is not False or complete.get('dataset')!='tval2_n200'or complete.get('gsd_m')!=25:
+  errors.append('example as-run validation identity differs')
+ shapes=complete.get('array_shapes',{});dtypes=complete.get('array_dtypes',{})
+ if set(shapes)!=set(EXAMPLE_ARRAY_SHAPES)or set(dtypes)!=set(EXAMPLE_ARRAY_SHAPES):errors.append('example must contain the exact complete25field shape/dtype manifest')
+ for key,shape in EXAMPLE_ARRAY_SHAPES.items():
+  if shapes.get(key)!=shape:errors.append('example required shape differs: '+key)
+  dtype=dtypes.get(key,'')
+  expected='bool'if key in('valid','prepared_area','prepared_detected')else'int16'if key=='transect_index'else'float64'if key in('prepared_source','prepared_gsd')else'float32'
+  if key.startswith('mass_'):
+   if not isinstance(dtype,str)or not dtype.startswith('<U'):errors.append('example JSON dtype differs: '+key)
+  elif dtype!=expected:errors.append('example dtype differs: '+key)
+ if not(replay.get('passed')is True and replay.get('method_rows')==9 and replay.get('all7_flags_and_no_output_patterns_identical')is True
+  and replay.get('neural_weights_loaded_for_replay')is False and replay.get('true_arrays_used_for_mass')is False):
+  errors.append('nine-path example replay proof incomplete')
+ difference=replay.get('maximum_finite_relative_difference')
+ if difference is not None and(not isinstance(difference,(int,float))or not math.isfinite(difference)or not 0<=difference<=1e-4):
+  errors.append('example replay relative difference exceeds1e-4')
+ return errors
+
+def reduced_pool_exception(train,final,checkpoint24,checkpoint24_complete,cost_evidence=None):
+ """The authorized budget stop preserves every already accepted extra flow."""
+ return(24<=train<48 and final.get('minimum48_unmet_due_to_budget')is True
+  and final.get('stop_reason')==BUDGET_STOP_REASON
+  and final.get('les_stage_complete')is True and final.get('final_train_runs')==train
+  and final.get('accepted_train_runs')==train
+  and float(final.get('forecast_pool_card_hours',{}).get('48',0)or 0)>50
+  and checkpoint24.get('accepted_train_runs',0)>=24
+  and set((cost_evidence or checkpoint24).get('forecast_observed_families',[]))==FAMILY_NAMES
+  and checkpoint24_complete.get('status')=='complete'
+  and checkpoint24_complete.get('new_train_flow_runs')==24)
+
+def actual_training_step(rows,seed):
+ return max([r.get('step',0)for r in rows if r.get('seed')==seed
+  and all(isinstance(r.get(k),(int,float))and math.isfinite(r[k])for k in('loss','grad_norm'))]or[0])
+
+def return_ready_binding_errors(proof,ready):
+ """Bind PC assertions to the exact server package receipt, without binary IO."""
+ errors=[]
+ if ready.get('ready')is not True:errors.append('server FINAL_RETURN_READY is absent or not ready')
+ if not ready.get('scientific_audit_sha256')or proof.get('scientific_audit_sha256')!=ready.get('scientific_audit_sha256'):
+  errors.append('scientific audit SHA differs from server package receipt')
+ archive=ready.get('archive',{});verified_archive=proof.get('archive',{})
+ for key in('path','sha256','bytes'):
+  if archive.get(key)is None or verified_archive.get(key)!=archive.get(key):errors.append('archive '+key+' differs from server package receipt')
+ count=ready.get('files')
+ if type(count)is not int or count<=0 or type(proof.get('files_verified'))is not int or proof.get('files_verified')!=count:
+  errors.append('verified member count differs from server package receipt')
+ example=ready.get('small_example',{});verified_example=proof.get('small_example',{})
+ for key in('path','complete','gsd_m'):
+  if example.get(key)is None or verified_example.get(key)!=example.get(key):errors.append('small example '+key+' differs from server package receipt')
+ return errors
+
+def inside(root,relative):
+ p=(Path(root)/relative).resolve()
+ if not p.is_relative_to(Path(root).resolve()):raise ValueError('Audit path escapes own v4 root')
+ return p
+def read(path,default=None):
+ p=Path(path)
+ if p.suffix.lower()in FORBIDDEN:raise ValueError('Audit never opens image/LES/checkpoint arrays: '+str(p))
+ return json.loads(p.read_text(encoding='utf-8-sig'))if p.is_file()else default
+def lines(path):
+ p=Path(path)
+ if not p.is_file():return[]
+ out=[]
+ for line in p.read_text(encoding='utf-8-sig').splitlines():
+  if line.strip():out.append(json.loads(line))
+ return out
+def atomic(path,value):
+ p=Path(path);p.parent.mkdir(parents=True,exist_ok=True);q=p.with_name(p.name+'.pending')
+ q.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8');q.replace(p)
+def metadata_sha(path):
+ p=Path(path)
+ if p.suffix.lower()not in{'.py','.json','.jsonl','.txt','.md','.csv'}:raise ValueError('Only metadata/source files may be hashed by audit')
+ return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def example_metadata_status(root):
+ """Inspect only JSON/CSV and stat bindings, never the example/cache NPZ body."""
+ root=Path(root);complete=read(inside(root,'example/COMPLETE.json'),{})
+ if not complete:return{'complete':False,'errors':['example/COMPLETE.json missing'],'no_NPZ_payload_read':True}
+ replay=read(inside(root,'example/MASS_REPLAY_VERIFIED.json'),{});errors=example_manifest_errors(complete,replay)
+ relative='example/complete_25m_example.npz';binding=complete.get('files',{}).get(relative,{})
+ try:
+  folder=inside(root,'example');archives=sorted(str(p.relative_to(root))for p in folder.iterdir()if p.is_file()and p.suffix.lower()in('.npz','.npy'))
+  path=inside(root,relative);size=path.stat().st_size
+  if archives!=[relative]or not 0<size<=10*1024**2:errors.append('example must contain exactly one NPZ at most10MiB')
+  sha=binding.get('sha256','')
+  if binding.get('bytes')!=size or not isinstance(sha,str)or len(sha)!=64 or any(x not in'0123456789abcdef'for x in sha.lower()):errors.append('example NPZ source hash/size binding absent')
+  if complete.get('array_archive')!={'path':relative,**binding}:errors.append('example array archive binding differs')
+  required={relative,'example/metadata.json','example/predictions.csv','example/replay_mass_paths.py','example/README_KO.txt','example/replayed_mass_paths.csv','example/MASS_REPLAY_VERIFIED.json'}
+  if not required<=set(complete.get('files',{})):errors.append('example portable source/text member absent')
+  for member in required:
+   record=complete.get('files',{}).get(member,{})
+   if inside(root,member).stat().st_size!=record.get('bytes'):errors.append('example member stat binding differs: '+member)
+  meta=read(inside(root,'example/metadata.json'),{});source=complete.get('source_capture',{});capture=read(inside(root,'example_preparation/CAPTURE.json'),{})
+  if not(meta.get('set')=='tval2_n200'and meta.get('index')==complete.get('index')and meta.get('source_role')=='val'and meta.get('metadata',{}).get('gsd_m')==25):errors.append('example metadata validation identity differs')
+  sourcepath='example_preparation/tval2_n200_first25m.npz'
+  if source.get('path')!=sourcepath or source.get('bytes')!=inside(root,sourcepath).stat().st_size:errors.append('as-run cache stat binding differs')
+  index=complete.get('index',-1)
+  if not(type(index)is int and index>=0 and capture.get('complete')is True and capture.get('dataset')=='tval2_n200'and capture.get('role')=='val'
+   and capture.get('index')==index and capture.get('gsd_m')==25 and capture.get('test_data')is False and capture.get('capture')==sourcepath
+   and capture.get('batch_size')==8 and capture.get('batch_begin')==index//8*8 and capture.get('batch_begin')<=index<capture.get('batch_stop',-1)<=capture.get('batch_begin')+8):errors.append('as-run cache validation/B8 identity differs')
+  if any(source.get(key)!=capture.get(key)for key in('index','batch_begin','batch_stop')):errors.append('example/cache selected row binding differs')
+  with inside(root,'example/replayed_mass_paths.csv').open(newline='',encoding='utf-8-sig')as stream:rows=list(csv.DictReader(stream))
+  methods={f'seed{seed}_{path}'for seed in(7,17,27)for path in('blend_cal','ime_p95_cal','direct_flux')}
+  if len(rows)!=9 or{row.get('method')for row in rows}!=methods or not all(row.get('all7_flags_identical')=='True'and row.get('finite_pattern_identical')=='True'for row in rows):errors.append('example replay CSV nine-path flags differ')
+ except Exception as exc:errors.append('example metadata/stat contract exception: '+repr(exc))
+ return{'complete':not errors,'errors':errors,'required_array_fields':len(EXAMPLE_ARRAY_SHAPES),'NPZ_binding':binding,
+  'array_shapes':complete.get('array_shapes',{}),'array_dtypes':complete.get('array_dtypes',{}),'replay_rows':replay.get('method_rows'),
+  'no_NPZ_payload_read':True,'completion_is_delivery_evidence_only':True}
+def uuid(value,index_map=None):
+ value=str(value)
+ if value.isdigit():value=(index_map or{}).get(value,'unresolved-index-'+value)
+ return value.removeprefix('GPU-').lower()
+def merge_seconds(spans):
+ merged=[]
+ for start,end in sorted(spans):
+  if not(math.isfinite(start)and math.isfinite(end)and end>=start):raise ValueError('Invalid GPU time interval')
+  if merged and start<=merged[-1][1]:merged[-1]=(merged[-1][0],max(merged[-1][1],end))
+  else:merged.append((start,end))
+ return sum(b-a for a,b in merged)
+def budget(events,now,index_map=None):
+ starts={};spans=defaultdict(list);stages=defaultdict(lambda:defaultdict(list));errors=[]
+ for event in events:
+  key=(uuid(event['device'],index_map),str(event['job_id']),int(event['pid']))
+  if key[0].startswith('unresolved-index-'):errors.append('physical GPU UUID unresolved '+key[0])
+  stamp=float(event['time_unix'])
+  if event['event']=='start':
+   if key in starts:errors.append('duplicate start '+str(key))
+   starts[key]=(stamp,str(event['stage']))
+  elif event['event']=='end':
+   if key not in starts:errors.append('unmatched end '+str(key));continue
+   begin,stage=starts.pop(key);spans[key[0]].append((begin,stamp));stages[stage][key[0]].append((begin,stamp))
+ for key,(begin,stage)in starts.items():spans[key[0]].append((begin,now));stages[stage][key[0]].append((begin,now))
+ total=sum(merge_seconds(x)for x in spans.values())/3600
+ stage_hours={stage:sum(merge_seconds(x)for x in devices.values())/3600 for stage,devices in stages.items()}
+ return{'total_card_hours':total,'stage_card_hours':stage_hours,'LES_card_hours':stage_hours.get('les',0.),
+  'open_jobs':[{'physical_uuid':key[0],'job_id':key[1],'pid':key[2],'started':value[0],'stage':value[1]}for key,value in starts.items()],
+  'errors':errors,'total_within80':total<=80+1e-9,'LES_within50':stage_hours.get('les',0.)<=50+1e-9,
+  'rule':'Union per physical card across stages; stage unions overlap and must not be summed to obtain total'}
+
+def logical_budget(events,now,index_map=None):
+ mapped=[]
+ for row in events:
+  item=dict(row);stage=str(row['stage']);job=str(row['job_id'])
+  logical='stage1'if stage=='les'else'stage3'if stage=='train'else'stage5'if stage=='interval'or job.lower().startswith('stage5b_')else'stage4'if job.startswith('stage4_')else'stage3'if'checkpoint'in job or'pilot'in job else'stage2'
+  item['stage']=logical;mapped.append(item)
+ return budget(mapped,now,index_map)['stage_card_hours']
+def utilization(samples,project_start=None):
+ if len(samples)<2:return{'available':False,'sample_count':len(samples)}
+ samples=sorted(samples,key=lambda x:x['time_unix']);gaps=[b['time_unix']-a['time_unix']for a,b in zip(samples,samples[1:])if b['time_unix']>a['time_unix']]
+ limit=max(30.,3*statistics.median(gaps));sums=defaultdict(lambda:[0.,0.,0.])
+ for left,right in zip(samples,samples[1:]):
+  dt=float(right['time_unix'])-float(left['time_unix'])
+  if dt<=0 or dt>limit:continue
+  for gpu in left['gpus']:
+   key=uuid(gpu['uuid']);value=float(gpu['utilization']);sums[key][0]+=dt;sums[key][1]+=dt*value;sums[key][2]+=dt*(value>=80)
+ span=float(samples[-1]['time_unix'])-float(samples[0]['time_unix'])
+ duration=float(samples[-1]['time_unix'])-float(project_start or samples[0]['time_unix'])
+ return{'available':True,'sample_count':len(samples),'observation_start_unix':samples[0]['time_unix'],'observation_end_unix':samples[-1]['time_unix'],
+  'maximum_included_gap_seconds':limit,'physical_cards':{key:{'time_weighted_mean_utilization_pct':x[1]/x[0],
+   'fraction_observed_seconds_at_least80pct':x[2]/x[0],'observed_seconds':x[0],
+   'coverage_of_observation_window':x[0]/span if span else 0.,'coverage_of_project_elapsed':x[0]/duration if duration>0 else 0.}
+   for key,x in sums.items()if x[0]},'rule':'Left-sample time weighting; long missing sampling gaps are excluded, never imputed'}
+
+class Audit:
+ def __init__(self,root,partial=False):
+  self.root=Path(root).resolve();self.partial=partial;self.checks=[];self.facts={};self.meta_cache={}
+ def doc(self,name,default=None):return read(inside(self.root,name),default)
+ def check(self,stage,name,ok,details=None,evidence=None,exception=False):
+  self.checks.append({'stage':stage,'name':name,'status':'exception'if exception and ok else'pass'if ok else'pending_or_failed',
+   'details':details,'evidence':evidence or[]})
+ def safe(self,stage,method):
+  try:method()
+  except Exception as exc:self.check(stage,'metadata_contract_exception',False,repr(exc))
+ def meta(self,relative):
+  if relative not in self.meta_cache:self.meta_cache[relative]=lines(inside(self.root,relative))
+  return self.meta_cache[relative]
+ def record_ok(self,rec):
+  if set(rec.get('subsets',{}))!=SUBSETS or'25'not in rec.get('per_pixel_size',{}):return False
+  for value in list(rec['subsets'].values())+list(rec['per_pixel_size'].values()):
+   n,reported=value['n'],value['reported'];counts=[value['success'][str(k)]for k in TOL]
+   if not(0<=reported<=n and counts==sorted(counts)and all(type(x)is int and 0<=x<=reported for x in counts)):return False
+  for field in('n','reported'):
+   if sum(x[field]for x in rec['per_pixel_size'].values())!=rec['subsets']['all'][field]:return False
+  return all(sum(x['success'][str(k)]for x in rec['per_pixel_size'].values())==rec['subsets']['all']['success'][str(k)]for k in TOL)
+ def csv_spot(self,folder,rec,metadata):
+  path=inside(self.root,str((folder/rec['prediction_csv']).relative_to(self.root)))
+  with path.open(newline='',encoding='utf-8-sig')as f:reader=csv.DictReader(f);rows=list(reader);fields=reader.fieldnames
+  if fields!=['index','gsd_m','snr','emission_true_kgph','emission_estimate_kgph','relative_error']:return False
+  if len(rows)!=len(metadata):return False
+  errors=[];gsd=[];snr=[]
+  for i,(row,meta)in enumerate(zip(rows,metadata)):
+   if int(row['index'])!=i or meta['index']!=i:return False
+   truth=float(row['emission_true_kgph']);estimate=float(row['emission_estimate_kgph']or'nan');signed=float(row['relative_error']or'nan')
+   if truth<=0 or not math.isclose(truth,float(meta['emission_mean_kgph']),rel_tol=1e-12):return False
+   expected=(estimate-truth)/truth
+   if not(math.isnan(signed)and math.isnan(expected))and not math.isclose(signed,expected,rel_tol=1e-12,abs_tol=1e-13):return False
+   if float(row['gsd_m'])!=float(meta['gsd_m'])or float(row['snr'])!=float(meta['snr']):return False
+   errors.append(abs(expected));gsd.append(float(row['gsd_m']));snr.append(float(row['snr']))
+  subsets={'all':[True]*len(rows),'gsd_ge10':[x>=10 for x in gsd],'snr_ge4':[x>=4 for x in snr],
+   'gsd_ge10_snr_ge4':[x>=10 and y>=4 for x,y in zip(gsd,snr)]}
+  subsets.update({'gsd:'+key:[x==float(key)for x in gsd]for key in rec['per_pixel_size']})
+  for group,mask in subsets.items():
+   values=[e for e,m in zip(errors,mask)if m];finite=[x for x in values if math.isfinite(x)]
+   stored=rec['per_pixel_size'][group[4:]]if group.startswith('gsd:')else rec['subsets'][group]
+   if stored['n']!=len(values)or stored['reported']!=len(finite):return False
+   if any(stored['success'][str(k)]!=sum(x<=k/100 for x in finite)for k in TOL):return False
+  return True
+
+ def velocity_csv_spot(self,folder,stored,metadata):
+  """One primary dense velocity CSV per set, using stored numeric fields only."""
+  path=folder/'velocity/seed7.csv'
+  with path.open(newline='',encoding='utf-8-sig')as f:rows=list(csv.DictReader(f))
+  if len(rows)!=len(metadata):return False
+  float32=lambda x:struct.unpack('f',struct.pack('f',x))[0]
+  parsed=[]
+  metric_keys=('mass_weighted_vector_epe_mps','mass_weighted_speed_error_mps','global_vector_epe_mps','global_speed_absolute_error_mps','direction_error_deg')
+  for index,(row,meta)in enumerate(zip(rows,metadata)):
+   if int(row['index'])!=index or meta['index']!=index:return False
+   for key in('gsd_m','snr','noise_sigma_ppm_m'):
+    if float(row[key])!=float(meta[key]):return False
+   if row['stability']!=meta.get('stability',meta.get('les_stability','unknown')):return False
+   item={key:float(row[key])if row.get(key)else None for key in(*metric_keys,'global_speed_true_mps','global_speed_relative_error')}
+   item.update(gsd_m=float(row['gsd_m']),noise_sigma_ppm_m=float(row['noise_sigma_ppm_m']),stability=row['stability'])
+   for tol in(10,20,30):
+    flag=row[f'within_{tol}_pct']in('True','true','1');relative=item['global_speed_relative_error']
+    if flag!=(relative is not None and math.isfinite(relative)and relative<=float32(tol/100)):return False
+    item[f'within_{tol}_pct']=flag
+   parsed.append(item)
+  groups={'all':parsed}
+  groups.update({f'gsd_{g:g}m':[r for r in parsed if r['gsd_m']==g]for g in sorted({r['gsd_m']for r in parsed})})
+  for label,lo,hi in(('below2',0,2),('2to4',2,4),('4to7',4,7),('above7',7,math.inf)):
+   groups['transport_'+label]=[r for r in parsed if r['global_speed_true_mps']is not None and lo<=r['global_speed_true_mps']<hi]
+  for label,lo,hi in(('below50',0,50),('50to100',50,100),('100to200',100,200),('200to400',200,400),('400plus',400,math.inf)):
+   groups['noise_'+label]=[r for r in parsed if lo<=r['noise_sigma_ppm_m']<hi]
+  groups.update({'stability_'+s:[r for r in parsed if r['stability']==s]for s in sorted({r['stability']for r in parsed})})
+  if set(groups)!=set(stored):return False
+  for name,selected in groups.items():
+   rec=stored[name];reported=sum(r['global_vector_epe_mps']is not None for r in selected)
+   if rec.get('n')!=len(selected)or rec.get('reported')!=reported or rec.get('no_output')!=len(selected)-reported:return False
+   if any(rec.get(f'global_speed_within_{tol}_pct')!=sum(r[f'within_{tol}_pct']for r in selected)for tol in(10,20,30)):return False
+   for key in metric_keys:
+    values=[r[key]for r in selected if r[key]is not None]
+    for suffix,expected in(('mean',statistics.mean(values)if values else None),('median',statistics.median(values)if values else None)):
+     actual=rec.get(key+'_'+suffix)
+     if expected is None:
+      if actual is not None:return False
+     elif actual is None or not math.isclose(actual,expected,rel_tol=1e-11,abs_tol=1e-11):return False
+  return True
+
+ def stage1(self):
+  campaign=self.doc('les/CAMPAIGN.json',{});sources=self.doc('data/LES_SOURCES.json',{}).get('sources',[])
+  plans={x['run_id']:x for x in campaign.get('runs',[])}
+  for row in self.doc('les/REPLACEMENTS.json',[]):plans[row['run_id']]=row
+  oldseed=set(campaign.get('original_metadata_only_seeds',[]));oldforce=set(campaign.get('original_metadata_only_forcings',[]))
+  planned=list(plans.values());seeds=[x['seed']for x in planned];forces=[float(x['wind_forcing_mps'])for x in planned]
+  self.check('stage1','planned_independence',bool(planned)and len(seeds)==len(set(seeds))and len(forces)==len(set(forces))and not(set(seeds)&oldseed)and not(set(forces)&oldforce),
+   {'planned_runs_including_replacements':len(planned),'old_seed_inventory':len(oldseed),'old_forcing_inventory':len(oldforce)},['les/CAMPAIGN.json','les/REPLACEMENTS.json'])
+  groups=defaultdict(list)
+  for source in sources:
+   if source.get('origin')=='v4'and source.get('accepted'):groups[source['flow_run_id']].append(source)
+  counts=Counter();families=defaultdict(set);bad=[];tracers=[];mismatches=[]
+  explanations=self.doc('les/METHANET_EXPLANATIONS.json',{})
+  for flow,rows in sorted(groups.items()):
+   plan=plans.get(flow)
+   if not plan:bad.append({'flow':flow,'error':'accepted flow absent from campaign/replacements'});continue
+   role=plan['role'];counts[role]+=1;families[role].add((plan['tier'],plan['stability']))
+   if len(rows)!=3 or{r['tracer_id']for r in rows}!={'s1','s2','s3'}or{r['role']for r in rows}!={role}:bad.append({'flow':flow,'error':'three separate same-role tracers required'})
+   for row in rows:
+    folder=inside(self.root,row['path']);info=read(folder/'run.json',{});qa=read(folder/'les_check.json',{})
+    good=qa.get('pass')is True and info.get('role')==role and info.get('run_id')==row['run_id']and info.get('tracer_id')==row['tracer_id']and float(info.get('dt_out_s',-1))==2
+    good&=info.get('seed')==plan['seed']and math.isclose(float(info.get('wind_forcing_mps',math.nan)),float(plan['wind_forcing_mps']),rel_tol=0,abs_tol=1e-10)
+    good&=bool(qa.get('methanet_binding'))and qa.get('role')==role and qa.get('checker_files',{}).get('scripts/les_check.py')is not None
+    for filename in('column.npy','flux_x.npy','flux_y.npy','run.json'):
+     good&=row.get('files',{}).get(filename)==qa.get('run_binding',{}).get('files',{}).get(filename)
+    if not good:bad.append({'flow':flow,'tracer':row['tracer_id'],'error':'identity/QA/MethaNet/frozen file binding differs'})
+    speed=math.hypot(float(row['bulk_east_mps']),float(row['bulk_north_mps']))
+    if not math.isfinite(speed)or speed<=0:bad.append({'flow':flow,'error':'invalid measured transport'})
+    reason=qa.get('methanet_mismatch_explanation')or info.get('methanet_mismatch_explanation')or explanations.get(row['run_id'])or explanations.get(flow)
+    if qa.get('methanet_gross_mismatch'):
+     policy=info.get('methanet_reference_policy',{})
+     if policy.get('outside_public_range')and policy.get('outside_range_interpretation'):reason=reason or policy['outside_range_interpretation']
+     mismatches.append({'run_id':row['run_id'],'ratio':qa.get('residence_ratio_to_methanet'),'explanation':reason})
+     if not reason:bad.append({'flow':flow,'error':'flagged factor-two MethaNet comparison unexplained'})
+    tracers.append({'flow_run_id':flow,'tracer_id':row['tracer_id'],'role':role,'tier':plan['tier'],'stability':plan['stability'],
+     'seed':plan['seed'],'forcing_mps':plan['wind_forcing_mps'],'transport_mps':speed,'MethaNet_ratio':qa.get('residence_ratio_to_methanet'),
+     'roughness_m':info.get('roughness_m'),'initial_shear_power':info.get('initial_shear_power'),'QA_pass':qa.get('pass')is True})
+  final=self.doc('les/FINAL_RUN_COUNT.json',{});train=counts['train'];forecast=final.get('forecast_pool_card_hours',{})
+  checkpoint24=self.doc('les/CHECKPOINT_24.json',{});checkpoint24_complete=self.doc('model/checkpoints/checkpoint24/COMPLETE.json',{})
+  progress=self.doc('les/PROGRESS.json',{})
+  cost_evidence=progress if set(progress.get('forecast_observed_families',[]))==FAMILY_NAMES else checkpoint24
+  exception=reduced_pool_exception(train,final,checkpoint24,checkpoint24_complete,cost_evidence)
+  below60=48<=train<60 and final.get('stop_reason')=='budget_forecast60exceeds50_but48fits'and float(forecast.get('60',0)or 0)>50
+  self.check('stage1','final_train_pool',train>=60 or below60 or exception,{'actual':train,'target':60,'normal_minimum':48,'valid24budget_exception':exception,'final_marker':final},['les/FINAL_RUN_COUNT.json'],exception=exception)
+  self.check('stage1','required_cal_val_test_counts',all(counts[x]>=n for x,n in{'cal':6,'val':12,'test':6}.items()),dict(counts),['data/LES_SOURCES.json'])
+  self.check('stage1','four_physical_families_per_role',all(families[x]==FAMILIES for x in ROLES),{x:sorted(families[x])for x in ROLES})
+  self.check('stage1','accepted_three_tracer_QA_and_metadata',bool(tracers)and not bad,bad,['les_runs/*/s*/les_check.json'])
+  self.check('stage1','campaign_terminal_marker',final.get('les_stage_complete')is True and final.get('final_train_runs')==train,final)
+  self.facts['LES']={'counts_physical_runs':dict(counts),'accepted_tracers':len(tracers),'tracers':tracers,'MethaNet_flagged':mismatches,
+   'valid24budget_exception':exception,'checkpoint48_performed':False if exception else None,
+   'final_pool_marker':final,'checkpoint24_cost_evidence':checkpoint24,
+   'budget_stop_family_cost_evidence':{key:cost_evidence.get(key)for key in('forecast_observed_families','forecast_pool_card_hours','forecast_raw_pool_card_hours','forecast_cost_incident_exclusions','time_unix','unix')},
+   'timeout_and_STORE_recovery':self.doc('les/TIMEOUT_RECOVERY_v1.json',{}),
+   'failures_and_repairs':self.doc('les/PROGRESS.json',{}).get('failures',{}),'replacement_count':len(self.doc('les/REPLACEMENTS.json',[]))}
+  history=[]
+  for flow,plan in plans.items():
+   folder=inside(self.root,plan['case'])/'v4_job'
+   for path in folder.glob('status*.json'):
+    status=read(path,{})
+    if status.get('status')=='failed'or status.get('publication_recovered_without_resimulation'):
+     history.append({'flow_run_id':flow,'evidence':str(path.relative_to(self.root)),'status':status.get('status'),
+      'error':status.get('error'),'publication_recovered_without_resimulation':status.get('publication_recovered_without_resimulation',False)})
+  self.facts['LES']['failure_and_publication_history']=history
+
+ def stage2(self):
+  plan=self.doc('control/FINAL_PLAN.json',{});names=['cal2',*plan.get('validation_sets',[]),*plan.get('new_test_sets',[])];valid=[];errors=[]
+  for name in names:
+   info=self.doc('data/evaluation/'+name+'/DATASET.json')
+   if not info:continue
+   expected=300 if name!='val2'and name!='test2'and name!='les_val_rb'else 600
+   size=info.get('samples',info.get('count'));role=info['role'];old=name.startswith('les_')
+   expectedrole='cal'if name=='cal2'else'test'if name in plan.get('new_test_sets',[])else'val'
+   okay=size==expected and role==expectedrole and(old or info.get('source_origin')=='v4')
+   meta=self.meta(info['metadata']);okay&=len(meta)==size and[r['index']for r in meta]==list(range(size))
+   okay&=all(r.get('evaluation_role',r.get('les_role',r.get('role')))==role for r in meta)
+   okay&=all(r.get('choice_eligible',False)==(name=='cal2')and r.get('training_eligible',False)is False for r in meta)
+   for key in('noisy','velocity','column','valid','global_velocity','gsd_m','dt_s'):
+    relative=info.get('arrays',{}).get(key);file=inside(self.root,relative)if relative else None;binding=info.get('files',{}).get(relative,{})
+    okay&=bool(file and file.is_file()and file.stat().st_size==binding.get('bytes')and len(binding.get('sha256',''))==64)
+   if not okay:errors.append(name)
+   valid.append({'name':name,'samples':size,'role':role,'source_origin':'main_validation_reporting_only'if old else'v4','metadata':info['metadata']})
+  self.check('stage2','frozen_new_and_legacy_evaluation_descriptors',len(valid)==18 and not errors,{'present':len(valid),'expected':18,'invalid':errors},['data/evaluation/*/DATASET.json'])
+  qualification={name:self.doc('model/qualification/'+name)for name in('SOFTWARE_QUALIFICATION.json','PAIR_TRUTH_GPU_PARITY.json')}
+  self.check('stage2','GPU_synthesis_and_pair_truth_qualification',all(v and v.get('status')=='PASS'for v in qualification.values()),qualification,['model/qualification'])
+  self.facts['datasets']=valid
+
+ def stage3(self):
+  plan=self.doc('control/FINAL_PLAN.json',{});choice=self.doc('model/DESIGN_CHOICE.json',{});comps=choice.get('comparisons',[])
+  self.check('stage3','two_designs_cal2_velocity_choice',choice.get('choice_set')=='cal2'and choice.get('choice_uses_emission')is False and{r['design']for r in comps}=={'middle_anchor','forward_pairs'}and choice.get('chosen_design')in{r['design']for r in comps},choice,['model/DESIGN_CHOICE.json'])
+  weights=[];bad=[];configs=[];training_configs=[]
+  for relative in plan.get('checkpoint_paths',[]):
+   folder=inside(self.root,relative).parent;complete=read(folder/'COMPLETE.json');config=read(folder/'CONFIG.json')
+   if not complete or not config:continue
+   maxstep=actual_training_step([row for file in(folder/'train.log.jsonl',folder/'resume.log.jsonl')for row in lines(file)],complete['seed'])
+   okay=complete.get('status')=='complete'and complete.get('schedule')=='final'and complete.get('optimizer_steps',0)>=20000 and complete.get('selected_checkpoint_step',0)>=20000 and maxstep>=complete.get('optimizer_steps',math.inf)
+   okay&=complete.get('selection_set')=='cal2'and complete.get('selection_uses_emission')is False and complete.get('training_role')=='train'
+   okay&=inside(self.root,relative).is_file()and inside(self.root,relative).stat().st_size==complete.get('best_weight_bytes')and len(complete.get('best_weight_sha256',''))==64
+   okay&=config.get('calibration_set')=='cal2'and config.get('model',{}).get('design')==choice.get('chosen_design')and complete.get('best_cal2_velocity',{}).get('n')==300
+   if not okay:bad.append(relative)
+   roles={r['run_id']:r['role']for r in self.doc('data/LES_SOURCES.json',{}).get('sources',[])}
+   okay&=bool(config.get('train_source_run_ids'))and all(roles.get(rid)=='train'for rid in config.get('train_source_run_ids',[]))
+   okay&=config.get('training_images_cached_npz')is False and config.get('cpu_workers')==0
+   okay&=complete.get('training_images_synthesised_on_gpu')is True and complete.get('CPU_workers')==0
+   okay&=complete.get('new_train_flow_runs')==self.facts.get('LES',{}).get('counts_physical_runs',{}).get('train')
+   okay&=config.get('target_training_fraction_minimum')=='ceil(batch_size/3)/batch_size'and'all3terms use column*valid'in config.get('loss_validity','')
+   if not okay and relative not in bad:bad.append(relative)
+   operational={'root','output','seed','device','resume'}
+   training_configs.append({'arguments':{k:v for k,v in config.get('arguments',{}).items()if k not in operational},'train_source_run_ids':sorted(config.get('train_source_run_ids',[]))})
+   configs.append(config['model']);weights.append({'path':relative,'seed':complete['seed'],'sha256':complete['best_weight_sha256'],'bytes':complete['best_weight_bytes'],'completed_steps':complete['optimizer_steps'],'selected_step':complete['selected_checkpoint_step'],'max_logged_step':maxstep,'model_config':config['model'],'cal2_velocity':complete.get('best_cal2_velocity'),'training_arguments':config.get('arguments',{}),'new_train_flow_runs':complete.get('new_train_flow_runs')})
+  self.check('stage3','three_actual20k_seed_runs',len(weights)==3 and{r['seed']for r in weights}=={7,17,27}and not bad,{'weights':weights,'invalid':bad},plan.get('checkpoint_paths',[]))
+  self.check('stage3','same_final_model_configuration',len(configs)==3 and len({json.dumps(x,sort_keys=True)for x in configs})==1,configs)
+  self.check('stage3','same_final_training_configuration_and_source_pool',len(training_configs)==3 and len({json.dumps(x,sort_keys=True)for x in training_configs})==1,training_configs)
+  checkpoints={};exception=self.facts.get('LES',{}).get('valid24budget_exception',False)
+  for threshold in(24,48):
+   if threshold==48 and exception:
+    self.check('stage3','checkpoint48_val2_report',True,'Not performed: explicit valid24-run LES budget exception; not claimed as a48-run result',exception=True);continue
+   folder=inside(self.root,'model/checkpoint_reports/checkpoint'+str(threshold));report=read(folder/'velocity_results.json');complete=self.doc('model/checkpoints/checkpoint'+str(threshold)+'/COMPLETE.json',{})
+   okay=bool(report and report.get('FP32')is True and report.get('subsets',{}).get('all',{}).get('n')==600 and'gsd_25m'in report.get('subsets',{}))and complete.get('new_train_flow_runs')==threshold and complete.get('status')=='complete'
+   self.check('stage3','checkpoint'+str(threshold)+'_val2_report',okay,report,['model/checkpoint_reports/checkpoint'+str(threshold)])
+   checkpoints[str(threshold)]=report
+  self.facts['model']={'choice':choice,'weights':weights,'run_count_checkpoint_reports':checkpoints,
+   'predeclared_selection_rule':self.doc('model/CAL2_SELECTION_RULE.json',{}),
+   'common_pilot_source_pool':self.doc('model/PILOT_SOURCE_POOL.json',{}),
+   'training_guards_deployment':self.doc('model/orchestration/STAGE3_GUARDS_DEPLOYED.json',{}),
+   'training_guards_CPU_property_tests':self.doc('model/qualification/STAGE3_TRAINING_GUARDS.json',{})}
+
+ def stage4(self):
+  plan=self.doc('control/FINAL_PLAN.json',{});names=plan.get('validation_sets',[])+plan.get('new_test_sets',[])
+  methods={'seed'+str(seed)+'_'+p for seed in(7,17,27)for p in plan.get('new_model_mass_paths',[])}|set(plan.get('fixed_comparisons',[]))|set(plan.get('additional_diagnostics',[]))
+  expected={(name,method)for name in names for method in methods};evidence=self.doc('stage4/report/CSV_RECOUNT_VERIFIED.json',{})
+  recounted={(r['set'],r['method'])for r in evidence.get('records',[])if r.get('all7_subsets_GSD_match')}
+  self.check('stage4','all17x16_CSV_recount_evidence',len(methods)==16 and evidence.get('passed')is True and recounted==expected,{'verified':len(recounted),'expected':len(expected)},['stage4/report/CSV_RECOUNT_VERIFIED.json'])
+  markers={name:self.doc('stage4/'+name,{})for name in('VALIDATION_COMPLETE.json','TEST_COMPLETE.json','COMPLETE.json')}
+  self.check('stage4','validation_test_and_whole_completion_markers',markers['VALIDATION_COMPLETE.json'].get('N_sets')==11
+   and markers['VALIDATION_COMPLETE.json'].get('CSV_recount_verified')is True
+   and markers['TEST_COMPLETE.json'].get('N_sets')==6 and markers['TEST_COMPLETE.json'].get('CSV_recount_verified')is True
+   and markers['COMPLETE.json'].get('datasets')==17 and markers['COMPLETE.json'].get('emission_methods_per_set')==16
+   and markers['COMPLETE.json'].get('all_csv_counts_verified')is True and markers['COMPLETE.json'].get('test2_and_ttest2_once')is True,markers,['stage4/*COMPLETE.json'])
+  records={};bad=[];spots=[]
+  for name in names:
+   folder=inside(self.root,'stage4/results/'+name);result=read(folder/'RESULTS.json')
+   if not result:continue
+   good=result.get('FP32')is True and result.get('selection_eligible')is False and result.get('calibration_refit')is False and set(result.get('records',{}))==methods
+   good&=all(self.record_ok(rec)and rec['subsets']['all']['n']==result['N']for rec in result['records'].values())
+   vel=result.get('velocity_metrics',{});requiredvel={'all','gsd_25m','transport_below2','transport_2to4','transport_4to7','transport_above7','noise_below50','noise_50to100','noise_100to200','noise_200to400','noise_400plus'}
+   good&=set(vel)=={'seed7','seed17','seed27',*plan.get('fixed_comparisons',[])}and all(requiredvel<=set(x)for x in vel.values())
+   good&=all('uniform extension'in result.get('velocity_output_kind',{}).get(m,'')for m in plan.get('fixed_comparisons',[]))
+   meta=self.meta(result['dataset']['metadata']);spot=self.csv_spot(folder,result['records']['seed7_blend_cal'],meta)
+   velocity_spot=self.velocity_csv_spot(folder,vel['seed7'],meta)
+   spots.append({'set':name,'method':'seed7_blend_cal','emission_passed':spot,'velocity_seed7_passed':velocity_spot})
+   if not(good and spot and velocity_spot):bad.append(name)
+   records[name]={'N':result['N'],'role':result['source_role'],'emission_records':result['records'],'velocity_metrics':vel,'checkpoint_sources':result['checkpoint_sources']}
+  self.check('stage4','all17_full_records_and_velocity_groups',len(records)==17 and not bad,{'present':len(records),'invalid':bad,'spots':spots},['stage4/results/*/RESULTS.json'])
+  seal=self.doc('control/SEALED_FINAL.json',{});claims=[];errors=[]
+  for name in plan.get('new_test_sets',[]):
+   claim=self.doc('control/stage4_test_once/'+name+'.json');done=self.doc('stage4/results/'+name+'/TEST_ONCE_COMPLETE.json')
+   if not claim or not done:continue
+   good=claim.get('dataset')==name and claim.get('role')=='test'and claim.get('automatic_retry')is False and set(claim.get('methods',[]))==methods and set(claim.get('checkpoints',[]))==set(plan.get('checkpoint_paths',[]))and done.get('status')=='complete'and done.get('dataset')==name and set(done.get('all_methods',[]))==methods and claim.get('started_unix',0)>=seal.get('sealed_unix',math.inf)
+   if not good:errors.append(name)
+   claims.append({'set':name,'started_unix':claim.get('started_unix'),'complete':good})
+  self.check('stage4','six_new_test_once_dataset_operations',len(claims)==6 and not errors,{'claims':claims,'invalid':errors},['control/stage4_test_once','stage4/results/*/TEST_ONCE_COMPLETE.json'])
+  source_errors=[]
+  if claims:
+   for relative,expectedsha in seal.get('backend',{}).get('source_sha256',{}).items():
+    if metadata_sha(inside(self.root,relative))!=expectedsha:source_errors.append(relative)
+  weights={r['path']:r for r in self.facts.get('model',{}).get('weights',[])}
+  good=seal.get('sealed')is True and seal.get('test_once')is True and seal.get('selection_set')=='cal2'and seal.get('selection_uses_emission')is False and seal.get('post_test_changes_allowed')is False and seal.get('primary_seed')==7 and seal.get('backend',{}).get('FP32')is True
+  good&=set(seal.get('checkpoints',[]))==set(plan.get('checkpoint_paths',[]))and set(seal.get('allowed_test_sets',[]))==set(plan.get('new_test_sets',[]))and bool(seal.get('backend',{}).get('source_sha256'))and not source_errors
+  requiredsource={'model/evaluate_stage4.py','model/velocity_net.py','model/emission_paths.py','interval/scripts/gpu_interval.py','interval/scripts/gpu_mass.py'}
+  good&=requiredsource<=set(seal.get('backend',{}).get('source_sha256',{}))and seal.get('backend',{}).get('batch_size')==8
+  good&=seal.get('backend',{}).get('mass_scalar_factors')=={'blend_cal':.7856113166809677,'ime_p95_cal':.8290084705838434,'stageD':.8349489843975278}
+  good&=all(relative in weights and binding['sha256']==weights[relative]['sha256']and binding['bytes']==weights[relative]['bytes']and binding['seed']==weights[relative]['seed']and binding['optimizer_steps']==weights[relative]['completed_steps']for relative,binding in seal.get('checkpoint_records',{}).items())and len(seal.get('checkpoint_records',{}))==3
+  self.check('stage4','final_seal_weights_source_configuration_unchanged',good,{'changed_source_files':source_errors,'seal_present':bool(seal),'final_weights_not_rehashed':True},['control/SEALED_FINAL.json'])
+  self.facts['stage4']={'datasets':records,'new_test_claims':claims,'seal':seal,'recount_count':len(recounted)}
+
+ def stage5A(self):
+  complete=self.doc('interval/COMPLETE_A.json',{});evidence=self.doc('interval/report_A/CSV_RECOUNT_VERIFIED.json',{});catalog=self.doc('interval/sets/ALL_SETS.json',{})
+  methods={'sealed_target','sealed_general','stageD','e05','lk','truth_velocity'};specs=catalog.get('sets',[]);expected={(s['name'],m)for s in specs for m in methods}
+  covered={(r['set'],r['method'])for r in evidence.get('records',[])if r.get('recount_matches')}
+  bad=[];spots=[]
+  for index,spec in enumerate(specs):
+   name=spec['name'];selected=sorted(methods)[index%6]
+   relative=spec['metadata'];relative=relative if relative.startswith('interval/')else'interval/'+relative
+   meta=self.meta(relative)
+   for method in methods:
+    folder=inside(self.root,'interval/results/'+method+'/'+name);payload=read(folder/'results.json')
+    if not payload or not self.record_ok(payload['records'][0])or payload.get('samples')!=spec['samples']:bad.append((name,method));continue
+    if method==selected:spots.append(self.csv_spot(folder,payload['records'][0],meta))
+  self.check('stage5A','77sets_sixmethods_462_verified_CSVs',complete.get('method_set_pairs')==462 and evidence.get('all_complete')is True and len(specs)==77 and covered==expected and not bad and len(spots)==77 and all(spots),{'coverage':len(covered),'bad':bad,'CSV_spots':len(spots)},['interval/COMPLETE_A.json','interval/report_A/CSV_RECOUNT_VERIFIED.json'])
+  proof=self.doc('interval/qualification300/SHARED_FIELDS_shared_fields_v1.json',{})
+  self.check('stage5A','same_network_outputs300_CPU_GPU_numerical_parity',proof.get('passed')is True and proof.get('N')==300 and set(proof.get('methods',{}))==methods and all(x.get('passed')and x.get('all7_counts_identical')for x in proof.get('methods',{}).values()),{'scope':proof.get('scope'),'no_end_to_end_neural_identity_claim':True},['interval/qualification300/SHARED_FIELDS_shared_fields_v1.json'])
+  self.check('stage5A','complete_Korean_interval_reports',all(inside(self.root,'interval/report_A/'+x).is_file()for x in('REPORT_KO.txt','APPENDIX_ALL7_KO.txt','summary.csv','best_intervals.csv','displacement_summary.csv')),None,['interval/report_A'])
+  self.facts['stage5A']={'complete_marker':complete,'best_intervals':self.csv_rows('interval/report_A/best_intervals.csv'),'summary_path':'interval/report_A/summary.csv','report':'interval/report_A/REPORT_KO.txt','appendix':'interval/report_A/APPENDIX_ALL7_KO.txt'}
+
+ def csv_rows(self,relative):
+  p=inside(self.root,relative)
+  if not p.is_file():return[]
+  with p.open(newline='',encoding='utf-8-sig')as f:return list(csv.DictReader(f))
+ def stage5B(self):
+  complete=self.doc('interval/partB/COMPLETE.json',{});catalog=self.doc('interval/partB/ALL_SETS.json',{});specs=catalog.get('sets',[])
+  methods={prefix+p for prefix in('seed7_','true_field_')for p in('blend_cal','ime_p95_cal','direct_flux')}
+  evidence=self.doc('interval/partB/report/CSV_RECOUNT_VERIFIED.json',{});covered={(r['set'],r['method'])for r in evidence.get('records',[])if r.get('all7_subsets_GSD_match')and r.get('displacement_bins_match')}
+  expected={(s['name'],m)for s in specs for m in methods};bad=[];spots=[]
+  for spec in specs:
+   folder=inside(self.root,'interval/partB/results/'+spec['name']);result=read(folder/'results.json')
+   if not result:bad.append(spec['name']);continue
+   good=result.get('primary_seed')==7 and result.get('FP32')is True and result.get('selection_eligible')is False and set(result.get('records',{}))==methods and all(self.record_ok(x)for x in result.get('records',{}).values())
+   info=read(inside(self.root,spec['dataset'])/'DATASET.json');meta=self.meta(info['metadata'])
+   spot=self.csv_spot(folder,result['records']['seed7_blend_cal'],meta);spots.append(spot)
+   if not(good and spot):bad.append(spec['name'])
+  self.check('stage5B','154sets_primary3paths_plus3diagnostics',complete.get('status')=='complete'and len(specs)==154 and covered==expected and evidence.get('passed')is True and not bad and len(spots)==154 and all(spots),{'verified_method_sets':len(covered),'expected':924,'invalid':bad,'spots':len(spots)},['interval/partB/COMPLETE.json','interval/partB/report/CSV_RECOUNT_VERIFIED.json'])
+  self.check('stage5B','complete_Korean_interval_reports',all(inside(self.root,'interval/partB/report/'+x).is_file()for x in('REPORT_KO.txt','APPENDIX_ALL7_KO.txt','summary.csv','best_intervals.csv','displacement_summary.csv')),None,['interval/partB/report'])
+  self.facts['stage5B']={'complete_marker':complete,'best_intervals':self.csv_rows('interval/partB/report/best_intervals.csv'),'report':'interval/partB/report/REPORT_KO.txt','appendix':'interval/partB/report/APPENDIX_ALL7_KO.txt'}
+
+ def resources(self):
+  events=lines(inside(self.root,'control/gpu_jobs.jsonl'));state=self.doc('control/PROGRESS.json',{});index={str(x['index']):x['uuid']for x in state.get('gpus',[])}
+  now=time.time();result=budget(events,now,index);self.facts['resources']=result
+  result['logical_stage_card_hours']=logical_budget(events,now,index)
+  result['logical_stage_rule']='stage1:LES;stage3:train/pilot/checkpoint;stage5:interval or stage5B prefix;stage4:stage4 prefix;stage2:remaining synthesis/qualification'
+  self.check('resources','physical_card_union_budget',result['total_within80']and result['LES_within50']and not result['errors'],result,['control/gpu_jobs.jsonl'])
+  self.check('resources','all_required_GPU_jobs_closed',not result['open_jobs'],result['open_jobs'])
+  util=utilization(lines(inside(self.root,'logs/gpu_utilization.jsonl')),min([x['time_unix']for x in events]or[time.time()]))
+  self.facts['GPU_utilization']=util;self.check('resources','utilization_history_reportable',util['available'],util,['logs/gpu_utilization.jsonl'])
+
+ def result(self):
+  for stage,method in(('stage1',self.stage1),('stage2',self.stage2),('stage3',self.stage3),('stage4',self.stage4),('stage5A',self.stage5A),('stage5B',self.stage5B),('resources',self.resources)):self.safe(stage,method)
+  stages={stage:all(x['status']in('pass','exception')for x in self.checks if x['stage']==stage)for stage in('stage1','stage2','stage3','stage4','stage5A','stage5B','resources')}
+  self.facts['small_example']=example_metadata_status(self.root)
+  scientific=all(stages.values());snapshot=inside(self.root,'report/SCIENTIFIC_AUDIT_V4.json')
+  base={'schema':'plume_wind_velocity_v4_completion_audit_v1','time_utc':datetime.now(timezone.utc).isoformat(),'partial_mode':self.partial,
+   'stage_complete':stages,'scientific_complete':scientific,'checks':self.checks,'facts':self.facts,
+   'verification_scope':'Only JSON/JSONL/CSV/source metadata; no NN, image arrays, LES arrays, nc, checkpoints or main protected payloads opened; finalweight hashes reused from trainingCOMPLETE',
+   'goal_status_not_updated':True}
+  if scientific and not snapshot.exists():atomic(snapshot,base)
+  proof=self.doc('control/FINAL_RETURN_VERIFIED.json',{});ready=self.doc('control/FINAL_RETURN_READY.json',{})
+  ready_errors=return_ready_binding_errors(proof,ready)
+  expected_weights={r['seed']:r for r in self.facts.get('model',{}).get('weights',[])}
+  delivered={r['seed']:r for r in proof.get('weights_verified',[])}
+  delivery=bool(scientific and self.facts['small_example']['complete']and snapshot.is_file()and not ready_errors and proof.get('verified')is True and proof.get('scientific_audit_sha256')==metadata_sha(snapshot)
+   and proof.get('files_verified',0)>0 and bool(proof.get('archive',{}).get('path'))and len(proof.get('archive',{}).get('sha256',''))==64 and proof.get('archive',{}).get('bytes',0)>0
+   and set(delivered)=={7,17,27}and all(delivered[s]['sha256']==expected_weights[s]['sha256']and delivered[s]['bytes']==expected_weights[s]['bytes']for s in delivered)
+   and proof.get('small_example',{}).get('path')=='example/complete_25m_example.npz'and proof.get('small_example',{}).get('complete')is True and proof.get('small_example',{}).get('gsd_m')==25
+   and proof.get('image_array_files_outside_example')==0 and proof.get('raw_les_arrays_returned')==0)
+  return{**base,'scientific_audit_snapshot':'report/SCIENTIFIC_AUDIT_V4.json'if snapshot.exists()else None,
+   'scientific_audit_sha256':metadata_sha(snapshot)if snapshot.exists()else None,'return_complete':delivery,
+   'goal_complete_verified':scientific and delivery,'return_proof':proof or None,
+   'return_ready_receipt':'control/FINAL_RETURN_READY.json'if ready else None,'return_ready_binding_errors':ready_errors,
+   'completed_components':[s for s,v in stages.items()if v],'pending_components':[s for s,v in stages.items()if not v]}
+
+def self_test():
+ events=[{'event':kind,'time_unix':stamp,'pid':pid,'job_id':job,'stage':stage,'device':device}for kind,stamp,pid,job,stage,device in[
+  ('start',0,1,'a','les','GPU-abc'),('start',1800,2,'b','train','abc'),('end',3600,1,'a','les','GPU-abc'),('end',5400,2,'b','train','abc')]]
+ x=budget(events,5400);assert x['total_card_hours']==1.5 and x['LES_card_hours']==1 and x['stage_card_hours']['train']==1 and not x['errors']
+ assert merge_seconds([(0,80*3600)])/3600==80
+ final={'minimum48_unmet_due_to_budget':True,'stop_reason':BUDGET_STOP_REASON,'les_stage_complete':True,'final_train_runs':27,'accepted_train_runs':27,'forecast_pool_card_hours':{'48':50.01}}
+ checkpoint={'accepted_train_runs':24,'forecast_observed_families':sorted(FAMILY_NAMES)};complete={'status':'complete','new_train_flow_runs':24}
+ assert reduced_pool_exception(27,final,checkpoint,complete)
+ assert not reduced_pool_exception(27,{**final,'forecast_pool_card_hours':{'48':50.}},checkpoint,complete)
+ assert not reduced_pool_exception(27,final,{**checkpoint,'forecast_observed_families':sorted(FAMILY_NAMES)[:3]},complete)
+ assert not reduced_pool_exception(27,final,checkpoint,{**complete,'status':'running'})
+ assert not reduced_pool_exception(27,{**final,'stop_reason':'some budget reason'},checkpoint,complete)
+ assert not reduced_pool_exception(48,{**final,'final_train_runs':48,'accepted_train_runs':48},checkpoint,complete)
+ assert actual_training_step([{'step':20000,'seed':7,'cal2':{}},{'step':19000,'seed':7,'loss':1.,'grad_norm':2.},{'step':20000,'seed':17,'loss':1.,'grad_norm':2.}],7)==19000
+ ready={'ready':True,'scientific_audit_sha256':'a'*64,'archive':{'path':'/own/return_packages/final.tar.gz','sha256':'b'*64,'bytes':1234},'files':17,'small_example':{'path':'example/complete_25m_example.npz','complete':True,'gsd_m':25}}
+ proof={'scientific_audit_sha256':ready['scientific_audit_sha256'],'archive':{**ready['archive'],'local_path':'C:/own/final.tar.gz'},'files_verified':17,'small_example':dict(ready['small_example'])}
+ assert not return_ready_binding_errors(proof,ready)
+ assert return_ready_binding_errors(proof,{})
+ for field,changes in(('archive',{'path':'/another/package.tar.gz'}),('archive',{'sha256':'c'*64}),('archive',{'bytes':1235}),('small_example',{'path':'example/arbitrary.npz'}),('small_example',{'complete':False}),('small_example',{'gsd_m':10})):
+  assert return_ready_binding_errors({**proof,field:{**proof[field],**changes}},ready)
+ assert return_ready_binding_errors({**proof,'files_verified':16},ready)
+ assert return_ready_binding_errors({**proof,'scientific_audit_sha256':'d'*64},ready)
+ try:read(Path('synthetic_unopened_test.npy'));raise AssertionError('array allowed')
+ except ValueError:pass
+ print(json.dumps({'passed':True,'scope':'synthetic physical-card overlap,80h boundary,24-to47 authorized budget exception,actual-step log,server package receipt binding and prohibited-array-open guards only'}))
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path);p.add_argument('--partial',action='store_true');p.add_argument('--output',default='report/AUDIT_V4.json');p.add_argument('--require-return',action='store_true');p.add_argument('--self-test',action='store_true');a=p.parse_args()
+ if a.self_test:self_test();return
+ if not a.root:p.error('--root required')
+ root=a.root.resolve();requirements=read(root/'REQUIREMENTS.json');plan=read(root/'control/FINAL_PLAN.json')
+ if root.name!='20261116_plume_wind_velocity_v4'or not requirements or not plan:p.error('Own root REQUIREMENTS.json and FINAL_PLAN.json required')
+ result=Audit(root,a.partial).result();atomic(inside(root,a.output),result)
+ print(json.dumps({'scientific_complete':result['scientific_complete'],'return_complete':result['return_complete'],'goal_complete_verified':result['goal_complete_verified'],'completed_components':result['completed_components'],'pending_components':result['pending_components']}))
+ if not a.partial and not(result['goal_complete_verified']if a.require_return else result['scientific_complete']):raise SystemExit(2)
+if __name__=='__main__':main()

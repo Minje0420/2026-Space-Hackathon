@@ -1,4 +1,4 @@
-> **Current source update:** Start with [UPDATE_2026_11_13](docs/UPDATE_2026_11_13.md), then each module's EXTERNAL_VALIDATION and handoff documents. The v4 archive below is a preserved baseline; do not treat it as the complete current source or assume blocked external runs passed.
+> **현재 통합 실행:** [SPACE_ONE 시작 안내](SPACE_ONE_시작.md)와 `python SPACE_ONE.py present --output outputs/presentation`부터 확인한다. 이 실행은 40초 관측 일정과 외부 합성 격자의 메탄 후보 검출을 연결한다. 봉인 LES 정량 추론은 별도 캡슐과 실행 환경을 사용한다. 아래 외부 검증 업데이트와 v4 자료는 각 시점의 검증 기록이다.
 
 # 다음 작업을 이어받는 AI와 개발자를 위한 안내
 
@@ -21,7 +21,7 @@
 | `scheduling/` | 고정순서·탐욕·전환 기반 beam 탐색, 작은 문제 exact 대조, 제약과 사건 스냅샷 재계획 | [VALIDATION_RESULTS](scheduling/docs/VALIDATION_RESULTS.md)의 피드백 수용 후 기록 | [IMPLEMENTATION의 레퍼런스](scheduling/docs/IMPLEMENTATION.md) |
 | `methane/` | 입력 컬럼 증가량 격자의 배경 평면·MAD 임계값·연결 성분·면적 필터 | [VALIDATION](methane/docs/VALIDATION.md), [FEEDBACK_UPDATES](methane/docs/FEEDBACK_UPDATES.md) | [IMPLEMENTATION의 레퍼런스](methane/docs/IMPLEMENTATION.md), [EMIT_SOURCES](methane/docs/EMIT_SOURCES.md) |
 
-앞의 3개는 물리·제어 모델이며, 일정기는 탐색 기반 계획 모델, 메탄은 통계 기반 검출 기준선이다. 현재 실행 경로에는 학습된 신경망·학습 가중치·학습 파이프라인이 없다. beam 탐색이나 통계 임계값을 학습 모델이라고 설명하지 않는다. 레퍼런스를 참고한 독립 구현과 원저자 코드 실행·동등성 검증을 구분한다.
+앞의 3개는 물리·제어 모델이며, 일정기는 탐색 기반 계획 모델, `methane.detect`는 통계 기반 검출 기준선이다. 학습된 봉인 LES는 `precision`·`analyze`로 연결한다. beam 탐색이나 통계 임계값을 학습 모델이라고 설명하지 않는다. 레퍼런스를 참고한 독립 구현과 원저자 코드 실행·동등성 검증을 구분한다.
 
 ## 문서와 실행 증거를 해석하는 법
 

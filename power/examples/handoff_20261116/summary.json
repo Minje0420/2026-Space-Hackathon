@@ -1,0 +1,327 @@
+{
+ "description": "스케줄러 통과별 버스 부하 (전력 계산 입력)",
+ "assumptions": {
+  "power_policy": {
+   "battery_wh": 120.0,
+   "soc_min": 0.3,
+   "discharge_eff": 0.9,
+   "standby_w": 18.0,
+   "wheel_w": 1.0,
+   "fog_w": 7.0,
+   "cooling_w": 12.0,
+   "cooling_lead_s": 300.0,
+   "payload_w": 20.0,
+   "reserve_bus_wh": 16.3
+  },
+  "fog_lead_s": 720.0,
+  "stare_s": 10.0,
+  "wheel_spin_inertia_kg_m2": 0.00064,
+  "wheel_regen_efficiency": 0.0,
+  "wheel_friction_coulomb_nm": 0.0005,
+  "nullspace_management": true,
+  "cloud": "uplinked GK2A cloud fraction, 7 min old at first window, expires after 10 min",
+  "generation": "NOT included: compute from sun_body (or q) + panel model",
+  "epoch_utc": "2026-11-16T00:00:00Z (t_s = seconds after epoch)"
+ },
+ "passes": [
+  {
+   "pass": "sat-B@13029",
+   "file": "power_timeline_sat-B_13029.csv",
+   "span_s": [
+    12309,
+    13249
+   ],
+   "fog_on_s": 12309.405221826246,
+   "cooling_on_s": 12729.405221826246,
+   "sim_start_s": 12939.405221826246,
+   "pass_end_s": 13248.893381014244,
+   "observed": [
+    "수도권",
+    "광주",
+    "대구",
+    "부산"
+   ],
+   "not_observed_reasons": {
+    "no time left in window": [
+     "천안",
+     "청주",
+     "영광",
+     "대전",
+     "전주",
+     "원주",
+     "목포",
+     "안동",
+     "순천",
+     "강릉",
+     "여수",
+     "경주",
+     "창원",
+     "포항",
+     "울산"
+    ]
+   },
+   "energy_wh": {
+    "base": 4.7,
+    "fog": 1.826,
+    "cooling": 1.73,
+    "payload": 0.222,
+    "wheel": 0.075
+   },
+   "energy_total_wh": 8.553,
+   "energy_above_standby_wh": 3.853,
+   "mean_w": 32.76,
+   "peak_total_w": 60.93,
+   "peak_at_s": 13045,
+   "wheel_peak_instant_w": 11.88,
+   "wheel_energy_wh": 0.0741
+  },
+  {
+   "pass": "sat-B@97958",
+   "file": "power_timeline_sat-B_97958.csv",
+   "span_s": [
+    97237,
+    98178
+   ],
+   "fog_on_s": 97237.7233359128,
+   "cooling_on_s": 97657.7233359128,
+   "sim_start_s": 97867.7233359128,
+   "pass_end_s": 98177.25818542704,
+   "observed": [
+    "천안",
+    "청주",
+    "대전",
+    "경주",
+    "부산"
+   ],
+   "not_observed_reasons": {
+    "cloud": [
+     "영광",
+     "광주",
+     "목포"
+    ],
+    "no time left in window": [
+     "수도권",
+     "전주",
+     "원주",
+     "안동",
+     "순천",
+     "대구",
+     "여수",
+     "강릉",
+     "창원",
+     "포항",
+     "울산"
+    ]
+   },
+   "energy_wh": {
+    "base": 4.705,
+    "fog": 1.828,
+    "cooling": 1.733,
+    "payload": 0.278,
+    "wheel": 0.07
+   },
+   "energy_total_wh": 8.614,
+   "energy_above_standby_wh": 3.909,
+   "mean_w": 32.95,
+   "peak_total_w": 59.27,
+   "peak_at_s": 97981,
+   "wheel_peak_instant_w": 11.73,
+   "wheel_energy_wh": 0.0682
+  },
+  {
+   "pass": "sat-B@182886",
+   "file": "power_timeline_sat-B_182886.csv",
+   "span_s": [
+    182166,
+    183106
+   ],
+   "fog_on_s": 182166.16944500143,
+   "cooling_on_s": 182586.16944500143,
+   "sim_start_s": 182796.16944500143,
+   "pass_end_s": 183105.40464125684,
+   "observed": [
+    "수도권",
+    "광주",
+    "순천",
+    "창원",
+    "부산"
+   ],
+   "not_observed_reasons": {
+    "no time left in window": [
+     "천안",
+     "영광",
+     "청주",
+     "대전",
+     "전주",
+     "원주",
+     "목포",
+     "안동",
+     "대구",
+     "여수",
+     "강릉",
+     "경주",
+     "포항",
+     "울산"
+    ]
+   },
+   "energy_wh": {
+    "base": 4.7,
+    "fog": 1.826,
+    "cooling": 1.73,
+    "payload": 0.278,
+    "wheel": 0.07
+   },
+   "energy_total_wh": 8.603,
+   "energy_above_standby_wh": 3.903,
+   "mean_w": 32.95,
+   "peak_total_w": 58.97,
+   "peak_at_s": 183000,
+   "wheel_peak_instant_w": 11.95,
+   "wheel_energy_wh": 0.0694
+  },
+  {
+   "pass": "sat-B@267815",
+   "file": "power_timeline_sat-B_267815.csv",
+   "span_s": [
+    267094,
+    268034
+   ],
+   "fog_on_s": 267094.7644982151,
+   "cooling_on_s": 267514.7644982151,
+   "sim_start_s": 267724.7644982151,
+   "pass_end_s": 268033.32543642365,
+   "observed": [
+    "광주",
+    "포항",
+    "울산",
+    "대구"
+   ],
+   "not_observed_reasons": {
+    "cloud": [
+     "창원",
+     "부산"
+    ],
+    "no time left in window": [
+     "수도권",
+     "천안",
+     "영광",
+     "청주",
+     "전주",
+     "대전",
+     "목포",
+     "원주",
+     "순천",
+     "안동",
+     "여수",
+     "강릉",
+     "경주"
+    ]
+   },
+   "energy_wh": {
+    "base": 4.7,
+    "fog": 1.826,
+    "cooling": 1.73,
+    "payload": 0.222,
+    "wheel": 0.072
+   },
+   "energy_total_wh": 8.55,
+   "energy_above_standby_wh": 3.85,
+   "mean_w": 32.74,
+   "peak_total_w": 61.0,
+   "peak_at_s": 267898,
+   "wheel_peak_instant_w": 16.42,
+   "wheel_energy_wh": 0.0702
+  },
+  {
+   "pass": "sat-B@352749",
+   "file": "power_timeline_sat-B_352749.csv",
+   "span_s": [
+    352029,
+    352962
+   ],
+   "fog_on_s": 352029.3049515791,
+   "cooling_on_s": 352449.3049515791,
+   "sim_start_s": 352659.3049515791,
+   "pass_end_s": 352961.0115115256,
+   "observed": [
+    "영광",
+    "목포",
+    "광주",
+    "여수",
+    "부산"
+   ],
+   "not_observed_reasons": {
+    "no time left in window": [
+     "천안",
+     "전주",
+     "청주",
+     "대전",
+     "원주",
+     "순천",
+     "대구",
+     "안동",
+     "창원",
+     "경주",
+     "강릉",
+     "포항",
+     "울산",
+     "제주"
+    ]
+   },
+   "energy_wh": {
+    "base": 4.665,
+    "fog": 1.812,
+    "cooling": 1.707,
+    "payload": 0.278,
+    "wheel": 0.067
+   },
+   "energy_total_wh": 8.529,
+   "energy_above_standby_wh": 3.864,
+   "mean_w": 32.91,
+   "peak_total_w": 58.39,
+   "peak_at_s": 352830,
+   "wheel_peak_instant_w": 11.6,
+   "wheel_energy_wh": 0.0663
+  },
+  {
+   "pass": "sat-B@437694",
+   "file": "power_timeline_sat-B_437694.csv",
+   "span_s": [
+    436973,
+    437889
+   ],
+   "fog_on_s": 436973.5156985889,
+   "cooling_on_s": 437393.5156985889,
+   "sim_start_s": 437603.5156985889,
+   "pass_end_s": 437888.4517643753,
+   "observed": [
+    "제주",
+    "창원",
+    "부산"
+   ],
+   "not_observed_reasons": {
+    "no time left in window": [
+     "순천",
+     "여수",
+     "경주",
+     "울산",
+     "포항"
+    ]
+   },
+   "energy_wh": {
+    "base": 4.58,
+    "fog": 1.779,
+    "cooling": 1.65,
+    "payload": 0.167,
+    "wheel": 0.049
+   },
+   "energy_total_wh": 8.225,
+   "energy_above_standby_wh": 3.645,
+   "mean_w": 32.33,
+   "peak_total_w": 58.88,
+   "peak_at_s": 437727,
+   "wheel_peak_instant_w": 11.27,
+   "wheel_energy_wh": 0.0481
+  }
+ ]
+}

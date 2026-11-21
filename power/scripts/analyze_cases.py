@@ -42,6 +42,17 @@ def independent_load(request, inputs):
             modes["maneuver_wh"] = p.get("initial_acquisition_energy_wh", 0) if rows else 0.0
             modes["maneuver_wh"] += sum(costs[(sat, a["window_id"], b["window_id"])]["energy_wh"]
                                         for a, b in zip(rows, rows[1:]) if a["window_id"] != b["window_id"])
+            # Pass loads (handoff 2026-11-16: FOG, detector cooling) from lead_s before a pass's first
+            # observation to its last observation's end. A new pass starts after a gap > pass_gap_s.
+            gap, groups = p.get("pass_gap_s", 1200.0), []
+            for e in rows:
+                if groups and e["start_s"] - groups[-1][1] <= gap:
+                    groups[-1][1] = max(groups[-1][1], e["end_s"])
+                else:
+                    groups.append([e["start_s"], e["end_s"]])
+            for load in p.get("pass_auxiliary_loads", []):
+                modes["auxiliary_wh"] += sum((end - max(0.0, start - load["lead_s"])) * load["power_w"] / 3600
+                                             for start, end in groups)
         modes["total_wh"] = sum(modes.values())
         result[sat] = modes
     return result

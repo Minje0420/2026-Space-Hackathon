@@ -1,0 +1,52 @@
+{
+  "detector_seal": "outputs/les/detector/selection_seal.json",
+  "execution_policy": {
+    "B1_control": false,
+    "DN": "per-case original frame_scale, original padded noise forward batched; original residual and hard support",
+    "M1": "original B1 per case",
+    "RAFT": "all four directional pairs per accepted case; original joint-pair normalization, integer resize, padding, crop and undo; official model unchanged",
+    "case_batch_size": 16,
+    "fallback_for_nonRAFT_velocity": "original provider unchanged",
+    "new_profile_fingerprint": "includes execution policy and actual sources",
+    "observations": "original noisy_frames accessor plus source_rc only; no clean/Q/truewind prefetch",
+    "only_filter": "original selected-mass rule preserved",
+    "rejected_cases": "no DN or flow NN inputs",
+    "schema": "observed_DN_RAFT_microbatch_v1",
+    "source_files": {
+      "les_microbatch_ops_v2.py": {
+        "bytes": 7942,
+        "path": "/home/kimminje/SPACE_AI/runs/20261114_plume_wind_les/plume_wind/scripts/les_microbatch_ops_v2.py",
+        "sha256": "f8400cfddbbe78afc126662e264eeaf7179a54d1153719925fba1d547f787235"
+      },
+      "les_microbatch_runner_v2.py": {
+        "bytes": 4869,
+        "path": "/home/kimminje/SPACE_AI/runs/20261114_plume_wind_les/plume_wind/scripts/les_microbatch_runner_v2.py",
+        "sha256": "35f5cced2ecbcb28ac7eca418c9ca29dbb5046b160203575e420c1d4a189de76"
+      }
+    }
+  },
+  "flow": {
+    "bin": "none",
+    "checkpoint": "outputs/v2/e06_large_data8000_plume09_30k/best.pt",
+    "confidence": {
+      "policy": "gated_background_v2"
+    },
+    "method": "raft",
+    "raft_resize": "checkpoint",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {
+    "DN_finetune": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_finetune_denoise/best.pt",
+    "DN_mixed": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_mixed_denoise/best.pt",
+    "DN_scratch": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_scratch_denoise/best.pt"
+  },
+  "mode": "gated",
+  "regressors": {
+    "RG_finetune": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_finetune_regress/best.pt",
+    "RG_mixed": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_mixed_regress/best.pt",
+    "RG_scratch": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_scratch_regress/best.pt"
+  },
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": true,
+  "tag": "m3_s7_gated_reference_raw_micro_b16_v2"
+}

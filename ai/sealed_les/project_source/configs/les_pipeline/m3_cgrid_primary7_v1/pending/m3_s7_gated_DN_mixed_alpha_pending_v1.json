@@ -1,0 +1,18 @@
+{
+  "detector_seal": "outputs/les/detector/selection_seal.json",
+  "flow": {
+    "bin": "none",
+    "confidence": {
+      "policy": "gated_background_v2"
+    },
+    "denoiser": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_mixed_denoise/best.pt",
+    "method": "lk",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {},
+  "mode": "gated",
+  "regressors": {},
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": false,
+  "tag": "m3_s7_gated_DN_mixed_alpha_pending_v1"
+}

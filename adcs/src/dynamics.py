@@ -12,6 +12,14 @@ import math
 
 import numpy as np
 
+# Proposal section 3(1): four reaction wheels in a pyramid about body +Z, each
+# spin axis 54.74 deg (arccos(1/sqrt(3))) from +Z, azimuths 45/135/225/315 deg.
+# Isotropic (A A^T = 4/3 I) and any three wheels still span 3 axes.
+PYRAMID_CANT_DEG = math.degrees(math.acos(1/math.sqrt(3)))
+PYRAMID_WHEEL_AXES = [[math.sin(math.radians(PYRAMID_CANT_DEG))*math.cos(math.radians(a)),
+                       math.sin(math.radians(PYRAMID_CANT_DEG))*math.sin(math.radians(a)),
+                       math.cos(math.radians(PYRAMID_CANT_DEG))] for a in (45., 135., 225., 315.)]
+
 
 def cross(a, b):
     return np.array((a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2],
@@ -140,13 +148,12 @@ class Config:
     @classmethod
     def from_parameters(cls, p):
         J = np.asarray(p.get("inertia_tensor_kg_m2",
-                           np.diag(p.get("inertia_diagonal_kg_m2", [2, 2.5, 3]))), dtype=float)
+                           np.diag(p.get("inertia_diagonal_kg_m2", [3.0038, 2.4368, 2.6087]))), dtype=float)
         if J.shape != (3, 3) or not np.all(np.isfinite(J)) or not np.allclose(J, J.T, atol=1e-12):
             raise ValueError("inertia_tensor_kg_m2 must be finite symmetric 3x3")
         if np.min(np.linalg.eigvalsh(J)) <= 0:
             raise ValueError("Inertia must be positive definite")
-        axes = np.asarray(p.get("wheel_axes_body", [[1, 1, 1], [1, -1, -1],
-                                                   [-1, 1, -1], [-1, -1, 1]]), dtype=float)
+        axes = np.asarray(p.get("wheel_axes_body", PYRAMID_WHEEL_AXES), dtype=float)
         if axes.ndim != 2 or axes.shape[1] != 3 or not np.all(np.isfinite(axes)):
             raise ValueError("wheel_axes_body must be finite Nx3")
         norms = np.linalg.norm(axes, axis=1)

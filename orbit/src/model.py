@@ -19,7 +19,8 @@ def continuous_windows(times, margins, evaluate, tolerance=0.001):
     """Refine boundaries and recover grazing passes between negative samples.
 
     LEO event grid <=120s assumes one local access maximum per bracket.
-    Zero-duration tangencies are excluded. Mission edges clip [start,end).
+    Zero-duration tangencies are excluded. Internal boundaries use the feasible
+    side of the root bracket. Mission edges clip [start,end).
     """
     times, margins = np.asarray(times), np.asarray(margins)
     candidates = list(zip(times.tolist(), margins.tolist()))
@@ -36,6 +37,17 @@ def continuous_windows(times, margins, evaluate, tolerance=0.001):
     for (a, fa), (b, fb) in zip(candidates, candidates[1:]):
         if (fa >= 0) != (fb >= 0):
             root = float(brentq(evaluate, a, b, xtol=tolerance/8))
+            if evaluate(root) < 0:
+                outside, inside = root, b if fb >= 0 else a
+                while abs(inside - outside) > tolerance / 8:
+                    midpoint = (inside + outside) / 2
+                    if midpoint in (inside, outside):
+                        break
+                    if evaluate(midpoint) >= 0:
+                        inside = midpoint
+                    else:
+                        outside = midpoint
+                root = inside
             if fb >= 0:
                 start = root
             elif start is not None:
@@ -92,8 +104,13 @@ class AccessAnalysis:
         sun_sin = np.sum(topocentric_sun*up, axis=-1)/np.linalg.norm(topocentric_sun, axis=-1)
         off = np.rad2deg(np.arccos(np.clip(cosine_off, -1, 1)))
         sun_el = np.rad2deg(np.arcsin(np.clip(sun_sin, -1, 1)))
-        margin = np.minimum.reduce([cosine_off-np.cos(np.deg2rad(self.constraints['off_nadir_max_deg'])),
-                                    limb_margin, sun_sin-np.sin(np.deg2rad(self.constraints['min_sun_elevation_deg']))])
+        off_limit = self.constraints['off_nadir_max_deg']
+        sun_limit = self.constraints['min_sun_elevation_deg']
+        margin = np.minimum.reduce([cosine_off-np.cos(np.deg2rad(off_limit)), limb_margin,
+                                    sun_sin-np.sin(np.deg2rad(sun_limit))])
+        # The exported angles must satisfy the same comparison as event roots.
+        outside = (off > off_limit) | (sun_el < sun_limit)
+        margin = np.where(outside, np.minimum(margin, -np.finfo(float).eps), margin)
         return margin, off, sun_el
 
     def windows(self):

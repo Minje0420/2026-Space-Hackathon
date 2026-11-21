@@ -1,0 +1,77 @@
+{
+  "source": "궤도이탈 전력 구간별 계산 (500 km · 1축 구동 패널), 2026-11-15. 개념설계 손계산을 코드로 옮긴 것. 값을 바꾸면 scripts/segment_analysis.py를 다시 돌린다.",
+  "orbit": {
+    "altitude_km": 500.0,
+    "inclination_deg": 40.0,
+    "beta_cases_deg": [0.0, 63.4]
+  },
+  "generation": {
+    "solar_constant_w_m2": 1361.0,
+    "sun_distance_au": 1.0167,
+    "panel_area_m2": 0.24,
+    "cell_efficiency": 0.28,
+    "transfer_efficiency": 0.92,
+    "degradation_factor": 0.85,
+    "tracking_offset_deg": 5.0,
+    "stare_tilt_deg": 30.0,
+    "stare_uses_cos_beta": true,
+    "safe_mode_offset_deg": 10.0,
+    "note": "1축 구동 + 요 조향. 평소에는 태양과 5° 이내, 촬영 중에는 구동을 멈춰 30° 기울어진 채(×cos30°), 베타각만큼 더 어긋남(×cosβ)"
+  },
+  "battery": {
+    "capacity_wh": 120.0,
+    "soc_min": 0.30,
+    "soc_max": 0.95,
+    "charge_efficiency": 0.9,
+    "discharge_efficiency": 0.9,
+    "bus_voltage_v": 28.0,
+    "initial_soc": 0.95
+  },
+  "loads_w": {
+    "adcs": 8.0,
+    "obc": 8.0,
+    "heater_sunlit": 1.0,
+    "heater_eclipse": 5.0,
+    "s_band_idle": 1.0,
+    "s_band_tx_extra": 4.0,
+    "payload": 20.0,
+    "detector_precool": 12.0,
+    "x_band_tx": 20.0,
+    "magnetorquer_dump": 2.0,
+    "wheel_tracking": 1.0
+  },
+  "events": {
+    "slew_energy_wh": 0.047,
+    "slew_energy_basis": "레포 자세제어 명목값. 부품 스펙 데이터시트 기준으로는 약 0.34 Wh(docs/COMPONENT_SPEC_20261115.md)",
+    "inspection_targets": 4,
+    "inspection_s": 105.0,
+    "acquisition_energy_wh": 0.753,
+    "acquisition_s": 120.0,
+    "quantification_s": 80.0,
+    "precool_s": 300.0,
+    "downlink_day_s": 240.0,
+    "downlink_night_s": 480.0,
+    "dump_s": 1200.0
+  },
+  "safe_mode": {
+    "load_sunlit_w": 15.0,
+    "heater_eclipse_extra_w": 4.0
+  },
+  "separation": {
+    "load_w": 16.0,
+    "start_soc": 0.80,
+    "tumbling_average_generation_w": 10.8
+  },
+  "worst_day": {
+    "duration_s": 86400,
+    "warmup_days": 1,
+    "time_step_s": 1.0,
+    "day_passes": [
+      {"orbit": 2, "mode": "inspection"},
+      {"orbit": 6, "mode": "quantification"}
+    ],
+    "night_downlink_orbits": [9, 12],
+    "dump_orbit": 4,
+    "note": "낮 촬영 통과 2회(점검 1, 정량 1, 각각 통과 준비 5분 + 초기 포착 120초 + 촬영 + 다운링크 4분), 밤 다운링크 2회(식 시작부터 8분), 덤핑 1회(일조 20분)"
+  }
+}

@@ -25,14 +25,24 @@ from tools.verify_orbit_handoff import _case,_parameters,execute_step,window_met
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',required=True,type=Path)
-    parser.add_argument('--altitude-km',type=float,default=650.)
+    parser.add_argument('--altitude-km',type=float,default=500.)  # 제안서 표 4: 고도 약 500 km
     parser.add_argument('--roll-reference',choices=['projected_gcrs_north','parallel_transport'],default='parallel_transport')
-    parser.add_argument('--exposure-s',type=float,default=105.)
+    parser.add_argument('--exposure-s',type=float,default=80.)  # 제안서 표 10: 정량 응시 약 80초 (2026-11-16 팀 결정으로 운용은 점검 10 s, 이 도구는 긴 응시 검증용)
     parser.add_argument('--reference-step-s',type=float,default=.1)
     parser.add_argument('--raan-deg',type=float,nargs=3,default=[0.,120.,240.])
     parser.add_argument('--balanced-tasking',action='store_true',help='sat-A target1,sat-B target2,sat-C reserve; no duplicate-view count inflation')
     parser.add_argument('--allow-empty-control',action='store_true')
     parser.add_argument('--timeout-s',type=float,default=1800.)
+    parser.add_argument('--rate-criterion',choices=['mission_target','hardware_capability'],default='mission_target',
+                        help='mission_target: historical hard 0.8deg/s limit; hardware_capability: 0.8deg/s is the expected required rate and the limit is min(wheel capacity, star tracker rate)')
+    parser.add_argument('--star-tracker-max-rate-deg-s',type=float,default=3.0)
+    parser.add_argument('--stare-rate-target-deg-s',type=float,default=None,
+                        help='Override mission stare_peak_rate_target_deg_s (team decision 2026-11-15: 1.1)')
+    parser.add_argument('--adcs-natural-frequency',type=float,default=None,
+                        help='override ADCS gains: kp=J*wn^2, kd=2*zeta*J*wn (rad/s)')
+    parser.add_argument('--adcs-damping',type=float,default=None)
+    parser.add_argument('--exposure-mode',choices=['fixed','cap_to_window'],default='fixed',
+                        help='cap_to_window: each window requests min(exposure, window length floored to 0.1 s)')
     args=parser.parse_args()
     output=(ROOT/args.output).resolve()
     if not output.is_relative_to(ROOT) or output.exists():
@@ -42,6 +52,10 @@ def main():
     output.mkdir(parents=True,exist_ok=False)
     mission=_case()
     mission['mission_id']=f'qualified-design-{args.altitude_km:g}km-{args.roll_reference}-v3'
+    if args.stare_rate_target_deg_s is not None:
+        if not args.stare_rate_target_deg_s>0:
+            raise ValueError('stare rate target must be positive')
+        mission['constraints']['stare_peak_rate_target_deg_s']=float(args.stare_rate_target_deg_s)
     for index,satellite in enumerate(mission['satellites']):
         satellite['altitude_m']=args.altitude_km*1000.
         satellite['raan_deg']=float(args.raan_deg[index])
@@ -54,10 +68,23 @@ def main():
     op,ap,pp=_parameters(args.reference_step_s)
     ap['roll_reference']=args.roll_reference
     ap['qualification_step_s']=min(.1,args.reference_step_s)
+    if args.adcs_natural_frequency is not None:
+        from adcs.src.dynamics import Config as _Cfg
+        _J=np.diag(_Cfg.from_parameters(ap).J)
+        _z=1.0 if args.adcs_damping is None else args.adcs_damping
+        ap['kp_nm_rad']=(_J*args.adcs_natural_frequency**2).tolist()
+        ap['kd_nms_rad']=(2*_z*_J*args.adcs_natural_frequency).tolist()
+        ap['gain_design']=f'wn={args.adcs_natural_frequency:g} rad/s, zeta={_z:g} (2026-11-15 gain study, adcs/docs/GAIN_REDESIGN.md)'
+    ap['tracking_rate_criterion']=args.rate_criterion
+    ap['star_tracker_max_rate_deg_s']=args.star_tracker_max_rate_deg_s
+    from adcs.src.dynamics import Config as _AdcsConfig
+    from adcs.src.qualification import tracking_rate_limit
+    rate_limit_rad_s,rate_basis=tracking_rate_limit(_AdcsConfig.from_parameters(ap),mission,ap)
     report={'status':'failed','schema_version':'1.1.0','run_id':run_id,'mission':mission,
       'mission_sha256':canonical_hash(mission),'contract_sha256':contract_hash(),
       'design':{'altitude_km':args.altitude_km,'raan_deg':args.raan_deg,'balanced_tasking':args.balanced_tasking,'roll_reference':args.roll_reference,'requested_exposure_s':args.exposure_s,
-                'body_rate_limit_deg_s':.8,'cost_safety_factor':ap.get('cost_safety_factor',1.15),
+                'body_rate_limit_deg_s':float(np.rad2deg(rate_limit_rad_s)),'tracking_rate_basis':rate_basis,
+                'exposure_mode':args.exposure_mode,'cost_safety_factor':ap.get('cost_safety_factor',1.15),
                 'fixed_optics_pixel_estimate_m':25*args.altitude_km/500},'steps':[],
       'scope':'Five real numerical operations; full6stage/methane,actual facilities,weather,sensor/flight performance not established.'}
     started=time.perf_counter()
@@ -121,7 +148,13 @@ def main():
         track={row['window_id']:row for row in adcs['tracking_capability']}
         report['qualified_children']=window_metrics(children)
         report['tracking_rows']=adcs['tracking_capability']
-        capable=[w for w in children if track[w['window_id']]['max_tracking_s']>=args.exposure_s]
+        def requested(w):
+            length=float(w['end_s'])-float(w['start_s'])
+            # Floor to 0.1 s so external fixed-step replays (0.01 s plant / 0.1 s control) cover it exactly.
+            return args.exposure_s if args.exposure_mode=='fixed' else min(args.exposure_s,np.floor(length*10+1e-9)/10)
+        durations={w['window_id']:requested(w) for w in children}
+        report['design']['per_window_exposure_s']=durations
+        capable=[w for w in children if track[w['window_id']]['max_tracking_s']>=durations[w['window_id']]-1e-9]
         report['exposure_capable_windows']=len(capable)
         power_result,power=execute('power_budget','power','budget',pp,{'ephemeris':ref('orbit',orbit_result,'ephemeris')})
         schedule_parameters={'algorithm':'transition_aware','requested_duration_s':args.exposure_s,
@@ -131,6 +164,9 @@ def main():
             'facility_priorities':{f['facility_id']:{'base_priority':1.,'risk_score':0.,'age_days':0.,'repair_priority':0.} for f in mission['facilities']}}
         # Only use accepted priority fields; no preference was fitted to a ratio.
         schedule_parameters.pop('facility_priorities')
+        if args.exposure_mode=='cap_to_window':
+            schedule_parameters['window_parameters']={wid:{'requested_duration_s':d} for wid,d in durations.items()
+                                                      if d<args.exposure_s}
         scheduling_inputs={'observation_windows':child_ref,
             'tracking_capability':ref('adcs',adcs_result,'tracking_capability'),
             'maneuver_estimates':ref('adcs',adcs_result,'maneuver_estimates'),
@@ -161,9 +197,9 @@ def main():
         if not verified['power_assessment']['feasible'] or verified['power_assessment']['requires_replan']:
             raise AssertionError('Selected schedule failed power.verify')
         for obs in observations:
-            if obs['end_s']-obs['start_s']<args.exposure_s-1e-8:
+            if obs['end_s']-obs['start_s']<durations[obs['window_id']]-1e-8:
                 raise AssertionError('Exposure silently shortened')
-            if track[obs['window_id']]['peak_rate_rad_s']>np.deg2rad(.8)+1e-12:
+            if track[obs['window_id']]['peak_rate_rad_s']>rate_limit_rad_s+1e-12:
                 raise AssertionError('Rate constraint violated')
         source=[Path(__file__),ROOT/'tools/verify_orbit_handoff.py']
         for module in ['orbit','adcs','power','scheduling']:

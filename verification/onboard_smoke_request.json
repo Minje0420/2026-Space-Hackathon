@@ -1,0 +1,68 @@
+{
+  "schema": "space_one_onboard_v1",
+  "orbit_dir": "fixtures/onboard_orbit",
+  "orbit_request": "fixtures/onboard_orbit/request.json",
+  "adcs_request": "../adcs/validation/basilisk/cases/proposal_500km/adcs_request.json",
+  "satellite_id": "sat-A",
+  "pass_start_s": 6718.222990624553,
+  "lead_s": 90,
+  "decision_s": 5998.222990624553,
+  "soc_now": 0.85,
+  "note": "Isolated software boundary test using synthetic facilities and unchanged on-board defaults, not operational policy approval.",
+  "power_policy": {
+    "battery_wh": 120,
+    "soc_min": 0.3,
+    "discharge_eff": 0.9,
+    "standby_w": 18,
+    "wheel_w": 1,
+    "fog_w": 7,
+    "cooling_w": 12,
+    "cooling_lead_s": 300,
+    "payload_w": 20,
+    "reserve_bus_wh": 16.3
+  },
+  "fog_policy": {
+    "lead_s": 720,
+    "warmup_s": 600,
+    "failed": false
+  },
+  "cloud_policy": {
+    "max_cloud_fraction": 0.5
+  },
+  "uplink": [
+    {
+      "facility_id": "syn-pyeongtaek-lng",
+      "score": 1.0,
+      "mode": "inspection",
+      "stare_s": 1,
+      "frame_interval_s": null,
+      "frames": 1
+    },
+    {
+      "facility_id": "syn-incheon-landfill",
+      "score": 2.0,
+      "mode": "quantification",
+      "stare_s": 40,
+      "frame_interval_s": 16,
+      "frames": 3
+    },
+    {
+      "facility_id": "syn-daegu-landfill",
+      "score": 1.0,
+      "mode": "inspection",
+      "stare_s": 1,
+      "frame_interval_s": null,
+      "frames": 1
+    },
+    {
+      "facility_id": "syn-samcheok-lng",
+      "score": 1.0,
+      "mode": "inspection",
+      "stare_s": 1,
+      "frame_interval_s": null,
+      "frames": 1
+    }
+  ],
+  "record_top": 0,
+  "pass_id": "software-smoke-first-synthetic-pass"
+}

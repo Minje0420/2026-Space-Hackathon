@@ -1,0 +1,24 @@
+{
+  "detector_seal": "outputs/les/detector/selection_seal.json",
+  "flow": {
+    "bin": "none",
+    "checkpoint": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_finetune_vel/best.pt",
+    "denoiser": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_finetune_denoise/best.pt",
+    "method": "velnet",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {
+    "DN_finetune": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_finetune_denoise/best.pt",
+    "DN_mixed": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_mixed_denoise/best.pt",
+    "DN_scratch": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_scratch_denoise/best.pt"
+  },
+  "mode": "gated",
+  "regressors": {
+    "RG_finetune": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_finetune_regress/best.pt",
+    "RG_mixed": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_mixed_regress/best.pt",
+    "RG_scratch": "outputs/les/pipeline_aux/m3_primary7_full12_v1_s7_gated_scratch_regress/best.pt"
+  },
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": false,
+  "tag": "m3_s7_gated_VEL_finetune_ownDN"
+}

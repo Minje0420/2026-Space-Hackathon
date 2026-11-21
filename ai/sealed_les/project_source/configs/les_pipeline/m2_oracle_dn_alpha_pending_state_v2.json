@@ -1,0 +1,17 @@
+{
+  "flow": {
+    "bin": "none",
+    "confidence": {
+      "policy": "gated_background_v2"
+    },
+    "denoiser": "outputs/les/pipeline_aux/m2_dn_ft_s7/best.pt",
+    "method": "lk",
+    "speed_policy": "none"
+  },
+  "mass_denoisers": {},
+  "mode": "oracle",
+  "regressors": {},
+  "schema": "plume_wind_les_pipeline_spec_v1",
+  "sectional": false,
+  "tag": "m2_oracle_dn_alpha_pending_state_v2"
+}

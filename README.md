@@ -1,10 +1,10 @@
-> **2026-11-13 update:** [5-module external validation and operations handoff](docs/UPDATE_2026_11_13.md). Read the current per-module reports before interpreting historical v4 results.
+# SPACE_ONE 메탄 감시 통합본
 
-# 메탄감시 5개 분야 통합 인터페이스
+실행 방법은 [SPACE_ONE 시작 가이드](SPACE_ONE_시작.md)에 있다. `SPACE_ONE.py`로 궤도·자세제어·전력·스케줄링·메탄 탐지를 연결한다. 현재 발표 재현은 합성 500 km 첫 통과, 40초 정밀 계획, 전력 재검증과 통계 메탄 탐지를 실행한다.
 
-> 최신 검증 버전은 [임무 적합 관측 설계 v4](docs/QUALIFIED_OBSERVATIONS.md)다. 650km·RAAN0/1/2°·자유 roll 변경 설계에서 두 합성 표적에 각각 하루2회,총4회105초 일정을 계산하고 정확한 예정 구간의 ADCS 및 전력 verify를 통과했다. 원래500km 대조는80초 일정0이다. 재실행 소스·요청·해시는 dist/qualified_observation_v4_final.zip의 동결 실행 트리에 있다.
+과거 650 km·RAAN 0/1/2° 자유 roll의 105초 관측 검증과 500 km·80초 대조 결과는 [임무 적합 관측 설계 v4](docs/QUALIFIED_OBSERVATIONS.md)에 있다. 분야별 외부 검증 및 운용 인계는 [2026-11-13 업데이트](docs/UPDATE_2026_11_13.md)에 있다.
 
-각 팀이 분야 폴더 하나를 받아 독립적으로 수정·실행하고, 같은 폴더 이름으로 모아 연결하는 초기 구조다. 각 분야 src/model.py에 실제 모델이 존재한다. 최신 궤도 피드백 수정과 orbit→ADCS·power budget 실제3단계 검증은 [ORBIT_HANDOFF_FEEDBACK.md](docs/ORBIT_HANDOFF_FEEDBACK.md)에 기록했다. 전체6단계 모델 통합·실측·하드웨어 인증은 별도다.
+각 분야는 자체 `src/model.py`와 파일 계약으로 독립 실행할 수 있다. 궤도 전달 피드백과 단계별 검증은 [ORBIT_HANDOFF_FEEDBACK.md](docs/ORBIT_HANDOFF_FEEDBACK.md)에 기록했다.
 
 ## GitHub에서 바로 작업을 이어받기
 
@@ -16,21 +16,19 @@ AI와 개발자는 [AGENTS.md](AGENTS.md)의 읽기 순서를 따른다. 분야�
 
 ## 바로 실행
 
-Python 3.11 이상을 대상으로 한다. 인터페이스 자체는 추가 패키지 설치 없이 실행된다. 현재 검증 환경은 Windows와 Python 3.13.9이며 macOS/Linux 및 Python 3.11 실행은 아직 직접 확인하지 않았다.
+Python 3.11 이상으로 저장소 루트에서 실행한다. 6단계 정적 fixture와 규격 동기화 검사는 표준 라이브러리만 사용한다. 모델 계산에는 [시작 가이드의 수치 패키지 설치](SPACE_ONE_시작.md#발표-재현과-모델-실행)가 필요하다. 검증 환경은 Windows / Python 3.13.9다.
 
 ```shell
-python run_demo.py
-python -m unittest discover -s tests -v
-python tools/sync_interfaces.py --check
-python tools/package_modules.py
+python -B SPACE_ONE.py demo --output outputs/fixture
+python -B tools/sync_interfaces.py --check
 ```
 
-run_demo는 합성 예제로 6개 작업을 연결한다. 결과는 outputs/실행ID/에 저장된다. integration_status=passed는 연결 성공이며 scientific_status=not_assessed로 표시된다. 실제 수치 검증 결과로 발표하지 않는다.
+`integration_status=passed`는 정적 예제의 연결 성공을 뜻한다. fixture의 수치 검증 범위는 `scientific_status=not_assessed`로 표시한다.
 
 ## 폴더
 
 ```text
-methane_project/
+SPACE_ONE/
   orbit/             군집 궤도와 관측 빈도
   adcs/              자세제어와 표적 전환
   power/             전력 예산과 촬영 일정 재확인
@@ -43,13 +41,14 @@ methane_project/
   docs/              인터페이스·협업·진행 기록
   tests/             통합과 잘못된 입력 테스트
   tools/             공통 규격 동기화와 팀별 배포
-  run_demo.py        합성 예제의 연결 확인
+  SPACE_ONE.py       통합 진입점
+  verification/      검증 기록과 탑재·전력 재현 입력
   run_pipeline.py    fixture/model 통합 실행
 ```
 
 ## 팀원에게 전달
 
-dist/orbit_starter_v1.1.0.zip 등 각 분야 ZIP 하나를 전달한다. ZIP 안에는 src, 실행기, 입력, 정적 출력 예제, 공통 규격 사본, 레퍼런스·목표 문서와 독립 테스트가 포함된다. 부모 디렉터리와 다른 분야는 필요하지 않다.
+`python -B tools/package_modules.py`로 `dist/orbit_starter_v1.1.0.zip` 등 분야별 ZIP을 생성한다. ZIP 안에는 src, 실행기, 입력, 정적 출력 예제, 공통 규격 사본, 레퍼런스·목표 문서와 독립 테스트가 포함된다.
 
 팀원은 압축을 푼 분야 폴더에서 다음을 실행한다.
 

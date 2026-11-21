@@ -1,0 +1,271 @@
+{
+  "time_utc": "2026-11-17T06:20:52.803717+00:00",
+  "scientific_complete": true,
+  "return_complete": false,
+  "goal_complete_verified": false,
+  "stage_complete": {
+    "stage1": true,
+    "stage2": true,
+    "stage3": true,
+    "stage4": true,
+    "stage5A": true,
+    "stage5B": true,
+    "resources": true
+  },
+  "physical_card_hours": {
+    "total_card_hours": 51.72403275337484,
+    "stage_card_hours": {
+      "les": 50.06300180388821,
+      "interval": 0.8987226250436571,
+      "eval": 0.35795403937498727,
+      "data": 0.08475729359520806,
+      "train": 5.309902850455708,
+      "stage6d": 0.17813987910747528
+    },
+    "LES_card_hours": 50.06300180388821,
+    "open_jobs": [],
+    "errors": [],
+    "total_within80": true,
+    "LES_within50": false,
+    "authorized_LES_card_hours": 55,
+    "LES_within_authorized_budget": true,
+    "rule": "Union per physical card across stages; stage unions overlap and must not be summed to obtain total",
+    "budget_authorization": {
+      "schema": "v4_budget_authorization_v1",
+      "recorded_utc": "2026-11-16T23:59:50.365804+00:00",
+      "recorded_unix": 1794873590.365864,
+      "scope": "User-authorized LES ceiling extension and absolute new-admission disk floor; total ceiling unchanged",
+      "previous_LES_card_hours": 50,
+      "user_authorized_LES_card_hours": 55,
+      "total_card_hours": 80,
+      "mandatory_test_runs": 6,
+      "admission_floor_bytes": 30000000000,
+      "admission_resume_bytes": 35000000000,
+      "live_campaign_guard_activation": "blocked_existing_campaign_hardcodes49.8_without_reload",
+      "effective_live_LES_stop_card_hours": 49.8,
+      "new_process_policy_card_hours": 55,
+      "new_process_LES_stop_card_hours": 54.8,
+      "new_process_policy_active_only_after_fresh_import": true,
+      "existing_controller_processes_restarted": false,
+      "runtime_injection_or_signals_used": false,
+      "old_storage_reserves_preserved": {
+        "campaign_native_and_2D_peak_reserve_gib": 80,
+        "already_loaded_run_case_free_space_floor_gib": 80,
+        "already_loaded_cleanup_guard_floor_bytes": 3000000000
+      },
+      "fresh_case_admission_floor_activation": "Fresh run_case imports admission_guard before starting native LES; new30GB marker token is not removable by cached old3GB guard",
+      "new_floor_token": "stage6d_admission_floor_30GB_v2",
+      "disk_alert": "control/DISK_SPACE_ALERT_30GB.json",
+      "live_snapshot": "control/BUDGET55_RUNTIME_SNAPSHOT.json",
+      "live_snapshot_time_unix": 1794873325.0672977,
+      "historical50hour_receipts_and_checkpoints_unchanged": true,
+      "budget_accounting_definition_unchanged": "Per-physical-card wall-time union; no event ledger offsets or rewritten usage",
+      "mandatory_test_policy": "All6own test physical runs must pass unchanged LES QA; no final completion marker until all mandatory roles accepted"
+    },
+    "effective_budget55_continuation": {
+      "schema": "v4_effective_budget55_continuation_v1",
+      "phase": "external55_active",
+      "activated_unix": 1794888826.2112827,
+      "old_campaign_naturally_terminal_verified": true,
+      "old_campaign_identity": {
+        "pid": 1836625,
+        "start_ticks": "173330446",
+        "alive": false,
+        "terminal_status": "incomplete_requires_repair"
+      },
+      "original_terminal_marker": "control/external_val_newwind/ORIGINAL_CAMPAIGN_FINAL_RUN_COUNT.json",
+      "original_terminal_marker_sha256": "9b4daed8f0a87582ef6f0d0bb60c69cb9df72368b1a8317c41752cedec93f637",
+      "old_campaign_canonical_FINAL_RUN_COUNT_not_modified": true,
+      "no_other_live_LES_at_admission": true,
+      "open_LES_ledger_intervals_at_boundary": 0,
+      "actual_counts_at_admission": {
+        "train": 25,
+        "cal": 6,
+        "val": 11,
+        "test": 6
+      },
+      "new_case_id": "les_val_wide_convective_w4p600001_s271111610_newwind1",
+      "new_case_plan_sha256": "4ca3709983914346a121049427aa0797f181d71c07556aada6a93dbde58efab7",
+      "new_pid": 1412035,
+      "new_identity": {
+        "pid": 1412035,
+        "start_ticks": "181223878",
+        "cmdline": "/home/kimminje/SPACE_AI/runs/20261114_plume_wind_les/toolchain/case_python/bin/python -B -u /home/kimminje/SPACE_AI/runs/20261116_plume_wind_velocity_v4/les/run_case_external55.py --root /home/kimminje/SPACE_AI/runs/20261116_plume_wind_velocity_v4 --case /home/kimminje/SPACE_AI/runs/20261116_plume_wind_velocity_v4/simulator_cases/les_val_wide_convective_w4p600001_s271111610_newwind1 --gpu 0 --max-hours 2.739172 --external55-authorization /home/kimminje/SPACE_AI/runs/20261116_plume_wind_velocity_v4/control/external_val_newwind/EXTERNAL55_ADMISSION.json "
+      },
+      "admission_LES_card_hours": 49.321655618283486,
+      "admission_total_card_hours": 49.830288991332054,
+      "max_hours": 2.739172,
+      "max_hours_formula": "min((55-L-0.2)/2,(80-T-0.2)/2)",
+      "LES_rate_bound": 2,
+      "total_rate_bound": 2,
+      "guarded_LES_upper_bound_card_hours": 54.799999618283486,
+      "guarded_total_upper_bound_card_hours": 55.308632991332054,
+      "effective_LES_ceiling_card_hours": 55,
+      "total_card_hours": 80,
+      "mandatory_test_runs": 6,
+      "guard_mechanism": "Fresh external55 clone plus External55Guard; positive two-physical-card wall-time max-hours bound, NOT old canonical single-card contract",
+      "guard_check_period_seconds": 0.2,
+      "elapsed_clock": "monotonic",
+      "launcher_source_sha256": "6435aaa2fe82b98bcaec1519e25635ad4306a83dc844cc806fa853f7ab447fb7",
+      "guard_source_sha256": "71c49a5bc6bb751bf5868396369e280a55bb13c485f982738c21ad0076ba1a7e",
+      "canonical_run_case_baseline_sha256": "d21bbda832009698930fb96f9e5cbaa5a6adac7cba340d653bc445da6fcb169e",
+      "no_legacy_STOP_allowance": true,
+      "verified_legacy49_8_stop_allowance": null,
+      "legacy_STOP_file_modified_or_removed": false,
+      "admission_floor_bytes": 30000000000,
+      "resume_bytes": 35000000000,
+      "stricter_case_reserve_gib": 80,
+      "free_bytes_at_admission": 207928848384,
+      "required_gib_at_admission": 108.283,
+      "no_existing_process_restart_or_stop_or_duplicate": true,
+      "no_event_ledger_accounting_offsets": true,
+      "authority_reference": "control/BUDGET_AUTHORIZATION_20261117.json",
+      "source_records": [
+        {
+          "path": "les/run_case_external55.py",
+          "sha256": "6435aaa2fe82b98bcaec1519e25635ad4306a83dc844cc806fa853f7ab447fb7",
+          "bytes": 17965
+        },
+        {
+          "path": "les/external55_budget_guard.py",
+          "sha256": "71c49a5bc6bb751bf5868396369e280a55bb13c485f982738c21ad0076ba1a7e",
+          "bytes": 4327
+        }
+      ],
+      "qualification_PC_fixtures_reused": true,
+      "stock_native_fallback": true,
+      "root_approved_proposal_sha256": "eeb663921d65c26fceadd32d7d9beaa8b207be6fcc83976ffcd335d315c586a1",
+      "next_check_kst": "2026-11-17 15:00:00 KST",
+      "new_ETA_stage": "New wind validation seed271111610",
+      "scientific_complete": false,
+      "new_val_accepted": false
+    },
+    "effective_budget55_continuation_valid": true,
+    "effective_budget55_continuation_mechanism": "external55_two_physical_card_walltime_guard",
+    "effective_external55_provenance": {
+      "admission_relative": "control/external_val_newwind/EXTERNAL55_ADMISSION.json",
+      "original_terminal_sha256": "9b4daed8f0a87582ef6f0d0bb60c69cb9df72368b1a8317c41752cedec93f637",
+      "proposal_sha256": "eeb663921d65c26fceadd32d7d9beaa8b207be6fcc83976ffcd335d315c586a1",
+      "source_deployment_sha256": "c4413d1c8005322508676ff27f8f12f99a2809d8d211a51fd872a475427afbc0",
+      "case_plan_sha256": "4ca3709983914346a121049427aa0797f181d71c07556aada6a93dbde58efab7",
+      "source_records": {
+        "les/run_case_external55.py": {
+          "sha256": "6435aaa2fe82b98bcaec1519e25635ad4306a83dc844cc806fa853f7ab447fb7",
+          "bytes": 17965
+        },
+        "les/external55_budget_guard.py": {
+          "sha256": "71c49a5bc6bb751bf5868396369e280a55bb13c485f982738c21ad0076ba1a7e",
+          "bytes": 4327
+        }
+      },
+      "canonical_source_sha256": "d21bbda832009698930fb96f9e5cbaa5a6adac7cba340d653bc445da6fcb169e",
+      "qualified_guard_base_sha256": "b4fa5fd83fe3f4174bc254c63fe2597a28e7d2b729b65b2c2e9c1cc65240c02e"
+    },
+    "conservative_raw_ledger_budget": {
+      "total_card_hours": 51.72403275337484,
+      "stage_card_hours": {
+        "les": 50.06300180388821,
+        "interval": 0.8987226250436571,
+        "eval": 0.35795403937498727,
+        "data": 0.08475729359520806,
+        "train": 5.321051254073779,
+        "stage6d": 0.17813987910747528
+      },
+      "LES_card_hours": 50.06300180388821,
+      "open_jobs": [],
+      "errors": [],
+      "total_within80": true,
+      "LES_within50": false,
+      "authorized_LES_card_hours": 55,
+      "LES_within_authorized_budget": true,
+      "rule": "Union per physical card across stages; stage unions overlap and must not be summed to obtain total"
+    },
+    "no_CUDA_join_exclusions": {
+      "validated_joins": [
+        {
+          "file": "model/final/seed27.join.1822283.json",
+          "pid": 1822283,
+          "seed": 27,
+          "started_unix": 1794891520.77075,
+          "ended_unix": 1794891520.7710075,
+          "GPU_work_started": false
+        },
+        {
+          "file": "model/final/seed7.join.1822266.json",
+          "pid": 1822266,
+          "seed": 7,
+          "started_unix": 1794891520.6864562,
+          "ended_unix": 1794891520.6867175,
+          "GPU_work_started": false
+        },
+        {
+          "file": "model/final/seed17.join.1822280.json",
+          "pid": 1822280,
+          "seed": 17,
+          "started_unix": 1794891520.7127771,
+          "ended_unix": 1794891520.713116,
+          "GPU_work_started": false
+        }
+      ],
+      "rejected_unproven_joins": [],
+      "excluded_ledger_rows": 6,
+      "rule": "Only validated closed no-CUDA final-seed joins excluded; all raw ledger rows retained and unproven jobs fully charged"
+    },
+    "logical_stage_card_hours": {
+      "stage1": 50.06300180388821,
+      "stage5": 0.9220515537261963,
+      "stage2": 0.12455835070874956,
+      "stage3": 5.315459657576349,
+      "stage6d": 0.18215876665380265,
+      "stage4": 0.2852483589119381
+    },
+    "logical_stage_rule": "stage1:LES;stage3:train/pilot/checkpoint;stage5:interval or stage5B prefix;stage6d:explicit stage6d or stage4_stage6d_true_velocity_ceiling prefix;stage4:remaining stage4 prefix;stage2:remaining synthesis/qualification"
+  },
+  "GPU_utilization": {
+    "available": true,
+    "sample_count": 10605,
+    "observation_start_unix": 1794790331.3632197,
+    "observation_end_unix": 1794896442.6173775,
+    "maximum_included_gap_seconds": 30.028860211372375,
+    "physical_cards": {
+      "ab08b46a-c947-7900-9e7c-67d227c4f7dd": {
+        "time_weighted_mean_utilization_pct": 83.30926634648883,
+        "fraction_observed_seconds_at_least80pct": 0.8364986933522011,
+        "observed_seconds": 106111.2541577816,
+        "coverage_of_observation_window": 1.0,
+        "coverage_of_project_elapsed": 0.9963657700196719
+      },
+      "f0731afa-77c4-bc00-f30f-b2ac3ea2c880": {
+        "time_weighted_mean_utilization_pct": 75.22186790792475,
+        "fraction_observed_seconds_at_least80pct": 0.7564094922751219,
+        "observed_seconds": 106111.2541577816,
+        "coverage_of_observation_window": 1.0,
+        "coverage_of_project_elapsed": 0.9963657700196719
+      }
+    },
+    "rule": "Left-sample time weighting; long missing sampling gaps are excluded, never imputed"
+  },
+  "report": "report/REPORT_KO.txt",
+  "appendices": [
+    "report/appendices/MASS_STAGE6_HISTORY_SUMMARY_KO.txt",
+    "report/appendices/STAGE6A_DIAGNOSTIC_NOISE_PIXEL_KO.txt",
+    "report/appendices/STAGE6_HISTORY_TRUE_AREA_GAPS_KO.txt",
+    "report/appendices/FINAL_REPORTING_ADDENDUM_KO.txt",
+    "report/appendices/EXECUTION_HISTORY_KO.txt",
+    "report/appendices/PROGRESS_REPORT_HISTORICAL_SNAPSHOT_KO.txt",
+    "report/appendices/FINAL_VELOCITY_TRUE_AREA_GAPS_KO.txt",
+    "report/appendices/STAGE6D_TRUE_VELOCITY_MASS_CEILING_KO.txt",
+    "report/appendices/STAGE4_REPORT_KO.txt",
+    "report/appendices/STAGE4_VELOCITY_GROUPS_KO.txt",
+    "report/appendices/STAGE7_PAIRED_REPORT_KO.md",
+    "report/appendices/STAGE5A_REPORT_KO.txt",
+    "report/appendices/STAGE5A_ALL7_KO.txt",
+    "report/appendices/STAGE5B_REPORT_KO.txt",
+    "report/appendices/STAGE5B_ALL7_KO.txt"
+  ],
+  "velocity_seed_spread": "report/SEED_SPREAD.csv",
+  "velocity_seed_spread_records": 336,
+  "pending_components": [],
+  "partial": false,
+  "simulation_only": true
+}

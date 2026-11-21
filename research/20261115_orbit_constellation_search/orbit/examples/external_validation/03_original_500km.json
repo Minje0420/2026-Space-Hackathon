@@ -1,0 +1,33 @@
+{
+  "validation_schema_version": "1.0",
+  "run_id": "gmat-03_original_500km-v2",
+  "case_id": "03_original_500km",
+  "request": {
+    "path": "03_original_500km_model.json",
+    "sha256": "41a089d2e79ad9ccec84a06cac6807ccea2e00671fa39029ec38204400359415"
+  },
+  "expected": {
+    "schema_version": "1.1.0",
+    "mission_sha256": "561a60a736a6227c6ccf7f1373189a365c4a4a22ea75d471e4bc32d615dd0b17",
+    "parameters_sha256": "56320baf4936a5473d34075c60eb28d158d44960d0fbfe99fcd91dc347e8b3e4",
+    "contract_sha256": "9ab28bc826816b9c2b47fc01c357d12215bbe9a1e13ddd56eeb967a51b80d0a7",
+    "model_run_id": "gmat-03_original_500km-model-v1"
+  },
+  "criteria": {
+    "path": "../../validation/gmat/criteria.json",
+    "sha256": "2d4529ebb8f41fa7f1e1c35b727315e3948492310df5a42810c8a32dbaaeb363"
+  },
+  "gmat": {
+    "executable": null,
+    "source_url": "https://software.nasa.gov/software/GSC-19640-1",
+    "timeout_s": 300,
+    "axis_policy": "frozen_cip"
+  },
+  "comparison": {
+    "sample_step_s": 5.0,
+    "external_max_step_s": 5.0,
+    "refined_max_step_s": 2.5,
+    "compare_windows": true,
+    "interpolation_step_s": 1.0
+  }
+}
